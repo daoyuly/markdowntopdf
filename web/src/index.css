@@ -66,6 +66,10 @@
     @apply h-full overflow-y-auto;
   }
   
+  .editor-content-wrapper {
+    height: 100%;
+  }
+  
   .line-numbers {
     @apply h-full overflow-y-auto scrollbar-thin;
   }
@@ -80,22 +84,30 @@
   font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
   font-size: 14px;
   line-height: 1.5;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .editor-codemirror .cm-editor {
   height: 100%;
   border: none;
   outline: none;
+  display: flex;
+  flex-direction: column;
 }
 
 .editor-codemirror .cm-editor .cm-scroller {
   font-family: inherit;
+  height: 100%;
+  overflow: auto;
 }
 
 .editor-codemirror .cm-editor .cm-content {
   padding: 16px;
   white-space: pre-wrap;
   word-wrap: break-word;
+  min-height: 100%;
 }
 
 .editor-codemirror .cm-editor .cm-line {
@@ -123,4 +135,29 @@
 
 .editor-codemirror .cm-editor .cm-cursor {
   border-left: 2px solid #007acc;
+}
+
+/* 全局滚动条优化 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db #f3f4f6;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #f3f4f6;
+  border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
 } 
