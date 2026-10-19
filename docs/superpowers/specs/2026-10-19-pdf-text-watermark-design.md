@@ -11,8 +11,12 @@
 ## 非目标
 
 - 图片 / Logo 水印
-- 服务端渲染或持久化到账号
+- 服务端渲染；水印设置**不做服务端保存**（不进账号 / API / 数据库）
 - 修改既有分页算法（块边界 + 空白行探测）的核心逻辑
+
+## 持久化（本期）
+
+设置仅保存在 **Web 端**：`zustand` + `localStorage`。刷新、关页后仍保留；换浏览器 / 清站点数据会丢失。登录态不影响读写路径。
 
 ## 已确认需求
 
@@ -35,7 +39,7 @@
 
 ## 数据模型
 
-新建 `web/src/stores/watermarkStore.ts`（zustand + `localStorage` 持久化）。
+新建 `web/src/stores/watermarkStore.ts`（zustand + `localStorage` 客户端持久化；无服务端同步）。
 
 | 字段 | 类型 | 默认 | 说明 |
 |------|------|------|------|
