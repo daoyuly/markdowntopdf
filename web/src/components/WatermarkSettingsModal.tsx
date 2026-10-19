@@ -34,7 +34,7 @@ const WatermarkSettingsModal = ({ onClose }: WatermarkSettingsModalProps) => {
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div
-        className="modal-content max-w-lg w-full max-h-[90vh] overflow-y-auto"
+        className="modal-content max-w-lg w-full max-h-[90vh] overflow-y-auto p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">

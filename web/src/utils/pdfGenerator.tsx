@@ -4,13 +4,15 @@ import html2canvas from 'html2canvas'
 import MarkdownDocument from '../components/MarkdownDocument'
 import { useWatermarkStore } from '../stores/watermarkStore'
 import { computeCanvasSliceStarts } from './pdfPagination'
-import { drawTiledTextWatermark } from './watermarkDraw'
+import { drawTiledTextWatermarkOnCanvas } from './watermarkDraw'
 
 const A4_WIDTH_PX = 794 // ~210mm at 96dpi
 const PDF_MARGIN_MM = 12
-const CANVAS_SCALE = 2
-/** Search upward for a safe break (~150 CSS px at scale 2). */
-const BREAK_SEARCH_RANGE_PX = 300
+/** 1.5 keeps text sharp while cutting bitmap size vs scale 2. */
+const CANVAS_SCALE = 1.5
+const JPEG_QUALITY = 0.82
+/** Search upward for a safe break (~150 CSS px at scale 1.5 → 225 canvas px). */
+const BREAK_SEARCH_RANGE_PX = 225
 
 const waitForNextPaint = () =>
   new Promise<void>((resolve) => {
@@ -193,6 +195,10 @@ export const generatePDF = async (
 
     const watermark = useWatermarkStore.getState().getSnapshot()
 
+    // Always paint a full content-box tall page so short last pages still get
+    // full-area watermark coverage (white padding compresses well in JPEG).
+    const fullPageCanvasHeight = Math.max(1, Math.ceil(pageCanvasHeight))
+
     for (let pageIndex = 0; pageIndex < sliceStarts.length; pageIndex += 1) {
       const startY = sliceStarts[pageIndex]
       const endY =
@@ -203,7 +209,7 @@ export const generatePDF = async (
 
       const pageCanvas = document.createElement('canvas')
       pageCanvas.width = canvas.width
-      pageCanvas.height = Math.ceil(sliceHeight)
+      pageCanvas.height = fullPageCanvasHeight
 
       const ctx = pageCanvas.getContext('2d')
       if (!ctx) {
@@ -224,8 +230,20 @@ export const generatePDF = async (
         sliceHeight
       )
 
-      const pageData = pageCanvas.toDataURL('image/jpeg', 0.95)
-      const sliceHeightMm = (sliceHeight * imgWidth) / canvas.width
+      // Composite watermark into the page JPEG (avoids multi-MB PNG layers).
+      try {
+        drawTiledTextWatermarkOnCanvas(
+          ctx,
+          pageCanvas.width,
+          pageCanvas.height,
+          watermark,
+          CANVAS_SCALE
+        )
+      } catch (err) {
+        console.warn('watermark: draw failed', err)
+      }
+
+      const pageData = pageCanvas.toDataURL('image/jpeg', JPEG_QUALITY)
 
       if (pageIndex > 0) {
         pdf.addPage()
@@ -237,10 +255,8 @@ export const generatePDF = async (
         PDF_MARGIN_MM,
         PDF_MARGIN_MM,
         imgWidth,
-        Math.min(sliceHeightMm, contentHeight)
+        contentHeight
       )
-
-      drawTiledTextWatermark(pdf, watermark)
     }
 
     pdf.save(`${sanitizeFilename(filename)}.pdf`)
