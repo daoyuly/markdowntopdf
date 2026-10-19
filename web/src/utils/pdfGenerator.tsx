@@ -2,7 +2,9 @@ import { createRoot, Root } from 'react-dom/client'
 import jsPDF from 'jspdf'
 import html2canvas from 'html2canvas'
 import MarkdownDocument from '../components/MarkdownDocument'
+import { useWatermarkStore } from '../stores/watermarkStore'
 import { computeCanvasSliceStarts } from './pdfPagination'
+import { drawTiledTextWatermark } from './watermarkDraw'
 
 const A4_WIDTH_PX = 794 // ~210mm at 96dpi
 const PDF_MARGIN_MM = 12
@@ -189,6 +191,8 @@ export const generatePDF = async (
       preferredBreaks
     )
 
+    const watermark = useWatermarkStore.getState().getSnapshot()
+
     for (let pageIndex = 0; pageIndex < sliceStarts.length; pageIndex += 1) {
       const startY = sliceStarts[pageIndex]
       const endY =
@@ -235,6 +239,8 @@ export const generatePDF = async (
         imgWidth,
         Math.min(sliceHeightMm, contentHeight)
       )
+
+      drawTiledTextWatermark(pdf, watermark)
     }
 
     pdf.save(`${sanitizeFilename(filename)}.pdf`)

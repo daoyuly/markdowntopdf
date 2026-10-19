@@ -1,10 +1,12 @@
 import { useRef, useState } from 'react'
-import { Download, LogIn, Upload, Loader2 } from 'lucide-react'
+import { Download, LogIn, Upload, Loader2, Stamp } from 'lucide-react'
 import { useAuthStore } from '../stores/authStore'
 import { useEditorStore } from '../stores/editorStore'
+import { useWatermarkStore } from '../stores/watermarkStore'
 import { generatePDF } from '../utils/pdfGenerator'
 import { Link } from 'react-router-dom'
 import LanguageSwitcher from './LanguageSwitcher'
+import WatermarkSettingsModal from './WatermarkSettingsModal'
 
 const isMarkdownFile = (file: File) =>
   file.type === 'text/markdown' ||
@@ -14,8 +16,10 @@ const isMarkdownFile = (file: File) =>
 const EditorHeader = () => {
   const { isLoggedIn } = useAuthStore()
   const { content, documentName, setContent, setDocumentName } = useEditorStore()
+  const watermarkEnabled = useWatermarkStore((s) => s.enabled)
   const [isExporting, setIsExporting] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [showWatermarkModal, setShowWatermarkModal] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const handleDownload = async () => {
@@ -82,6 +86,20 @@ const EditorHeader = () => {
           </button>
           <button
             type="button"
+            onClick={() => setShowWatermarkModal(true)}
+            className={`btn-secondary relative ${
+              watermarkEnabled ? 'ring-1 ring-blue-400 text-blue-700' : ''
+            }`}
+            title="水印设置"
+          >
+            <Stamp size={16} />
+            水印
+            {watermarkEnabled && (
+              <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-blue-500" />
+            )}
+          </button>
+          <button
+            type="button"
             onClick={handleDownload}
             className="btn-primary disabled:opacity-60 disabled:cursor-not-allowed"
             disabled={isExporting}
@@ -110,6 +128,9 @@ const EditorHeader = () => {
           e.target.value = ''
         }}
       />
+      {showWatermarkModal && (
+        <WatermarkSettingsModal onClose={() => setShowWatermarkModal(false)} />
+      )}
     </div>
   )
 }
