@@ -57,12 +57,6 @@ i18n
     
     // 初始化完成后的回调
     initImmediate: false,
-    
-    // 重试选项
-    retry: {
-      retryDelay: 1000,
-      maxRetries: 3
-    }
   })
 
 export default i18n

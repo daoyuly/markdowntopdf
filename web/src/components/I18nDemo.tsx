@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { useI18n, useLanguageSwitcher } from '../i18n/hooks'
 import { formatDate, formatNumber, formatCurrency } from '../i18n/utils'
+import type { LanguageCode } from '../i18n/types'
 import { useState } from 'react'
 
 const I18nDemo = () => {
@@ -29,7 +30,7 @@ const I18nDemo = () => {
             {supportedLanguages.map((lang) => (
               <button
                 key={lang.code}
-                onClick={() => handleLanguageChange(lang.code)}
+                onClick={() => handleLanguageChange(lang.code as LanguageCode)}
                 className={`px-4 py-2 rounded-md font-medium transition-colors ${
                   currentLanguage === lang.code
                     ? 'bg-blue-600 text-white'
@@ -142,7 +143,7 @@ const I18nDemo = () => {
           <div className="text-sm text-blue-700 space-y-1">
             <p>• 使用 <code className="bg-blue-100 px-1 rounded">useTranslation()</code> hook 获取翻译函数</p>
             <p>• 使用 <code className="bg-blue-100 px-1 rounded">t('key')</code> 获取翻译文本</p>
-            <p>• 支持插值：<code className="bg-blue-100 px-1 rounded">t('key', { var: 'value' })</code></p>
+            <p>• 支持插值：<code className="bg-blue-100 px-1 rounded">{`t('key', { var: 'value' })`}</code></p>
             <p>• 语言切换器已集成到导航栏中</p>
             <p>• 语言偏好会自动保存到 localStorage</p>
           </div>

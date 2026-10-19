@@ -29,7 +29,7 @@ import {
 } from 'lucide-react'
 
 const Editor = () => {
-  const { content, documentName, setContent } = useEditorStore()
+  const { content, setContent, setDocumentName } = useEditorStore()
   const [isPreview, setIsPreview] = useState(false)
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [editorKey, setEditorKey] = useState(0) // 用于强制重新渲染编辑器
@@ -379,10 +379,33 @@ const Editor = () => {
     )
   }
 
+  const handleEditorDrop = (e: React.DragEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    const file = e.dataTransfer.files?.[0]
+    if (!file) return
+    if (
+      !(
+        file.type === 'text/markdown' ||
+        file.type === 'text/plain' ||
+        /\.(md|markdown|txt)$/i.test(file.name)
+      )
+    ) {
+      return
+    }
+    const reader = new FileReader()
+    reader.onload = (event) => {
+      const text = String(event.target?.result ?? '')
+      setContent(text)
+      setDocumentName(file.name.replace(/\.[^/.]+$/, '') || 'Untitled')
+    }
+    reader.readAsText(file)
+  }
+
   return (
     <div className={`flex-1 flex flex-col h-full ${isFullscreen ? 'fixed inset-0 z-50 bg-white' : ''}`}>
       {/* Header */}
-      <EditorHeader documentName={documentName} content={content} />
+      <EditorHeader />
 
       {/* Editor/Preview Toggle */}
       <div className="bg-white border-b border-gray-200 p-2 flex-shrink-0">
@@ -423,7 +446,14 @@ const Editor = () => {
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 bg-white editor-container overflow-hidden min-h-0">
+      <div
+        className="flex-1 bg-white editor-container overflow-hidden min-h-0 relative"
+        onDragOver={(e) => {
+          e.preventDefault()
+          e.stopPropagation()
+        }}
+        onDrop={handleEditorDrop}
+      >
         {isPreview ? (
           <div className="editor-content h-full overflow-auto">
             <MarkdownPreview content={content} />
@@ -431,8 +461,7 @@ const Editor = () => {
         ) : (
           renderEditorContent()
         )}
-        {/* File Upload Overlay */}
-        {content.length === 0 && <FileUploader />}
+        {content.trim().length === 0 && <FileUploader />}
       </div>
     </div>
   )

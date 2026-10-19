@@ -15,7 +15,7 @@ export const i18nConfig = {
   caches: ['localStorage'],
   
   // 调试模式
-  debug: process.env.NODE_ENV === 'development',
+  debug: import.meta.env.DEV,
   
   // 插值选项
   interpolation: {
@@ -87,7 +87,10 @@ export const languageInfo = {
 
 // 获取语言信息
 export const getLanguageInfo = (code: LanguageCode) => {
-  return languageInfo[code] || languageInfo.en
+  if (code in languageInfo) {
+    return languageInfo[code as keyof typeof languageInfo]
+  }
+  return languageInfo.en
 }
 
 // 检查语言是否支持

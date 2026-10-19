@@ -12,6 +12,20 @@
 }
 
 @layer components {
+  .markdown-document {
+    @apply text-gray-800 leading-relaxed;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
+      "Segoe UI", Arial, sans-serif;
+  }
+
+  .markdown-document--pdf {
+    @apply text-[12px] leading-relaxed;
+  }
+
+  .markdown-document--preview {
+    @apply text-base;
+  }
+
   .btn-primary {
     @apply bg-gray-800 text-white px-4 py-2 rounded-md hover:bg-gray-700 transition-colors duration-200 flex items-center gap-2;
   }

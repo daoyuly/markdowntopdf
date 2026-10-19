@@ -68,7 +68,6 @@ export const formatCurrency = (amount: number, currency: string = 'USD'): string
  * 获取语言方向 (LTR/RTL)
  */
 export const getTextDirection = (): 'ltr' | 'rtl' => {
-  const currentLang = getCurrentLanguage()
   // 目前只支持 LTR 语言，未来可以扩展支持 RTL 语言
   return 'ltr'
 }

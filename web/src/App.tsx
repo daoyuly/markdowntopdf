@@ -7,11 +7,8 @@ import RegisterModal from './components/RegisterModal'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import WasmDemo from './components/WasmDemo'
-import { useAuthStore } from './stores/authStore'
-import Navigation from './components/Navigation'
 
 function App() {
-  const { } = useAuthStore()
   const [showLoginModal, setShowLoginModal] = useState(false)
   const [showRegisterModal, setShowRegisterModal] = useState(false)
 
