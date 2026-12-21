@@ -211,3 +211,11 @@ WantedBy=multi-user.target
 - 发布：`/work/markdowntopdf.cn/releases/20261221T135706Z`，`REVISION` 为 commit `b5ece4ffd5f58c904d19c3e2123beb76d5874259`。
 - 首页底部新增全宽页脚，展示 `京ICP备16032693号-8` 并链接到 `https://beian.miit.gov.cn/`（新窗口、`noopener noreferrer`）；登录页、注册页也展示同一备案链接。首页增加页脚后侧边栏改为自适应高度，编辑器区域仍保持整屏无页面滚动。
 - 验证：`npm run build` 通过；无头 Chrome 检查 `/`、`/login`、`/register` 均展示精确的备案号并正确链接到工信部备案系统，页脚在视口内、无横向溢出；本地与线上完整自动保存/多文档回归测试继续通过。
+
+### 功能迭代：多语言支持（2026-12-21）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261221T142103Z`，`REVISION` 为 commit `e9e2d98dc54269aa0a3390c92f9d186fcc04a20d`。
+- 新增 24 种语言界面：English (US)、简体中文、繁體中文、日本語、Español、Français、Português、Deutsch、Italiano、Nederlands、Polski、Русский、Українська、한국어、العربية、हिन्दी、Bahasa Indonesia、Bahasa Melayu、Türkçe、Tiếng Việt、ไทย、Svenska、Čeština、עברית。
+- 自动检测浏览器语言并记住选择；语言切换器改为可点击的 24 语言面板（可滚动，支持 Escape 与点击外部关闭）；登录、注册页也加入切换器；`<html lang dir>` 与页面标题/描述同步；阿拉伯语、希伯来语使用 RTL。
+- 全量 UI 文案接入 i18n：侧边栏、编辑器工具栏、自动保存状态、上传、水印设置、空状态、登录/注册页面与校验提示；新建文档默认标题随当前语言；文档时间用 Intl 本地化；保存失败改为错误码并在 UI 中翻译。
+- 验证：`npm run build` 通过；新增 `web/src/i18n/locales.test.ts` 验证 24 个 locale 与 en 的 98 个键及占位符完全一致，既有单测全部通过；无头 Chrome 在本地和线上逐一验证 24 种语言切换（html lang、方向、侧边栏文案、无横向溢出）、语言持久化、日文默认文档标题与保存状态、登录/注册页翻译；多文档自动保存回归继续通过，无 console error。
