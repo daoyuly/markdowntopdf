@@ -1,4 +1,5 @@
 // import { encryptCredentials, hashPassword } from '../utils/wasmCrypto';
+import { apiUrl } from './api';
 
 // 登录请求参数类型
 export interface LoginRequest {
@@ -44,7 +45,7 @@ export const login = async (credentials: LoginRequest): Promise<LoginResponse> =
     // formData.append('salt', encryptedData.salt);
     // formData.append('iv', encryptedData.iv);
 
-    const response = await fetch('http://localhost:8000/api/auth/login', {
+    const response = await fetch(apiUrl('/api/auth/login'), {
       method: 'POST',
       body: formData,
     });

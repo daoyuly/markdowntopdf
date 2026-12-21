@@ -1,4 +1,6 @@
 // 注册请求参数类型
+import { apiUrl } from './api';
+
 export interface RegisterRequest {
   username: string;
   email: string;
@@ -26,7 +28,7 @@ export interface ErrorResponse {
  */
 export const register = async (userData: RegisterRequest): Promise<RegisterResponse> => {
   try {
-    const response = await fetch('http://localhost:8000/api/auth/register', {
+    const response = await fetch(apiUrl('/api/auth/register'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -56,7 +58,7 @@ export const register = async (userData: RegisterRequest): Promise<RegisterRespo
  */
 export const validateUsername = async (username: string): Promise<boolean> => {
   try {
-    const response = await fetch(`http://localhost:8000/api/auth/validate-username?username=${encodeURIComponent(username)}`, {
+    const response = await fetch(apiUrl(`/api/auth/validate-username?username=${encodeURIComponent(username)}`), {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
@@ -82,7 +84,7 @@ export const validateUsername = async (username: string): Promise<boolean> => {
  */
 export const validateEmail = async (email: string): Promise<boolean> => {
   try {
-    const response = await fetch(`http://localhost:8000/api/auth/validate-email?email=${encodeURIComponent(email)}`, {
+    const response = await fetch(apiUrl(`/api/auth/validate-email?email=${encodeURIComponent(email)}`), {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',

@@ -169,7 +169,6 @@ Thumbs.db
 
 # uv specific
 .uv/
-uv.lock
 
 # Alembic
 alembic/versions/
@@ -177,4 +176,4 @@ alembic/versions/
 # Project specific
 .env
 .env.local
-.env.production 
+.env.production
