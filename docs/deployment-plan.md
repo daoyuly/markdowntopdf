@@ -154,7 +154,7 @@ WantedBy=multi-user.target
 - `http://markdowntopdf.cn/`、`http://www.markdowntopdf.cn/` 均跳到 `https://markdowntopdf.cn/`；`https://www...` 也 301 到 apex，最终 200，且返回的是本项目页面（不是「AI 智能战甲」）。
 - 证书链有效，SAN 包含根域和 www，HTTPS 无混合内容；`curl` 验证有效。
 - `/login`、`/register` 直接访问和刷新都返回 200 SPA；静态资源 `/assets/...` 正常加载。
-- `/api/auth/validate-username?username=__nonexistent__` 等请求到达后端并返回 JSON；错误登录返回 JSON 401，而不是 SPA 的 HTML 或浏览器报错。
+- 用不存在账号的错误登录请求 `/api/auth/login` 应返回 JSON 401，而不是 SPA 的 HTML 或浏览器报错。
 - 浏览器实际完成：打开首页、编辑 Markdown、导出 PDF；登录/注册弹窗和页面能够访问接口；Network 面板里没有 `localhost:8000` 请求。
 - `ss -lntp` 显示 80/443 由 Nginx 监听、8000 只在 `127.0.0.1`；`systemctl is-enabled nginx markdowntopdf.service` 均为 enabled；重启后服务仍能起来。
 - 300+ 次静态请求和并发 API 请求无 502/超时；`nginx -t`、`systemctl status`、journald 无启动错误。

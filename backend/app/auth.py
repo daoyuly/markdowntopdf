@@ -103,8 +103,10 @@ async def get_current_admin_user(current_user: User = Depends(get_current_user))
     return current_user
 
 def authenticate_user(db: Session, username: str, password: str) -> Optional[User]:
-    """用户认证"""
-    user = db.query(User).filter(User.username == username).first()
+    """用户认证：登录页使用邮箱，也保留按用户名登录的 API 兼容性。"""
+    user = db.query(User).filter(
+        (User.username == username) | (User.email == username)
+    ).first()
     if not user:
         return None
     if not verify_password(password, user.hashed_password):
@@ -126,4 +128,4 @@ def update_user_stats(user: User, db: Session, document_count: int = 0, conversi
     """更新用户统计信息"""
     user.total_documents += document_count
     user.total_conversions += conversion_count
-    db.commit() 
+    db.commit()
