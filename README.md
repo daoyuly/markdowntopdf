@@ -12,7 +12,9 @@
 - 📱 **响应式设计** - 适配各种屏幕尺寸
 - 🛣️ **路由系统** - 支持独立页面访问登录和注册
 
-## [live](http://www.markdowntopdf.cn)
+## [Live](https://markdowntopdf.cn/)
+
+部署架构、上线步骤和验收记录见 [部署方案](docs/deployment-plan.md)。
 
 ## 技术栈
 
@@ -104,4 +106,4 @@ src/
 
 ## 许可证
 
-MIT License 
+MIT License

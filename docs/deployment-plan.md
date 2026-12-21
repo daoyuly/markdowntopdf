@@ -1,7 +1,7 @@
 # markdowntopdf.cn 部署方案
 
 > 调研日期：2026-12-21  
-> 状态：建议稿；本次仅做本地构建/临时冒烟测试和服务器只读检查，尚未改动线上配置或发布代码。
+> 状态：已按本方案完成首次上线与验收（2026-12-21）。本文保留调研与设计依据，实际发布结果见第 10 节。
 
 ## 1. 结论
 
@@ -72,9 +72,9 @@ Nginx（现有进程，新增本项目的 80/443 server 配置）
 
 因此，**现在还没有这个项目的线上站点，不能把现有 200 当作部署成功**。
 
-## 4. 上线前必须处理的代码/配置问题
+## 4. 上线前必须处理的代码/配置问题（已修正）
 
-这些不是可选的运维优化，不处理会导致线上登录、注册不可用或泄露配置：
+这些不是可选的运维优化，不处理会导致线上登录、注册不可用或泄露配置。以下问题均已修正并进入线上版本：
 
 1. **前端接口写死了本机地址**：  
    `web/src/services/login.ts` 和 `web/src/services/register.ts` 共 4 处请求 `http://localhost:8000/api/...`；重新构建后产物中仍有这些地址。用户浏览器会把 `localhost` 理解成用户自己的电脑，登录、注册必然失败。  
@@ -83,7 +83,7 @@ Nginx（现有进程，新增本项目的 80/443 server 配置）
    SQLite 绝对路径应写成四个斜杠，例如 `sqlite:////var/lib/markdowntopdf/app.db`，并提前创建其父目录。
 3. **会输出所有 SQL**：`backend/db/database.py` 中 `echo=True` 写死，会把查询、用户邮箱、密码哈希等写入日志。生产前应加环境开关并关闭；同时不要把 `/docs`、`/redoc`、`/openapi.json` 反代到公网（只反代 `/api/` 和健康检查即可）。
 4. **依赖未锁定、Python 版本不匹配**：使用服务器的 Python 3.11 创建虚拟环境，并提交 `uv.lock`；部署时用 `uv sync --frozen --no-dev`。不要动系统 Python 3.6。
-5. **发布源问题**：先把本地 `main` 的 6 个提交推到 GitHub（或改用明确的发布包上传），并给发布版本打 tag/记录 commit。不要直接把「服务器能 clone 到的旧 main」上线。
+5. **发布源问题**：调研时本地 `main` 比远端多 6 个提交；实施时已先推送并部署指定 commit。每次发布由 `deploy/release.sh` 在发布目录写入 `REVISION`，不要直接把「服务器能 clone 到的旧 main」上线。
 
 Nginx 侧还需要：
 
@@ -169,7 +169,32 @@ WantedBy=multi-user.target
 - HTTPS 稳定后可以再加 HSTS；先确认所有子域名都支持 HTTPS 再开启 includeSubDomains。
 - 依赖升级先在临时环境跑冒烟并更新锁文件；上线后再做一次登录/注册与 PDF 下载回归测试。
 
-## 9. 需要你确认的两个点
+## 9. 已确认的决策
 
-1. **主域名**：是否按建议以 `https://markdowntopdf.cn` 为 canonical，并将 `www` 301 到根域？还是坚持以 `www` 为主域名？
-2. **本次实施范围**：是否允许我继续改代码中的同源 API/生产配置，并按上述方案实际部署、申请证书？本方案中的服务器操作目前都未执行。
+1. **主域名**：已确认以 `https://markdowntopdf.cn` 为 canonical，并将 HTTP 与 HTTPS 的 `www` 都 301 到根域。
+2. **实施范围**：已确认修改同源 API/生产配置，并完成服务器部署、证书申请及线上验收。
+
+## 10. 实施与验收结果（2026-12-21）
+
+### 线上版本与运行状态
+
+- 当前发布：`/work/markdowntopdf.cn/releases/20261221T133854Z`，`current` 指向该目录；`REVISION` 为 commit `31eaebc75e1877e35c9a8708e3e49e665583ecd8`。
+- 服务器代码已推送到 GitHub `main`；Nginx 配置与本仓库 `deploy/nginx/markdowntopdf.cn.conf` 的 SHA-256 一致。
+- `nginx`、`markdowntopdf.service` 均为 active 且 enabled；Uvicorn 仅监听 `127.0.0.1:8000`，Nginx 仅对外监听 80/443。
+- 发布前 Nginx 配置备份：`/var/backups/markdowntopdf/nginx.conf.20261221T213139+0800.pre-markdowntopdf`。各次发布前 SQLite 备份为 `/var/backups/markdowntopdf/app-<release-id>.db`（权限 600）。
+- 发证：Let's Encrypt，证书有效期 2026-12-21 至 2027-03-21，SAN 包含根域和 `www`；`certbot renew --cert-name markdowntopdf.cn --dry-run` 通过，续期后自动 reload 的 hook 已安装并执行验证。
+
+### 实际修复并验证的项目
+
+- 前端 4 处硬编码 `localhost:8000` 改为同源 `/api/...`，开发环境增加 Vite proxy。
+- 后端生产配置启用 `DEBUG=false`、`SQL_ECHO=false`，使用随机 JWT 密钥、绝对路径 SQLite 和明确 CORS 来源；依赖锁定到 `backend/uv.lock`，运行时使用 uv 管理的 Python 3.11.15。
+- 联调时额外发现并修复：登录页按邮箱登录而后端只查用户名（现支持用户名或邮箱）；登录 token 未持久化（现在刷新后保持会话、退出时清除）；侧边栏 logo 生产路径失效（改为随构建打包）。
+- Nginx 单 vhost 匹配根域与 `www`，SPA 回退、`/api/` 反代、`/health`、静态资源长缓存、WASM `application/wasm` MIME、隐藏文件与 `/docs`、`/redoc`、`/openapi.json` 拦截均通过。
+- 公网实测四种 host/protocol 组合均最终落到 `www`/HTTP → `https://markdowntopdf.cn` 的 301，再返回 200；证书链校验正常，HTTP/2 生效；其他现有站点的 Host 响应保持正常。
+- 线上 API 验证通过：注册 201、邮箱登录 200、用户名登录 200、携带 token 的 `/api/auth/me` 200、错误密码 401 JSON、同源 CORS 预检正确。临时测试用户已删除（`users` 表计数为 0）。
+- 无头 Chrome 真实页面流程通过：注册 → 邮箱登录 → 刷新后仍保持登录并显示 Welcome → 退出清理本地存储；页面实际点击「下载 PDF」得到有效 PDF（1 页，约 99 KB）；无 console error、无失败请求、无 4xx/5xx 资源响应，侧边栏 logo 正常显示。
+
+### 仍需后续跟进
+
+- `cd web && npm audit --omit=dev` 报告 26 项生产依赖告警：1 critical（jsPDF）、4 high（含 react-router、dompurify 相关）、4 moderate、17 low。升级涉及主版本和回归验证，本次没有擅自做依赖大版本升级；建议作为下一步专项处理。
+- 尚未开启 HSTS；本次未实际重启整台服务器（`systemctl is-enabled` 已确认两个服务开机自启），也未配置机器外的定时备份。后续可按第 8 节补齐。
