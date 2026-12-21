@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form'
 import { Lock } from 'lucide-react'
 import { useAuthStore } from '../stores/authStore'
 import { useNavigate } from 'react-router-dom'
+import IcpFilingLink from '../components/IcpFilingLink'
 
 interface LoginFormData {
   email: string
@@ -165,6 +166,9 @@ const LoginPage = () => {
           </div>
         </div>
       </div>
+      <footer className="mt-8 text-center">
+        <IcpFilingLink />
+      </footer>
     </div>
   )
 }

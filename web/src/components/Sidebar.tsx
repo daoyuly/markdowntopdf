@@ -33,7 +33,7 @@ const Sidebar = ({ onLoginClick }: SidebarProps) => {
   }
 
   return (
-    <aside className="w-64 bg-gray-800 text-white h-screen flex flex-col flex-shrink-0">
+    <aside className="w-64 bg-gray-800 text-white flex flex-col flex-shrink-0">
       <div className="p-4 flex items-center gap-2 border-b border-gray-700">
         <div className="w-8 h-8 rounded flex items-center justify-center bg-white flex-shrink-0">
           <img src={logo} alt="logo" className="w-8 h-8" />

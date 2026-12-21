@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom'
 import { register as registerService } from '../services/register'
 // 正确导入logo图片
 import logoWebp from '../assets/logo.webp'
+import IcpFilingLink from '../components/IcpFilingLink'
 
 interface RegisterFormData {
   name: string
@@ -222,6 +223,9 @@ const RegisterPage = () => {
           </form>
         </div>
       </div>
+      <footer className="mt-8 text-center">
+        <IcpFilingLink />
+      </footer>
     </div>
   )
 }
