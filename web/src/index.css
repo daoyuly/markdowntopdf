@@ -139,6 +139,10 @@
   padding: 0 8px;
 }
 
+.editor-codemirror .cm-lineNumbers .cm-gutterElement {
+  cursor: pointer;
+}
+
 .editor-codemirror .cm-editor .cm-activeLine {
   background-color: #f0f8ff;
 }

@@ -41,7 +41,23 @@ const Editor = () => {
   // 创建CodeMirror扩展配置
   const createExtensions = useCallback(() => [
     // 基础设置
-    lineNumbers(),
+    lineNumbers({
+      // Clicking a line number selects the whole line (Shift-click extends
+      // the selection from the existing anchor).
+      domEventHandlers: {
+        mousedown(view, block, event) {
+          const line = view.state.doc.lineAt(block.from)
+          const shiftKey = event instanceof MouseEvent && event.shiftKey
+          const anchor = shiftKey ? view.state.selection.main.anchor : line.from
+          view.dispatch({
+            selection: { anchor, head: Math.min(line.to + 1, view.state.doc.length) },
+            scrollIntoView: true,
+          })
+          view.focus()
+          return true
+        },
+      },
+    }),
     highlightActiveLineGutter(),
     highlightSpecialChars(),
     history(),
