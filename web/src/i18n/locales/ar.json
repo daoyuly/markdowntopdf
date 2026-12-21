@@ -113,7 +113,8 @@
     "clickToBrowse": "انقر للتصفح"
   },
   "markdown": {
-    "empty": "لا يوجد محتوى بعد. ابدأ بكتابة Markdown."
+    "empty": "لا يوجد محتوى بعد. ابدأ بكتابة Markdown.",
+    "diagramError": "تعذر عرض هذا المخطط Mermaid."
   },
   "meta": {
     "title": "محول Markdown إلى PDF – أداة مجانية على الإنترنت",

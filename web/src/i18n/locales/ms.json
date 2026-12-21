@@ -113,7 +113,8 @@
     "clickToBrowse": "klik untuk menyemak imbas"
   },
   "markdown": {
-    "empty": "Tiada kandungan lagi. Mula menulis Markdown."
+    "empty": "Tiada kandungan lagi. Mula menulis Markdown.",
+    "diagramError": "Tidak dapat memaparkan rajah Mermaid ini."
   },
   "meta": {
     "title": "Markdown hingga PDF Penukar – Alat Dalam Talian Percuma",

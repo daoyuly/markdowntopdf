@@ -113,7 +113,8 @@
     "clickToBrowse": "찾아보려면 클릭하세요"
   },
   "markdown": {
-    "empty": "아직 콘텐츠가 없습니다. Markdown 쓰기를 시작하세요."
+    "empty": "아직 콘텐츠가 없습니다. Markdown 쓰기를 시작하세요.",
+    "diagramError": "이 Mermaid 다이어그램을 렌더링할 수 없습니다."
   },
   "meta": {
     "title": "Markdown - PDF 변환기 – 무료 온라인 도구",

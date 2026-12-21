@@ -113,7 +113,8 @@
     "clickToBrowse": "klikněte pro procházení"
   },
   "markdown": {
-    "empty": "Zatím žádný obsah. Začněte psát Markdown."
+    "empty": "Zatím žádný obsah. Začněte psát Markdown.",
+    "diagramError": "Tento diagram Mermaid nelze vykreslit."
   },
   "meta": {
     "title": "Převodník Markdown na PDF – bezplatný online nástroj",

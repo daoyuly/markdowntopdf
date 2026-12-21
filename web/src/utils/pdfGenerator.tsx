@@ -38,6 +38,25 @@ const waitForImages = async (container: HTMLElement) => {
   )
 }
 
+/**
+ * Mermaid renders asynchronously (its module is loaded on demand). Wait for
+ * every diagram in the export container to settle before taking the canvas
+ * snapshot, otherwise diagrams would be blank when exporting from edit mode.
+ */
+const waitForMermaid = async (container: HTMLElement, timeoutMs = 15000) => {
+  const deadline = Date.now() + timeoutMs
+  while (Date.now() < deadline) {
+    if (!container.querySelector('[data-mermaid-state="loading"]')) return
+    await new Promise((resolve) => setTimeout(resolve, 50))
+  }
+}
+
+const waitForFonts = async () => {
+  if (typeof document !== 'undefined' && document.fonts) {
+    await document.fonts.ready
+  }
+}
+
 const sanitizeFilename = (filename: string) => {
   const cleaned = filename.trim().replace(/[\\/:*?"<>|]+/g, '-') || 'document'
   return cleaned.replace(/\.pdf$/i, '')
@@ -162,7 +181,9 @@ export const generatePDF = async (
 
   try {
     await waitForNextPaint()
+    await waitForMermaid(host)
     await waitForImages(host)
+    await waitForFonts()
     await new Promise((resolve) => setTimeout(resolve, 50))
 
     const preferredBreaks = collectBlockBreakOffsets(host, CANVAS_SCALE)

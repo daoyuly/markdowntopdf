@@ -113,7 +113,8 @@
     "clickToBrowse": "click to browse"
   },
   "markdown": {
-    "empty": "No content yet. Start writing Markdown."
+    "empty": "No content yet. Start writing Markdown.",
+    "diagramError": "Could not render this Mermaid diagram."
   },
   "meta": {
     "title": "Markdown to PDF Converter – Free Online Tool",

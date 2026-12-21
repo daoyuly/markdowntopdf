@@ -33,7 +33,7 @@ editor.toolbar.*       标题、加粗、列表、引用、链接等工具栏提
 documents.*            侧边栏、默认文档名、欢迎语、删除确认
 watermark.*            水印设置弹窗
 uploader.*             空文档时的上传提示
-markdown.empty         预览空状态
+markdown.{empty,diagramError} 预览空状态与 Mermaid 错误提示
 meta.{title,description} 浏览器标签标题与描述
 ```
 

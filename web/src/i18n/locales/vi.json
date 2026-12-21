@@ -113,7 +113,8 @@
     "clickToBrowse": "bấm vào để duyệt"
   },
   "markdown": {
-    "empty": "Chưa có nội dung. Bắt đầu viết Markdown."
+    "empty": "Chưa có nội dung. Bắt đầu viết Markdown.",
+    "diagramError": "Không thể hiển thị sơ đồ Mermaid này."
   },
   "meta": {
     "title": "Công cụ chuyển đổi Markdown sang PDF – Công cụ trực tuyến miễn phí",

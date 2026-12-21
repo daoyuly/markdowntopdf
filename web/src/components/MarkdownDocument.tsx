@@ -1,7 +1,16 @@
+import type { ReactNode } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import remarkMath from 'remark-math'
+import rehypeRaw from 'rehype-raw'
+import rehypeSanitize, { defaultSchema } from 'rehype-sanitize'
+import rehypeSlug from 'rehype-slug'
+import rehypeKatex from 'rehype-katex'
+import rehypeHighlight from 'rehype-highlight'
 import type { Components } from 'react-markdown'
+import type { PluggableList } from 'unified'
 import { useTranslation } from 'react-i18next'
+import MermaidDiagram from './MermaidDiagram'
 
 export type MarkdownDocumentMode = 'preview' | 'pdf'
 
@@ -10,35 +19,156 @@ interface MarkdownDocumentProps {
   mode?: MarkdownDocumentMode
 }
 
+type MarkdownAstNode = {
+  type?: string
+  lang?: string | null
+  meta?: string | null
+  value?: string
+  data?: {
+    hName?: string
+    hProperties?: Record<string, unknown>
+    hChildren?: Array<{ type: 'text'; value: string }>
+  }
+  children?: MarkdownAstNode[]
+}
+
+const MATH_FENCE_ALIASES = new Set(['latex', 'katex'])
+
+/**
+ * remark-math parses fenced ```math blocks. The reference site also accepts
+ * ```latex and ```katex, so convert those code nodes to math nodes.
+ */
+const remarkMathFenceAliases = () => (tree: unknown) => {
+  const visit = (node: MarkdownAstNode) => {
+    if (
+      node.type === 'code' &&
+      node.lang &&
+      MATH_FENCE_ALIASES.has(node.lang.toLowerCase())
+    ) {
+      const value = node.value ?? ''
+      node.type = 'math'
+      node.value = value
+      node.data = {
+        hName: 'div',
+        hProperties: { className: ['math', 'math-display'] },
+        hChildren: [{ type: 'text', value }],
+      }
+      node.lang = null
+      node.meta = null
+    }
+    node.children?.forEach(visit)
+  }
+  visit(tree as MarkdownAstNode)
+}
+
+/**
+ * GitHub-like HTML allowlist plus the class names our rendering plugins need.
+ * Sanitising runs before KaTeX and highlight.js generate their own HTML.
+ */
+const markdownSanitizeSchema = {
+  ...defaultSchema,
+  tagNames: [...(defaultSchema.tagNames ?? []), 'section'],
+  attributes: {
+    ...defaultSchema.attributes,
+    '*': [...(defaultSchema.attributes?.['*'] ?? []), 'className'],
+  },
+}
+
+const remarkPlugins: PluggableList = [remarkGfm, remarkMath, remarkMathFenceAliases]
+const rehypePlugins: PluggableList = [
+  rehypeRaw,
+  [rehypeSanitize, markdownSanitizeSchema],
+  rehypeSlug,
+  [rehypeKatex, { throwOnError: false }],
+  [rehypeHighlight, { ignoreMissing: true, plainText: ['mermaid'] }],
+]
+
+const textFromChildren = (children: ReactNode): string => {
+  if (typeof children === 'string' || typeof children === 'number') {
+    return String(children)
+  }
+  if (Array.isArray(children)) {
+    return children.map(textFromChildren).join('')
+  }
+  if (children && typeof children === 'object' && 'props' in children) {
+    return textFromChildren(
+      (children as { props?: { children?: ReactNode } }).props?.children
+    )
+  }
+  return ''
+}
+
 const createComponents = (mode: MarkdownDocumentMode): Components => {
   const isPdf = mode === 'pdf'
 
   return {
-    h1: ({ children }) => (
+    h1: ({ children, node, level, className, ...props }) => (
       <h1
-        className={
-          isPdf
-            ? 'text-2xl font-bold text-gray-900 mb-4 mt-6 first:mt-0 break-words'
-            : 'text-3xl font-bold text-gray-900 mb-4 mt-6 first:mt-0 break-words'
-        }
+        {...props}
+        className={`${
+          isPdf ? 'text-2xl' : 'text-3xl'
+        } font-bold text-gray-900 mb-4 mt-6 first:mt-0 break-words ${className ?? ''}`}
       >
         {children}
       </h1>
     ),
-    h2: ({ children }) => (
-      <h2 className="text-2xl font-bold text-gray-900 mb-3 mt-6 break-words">{children}</h2>
+    h2: ({ children, node, level, className, ...props }) => (
+      <h2
+        {...props}
+        className={`text-2xl font-bold text-gray-900 mb-3 mt-6 break-words ${className ?? ''}`}
+      >
+        {children}
+      </h2>
     ),
-    h3: ({ children }) => (
-      <h3 className="text-xl font-bold text-gray-900 mb-2 mt-4 break-words">{children}</h3>
+    h3: ({ children, node, level, className, ...props }) => (
+      <h3
+        {...props}
+        className={`text-xl font-bold text-gray-900 mb-2 mt-4 break-words ${className ?? ''}`}
+      >
+        {children}
+      </h3>
     ),
-    h4: ({ children }) => (
-      <h4 className="text-lg font-semibold text-gray-900 mb-2 mt-4 break-words">{children}</h4>
+    h4: ({ children, node, level, className, ...props }) => (
+      <h4
+        {...props}
+        className={`text-lg font-semibold text-gray-900 mb-2 mt-4 break-words ${
+          className ?? ''
+        }`}
+      >
+        {children}
+      </h4>
+    ),
+    h5: ({ children, node, level, className, ...props }) => (
+      <h5
+        {...props}
+        className={`text-base font-semibold text-gray-900 mb-2 mt-3 break-words ${
+          className ?? ''
+        }`}
+      >
+        {children}
+      </h5>
+    ),
+    h6: ({ children, node, level, className, ...props }) => (
+      <h6
+        {...props}
+        className={`text-sm font-semibold text-gray-600 mb-2 mt-3 break-words ${
+          className ?? ''
+        }`}
+      >
+        {children}
+      </h6>
     ),
     p: ({ children }) => (
       <p className="text-gray-700 mb-4 leading-relaxed break-words">{children}</p>
     ),
-    ul: ({ children }) => (
-      <ul className="list-disc pl-6 mb-4 space-y-1">{children}</ul>
+    ul: ({ children, className }) => (
+      <ul
+        className={`${
+          className?.includes('contains-task-list') ? 'list-none pl-1' : 'list-disc pl-6'
+        } mb-4 space-y-1`}
+      >
+        {children}
+      </ul>
     ),
     ol: ({ children }) => (
       <ol className="list-decimal pl-6 mb-4 space-y-1">{children}</ol>
@@ -46,49 +176,77 @@ const createComponents = (mode: MarkdownDocumentMode): Components => {
     li: ({ children, className }) => (
       <li className={`text-gray-700 break-words ${className ?? ''}`}>{children}</li>
     ),
-    code: ({ children, className }) => {
-      const isInline = !className
+    code: ({ children, className, inline, node, ...props }) => {
+      const language = /language-([\w-]+)/.exec(className ?? '')?.[1]?.toLowerCase()
+      if (!inline && language === 'mermaid') {
+        return <MermaidDiagram chart={textFromChildren(children).trim()} />
+      }
+
+      const isInline = inline ?? !className
       if (isInline) {
         return (
-          <code className="bg-gray-100 text-gray-800 px-1.5 py-0.5 rounded text-[0.9em] font-mono break-words">
+          <code
+            {...props}
+            className="bg-gray-100 text-gray-800 px-1.5 py-0.5 rounded text-[0.9em] font-mono break-words"
+          >
             {children}
           </code>
         )
       }
       return (
-        <code className="block text-sm text-gray-800 font-mono whitespace-pre-wrap break-words">
+        <code
+          {...props}
+          className={`block text-sm text-gray-800 font-mono whitespace-pre-wrap break-words ${
+            className ?? ''
+          }`}
+        >
           {children}
         </code>
       )
     },
-    pre: ({ children }) => (
-      <pre className="bg-gray-100 p-4 rounded-lg overflow-x-auto mb-4 text-sm leading-relaxed">
-        {children}
-      </pre>
-    ),
+    pre: ({ children, node }) => {
+      const firstChild = node.children[0]
+      const codeClassName =
+        firstChild && firstChild.type === 'element'
+          ? String(firstChild.properties?.className ?? '')
+          : ''
+      if (codeClassName.includes('language-mermaid')) {
+        return <div className="mermaid-block my-4">{children}</div>
+      }
+      return (
+        <pre className="bg-gray-100 p-4 rounded-lg overflow-x-auto mb-4 text-sm leading-relaxed">
+          {children}
+        </pre>
+      )
+    },
     blockquote: ({ children }) => (
       <blockquote className="border-l-4 border-gray-300 pl-4 italic text-gray-600 mb-4">
         {children}
       </blockquote>
     ),
-    a: ({ children, href }) => (
-      <a
-        href={href}
-        className="text-blue-600 underline break-all"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {children}
-      </a>
-    ),
+    a: ({ children, href, className, node, ...props }) => {
+      const isAnchorLink = typeof href === 'string' && href.startsWith('#')
+      return (
+        <a
+          {...props}
+          href={href}
+          className={`text-blue-600 underline break-all ${className ?? ''}`}
+          target={isAnchorLink ? undefined : '_blank'}
+          rel={isAnchorLink ? undefined : 'noopener noreferrer'}
+        >
+          {children}
+        </a>
+      )
+    },
     strong: ({ children }) => (
       <strong className="font-bold text-gray-900">{children}</strong>
     ),
     em: ({ children }) => <em className="italic text-gray-700">{children}</em>,
     del: ({ children }) => <del className="text-gray-500">{children}</del>,
     hr: () => <hr className="my-6 border-t border-gray-300" />,
-    img: ({ src, alt }) => (
+    img: ({ src, alt, node, ...props }) => (
       <img
+        {...props}
         src={src}
         alt={alt ?? ''}
         className="max-w-full h-auto rounded my-4"
@@ -104,15 +262,37 @@ const createComponents = (mode: MarkdownDocumentMode): Components => {
     thead: ({ children }) => <thead className="bg-gray-50">{children}</thead>,
     tbody: ({ children }) => <tbody>{children}</tbody>,
     tr: ({ children }) => <tr className="border-b border-gray-200">{children}</tr>,
-    th: ({ children }) => (
-      <th className="border border-gray-300 px-3 py-2 text-left font-semibold text-gray-900 break-words">
+    th: ({ children, style, node, isHeader, ...props }) => (
+      <th
+        {...props}
+        style={style}
+        className="border border-gray-300 px-3 py-2 text-left font-semibold text-gray-900 break-words"
+      >
         {children}
       </th>
     ),
-    td: ({ children }) => (
-      <td className="border border-gray-300 px-3 py-2 text-gray-700 align-top break-words">
+    td: ({ children, style, node, isHeader, ...props }) => (
+      <td
+        {...props}
+        style={style}
+        className="border border-gray-300 px-3 py-2 text-gray-700 align-top break-words"
+      >
         {children}
       </td>
+    ),
+    sup: ({ children }) => (
+      <sup className="text-[0.75em] align-super">{children}</sup>
+    ),
+    sub: ({ children }) => (
+      <sub className="text-[0.75em] align-sub">{children}</sub>
+    ),
+    kbd: ({ children }) => (
+      <kbd className="rounded border border-gray-300 bg-gray-100 px-1.5 py-0.5 font-mono text-[0.85em] text-gray-800">
+        {children}
+      </kbd>
+    ),
+    mark: ({ children }) => (
+      <mark className="bg-yellow-200 px-0.5 text-inherit">{children}</mark>
     ),
   }
 }
@@ -132,7 +312,11 @@ const MarkdownDocument = ({ content, mode = 'preview' }: MarkdownDocumentProps) 
       {empty ? (
         <p className="text-gray-400 italic">{t('markdown.empty')}</p>
       ) : (
-        <ReactMarkdown remarkPlugins={[remarkGfm]} components={createComponents(mode)}>
+        <ReactMarkdown
+          remarkPlugins={remarkPlugins}
+          rehypePlugins={rehypePlugins}
+          components={createComponents(mode)}
+        >
           {content}
         </ReactMarkdown>
       )}

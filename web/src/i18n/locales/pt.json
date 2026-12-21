@@ -113,7 +113,8 @@
     "clickToBrowse": "clique para selecionar"
   },
   "markdown": {
-    "empty": "Ainda não há conteúdo. Comece a escrever em Markdown."
+    "empty": "Ainda não há conteúdo. Comece a escrever em Markdown.",
+    "diagramError": "Não foi possível renderizar este diagrama Mermaid."
   },
   "meta": {
     "title": "Conversor de Markdown para PDF – Ferramenta online gratuita",

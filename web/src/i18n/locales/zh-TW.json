@@ -113,7 +113,8 @@
     "clickToBrowse": "點擊選擇檔案"
   },
   "markdown": {
-    "empty": "尚無內容，開始撰寫 Markdown 吧。"
+    "empty": "尚無內容，開始撰寫 Markdown 吧。",
+    "diagramError": "無法渲染此 Mermaid 圖表。"
   },
   "meta": {
     "title": "Markdown 轉 PDF 轉換器 – 免費線上工具",

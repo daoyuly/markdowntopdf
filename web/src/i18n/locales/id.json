@@ -113,7 +113,8 @@
     "clickToBrowse": "klik untuk menelusuri"
   },
   "markdown": {
-    "empty": "Belum ada konten. Mulai menulis Markdown."
+    "empty": "Belum ada konten. Mulai menulis Markdown.",
+    "diagramError": "Tidak dapat merender diagram Mermaid ini."
   },
   "meta": {
     "title": "Konverter Markdown ke PDF – Alat Online Gratis",

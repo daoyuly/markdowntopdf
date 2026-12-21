@@ -113,7 +113,8 @@
     "clickToBrowse": "klicka för att bläddra"
   },
   "markdown": {
-    "empty": "Inget innehåll ännu. Börja skriva Markdown."
+    "empty": "Inget innehåll ännu. Börja skriva Markdown.",
+    "diagramError": "Det gick inte att återge detta Mermaid-diagram."
   },
   "meta": {
     "title": "Markdown till PDF omvandlare – gratis onlineverktyg",

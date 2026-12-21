@@ -113,7 +113,8 @@
     "clickToBrowse": "คลิกเพื่อเรียกดู"
   },
   "markdown": {
-    "empty": "ยังไม่มีเนื้อหา เริ่มเขียน Markdown."
+    "empty": "ยังไม่มีเนื้อหา เริ่มเขียน Markdown.",
+    "diagramError": "ไม่สามารถแสดงไดอะแกรม Mermaid นี้"
   },
   "meta": {
     "title": "ตัวแปลง Markdown ถึง PDF – เครื่องมือออนไลน์ฟรี",

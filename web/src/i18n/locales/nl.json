@@ -113,7 +113,8 @@
     "clickToBrowse": "klik om te bladeren"
   },
   "markdown": {
-    "empty": "Nog geen inhoud. Begin met schrijven Markdown."
+    "empty": "Nog geen inhoud. Begin met schrijven Markdown.",
+    "diagramError": "Kan dit Mermaid-diagram niet weergeven."
   },
   "meta": {
     "title": "Markdown naar PDF Converter – Gratis online tool",

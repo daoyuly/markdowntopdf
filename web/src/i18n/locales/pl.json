@@ -113,7 +113,8 @@
     "clickToBrowse": "kliknij, aby przeglądać"
   },
   "markdown": {
-    "empty": "Brak treści. Zacznij pisać Markdown."
+    "empty": "Brak treści. Zacznij pisać Markdown.",
+    "diagramError": "Nie można wyrenderować tego diagramu Mermaid."
   },
   "meta": {
     "title": "Konwerter Markdown na PDF – bezpłatne narzędzie online",

@@ -113,7 +113,8 @@
     "clickToBrowse": "クリックして選択"
   },
   "markdown": {
-    "empty": "まだ内容がありません。Markdown を書いてみましょう。"
+    "empty": "まだ内容がありません。Markdown を書いてみましょう。",
+    "diagramError": "この Mermaid 図をレンダリングできませんでした。"
   },
   "meta": {
     "title": "Markdown から PDF への変換ツール – 無料オンラインツール",

@@ -113,7 +113,8 @@
     "clickToBrowse": "Klicken Sie zum Durchsuchen"
   },
   "markdown": {
-    "empty": "Noch kein Inhalt. Beginnen Sie mit dem Schreiben von Markdown."
+    "empty": "Noch kein Inhalt. Beginnen Sie mit dem Schreiben von Markdown.",
+    "diagramError": "Dieses Mermaid-Diagramm konnte nicht gerendert werden."
   },
   "meta": {
     "title": "Markdown zu PDF Konverter – Kostenloses Online-Tool",

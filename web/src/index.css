@@ -91,7 +91,7 @@
   .editor-textarea {
     @apply h-full overflow-y-auto scrollbar-thin;
   }
-} 
+}
 
 /* CodeMirror Editor Styles */
 .editor-codemirror {
@@ -174,4 +174,52 @@
 
 *::-webkit-scrollbar-thumb:hover {
   background: #9ca3af;
-} 
+}
+
+/* Rich Markdown rendering: code highlighting, math and Mermaid diagrams */
+.markdown-document .hljs {
+  background: transparent;
+  padding: 0;
+}
+
+.markdown-document .katex-display {
+  margin: 0.75rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+.markdown-document .mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.markdown-document :is(h1, h2, h3, h4, h5, h6) {
+  scroll-margin-top: 1rem;
+}
+
+.markdown-document li.task-list-item {
+  list-style: none;
+}
+
+.markdown-document li.task-list-item input[type='checkbox'] {
+  margin: 0 0.5em 0 0;
+  vertical-align: middle;
+}
+
+.markdown-document section[data-footnotes] {
+  margin-top: 2rem;
+  font-size: 0.875rem;
+}
+
+.markdown-document .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

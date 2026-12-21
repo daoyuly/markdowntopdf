@@ -113,7 +113,8 @@
     "clickToBrowse": "לחץ כדי לדפדף"
   },
   "markdown": {
-    "empty": "עדיין אין תוכן. התחל לכתוב Markdown."
+    "empty": "עדיין אין תוכן. התחל לכתוב Markdown.",
+    "diagramError": "לא ניתן היה לעבד דיאגרמת Mermaid זו."
   },
   "meta": {
     "title": "ממיר Markdown לPDF - כלי מקוון בחינם",

@@ -113,7 +113,8 @@
     "clickToBrowse": "göz atmak için tıklayın"
   },
   "markdown": {
-    "empty": "Henüz içerik yok. Markdown yazmaya başlayın."
+    "empty": "Henüz içerik yok. Markdown yazmaya başlayın.",
+    "diagramError": "Bu Mermaid diyagramı işlenemedi."
   },
   "meta": {
     "title": "Markdown ila PDF Dönüştürücü – Ücretsiz Çevrimiçi Araç",

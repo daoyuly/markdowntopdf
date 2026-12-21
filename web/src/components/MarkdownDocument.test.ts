@@ -1,0 +1,87 @@
+import assert from 'node:assert/strict'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import i18next from 'i18next'
+import { initReactI18next, I18nextProvider } from 'react-i18next'
+import MarkdownDocument from './MarkdownDocument'
+
+i18next.use(initReactI18next).init({
+  lng: 'en',
+  fallbackLng: 'en',
+  resources: {
+    en: {
+      translation: {
+        markdown: { empty: 'Empty', diagramError: 'Diagram error' },
+      },
+    },
+  },
+  interpolation: { escapeValue: false },
+  initImmediate: false,
+})
+
+const content = [
+  '# Overview',
+  '',
+  'Go [to the overview](#overview).',
+  '',
+  'Inline $x^2$ math and display math:',
+  '',
+  '$$',
+  'a^2 + b^2 = c^2',
+  '$$',
+  '',
+  '```latex',
+  '\\int_0^1 x^2 dx = \\frac{1}{3}',
+  '```',
+  '',
+  '```js',
+  'const answer = 42',
+  '```',
+  '',
+  '| Left | Center | Right |',
+  '|:-----|:------:|------:|',
+  '| a | b | c |',
+  '',
+  '- [x] done task',
+  '- [ ] todo task',
+  '',
+  'Version 2<sup>nd</sup> and <kbd>Ctrl</kbd>.',
+  '',
+  '<!-- hidden comment -->',
+  '',
+  '<script>window.__xss = true</script>',
+  '<img src="x.png" alt="probe" onerror="window.__xss = true">',
+  '',
+  '```mermaid',
+  'flowchart LR',
+  '  A --> B',
+  '```',
+].join('\n')
+
+const html = renderToStaticMarkup(
+  createElement(
+    I18nextProvider,
+    { i18n: i18next },
+    createElement(MarkdownDocument, { content })
+  )
+)
+
+assert.match(html, /id="overview"/, 'headings receive slug ids')
+assert.match(html, /href="#overview"/, 'internal anchor link kept')
+assert.doesNotMatch(html, /target="_blank"[^>]*href="#overview"/, 'internal anchor has no new-tab target')
+assert.match(html, /class="katex"/, 'inline math rendered with KaTeX')
+assert.match(html, /class="katex-display"/, 'display math rendered with KaTeX')
+assert.match(html, /katex-display[\s\S]*\\(int|frac|sqrt)/, 'latex fence parsed as display math')
+assert.match(html, /class="[^"]*hljs[^"]*"/, 'code block highlighted')
+assert.match(html, /class="[^"]*hljs-keyword[^"]*"/, 'highlight.js token classes emitted')
+assert.match(html, /data-mermaid-state="loading"/, 'mermaid code block is replaced by the diagram component')
+assert.match(html, /<sup[^>]*>nd<\/sup>/, 'inline sup HTML rendered')
+assert.match(html, /<kbd[^>]*>Ctrl<\/kbd>/, 'inline kbd HTML rendered')
+assert.doesNotMatch(html, /hidden comment/, 'HTML comments are omitted')
+assert.doesNotMatch(html, /<script/, 'script HTML is sanitized out')
+assert.doesNotMatch(html, /onerror/i, 'event handler attributes are sanitized out')
+assert.match(html, /text-align:center/i, 'table column alignment is preserved')
+assert.match(html, /type="checkbox"[^>]*checked=""/, 'task list checkbox is checked')
+assert.match(html, /<ul class="list-none/, 'task list uses the no-bullet layout')
+
+console.log('MarkdownDocument tests passed')
