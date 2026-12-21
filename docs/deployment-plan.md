@@ -261,3 +261,15 @@ WantedBy=multi-user.target
 - 语言代码接入 `LanguageCode`、`LANGUAGE_DEFINITIONS`、`normalizeLanguageCode` 与 i18next resources；维吾尔语自动切换 `<html dir="rtl">`。
 - 说明：这 4 个语言包为机器翻译后经人工修正关键术语；蒙古语、哈萨克语使用西里尔字母语言资源；藏文、维吾尔文使用其通行文字。
 - 验证：`npm run build` 通过；locale 一致性测试 28 × 117 键通过；无头 Chrome 在本地、线上逐一验证 28 种语言的 html lang、方向、侧边栏文案与无横向溢出，及原多语言/自动保存回归。
+
+### Bug修复：行号选区不再包含换行符（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261221T172015Z`，`REVISION` 为 commit `e655245`（含 commit `c38dbbf` 的选区修复）。
+- 修复：点击行号/行号拖选/Shift 扩展及键盘 `Ctrl+L`（非 macOS 为 `Alt+L`）选中整行时，不再把行尾换行符纳入选区；光标和当前行高亮留在被选中的行，不会跳到下一行；拖选上下方向与旧选区扩展逻辑同步适配。
+- 验证：本地与生产无头 Chrome 实测单行选区、Shift 扩展、上下拖选、复制、Ctrl+L 选区均通过；编辑器/自动保存回归通过。
+
+### 功能：登录后默认用户名水印（2026-12-22）
+
+- 实现：`watermarkStore` 新增持久化 `autoUser` 标记和 `syncUserDefault()`，`App` 监听登录状态切换；登录用户默认启用“用户名”文字水印（`enabled=true, text=username`），退出登录时若仍为自动水印则恢复为关闭 + “机密”。
+- 手动修改任意水印设置后清除 `autoUser` 标记，后续登录/刷新不会覆盖用户自定义；在线状态切换账号会更新为新用户名；水印设置的“重置默认”在登录时恢复为用户名水印。
+- 验证：新增 `watermarkStore.test.ts`（登录默认水印、切换账号、退出清除、自定义保留、重置）；本地浏览器实测登录→预览水印→刷新→退出→第二账号登录→自定义修改→刷新；生产存储态验证登录水印显示、刷新保持及退出清除；所有单测、28 语言 i18n smoke、自动保存回归通过，无 console error。
