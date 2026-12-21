@@ -1,0 +1,175 @@
+# markdowntopdf.cn 部署方案
+
+> 调研日期：2026-12-21  
+> 状态：建议稿；本次仅做本地构建/临时冒烟测试和服务器只读检查，尚未改动线上配置或发布代码。
+
+## 1. 结论
+
+推荐采用现有单机上的轻量部署，不引入 Docker，也不改动该机器上其他站点的业务配置：
+
+```text
+用户
+  │ HTTPS 443
+  ▼
+Nginx（现有进程，新增本项目的 80/443 server 配置）
+  ├── /api/  → http://127.0.0.1:8000（FastAPI，systemd 管理，1 个 worker）
+  │              └── SQLite：/var/lib/markdowntopdf/app.db
+  └── /、/assets/、/login、/register
+                 → /work/markdowntopdf.cn/current/dist（Vite 静态构建）
+```
+
+- **前端**：静态文件，由 Nginx 直接提供；页面路由回退到 `index.html`。
+- **后端**：FastAPI + Uvicorn，只监听 `127.0.0.1:8000`，由 systemd 常驻、开机自启。
+- **接口路径**：浏览器使用同源的 `/api/...`，Nginx 反向代理到后端，不再跨域访问 `localhost:8000`。
+- **数据**：当前体量用单文件 SQLite 足够；不接入服务器上已有的 MySQL，避免改动未知数据库及凭据。
+- **HTTPS**：给 `markdowntopdf.cn` 和 `www.markdowntopdf.cn` 同时签发证书，HTTP 跳 HTTPS。
+- **主域名**：建议以 `https://markdowntopdf.cn` 为 canonical，`www` 301 到根域；这与现有 `web/index.html` 的 canonical/OG 地址一致。若要以 `www` 为主域名，则需要交换跳转方向并同步修改页面元数据。
+
+## 2. 本地项目是什么形态
+
+| 部分 | 现状 | 部署含义 |
+|---|---|---|
+| 前端 | React 18 + Vite 4 + TypeScript，源码在 `web/` | 构建成 `web/dist` 后只需静态托管 |
+| PDF 转换 | jsPDF + html2canvas，在浏览器内完成 | 不需要服务器端 Chromium、字体或 PDF 库 |
+| 后端 | FastAPI + SQLAlchemy + JWT，源码在 `backend/` | 需要 Python 3.8+ 常驻进程；账号和文档接口依赖它 |
+| 数据库 | 默认 SQLite；依赖中有 PostgreSQL 驱动，没有 MySQL 驱动 | 初版建议 SQLite；不直接使用机器上的 MySQL 5.7 |
+| 启动脚本 | `run.sh` 使用 `npm run dev` 和开发模式 Uvicorn | 仅适合开发，不能作为线上启动方式 |
+
+本次验证结果：
+
+- `cd web && npm run build` 成功（Vite 4.5.14，约 7 秒）。主 JS 为 1.47 MB，gzip 约 463 KB；有体积警告，但不阻断上线。
+- 在临时目录里用 Python 3.11 + 当前依赖启动后端：`/health` 返回 200，注册返回 201，随后登录返回 200；本轮冒烟测试没有改动线上或项目源码。
+- 仓库没有 `uv.lock`，依赖只有最低版本约束。即时可运行不等于可复现，部署前应锁定依赖。
+
+## 3. 服务器现状（只读实测）
+
+服务器：`root@8.147.135.17`，主机名 `iZ2zejap4twswksqp55c8oZ`。
+
+- 系统：Alibaba Cloud Linux 3（OpenAnolis），2 核 CPU、3.5 GiB 内存、约 207 GiB 可用磁盘。
+- Nginx 1.20.1：正在运行，监听 80，配置测试通过；**服务为 disabled，机器重启后不会自动拉起**。
+- 主机上 Nginx 监听 80、MySQL 监听 3306；外网 80 可达、443 被拒绝、3306 超时，8000 当前没有监听。
+- 运行环境：Node 20.19.2、npm 10.8.2、uv 0.11.6，uv 已安装 Python 3.11.15 和 3.14.9；系统默认 Python 仍是 3.6.8，不能直接用于本项目。
+- 未安装 Docker；MySQL 5.7.44 正在运行，监听 `*:3306`，本机 firewalld 未启用。外网探针不到 3306，推测由阿里云安全组拦截；应继续保持 3306 不对外，不能把这当作已经安全。
+- `/etc/nginx/conf.d/` 存在，但 `nginx.conf` **没有 include 这个目录**；目录内的 `default.conf`、`daoyuly.cn.conf` 当前并未生效。
+- Certbot 已安装并存在 `certbot-renew.timer`；现有证书只有已过期的 `daoyuly.cn`，本项目还没有证书。
+- GitHub 远端仓库当前 `main` 仍是 `819615c`；本地 `main` 比 origin 多 6 个提交。直接从服务器 clone 会部署到旧版本。
+
+### 当前公网访问的真实情况
+
+| 地址 | 实测结果 |
+|---|---|
+| DNS `www.markdowntopdf.cn`、`markdowntopdf.cn` | 均 A 记录到 `8.147.135.17`，解析无需调整 |
+| `http://www.markdowntopdf.cn/` | 200，但内容属于 `ai-deal.co`，标题是「AI Agent定制开发专家… AI 智能战甲」 |
+| `http://markdowntopdf.cn/` | 403，站点根目录 `/work/markdowntopdf.cn` 存在但为空 |
+| `https://...` | 连接被拒绝，Nginx 未监听 443，也没有匹配证书 |
+
+原因：
+
+1. 现有 `server_name markdowntopdf.cn` 只匹配根域，没有 `www`。没有匹配到的 Host 会落到文件中第一个 server 块（`ai-deal.co`），所以 `www` 返回了另一个站的首页。
+2. `nginx.conf` 当前没有 `default_server`；`/etc/nginx/conf.d/default.conf` 里的 `default_server` 没被加载。
+3. `/work/markdowntopdf.cn` 为空，根域 server 块既没有 index 也没有可回退文件，因此 403。
+4. 全局只监听 80，且证书与本域名不匹配。
+
+因此，**现在还没有这个项目的线上站点，不能把现有 200 当作部署成功**。
+
+## 4. 上线前必须处理的代码/配置问题
+
+这些不是可选的运维优化，不处理会导致线上登录、注册不可用或泄露配置：
+
+1. **前端接口写死了本机地址**：  
+   `web/src/services/login.ts` 和 `web/src/services/register.ts` 共 4 处请求 `http://localhost:8000/api/...`；重新构建后产物中仍有这些地址。用户浏览器会把 `localhost` 理解成用户自己的电脑，登录、注册必然失败。  
+   方案：引入 `VITE_API_BASE_URL`（生产为空，走同源）或统一的 API 基础路径，改为 `/api/...`；开发环境用 Vite proxy。上线前用构建产物搜索确认不含 `localhost:8000`。
+2. **后端默认配置是开发配置**：`DEBUG` 默认 true，默认 JWT `SECRET_KEY` 是公开示例值，CORS 只允许 localhost，数据库是相对路径的 SQLite。生产必须设置 `DEBUG=false`、随机生成的 `SECRET_KEY`、绝对路径 `DATABASE_URL`、明确的 `CORS_ORIGINS`（同源部署下不需要跨域）。  
+   SQLite 绝对路径应写成四个斜杠，例如 `sqlite:////var/lib/markdowntopdf/app.db`，并提前创建其父目录。
+3. **会输出所有 SQL**：`backend/db/database.py` 中 `echo=True` 写死，会把查询、用户邮箱、密码哈希等写入日志。生产前应加环境开关并关闭；同时不要把 `/docs`、`/redoc`、`/openapi.json` 反代到公网（只反代 `/api/` 和健康检查即可）。
+4. **依赖未锁定、Python 版本不匹配**：使用服务器的 Python 3.11 创建虚拟环境，并提交 `uv.lock`；部署时用 `uv sync --frozen --no-dev`。不要动系统 Python 3.6。
+5. **发布源问题**：先把本地 `main` 的 6 个提交推到 GitHub（或改用明确的发布包上传），并给发布版本打 tag/记录 commit。不要直接把「服务器能 clone 到的旧 main」上线。
+
+Nginx 侧还需要：
+
+- 用同一份 vhost 同时覆盖 `markdowntopdf.cn`、`www.markdowntopdf.cn`，并处理 `markdowntopdf.cn` 原 server 块，避免重复 `server_name`。
+- **不要**简单新增 `include /etc/nginx/conf.d/*.conf;`：那会把现有 `default.conf`（返回 444 的 default_server）和 `daoyuly.cn.conf` 一并启用，与现有配置冲突，影响无关站点。应只替换原目标块，或显式 include 一个独立的本项目配置文件。
+- 静态资源带内容哈希，可长缓存；`index.html` 不缓存。`try_files $uri $uri/ /index.html` 必须保留，否则刷新 `/login`、`/register` 会 404。
+- 反代 `/api/` 时 `proxy_pass http://127.0.0.1:8000;` 不带尾部斜杠，保留 `/api/...` 原路径；传 `Host`、`X-Forwarded-For`、`X-Forwarded-Proto`。不要让后端监听 `0.0.0.0`。
+- `/health` 可反代或只本机检查；`/docs` 等不要暴露。限制请求体大小，拒绝隐藏文件访问。
+- 为两个域名一起签发证书（`-d markdowntopdf.cn -d www.markdowntopdf.cn`），保留 ACME HTTP-01 路径；配置自动续期后的 reload hook 并做 dry-run。确认阿里云安全组放行入站 TCP 443（当前本机没有 443 监听，外网表现为 connection refused）。
+- 最后 `systemctl enable nginx`，保证重启后 Nginx 能启动。
+
+## 5. 推荐目录、进程与配置
+
+| 对象 | 建议值 |
+|---|---|
+| 静态站点 | `/work/markdowntopdf.cn/current/dist`；`releases/<release-id>/` 放版本，`current` 软链接原子切换 |
+| 后端源码 | `/work/markdowntopdf.cn/current/backend`（同样按 release 存放） |
+| Python 环境 | `/opt/markdowntopdf/venv`，Python 3.11，`uv sync --frozen --no-dev` |
+| 配置 | `/etc/markdowntopdf/backend.env`，root 所有、仅服务用户可读，权限 640 |
+| 数据库 | `/var/lib/markdowntopdf/app.db`，服务用户所有，权限 600 |
+| 服务账号 | 新建 `markdowntopdf` 系统用户（nologin）；不用 root 跑后端 |
+| systemd 服务 | `/etc/systemd/system/markdowntopdf.service` |
+| 后端监听 | `127.0.0.1:8000`，`--workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1` |
+| 日志 | journald（Uvicorn/应用）与 `/var/log/nginx/`，配置轮转和保留期 |
+| 备份 | `/var/backups/markdowntopdf/`，发布前备份 SQLite，另保存一份到机器外（如 OSS） |
+
+Uvicorn 使用单 worker 是为了避免多个进程同时操作同一个 SQLite 文件；对当前访问规模足够。这个应用没有引入缓存、后台任务或 WebSocket，不需要额外组件。若后续出现多实例、高并发写入或需要高可用，再把数据库迁到阿里云 RDS 并补迁移脚本和连接池，不要在单机 SQLite 上横向扩容。
+
+systemd 的核心做法：
+
+```ini
+[Unit]
+Description=markdowntopdf.cn FastAPI
+After=network.target
+
+[Service]
+User=markdowntopdf
+Group=markdowntopdf
+WorkingDirectory=/work/markdowntopdf.cn/current/backend
+EnvironmentFile=/etc/markdowntopdf/backend.env
+ExecStart=/opt/markdowntopdf/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/markdowntopdf
+
+[Install]
+WantedBy=multi-user.target
+```
+
+先 `systemctl daemon-reload`、启动后端并 `systemctl enable markdowntopdf.service`。后端应用启动时会自动建表（`create_tables()`）；目前没有 Alembic 版本脚本，也未发现本项目的线上数据，首次部署可接受。以后修改模型结构前必须先备份数据库并补 Alembic 迁移，不能认为 `create_tables()` 会自动改表。
+
+## 6. 第一次上线顺序
+
+1. **完成第 4 节的代码/配置修正**，推送代码并生成/记录一个 release。本地 `npm run build` 必须通过，检查 dist 中无 `localhost:8000`，提交 `uv.lock`。
+2. 备份当前 `/etc/nginx/nginx.conf`，记录现有配置；部署 `markdowntopdf` 用户、目录、虚拟环境、env 文件和 systemd 单元；`nginx -t` 必须通过。
+3. 在发布目录中放入前端 dist 和后端源码，创建 `current` 软链接；启动后端。先在服务器本机验证 `curl http://127.0.0.1:8000/health`，并用本机 Host 头验证 Nginx 新配置未影响其他站点。
+4. 配置 HTTP 的 ACME 路径，用 webroot 给两个域名签发证书，再启用 443 server；配置 HTTP→HTTPS 和 www→根域 301。不要在没有备份和 `nginx -t` 验证的情况下直接 reload。
+5. 启用并启动 `markdowntopdf.service`、`systemctl enable nginx`，在阿里云安全组确认 443 可入站（见第 7 节验收）。
+6. 保留上一版 release 和 Nginx 备份；小流量或低峰时段切换，验证后再归档旧版本。
+
+建议保留最近若干版本的 `releases/<id>`，用 `current` 指向上一个版本即可回滚前端和后端；回滚后重启 API。涉及数据库结构变更时先备份/恢复数据库，不要只回滚代码。
+
+## 7. 上线验收清单
+
+- `http://markdowntopdf.cn/`、`http://www.markdowntopdf.cn/` 均跳到 `https://markdowntopdf.cn/`；`https://www...` 也 301 到 apex，最终 200，且返回的是本项目页面（不是「AI 智能战甲」）。
+- 证书链有效，SAN 包含根域和 www，HTTPS 无混合内容；`curl` 验证有效。
+- `/login`、`/register` 直接访问和刷新都返回 200 SPA；静态资源 `/assets/...` 正常加载。
+- `/api/auth/validate-username?username=__nonexistent__` 等请求到达后端并返回 JSON；错误登录返回 JSON 401，而不是 SPA 的 HTML 或浏览器报错。
+- 浏览器实际完成：打开首页、编辑 Markdown、导出 PDF；登录/注册弹窗和页面能够访问接口；Network 面板里没有 `localhost:8000` 请求。
+- `ss -lntp` 显示 80/443 由 Nginx 监听、8000 只在 `127.0.0.1`；`systemctl is-enabled nginx markdowntopdf.service` 均为 enabled；重启后服务仍能起来。
+- 300+ 次静态请求和并发 API 请求无 502/超时；`nginx -t`、`systemctl status`、journald 无启动错误。
+- `/docs`、`/redoc`、`/openapi.json`、配置和数据库文件不能被公网访问。
+- 证书自动续期 `certbot renew --dry-run` 通过；Nginx 日志和 SQLite 备份可用。
+
+## 8. 运维与安全基线
+
+- 每次发布前备份 SQLite（用 SQLite 的在线备份方式），至少保留本地最近 7 天，并每月验证一次恢复；重要数据另存到机器外。
+- 阿里云安全组只放行必要的 22/80/443；3306 继续不对外。SSH 仅用密钥，限制来源；不要把 8000 暴露出去。
+- 轮转 Nginx access/error 日志并设置保留期，避免磁盘被占满；检查磁盘、内存、证书到期和 `/health`。
+- HTTPS 稳定后可以再加 HSTS；先确认所有子域名都支持 HTTPS 再开启 includeSubDomains。
+- 依赖升级先在临时环境跑冒烟并更新锁文件；上线后再做一次登录/注册与 PDF 下载回归测试。
+
+## 9. 需要你确认的两个点
+
+1. **主域名**：是否按建议以 `https://markdowntopdf.cn` 为 canonical，并将 `www` 301 到根域？还是坚持以 `www` 为主域名？
+2. **本次实施范围**：是否允许我继续改代码中的同源 API/生产配置，并按上述方案实际部署、申请证书？本方案中的服务器操作目前都未执行。
