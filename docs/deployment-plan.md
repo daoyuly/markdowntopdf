@@ -253,3 +253,11 @@ WantedBy=multi-user.target
 - 发布：`/work/markdowntopdf.cn/releases/20261221T160140Z`，`REVISION` 为 commit `c7afeea`。
 - 在行号 `mousedown` 选中整行的基础上增加 window `mousemove` / `mouseup` 监听：向下或向上拖过多个行号时，按整行范围扩展选区；松开鼠标后清理监听；Shift 点击仍按原锚点扩展。
 - 验证：本地与线上无头 Chrome 验证点击整行、复制、Shift 扩展、向下拖选与向上拖选；原有自动保存回归通过，无 console error。
+
+### 功能迭代：新增中国少数民族语言（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261221T161050Z`，`REVISION` 为 commit `b840b71`。
+- 新增 4 个中国少数民族语言语言包与语言切换项：藏语 `བོད་སྐད` (bo)、维吾尔语 `ئۇيغۇرچە` (ug，RTL)、蒙古语 `Монгол хэл` (mn)、哈萨克语 `Қазақша` (kk)，每种均覆盖 117 个翻译键；全部使用中华人民共和国国旗标识（`CHINA_FLAG`）。
+- 语言代码接入 `LanguageCode`、`LANGUAGE_DEFINITIONS`、`normalizeLanguageCode` 与 i18next resources；维吾尔语自动切换 `<html dir="rtl">`。
+- 说明：这 4 个语言包为机器翻译后经人工修正关键术语；蒙古语、哈萨克语使用西里尔字母语言资源；藏文、维吾尔文使用其通行文字。
+- 验证：`npm run build` 通过；locale 一致性测试 28 × 117 键通过；无头 Chrome 在本地、线上逐一验证 28 种语言的 html lang、方向、侧边栏文案与无横向溢出，及原多语言/自动保存回归。
