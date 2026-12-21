@@ -233,3 +233,10 @@ WantedBy=multi-user.target
 - 发布：`/work/markdowntopdf.cn/releases/20261221T153634Z`，`REVISION` 为 commit `eec909d`。
 - `config.ts` 新增 `CHINA_FLAG = '🇨🇳'`：简体中文、繁體中文统一显示中华人民共和国国旗；后续加入的国内少数民族语言也使用该常量。
 - 验证：`npm run build` 通过；线上 i18n smoke 确认语言切换器中 24 种语言完整，简体/繁体中文均显示 🇨🇳，不再出现 🇹🇼。
+
+### 功能迭代：站点统计（2026-12-21）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261221T154919Z`，`REVISION` 为 commit `cd7d394`；发布后 `/api/stats/summary` 正常，`site_events` 表已自动创建。
+- 新增第一方匿名统计：后端 `site_events` 表 + `POST /api/stats/events`（`page_view` / `pdf_export` / `new_document`）+ `GET /api/stats/summary?days=30`（UTC+8 自然日、今日与累计、每日趋势、热门页面）。
+- 前端新增 `/stats` 站点统计仪表盘与页脚入口（首页、登录/注册页）；访问路由、成功导出 PDF、新建文档时上报匿名事件。访客标识仅为浏览器本地随机 UUID（`mdp_visitor_id`），不存 IP / 账号，尊重 Do Not Track；`/stats` 自身不计入浏览。
+- 验证：前端构建通过；locale 一致性测试更新为 24 × 117 键；本地与线上站点统计浏览器流程通过（页面浏览/独立访客/导出/新建文档事件、SPA 统计页跳转不重复计数、语言切换）；原有 i18n、自动保存和 Markdown 回归通过。线上验收产生的测试统计行已清理。
