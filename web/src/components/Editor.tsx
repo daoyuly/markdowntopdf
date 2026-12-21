@@ -6,7 +6,7 @@ import MarkdownPreview from './MarkdownPreview'
 import FileUploader from './FileUploader'
 import EditorHeader from './EditorHeader'
 import { EditorView } from '@codemirror/view'
-import { EditorState } from '@codemirror/state'
+import { EditorSelection, EditorState } from '@codemirror/state'
 import { markdown } from '@codemirror/lang-markdown'
 import { defaultKeymap, history, historyKeymap } from '@codemirror/commands'
 import { searchKeymap, highlightSelectionMatches } from '@codemirror/search'
@@ -30,6 +30,23 @@ import {
   Type
 } from 'lucide-react'
 
+// Same as CodeMirror's selectLine command, but without the trailing line
+// break, so the cursor stays on the selected line instead of moving to the
+// start of the next line.
+const selectLineContent = (view: EditorView): boolean => {
+  const { state } = view
+  const ranges = state.selection.ranges.map((range) => {
+    const firstLine = state.doc.lineAt(range.from)
+    const lastLine = state.doc.lineAt(range.to)
+    return EditorSelection.range(firstLine.from, lastLine.to)
+  })
+  view.dispatch({
+    selection: EditorSelection.create(ranges),
+    scrollIntoView: true,
+  })
+  return true
+}
+
 const Editor = () => {
   const { t } = useTranslation()
   const { content, setContent, addDocument, activeDocumentId } = useEditorStore()
@@ -44,7 +61,8 @@ const Editor = () => {
 
     // Clicking a line number selects the whole line; dragging across line
     // numbers extends the selection over multiple lines, and Shift-click
-    // extends it from the existing anchor.
+    // extends it from the existing selection. The trailing line break is
+    // deliberately excluded so the cursor stays on the selected line.
     const selectLinesFromGutter = (
       view: EditorView,
       block: { from: number },
@@ -54,24 +72,26 @@ const Editor = () => {
       const mouse = event as MouseEvent
       const doc = view.state.doc
       const startLine = doc.lineAt(block.from)
-      const anchor = mouse.shiftKey ? view.state.selection.main.anchor : startLine.from
-      const startBoundary = startLine.from
-      const endBoundary = Math.min(startLine.to + 1, doc.length)
+      const baseFrom = view.state.selection.main.from
+      const baseTo = view.state.selection.main.to
 
       const apply = (targetLine: { from: number; to: number }) => {
-        let nextAnchor = anchor
+        let nextAnchor: number
         let head: number
         if (mouse.shiftKey) {
-          head =
-            targetLine.from < anchor
-              ? targetLine.from
-              : Math.min(targetLine.to + 1, doc.length)
-        } else if (targetLine.from < startBoundary) {
-          nextAnchor = endBoundary
+          if (targetLine.to < baseFrom) {
+            nextAnchor = baseTo
+            head = targetLine.from
+          } else {
+            nextAnchor = baseFrom
+            head = Math.max(baseTo, targetLine.to)
+          }
+        } else if (targetLine.from < startLine.from) {
+          nextAnchor = startLine.to
           head = targetLine.from
         } else {
-          nextAnchor = startBoundary
-          head = Math.min(targetLine.to + 1, doc.length)
+          nextAnchor = startLine.from
+          head = targetLine.to
         }
         const selection = view.state.selection.main
         if (selection.anchor === nextAnchor && selection.head === head) return
@@ -131,6 +151,7 @@ const Editor = () => {
     
     // 键盘快捷键
     cmKeymap.of([
+      { key: 'Alt-l', mac: 'Ctrl-l', run: selectLineContent },
       ...closeBracketsKeymap,
       ...defaultKeymap,
       ...searchKeymap,
