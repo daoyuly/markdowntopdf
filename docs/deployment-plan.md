@@ -198,3 +198,10 @@ WantedBy=multi-user.target
 
 - `cd web && npm audit --omit=dev` 报告 26 项生产依赖告警：1 critical（jsPDF）、4 high（含 react-router、dompurify 相关）、4 moderate、17 low。升级涉及主版本和回归验证，本次没有擅自做依赖大版本升级；建议作为下一步专项处理。
 - 尚未开启 HSTS；本次未实际重启整台服务器（`systemctl is-enabled` 已确认两个服务开机自启），也未配置机器外的定时备份。后续可按第 8 节补齐。
+
+### 功能迭代：本地自动保存与多文档管理（2026-12-21）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261221T135315Z`，`REVISION` 为 commit `16be41348777e96cae7f65481c1bb878bb3d7dd5`；SQLite 已备份为 `/var/backups/markdowntopdf/app-20261221T135315Z.db`，发布后 `markdowntopdf.service`、`nginx` 均为 active，`/health` 返回 200。
+- 新增：浏览器本地文档工作区（`localStorage` 键 `mdp_workspace_v1`）——保存文档列表、当前文档、标题与内容；停止输入约 400ms 自动保存，`pagehide` / `beforeunload` / 页面隐藏时立即写入。
+- 新增：侧边栏「新建 Markdown 文档」、文档切换与删除（删除当前文档后切到最近编辑的文档；删除最后一篇后自动创建空白文档）；顶部「上传」与编辑器拖入 `.md/.markdown/.txt` 都作为新文档打开，不覆盖当前文档；标题修改也自动保存。
+- 验证：`npm run build` 通过；新增 `web/src/utils/localDocuments.test.ts`、`web/src/stores/editorStore.test.ts`，与既有 `watermarkLayout.test.ts`、`pdfPagination.test.ts` 全部通过；无头 Chrome 在本地与 https://markdowntopdf.cn 上都验证了新建、输入并自动保存、刷新恢复、切换、删除、上传新文档、编辑后未等 debounce 立即刷新仍通过 pagehide 落盘；无 console error。
