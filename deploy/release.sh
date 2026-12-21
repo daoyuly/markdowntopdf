@@ -53,13 +53,14 @@ git -C "$repo_dir" rev-parse HEAD > "$stage/REVISION"
 
 remote_release="$remote_root/releases/$release_id"
 ssh "$host" "set -euo pipefail; test ! -e '$remote_release'; mkdir -p '$remote_release'"
-tar -C "$stage" -czf - . | ssh "$host" "tar -xzf - -C '$remote_release'"
+COPYFILE_DISABLE=1 tar -C "$stage" -czf - . | ssh "$host" "tar -xzf - -C '$remote_release'"
 
 # The new release stays isolated until its dependencies are installed. The
 # symlink is the single version pointer shared by Nginx and systemd.
 ssh "$host" "bash -s" <<REMOTE
 set -euo pipefail
 cd '$remote_release/backend'
+chown -R root:root '$remote_release'
 chmod -R a+rX '$remote_release'
 
 if [ -f '$db_path' ]; then
@@ -69,6 +70,7 @@ if [ -f '$db_path' ]; then
 fi
 
 UV_PROJECT_ENVIRONMENT='$remote_venv' UV_CACHE_DIR='$remote_uv_cache' '$remote_uv' sync --frozen --no-dev --no-install-project --quiet
+if [ -f '$db_path' ]; then chmod 600 '$db_path'; fi
 
 rm -f '$remote_root/current.next'
 ln -s '$remote_release' '$remote_root/current.next'
