@@ -9,7 +9,7 @@
 - 📄 **PDF导出** - 一键将Markdown转换为PDF文件
 - 💾 **本地自动保存** - 编辑内容自动保存在浏览器本地，刷新或重新打开后仍在
 - 🗂️ **多文档管理** - 新建 Markdown 文档，在侧边栏切换、重命名和删除
-- 🌍 **多语言界面** - 支持 24 种语言（含繁體中文、日本語、Español、Français、Português 等），自动检测浏览器语言并支持 RTL
+- 🌍 **多语言界面** - 支持 28 种语言（含繁體中文、日本語、Español、Français、Português，以及藏语、维吾尔语、蒙古语、哈萨克语等少数民族语言），自动检测浏览器语言并支持 RTL
 - 🧩 **增强 Markdown 渲染** - GFM 表格/任务列表/脚注、代码高亮、KaTeX 公式、Mermaid 图表、内联 HTML、标题锚点
 - 📊 **站点统计** - 匿名统计页面浏览、独立访客、PDF 导出与新建文档，提供 `/stats` 仪表盘
 - 🔐 **用户认证** - 完整的登录和注册系统
@@ -101,7 +101,8 @@ src/
 
 ### 多语言
 
-- 支持：English (US)、简体中文、繁體中文、日本語、Español、Français、Português、Deutsch、Italiano、Nederlands、Polski、Русский、Українська、한국어、العربية、हिन्दी、Bahasa Indonesia、Bahasa Melayu、Türkçe、Tiếng Việt、ไทย、Svenska、Čeština、עברית。
+- 支持：English (US)、简体中文、繁體中文、日本語、Español、Français、Português、Deutsch、Italiano、Nederlands、Polski、Русский、Українська、한국어、العربية、हिन्दी、Bahasa Indonesia、Bahasa Melayu、Türkçe、Tiếng Việt、ไทย、Svenska、Čeština、עברית、བོད་སྐད、ئۇيغۇرچە、Монгол хэл、Қазақша。
+- 新增的藏语、维吾尔语、蒙古语、哈萨克语统一使用中华人民共和国国旗；维吾尔语使用 RTL 排版。
 - 首次访问按浏览器语言自动匹配，语言选择保存在 `localStorage` 的 `i18nextLng` 中；首页顶部和登录/注册页右上角都有语言切换器。
 - 阿拉伯语、希伯来语自动切换为 RTL 排版；页面 `lang` / `dir` 会随语言更新，浏览器标签标题与描述也会同步翻译。
 - 语言包在 `web/src/i18n/locales/*.json`，由 `web/src/i18n/locales.test.ts` 检查各语言键值与占位符是否一致。

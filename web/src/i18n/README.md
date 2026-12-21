@@ -1,10 +1,10 @@
 # 国际化 (i18n) 系统
 
-项目使用 `react-i18next`，界面覆盖 24 种语言，支持自动检测、手动切换、持久化与 RTL。
+项目使用 `react-i18next`，界面覆盖 28 种语言（含藏语、维吾尔语、蒙古语、哈萨克语），支持自动检测、手动切换、持久化与 RTL。
 
 ## 支持的语言
 
-English (US)、简体中文、繁體中文、日本語、Español、Français、Português、Deutsch、Italiano、Nederlands、Polski、Русский、Українська、한국어、العربية、हिन्दी、Bahasa Indonesia、Bahasa Melayu、Türkçe、Tiếng Việt、ไทย、Svenska、Čeština、עברית。
+English (US)、简体中文、繁體中文、日本語、Español、Français、Português、Deutsch、Italiano、Nederlands、Polski、Русский、Українська、한국어、العربية、हिन्दी、Bahasa Indonesia、Bahasa Melayu、Türkçe、Tiếng Việt、ไทย、Svenska、Čeština、עברית、བོད་སྐད、ئۇيغۇرچە、Монгол хэл、Қазақша。
 
 阿拉伯语和希伯来语为 RTL；切换语言时会同步更新 `<html lang dir>`、页面标题和 description。
 
@@ -50,7 +50,7 @@ t('documents.newDocument')
 t('documents.deleteConfirm', { title })
 ```
 
-切换语言使用 `LanguageSwitcher` 组件（点击展开、24 种语言、支持 Escape 与点击外部关闭）。
+切换语言使用 `LanguageSwitcher` 组件（点击展开、28 种语言、支持 Escape 与点击外部关闭）。
 首次访问按 `localStorage.i18nextLng` → `navigator.language` → `<html lang>` 的顺序检测，并写入
 `i18nextLng` 记住选择。地区语言会归一化：`zh-HK` / `zh-MO` / `zh-Hant*` → `zh-TW`，`zh-CN` → `zh`，
 `en-*` → `en`，未知语言回退到 `en`。

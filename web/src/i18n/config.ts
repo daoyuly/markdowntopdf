@@ -38,6 +38,11 @@ export const LANGUAGE_DEFINITIONS: LanguageInfo[] = [
   { code: 'sv', name: 'Svenska', englishName: 'Swedish', flag: '🇸🇪', locale: 'sv-SE', direction: 'ltr' },
   { code: 'cs', name: 'Čeština', englishName: 'Czech', flag: '🇨🇿', locale: 'cs-CZ', direction: 'ltr' },
   { code: 'he', name: 'עברית', englishName: 'Hebrew', flag: '🇮🇱', locale: 'he-IL', direction: 'rtl' },
+  // 中国少数民族语言（统一使用中华人民共和国国旗）
+  { code: 'bo', name: 'བོད་སྐད', englishName: 'Tibetan', flag: CHINA_FLAG, locale: 'bo-CN', direction: 'ltr' },
+  { code: 'ug', name: 'ئۇيغۇرچە', englishName: 'Uyghur', flag: CHINA_FLAG, locale: 'ug-CN', direction: 'rtl' },
+  { code: 'mn', name: 'Монгол хэл', englishName: 'Mongolian', flag: CHINA_FLAG, locale: 'mn-MN', direction: 'ltr' },
+  { code: 'kk', name: 'Қазақша', englishName: 'Kazakh', flag: CHINA_FLAG, locale: 'kk-KZ', direction: 'ltr' },
 ]
 
 export const languageInfo = Object.fromEntries(

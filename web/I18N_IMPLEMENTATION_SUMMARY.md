@@ -1,6 +1,6 @@
 # i18n 国际化系统实现总结
 
-> 历史实现记录。当前 24 种语言的配置与维护方式见 [`src/i18n/README.md`](src/i18n/README.md)。
+> 历史实现记录。当前 28 种语言的配置与维护方式见 [`src/i18n/README.md`](src/i18n/README.md)。
 
 ## 🎯 项目概述
 

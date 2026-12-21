@@ -29,6 +29,10 @@ import th from './locales/th.json'
 import sv from './locales/sv.json'
 import cs from './locales/cs.json'
 import he from './locales/he.json'
+import bo from './locales/bo.json'
+import ug from './locales/ug.json'
+import mn from './locales/mn.json'
+import kk from './locales/kk.json'
 
 const resources = {
   en: { translation: en },
@@ -55,6 +59,10 @@ const resources = {
   sv: { translation: sv },
   cs: { translation: cs },
   he: { translation: he },
+  bo: { translation: bo },
+  ug: { translation: ug },
+  mn: { translation: mn },
+  kk: { translation: kk },
 }
 
 const applyDocumentLanguage = (language: string) => {

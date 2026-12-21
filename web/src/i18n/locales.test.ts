@@ -27,6 +27,10 @@ const EXPECTED_LOCALES = [
   'sv',
   'cs',
   'he',
+  'bo',
+  'ug',
+  'mn',
+  'kk',
 ]
 
 type FlatLocale = Record<string, string>

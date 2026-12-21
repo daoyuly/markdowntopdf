@@ -23,6 +23,10 @@ export type LanguageCode =
   | 'sv'
   | 'cs'
   | 'he'
+  | 'bo'
+  | 'ug'
+  | 'mn'
+  | 'kk'
 
 export interface LanguageInfo {
   code: LanguageCode
