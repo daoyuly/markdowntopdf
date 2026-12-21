@@ -39,21 +39,70 @@ const Editor = () => {
   const editorViewRef = useRef<EditorView | null>(null)
 
   // 创建CodeMirror扩展配置
-  const createExtensions = useCallback(() => [
+  const createExtensions = useCallback(() => {
+    let stopLineDrag: (() => void) | null = null
+
+    // Clicking a line number selects the whole line; dragging across line
+    // numbers extends the selection over multiple lines, and Shift-click
+    // extends it from the existing anchor.
+    const selectLinesFromGutter = (
+      view: EditorView,
+      block: { from: number },
+      event: Event
+    ) => {
+      stopLineDrag?.()
+      const mouse = event as MouseEvent
+      const doc = view.state.doc
+      const startLine = doc.lineAt(block.from)
+      const anchor = mouse.shiftKey ? view.state.selection.main.anchor : startLine.from
+      const startBoundary = startLine.from
+      const endBoundary = Math.min(startLine.to + 1, doc.length)
+
+      const apply = (targetLine: { from: number; to: number }) => {
+        let nextAnchor = anchor
+        let head: number
+        if (mouse.shiftKey) {
+          head =
+            targetLine.from < anchor
+              ? targetLine.from
+              : Math.min(targetLine.to + 1, doc.length)
+        } else if (targetLine.from < startBoundary) {
+          nextAnchor = endBoundary
+          head = targetLine.from
+        } else {
+          nextAnchor = startBoundary
+          head = Math.min(targetLine.to + 1, doc.length)
+        }
+        const selection = view.state.selection.main
+        if (selection.anchor === nextAnchor && selection.head === head) return
+        view.dispatch({ selection: { anchor: nextAnchor, head }, scrollIntoView: true })
+      }
+
+      apply(startLine)
+      view.focus()
+
+      const onMouseMove = (moveEvent: MouseEvent) => {
+        const pos = view.posAtCoords({ x: moveEvent.clientX, y: moveEvent.clientY })
+        if (pos == null) return
+        apply(doc.lineAt(pos))
+      }
+      const onMouseUp = () => stopLineDrag?.()
+
+      window.addEventListener('mousemove', onMouseMove)
+      window.addEventListener('mouseup', onMouseUp, { once: true })
+      stopLineDrag = () => {
+        window.removeEventListener('mousemove', onMouseMove)
+        window.removeEventListener('mouseup', onMouseUp)
+        stopLineDrag = null
+      }
+    }
+
+    return [
     // 基础设置
     lineNumbers({
-      // Clicking a line number selects the whole line (Shift-click extends
-      // the selection from the existing anchor).
       domEventHandlers: {
         mousedown(view, block, event) {
-          const line = view.state.doc.lineAt(block.from)
-          const shiftKey = event instanceof MouseEvent && event.shiftKey
-          const anchor = shiftKey ? view.state.selection.main.anchor : line.from
-          view.dispatch({
-            selection: { anchor, head: Math.min(line.to + 1, view.state.doc.length) },
-            scrollIntoView: true,
-          })
-          view.focus()
+          selectLinesFromGutter(view, block, event)
           return true
         },
       },
@@ -145,7 +194,8 @@ const Editor = () => {
         backgroundColor: "#b3d4fc",
       },
     }),
-  ], [setContent])
+    ]
+  }, [setContent])
 
   // 清理编辑器
   const cleanupEditor = useCallback(() => {
