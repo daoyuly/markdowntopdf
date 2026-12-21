@@ -240,3 +240,10 @@ WantedBy=multi-user.target
 - 新增第一方匿名统计：后端 `site_events` 表 + `POST /api/stats/events`（`page_view` / `pdf_export` / `new_document`）+ `GET /api/stats/summary?days=30`（UTC+8 自然日、今日与累计、每日趋势、热门页面）。
 - 前端新增 `/stats` 站点统计仪表盘与页脚入口（首页、登录/注册页）；访问路由、成功导出 PDF、新建文档时上报匿名事件。访客标识仅为浏览器本地随机 UUID（`mdp_visitor_id`），不存 IP / 账号，尊重 Do Not Track；`/stats` 自身不计入浏览。
 - 验证：前端构建通过；locale 一致性测试更新为 24 × 117 键；本地与线上站点统计浏览器流程通过（页面浏览/独立访客/导出/新建文档事件、SPA 统计页跳转不重复计数、语言切换）；原有 i18n、自动保存和 Markdown 回归通过。线上验收产生的测试统计行已清理。
+
+### Bug修复：行号点击选中整行（2026-12-21）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261221T155537Z`，`REVISION` 为 commit `6bd273b`。
+- 原因：CodeMirror 6 的 `lineNumbers()` 默认不处理行号区域的鼠标事件，点击行号只能得到空白选区。
+- 修复：给 `lineNumbers` 添加 `domEventHandlers.mousedown`，按被点击行的 `from..to+1` 设置选区（包含换行符），Shift 点击从原锚点扩展；行号区域显示 pointer 光标。
+- 验证：本地与线上无头 Chrome 实测拖拽选字、三击选行、Shift+End 均正常；点击第 3 行行号选中整行，Shift 点击第 5 行行号可扩展多行选区。
