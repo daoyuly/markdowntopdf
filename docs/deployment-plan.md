@@ -247,3 +247,9 @@ WantedBy=multi-user.target
 - 原因：CodeMirror 6 的 `lineNumbers()` 默认不处理行号区域的鼠标事件，点击行号只能得到空白选区。
 - 修复：给 `lineNumbers` 添加 `domEventHandlers.mousedown`，按被点击行的 `from..to+1` 设置选区（包含换行符），Shift 点击从原锚点扩展；行号区域显示 pointer 光标。
 - 验证：本地与线上无头 Chrome 实测拖拽选字、三击选行、Shift+End 均正常；点击第 3 行行号选中整行，Shift 点击第 5 行行号可扩展多行选区。
+
+### 功能迭代：行号拖选多行（2026-12-21）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261221T160140Z`，`REVISION` 为 commit `c7afeea`。
+- 在行号 `mousedown` 选中整行的基础上增加 window `mousemove` / `mouseup` 监听：向下或向上拖过多个行号时，按整行范围扩展选区；松开鼠标后清理监听；Shift 点击仍按原锚点扩展。
+- 验证：本地与线上无头 Chrome 验证点击整行、复制、Shift 扩展、向下拖选与向上拖选；原有自动保存回归通过，无 console error。
