@@ -227,3 +227,9 @@ WantedBy=multi-user.target
 - PDF：导出等待 Mermaid 图表与字体就绪后再截图；Mermaid 使用 SVG 文本标签（`htmlLabels: false`），避免 html2canvas 丢失图形文字。
 - 安全：禁止 script、事件属性与 `javascript:` 链接；HTML 注释不渲染；允许的 className 以保留插件样式。
 - 验证：`npm run build` 通过；新增 `web/src/components/MarkdownDocument.test.ts` 覆盖公式、代码高亮、HTML 清洗、锚点、表格对齐、任务列表、Mermaid 占位；locale 一致性测试更新为 24 × 99 键；浏览器实测预览渲染、内部锚点跳转、编辑器模式与预览模式 PDF 导出（含 Mermaid 文字）、无效 Mermaid 错误块，无 console error。
+
+### 功能迭代：统一中文语言旗帜（2026-12-21）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261221T153634Z`，`REVISION` 为 commit `eec909d`。
+- `config.ts` 新增 `CHINA_FLAG = '🇨🇳'`：简体中文、繁體中文统一显示中华人民共和国国旗；后续加入的国内少数民族语言也使用该常量。
+- 验证：`npm run build` 通过；线上 i18n smoke 确认语言切换器中 24 种语言完整，简体/繁体中文均显示 🇨🇳，不再出现 🇹🇼。
