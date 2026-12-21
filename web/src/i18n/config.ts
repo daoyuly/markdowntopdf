@@ -1,6 +1,12 @@
 import type { LanguageCode, LanguageInfo } from './types'
 
 /**
+ * 中文（简体/繁体）以及后续加入的国内少数民族语言，
+ * 统一使用中华人民共和国国旗标识。
+ */
+export const CHINA_FLAG = '🇨🇳'
+
+/**
  * Every language the UI ships with. The first seven are the primary set;
  * the remaining entries are additional smaller-language coverage.
  *
@@ -9,8 +15,8 @@ import type { LanguageCode, LanguageInfo } from './types'
  */
 export const LANGUAGE_DEFINITIONS: LanguageInfo[] = [
   { code: 'en', name: 'English (US)', englishName: 'American English', flag: '🇺🇸', locale: 'en-US', direction: 'ltr' },
-  { code: 'zh', name: '简体中文', englishName: 'Simplified Chinese', flag: '🇨🇳', locale: 'zh-CN', direction: 'ltr' },
-  { code: 'zh-TW', name: '繁體中文', englishName: 'Traditional Chinese', flag: '🇹🇼', locale: 'zh-TW', direction: 'ltr' },
+  { code: 'zh', name: '简体中文', englishName: 'Simplified Chinese', flag: CHINA_FLAG, locale: 'zh-CN', direction: 'ltr' },
+  { code: 'zh-TW', name: '繁體中文', englishName: 'Traditional Chinese', flag: CHINA_FLAG, locale: 'zh-TW', direction: 'ltr' },
   { code: 'ja', name: '日本語', englishName: 'Japanese', flag: '🇯🇵', locale: 'ja-JP', direction: 'ltr' },
   { code: 'es', name: 'Español', englishName: 'Spanish', flag: '🇪🇸', locale: 'es-ES', direction: 'ltr' },
   { code: 'fr', name: 'Français', englishName: 'French', flag: '🇫🇷', locale: 'fr-FR', direction: 'ltr' },
