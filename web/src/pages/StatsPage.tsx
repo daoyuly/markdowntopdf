@@ -9,7 +9,7 @@ import {
   RefreshCw,
   Users,
 } from 'lucide-react'
-import IcpFilingLink from '../components/IcpFilingLink'
+import SiteFooterLinks from '../components/SiteFooterLinks'
 import LanguageSwitcher from '../components/LanguageSwitcher'
 import { fetchSiteStats, type SiteStatsSummary } from '../services/stats'
 import { formatNumber } from '../i18n/utils'
@@ -224,7 +224,7 @@ const StatsPage = () => {
       </main>
 
       <footer className="max-w-5xl mx-auto px-4 pb-6 text-center">
-        <IcpFilingLink />
+        <SiteFooterLinks />
       </footer>
     </div>
   )

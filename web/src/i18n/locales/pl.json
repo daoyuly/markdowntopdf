@@ -139,5 +139,90 @@
     "topPages": "Najczęściej odwiedzane strony",
     "noData": "Brak danych.",
     "privacyNote": "Anonimowe statystyki zbierane przez tę stronę. Nie przechowujemy danych osobowych."
+  },
+  "help": {
+    "link": "Pomoc",
+    "title": "Pomoc",
+    "intro": "Wszystko, co musisz wiedzieć o podstawowym użytkowaniu, lokalnym przechowywaniu danych, bezpieczeństwie i prywatności.",
+    "quickStart": {
+      "title": "Szybki start",
+      "step1": "Wpisz lub wklej w edytorze Markdown. Pasek narzędzi umożliwia wstawianie nagłówków, pogrubionego tekstu, list, łączy, formuł i nie tylko.",
+      "step2": "Kliknij Podgląd, aby zobaczyć wyrenderowany wynik, w tym podświetlanie kodu, obliczenia matematyczne KaTeX, diagramy Mermaid, tabele i listy zadań.",
+      "step3": "Kliknij Pobierz PDF, wybierz ustawienia eksportu, takie jak rozmiar papieru i czcionki, a następnie pobierz PDF.",
+      "step4": "Użyj paska bocznego, aby tworzyć, zmieniać nazwy, przełączać się między i usuwać dokumenty. Możesz także przesłać lokalne pliki .md."
+    },
+    "localData": {
+      "title": "Twoje dane pozostają w tej przeglądarce",
+      "paragraph1": "Dokumenty, lista dokumentów i ustawienia znaku wodnego przechowywane są wyłącznie w localStorage tej przeglądarki (klucze mdp_workspace_v1 i mdp_watermark_settings) i nie są automatycznie przesyłane na serwer.",
+      "paragraph2": "Wyczyszczenie danych przeglądarki, korzystanie z przeglądania prywatnego lub zmiana przeglądarki lub urządzenia może spowodować usunięcie dokumentów lokalnych. Wyeksportuj ważne pliki PDF lub zachowaj osobną kopię zapasową oryginalnego Markdown.",
+      "paragraph3": "Obecnie nie ma synchronizacji w chmurze: dokumenty lokalne nie są udostępniane pomiędzy urządzeniami ani przeglądarkami. Logowanie służy do korzystania z funkcji konta i nie powoduje przesyłania lokalnych wersji roboczych."
+    },
+    "security": {
+      "title": "Bezpieczeństwo i prywatność",
+      "sanitize": "Wbudowany kod HTML w podglądzie jest oczyszczany za pomocą listy dozwolonych; skrypty, atrybuty zdarzeń i JavaScript: linki zostały usunięte.",
+      "privacy": "Statystyki witryny są anonimowymi zbiorami. Żadna treść Markdown nie jest gromadzona, identyfikatory gości nie są powiązane z kontami, a Do Not Track jest przestrzegane. Aby uzyskać szczegółowe informacje, zobacz Statystyki witryny.",
+      "account": "Nie pozostawaj zalogowany na współdzielonym urządzeniu i nie umieszczaj haseł w dokumentach ani znakach wodnych. Wyeksportowane pliki PDF zawierają skonfigurowany tekst znaku wodnego, więc przejrzyj je przed udostępnieniem.",
+      "pdf": "W Twojej przeglądarce generowane są pliki PDF; treść dokumentu nie jest przesyłana na serwer w celu konwersji."
+    },
+    "faq": {
+      "title": "Często zadawane pytania",
+      "q1": "Kiedy następuje automatyczne zapisywanie?",
+      "a1": "Około 400 ms po zakończeniu pisania. Treść jest również zapisywana w przypadku przełączania dokumentów lub ukrywania lub zamykania strony.",
+      "q2": "Dlaczego eksportowane PDF mają puste miejsca lub obcięte nagłówki?",
+      "a2": "Dostosuj paginację i czcionki w ustawieniach eksportu oraz wyświetl podgląd długich bloków kodu, tabel i diagramów Mermaid przed eksportem.",
+      "q3": "Dlaczego po zalogowaniu pojawia się znak wodny?",
+      "a3": "Zalogowani użytkownicy otrzymują domyślny znak wodny ze swoją nazwą użytkownika. Możesz zmienić tekst, krycie lub wyłączyć je w ustawieniach znaku wodnego. Jeśli nie zostanie zmodyfikowany, znak wodny zostanie automatycznie usunięty po wylogowaniu.",
+      "q4": "Co zbierają statystyki witryny?",
+      "a4": "Tylko zbiorcze odsłony stron, unikalni odwiedzający, eksporty PDF i nowe dokumenty. Żadna treść dokumentu nie jest rejestrowana. Odwiedź stronę statystyk witryny, aby wyświetlić pulpit nawigacyjny na żywo."
+    }
+  },
+  "terms": {
+    "link": "Warunki świadczenia usług",
+    "title": "Warunki świadczenia usług",
+    "intro": "Witamy w Markdown w PDF. Wchodząc na tę stronę internetową lub korzystając z niej, potwierdzasz, że przeczytałeś i akceptujesz niniejsze warunki. Jeżeli nie wyrażasz zgody, prosimy o zaprzestanie korzystania z serwisu.",
+    "helpNote": "Informacje na temat użytkowania i przechowywania danych można znaleźć na stronie Pomocy.",
+    "updated": "Ostatnia aktualizacja: {{date}}",
+    "sections": {
+      "service": {
+        "title": "Usługa",
+        "body": "Ta strona internetowa udostępnia narzędzia online do edycji Markdown, przeglądania go i eksportowania jako PDF. Usługa jest świadczona na zasadzie „tak jak jest” i „w miarę dostępności” i może zostać przerwana, zawierać błędy lub zmiany."
+      },
+      "account": {
+        "title": "Konta",
+        "body": "Z podstawowych funkcji edycji i eksportu można korzystać bez konta. Rejestracja i logowanie umożliwiają korzystanie z funkcji związanych z kontem. Chroń swoje hasło i pozostań odpowiedzialny za aktywność na swoim koncie."
+      },
+      "use": {
+        "title": "Dopuszczalne użycie",
+        "body": "Zabronione jest wykorzystywanie niniejszego serwisu do tworzenia, publikowania lub rozpowszechniania treści naruszających prawo lub prawa innych osób. Nie wolno atakować, zakłócać lub omijać środków bezpieczeństwa, a także nadużywać interfejsów eksportu i statystyk."
+      },
+      "content": {
+        "title": "Treść i własność intelektualna",
+        "body": "Zachowujesz własność treści, które wprowadzasz i odpowiadasz za posiadanie praw do ich wykorzystania. Interfejs witryny, kod i znaki należą do ich odpowiednich właścicieli. Komponenty typu open source podlegają własnym licencjom."
+      },
+      "localData": {
+        "title": "Dane i kopie zapasowe",
+        "body": "Dokumenty i ustawienia są domyślnie przechowywane w Twojej przeglądarce; nie przechowujemy Twojego ciała Markdown na serwerze. Twórz kopie zapasowe ważnych treści samodzielnie. Wyczyszczenie danych przeglądarki, zmiana urządzenia lub zmiany usług mogą spowodować utratę zawartości lokalnej."
+      },
+      "privacy": {
+        "title": "Prywatność i statystyki",
+        "body": "Aby ulepszyć usługę, rejestrujemy anonimowe zdarzenia zbiorcze (odsłony strony, unikalni odwiedzający, eksporty PDF i nowe dokumenty). Zdarzenia statystyczne zawierają wyłącznie losowy identyfikator lokalnego gościa, ścieżkę i typ zdarzenia; nie obejmują adresów IP, informacji o rachunku ani treści dokumentów. Aby uzyskać szczegółowe informacje, zobacz stronę Pomocy i statystyki witryny."
+      },
+      "disclaimer": {
+        "title": "Zastrzeżenie",
+        "body": "Pracujemy nad tym, aby usługa była dostępna i bezpieczna, ale nie gwarantujemy, że będzie ona działać nieprzerwanie, bez błędów ani że wyeksportowane wyniki będą całkowicie dokładne. Sprawdź swoje dane wyjściowe przed eksportem i zachowaj kopie zapasowe ważnych treści."
+      },
+      "changes": {
+        "title": "Zmiany niniejszych warunków",
+        "body": "Możemy aktualizować niniejsze warunki ze względów operacyjnych lub prawnych. Zaktualizowane warunki wchodzą w życie z chwilą opublikowania ich na tej stronie. Dalsze korzystanie z witryny po tym czasie oznacza akceptację zaktualizowanych warunków."
+      },
+      "law": {
+        "title": "Obowiązujące prawo",
+        "body": "Warunki te podlegają prawu Chińskiej Republiki Ludowej. Jeśli pojawi się spór, najpierw skontaktuj się z nami, abyśmy mogli spróbować rozwiązać go w dobrej wierze; jeżeli to się nie powiedzie, spór może zostać skierowany do sądu właściwego ze względu na siedzibę operatora witryny."
+      },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Masz pytania dotyczące tych warunków? Otwórz problem w repozytorium projektu:"
+      }
+    }
   }
 }

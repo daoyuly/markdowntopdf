@@ -139,5 +139,90 @@
     "topPages": "Populära sidor",
     "noData": "Inga uppgifter ännu.",
     "privacyNote": "Anonym statistik som samlas in av den här webbplatsen. Inga personuppgifter sparas."
+  },
+  "help": {
+    "link": "Hjälp",
+    "title": "Hjälp",
+    "intro": "Allt du behöver veta om grundläggande användning, lokal datalagring, säkerhet och integritet.",
+    "quickStart": {
+      "title": "Snabbstart",
+      "step1": "Skriv eller klistra in Markdown i editorn. Verktygsfältet infogar rubriker, fet text, listor, länkar, formler och mer.",
+      "step2": "Klicka på Förhandsgranska för att se det renderade resultatet, inklusive kodmarkering, KaTeX-matte, Mermaid-diagram, tabeller och uppgiftslistor.",
+      "step3": "Klicka på Ladda ner PDF, välj exportinställningar som pappersstorlek och teckensnitt och ladda sedan ner PDF.",
+      "step4": "Använd sidofältet för att skapa, byta namn på, växla mellan och ta bort dokument. Du kan också ladda upp lokala .md-filer."
+    },
+    "localData": {
+      "title": "Din data stannar i den här webbläsaren",
+      "paragraph1": "Dokument, dokumentlistan och vattenstämpelinställningarna lagras endast i den här webbläsarens localStorage (nycklarna mdp_workspace_v1 och mdp_watermark_settings) och laddas inte upp till servern automatiskt.",
+      "paragraph2": "Att rensa webbläsardata, använda privat surfning eller byta webbläsare eller enhet kan ta bort lokala dokument. Exportera viktiga PDF eller behåll en separat säkerhetskopia av den ursprungliga Markdown.",
+      "paragraph3": "Det finns ingen molnsynkronisering för närvarande: lokala dokument delas inte mellan enheter eller webbläsare. Inloggning används för kontofunktioner och laddar inte upp dina lokala utkast."
+    },
+    "security": {
+      "title": "Säkerhet och integritet",
+      "sanitize": "Inline HTML i förhandsgranskningen saneras med en godkännandelista; skript, händelseattribut och javascript: länkar tas bort.",
+      "privacy": "Webbplatsstatistik är anonyma aggregat. Inget Markdown-innehåll samlas in, besökar-ID:n är inte länkade till konton och Do Not Track respekteras. Se webbplatsstatistik för detaljer.",
+      "account": "Var inte inloggad på en delad enhet och lägg inte lösenord i dokument eller vattenstämplar. Exporterade PDF inkluderar vattenstämpeltexten du konfigurerar, så granska dem innan du delar.",
+      "pdf": "PDF-filer genereras i din webbläsare; dokumentinnehåll laddas inte upp till servern för konvertering."
+    },
+    "faq": {
+      "title": "FAQ",
+      "q1": "När sker autospara?",
+      "a1": "Cirka 400 ms efter att du slutat skriva. Innehåll sparas också när du byter dokument eller döljer eller stänger sidan.",
+      "q2": "Varför har exporterade PDF tomrum eller avskurna rubriker?",
+      "a2": "Justera paginering och teckensnitt i exportinställningarna och förhandsgranska långa kodblock, tabeller och Mermaid-diagram innan du exporterar.",
+      "q3": "Varför finns det en vattenstämpel efter inloggning?",
+      "a3": "Inloggade användare får en standardvattenstämpel med sitt användarnamn. Du kan ändra texten, opaciteten eller stänga av den i inställningarna för vattenstämpel. Om den lämnas oförändrad tas den automatiska vattenstämpeln bort vid utloggning.",
+      "q4": "Vad samlar webbplatsstatistik in?",
+      "a4": "Endast samlade sidvisningar, unika besökare, PDF-exporter och nya dokument. Inget dokumentinnehåll registreras. Besök sidan för webbplatsstatistik för live-instrumentpanelen."
+    }
+  },
+  "terms": {
+    "link": "Användarvillkor",
+    "title": "Användarvillkor",
+    "intro": "Välkommen till Markdown till PDF. Genom att gå in på eller använda denna webbplats bekräftar du att du har läst och godkänner dessa villkor. Om du inte håller med, vänligen sluta använda sidan.",
+    "helpNote": "För information om användning och datalagring, se hjälpsidan.",
+    "updated": "Senast uppdaterad: {{date}}",
+    "sections": {
+      "service": {
+        "title": "Tjänsten",
+        "body": "Den här webbplatsen tillhandahåller onlineverktyg för att redigera Markdown, förhandsgranska den och exportera den som PDF. Tjänsten tillhandahålls \"i befintligt skick\" och \"som tillgänglig\" och kan avbrytas, innehålla fel eller ändras."
+      },
+      "account": {
+        "title": "konton",
+        "body": "Grundfunktioner för redigering och export kan användas utan konto. Registrering och inloggning möjliggör kontorelaterade funktioner. Håll ditt lösenord säkert och förbli ansvarig för aktivitet under ditt konto."
+      },
+      "use": {
+        "title": "Acceptabel användning",
+        "body": "Du får inte använda denna webbplats för att skapa, publicera eller distribuera innehåll som bryter mot lagen eller kränker andras rättigheter. Du får inte attackera, störa eller kringgå säkerhetsåtgärder eller missbruka export- och statistikgränssnitt."
+      },
+      "content": {
+        "title": "Innehåll och immateriella rättigheter",
+        "body": "Du behåller äganderätten till innehållet du anger, och du är ansvarig för att ha rättigheterna att använda det. Webbplatsens gränssnitt, kod och märken tillhör deras respektive ägare. Komponenter med öppen källkod är föremål för sina egna licenser."
+      },
+      "localData": {
+        "title": "Data och säkerhetskopior",
+        "body": "Dokument och inställningar lagras i din webbläsare som standard; vi lagrar inte din Markdown-kropp på servern. Säkerhetskopiera viktigt innehåll själv. Rensa webbläsardata, byte av enheter eller tjänsteändringar kan leda till att lokalt innehåll går förlorat."
+      },
+      "privacy": {
+        "title": "Sekretess och statistik",
+        "body": "För att förbättra tjänsten registrerar vi anonyma samlade händelser (sidvisningar, unika besökare, PDF-exporter och nya dokument). Statistikhändelser innehåller endast ett slumpmässigt lokalt besöks-ID, sökväg och händelsetyp; de inkluderar inte IP-adresser, kontoinformation eller dokumentinnehåll. Se hjälpsidan och webbplatsstatistik för detaljer."
+      },
+      "disclaimer": {
+        "title": "Ansvarsfriskrivning",
+        "body": "Vi arbetar för att hålla tjänsten tillgänglig och säker, men garanterar inte att den kommer att vara oavbruten, felfri eller att exporterade resultat kommer att vara helt korrekta. Kontrollera dina utdata innan du exporterar och behåll säkerhetskopior av viktigt innehåll."
+      },
+      "changes": {
+        "title": "Ändringar av dessa villkor",
+        "body": "Vi kan komma att uppdatera dessa villkor av operativa eller juridiska skäl. Uppdaterade villkor träder i kraft när de publiceras på denna sida. Fortsatt användning av webbplatsen efter det innebär att du accepterar de uppdaterade villkoren."
+      },
+      "law": {
+        "title": "Gällande lag",
+        "body": "Dessa villkor styrs av lagarna i Folkrepubliken Kina. Om en tvist uppstår, vänligen kontakta oss först för att försöka lösa den i god tro; om det misslyckas kan tvisten hänskjutas till en behörig domstol där platsoperatören är belägen."
+      },
+      "contact": {
+        "title": "Kontakta",
+        "body": "Frågor om dessa villkor? Öppna ett problem i projektförrådet:"
+      }
+    }
   }
 }

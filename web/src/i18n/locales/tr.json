@@ -139,5 +139,90 @@
     "topPages": "En çok ziyaret edilen sayfalar",
     "noData": "Henüz veri yok.",
     "privacyNote": "Bu site tarafından toplanan anonim istatistikler. Hiçbir kişisel veri saklanmaz."
+  },
+  "help": {
+    "link": "Yardım",
+    "title": "Yardım",
+    "intro": "Temel kullanım, yerel veri depolama, güvenlik ve gizlilik hakkında bilmeniz gereken her şey.",
+    "quickStart": {
+      "title": "Hızlı başlangıç",
+      "step1": "Düzenleyiciye Markdown yazın veya yapıştırın. Araç çubuğu; başlıkları, kalın metinleri, listeleri, bağlantıları, formülleri ve daha fazlasını ekler.",
+      "step2": "Kod vurgulama, KaTeX matematiği, Mermaid diyagramları, tablolar ve görev listeleri dahil olmak üzere oluşturulan sonucu görmek için Önizleme'ye tıklayın.",
+      "step3": "PDF'yi İndir'e tıklayın, kağıt boyutu ve yazı tipleri gibi dışa aktarma ayarlarını seçin ve ardından PDF'yi indirin.",
+      "step4": "Belgeleri oluşturmak, yeniden adlandırmak, aralarında geçiş yapmak ve silmek için kenar çubuğunu kullanın. Ayrıca yerel .md dosyalarını da yükleyebilirsiniz."
+    },
+    "localData": {
+      "title": "Verileriniz bu tarayıcıda kalır",
+      "paragraph1": "Belgeler, belge listesi ve filigran ayarları yalnızca bu tarayıcının localStorage'sinde (mdp_workspace_v1 ve mdp_watermark_settings anahtarları) saklanır ve sunucuya otomatik olarak yüklenmez.",
+      "paragraph2": "Tarayıcı verilerini temizlemek, özel taramayı kullanmak veya tarayıcıları veya cihazları değiştirmek yerel belgeleri kaldırabilir. Önemli PDF'leri dışa aktarın veya orijinal Markdown'nin ayrı bir yedeğini tutun.",
+      "paragraph3": "Şu anda bulut senkronizasyonu yok: Yerel belgeler cihazlar veya tarayıcılar arasında paylaşılmıyor. Oturum açma, hesap özellikleri için kullanılır ve yerel taslaklarınızı yüklemez."
+    },
+    "security": {
+      "title": "Güvenlik ve gizlilik",
+      "sanitize": "Önizlemedeki satır içi HTML, bir izin verilenler listesiyle arındırılmıştır; komut dosyaları, etkinlik özellikleri ve javascript: bağlantılar kaldırılır.",
+      "privacy": "Site istatistikleri anonim toplamlardır. Hiçbir Markdown içeriği toplanmaz, ziyaretçi kimlikleri hesaplara bağlanmaz ve Do Not Track'ye saygı gösterilir. Ayrıntılar için Site istatistiklerine bakın.",
+      "account": "Paylaşılan bir cihazda oturumunuzu açık tutmayın ve belgelere veya filigranlara parola koymayın. Dışa aktarılan PDF'ler, yapılandırdığınız filigran metnini içerir; bu nedenle paylaşmadan önce bunları inceleyin.",
+      "pdf": "PDF dosyaları tarayıcınızda oluşturulur; belge içeriği dönüştürme için sunucuya yüklenmedi."
+    },
+    "faq": {
+      "title": "SSS",
+      "q1": "Otomatik kaydetme ne zaman gerçekleşir?",
+      "a1": "Yazmayı bıraktıktan yaklaşık 400 ms sonra. Belgeleri değiştirdiğinizde veya sayfayı gizlediğinizde veya kapattığınızda da içerik kaydedilir.",
+      "q2": "Dışa aktarılan PDF'lerde neden boş alan veya kesme başlıkları var?",
+      "a2": "Dışa aktarma ayarlarında sayfalandırmayı ve yazı tiplerini ayarlayın ve dışa aktarmadan önce uzun kod bloklarını, tabloları ve Mermaid diyagramlarını önizleyin.",
+      "q3": "Oturum açtıktan sonra neden filigran görünüyor?",
+      "a3": "Oturum açan kullanıcılar, kullanıcı adlarıyla birlikte varsayılan bir filigran alır. Filigran ayarlarında metni veya opaklığı değiştirebilir veya kapatabilirsiniz. Değiştirilmeden bırakılırsa, oturum kapatıldığında otomatik filigran kaldırılır.",
+      "q4": "Site istatistikleri ne toplar?",
+      "a4": "Yalnızca toplu sayfa görünümleri, benzersiz ziyaretçiler, PDF dışa aktarmaları ve yeni belgeler. Hiçbir belge içeriği kaydedilmez. Canlı kontrol paneli için Site istatistikleri sayfasını ziyaret edin."
+    }
+  },
+  "terms": {
+    "link": "Hizmet Şartları",
+    "title": "Hizmet Şartları",
+    "intro": "Markdown'den PDF'ye hoş geldiniz. Bu web sitesine erişerek veya bu web sitesini kullanarak, bu şartları okuduğunuzu ve kabul ettiğinizi onaylamış olursunuz. Kabul etmiyorsanız lütfen siteyi kullanmayı bırakın.",
+    "helpNote": "Kullanım ve veri depolama hakkında bilgi için lütfen Yardım sayfasına bakın.",
+    "updated": "Son güncelleme: {{date}}",
+    "sections": {
+      "service": {
+        "title": "Hizmet",
+        "body": "Bu web sitesi Markdown'yi düzenlemek, önizlemek ve PDF olarak dışa aktarmak için çevrimiçi araçlar sağlar. Hizmet \"olduğu gibi\" ve \"mevcut olduğu şekilde\" sağlanmaktadır ve kesintiye uğrayabilir, hatalar içerebilir veya değişebilir."
+      },
+      "account": {
+        "title": "Hesaplar",
+        "body": "Temel düzenleme ve dışa aktarma özellikleri hesap olmadan kullanılabilir. Kayıt ve oturum açma, hesapla ilgili özellikleri etkinleştirir. Şifrenizi güvende tutun ve hesabınızdaki etkinliklerden sorumlu olmaya devam edin."
+      },
+      "use": {
+        "title": "Kabul edilebilir kullanım",
+        "body": "Bu web sitesini yasaları ihlal eden veya başkalarının haklarını ihlal eden içerik oluşturmak, yayınlamak veya dağıtmak için kullanmamalısınız. Güvenlik önlemlerine saldırmamalı, müdahale etmemeli veya atlamamalı ya da dışa aktarma ve istatistik arayüzlerini kötüye kullanmamalısınız."
+      },
+      "content": {
+        "title": "İçerik ve fikri mülkiyet",
+        "body": "Girdiğiniz içeriğin mülkiyeti sizde kalır ve bu içeriği kullanma haklarına sahip olmaktan siz sorumlusunuz. Sitenin arayüzü, kodu ve markaları ilgili sahiplerine aittir. Açık kaynaklı bileşenler kendi lisanslarına tabidir."
+      },
+      "localData": {
+        "title": "Veriler ve yedeklemeler",
+        "body": "Belgeler ve ayarlar varsayılan olarak tarayıcınızda saklanır; Markdown gövdenizi sunucuda saklamayız. Önemli içeriği kendiniz yedekleyin. Tarayıcı verilerinin temizlenmesi, cihazların değiştirilmesi veya hizmet değişiklikleri yerel içeriğin kaybolmasına neden olabilir."
+      },
+      "privacy": {
+        "title": "Gizlilik ve istatistikler",
+        "body": "Hizmeti geliştirmek için anonim toplu olayları (sayfa görüntülemeleri, benzersiz ziyaretçiler, PDF dışa aktarmaları ve yeni belgeler) kaydediyoruz. İstatistik olayları yalnızca rastgele bir yerel ziyaretçi kimliğini, yolunu ve olay türünü içerir; IP adreslerini, hesap bilgilerini veya belge içeriğini içermezler. Ayrıntılar için Yardım sayfasına ve Site istatistiklerine bakın."
+      },
+      "disclaimer": {
+        "title": "Sorumluluk reddi beyanı",
+        "body": "Hizmeti kullanılabilir ve güvenli tutmak için çalışıyoruz ancak kesintisiz, hatasız olacağını veya dışa aktarılan sonuçların tamamen doğru olacağını garanti etmiyoruz. Dışa aktarmadan önce çıktınızı kontrol edin ve önemli içeriğin yedeklerini saklayın."
+      },
+      "changes": {
+        "title": "Bu şartlarda yapılan değişiklikler",
+        "body": "Bu şartları operasyonel veya yasal nedenlerden dolayı güncelleyebiliriz. Güncellenen şartlar bu sayfada yayınlandığında yürürlüğe girer. Bundan sonra siteyi kullanmaya devam etmeniz, güncellenen şartları kabul ettiğiniz anlamına gelir."
+      },
+      "law": {
+        "title": "Geçerli hukuk",
+        "body": "Bu şartlar Çin Halk Cumhuriyeti kanunlarına tabidir. Bir anlaşmazlık ortaya çıkarsa, bunu iyi niyetle çözmeye çalışmak için lütfen önce bizimle iletişime geçin; bu da başarısız olursa, anlaşmazlık site operatörünün bulunduğu yerdeki yetkili mahkemeye götürülebilir."
+      },
+      "contact": {
+        "title": "Temas etmek",
+        "body": "Bu terimlerle ilgili sorularınız mı var? Proje deposunda bir sayı açın:"
+      }
+    }
   }
 }

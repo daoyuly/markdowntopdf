@@ -139,5 +139,90 @@
     "topPages": "Halaman terpopuler",
     "noData": "Belum ada datanya.",
     "privacyNote": "Statistik anonim yang dikumpulkan situs ini. Tidak ada data pribadi yang disimpan."
+  },
+  "help": {
+    "link": "Bantuan",
+    "title": "Bantuan",
+    "intro": "Semua yang perlu Anda ketahui tentang penggunaan dasar, penyimpanan data lokal, keamanan, dan privasi.",
+    "quickStart": {
+      "title": "Mulai cepat",
+      "step1": "Ketik atau tempel Markdown di editor. Bilah alat menyisipkan judul, teks tebal, daftar, tautan, rumus, dan lainnya.",
+      "step2": "Klik Pratinjau untuk melihat hasil yang diberikan, termasuk penyorotan kode, matematika KaTeX, diagram Mermaid, tabel dan daftar tugas.",
+      "step3": "Klik Unduh PDF, pilih pengaturan ekspor seperti ukuran kertas dan font, lalu unduh PDF.",
+      "step4": "Gunakan sidebar untuk membuat, mengganti nama, beralih di antara, dan menghapus dokumen. Anda juga dapat mengunggah file .md lokal."
+    },
+    "localData": {
+      "title": "Data Anda tetap ada di browser ini",
+      "paragraph1": "Dokumen, daftar dokumen, dan pengaturan tanda air hanya disimpan di localStorage browser ini (kunci mdp_workspace_v1 dan mdp_watermark_settings) dan tidak diunggah ke server secara otomatis.",
+      "paragraph2": "Menghapus data browser, menggunakan penjelajahan pribadi, atau berpindah browser atau perangkat dapat menghapus dokumen lokal. Ekspor PDF penting atau simpan cadangan terpisah dari Markdown asli.",
+      "paragraph3": "Saat ini tidak ada sinkronisasi cloud: dokumen lokal tidak dibagikan antar perangkat atau browser. Masuk digunakan untuk fitur akun dan tidak mengunggah draf lokal Anda."
+    },
+    "security": {
+      "title": "Keamanan dan privasi",
+      "sanitize": "HTML sebaris di pratinjau dibersihkan dengan daftar yang diizinkan; skrip, atribut acara, dan javascript: tautan dihapus.",
+      "privacy": "Statistik situs adalah agregat anonim. Tidak ada konten Markdown yang dikumpulkan, ID pengunjung tidak ditautkan ke akun, dan Do Not Track dihormati. Lihat Statistik situs untuk detailnya.",
+      "account": "Jangan tetap masuk di perangkat bersama, dan jangan masukkan kata sandi di dokumen atau tanda air. PDF yang diekspor menyertakan teks tanda air yang Anda konfigurasikan, jadi tinjau teks tersebut sebelum membagikannya.",
+      "pdf": "File PDF dibuat di browser Anda; konten dokumen tidak diunggah ke server untuk konversi."
+    },
+    "faq": {
+      "title": "Pertanyaan Umum",
+      "q1": "Kapan penyimpanan otomatis dilakukan?",
+      "a1": "Sekitar 400 ms setelah Anda berhenti mengetik. Konten juga disimpan saat Anda berpindah dokumen atau menyembunyikan atau menutup halaman.",
+      "q2": "Mengapa PDF yang diekspor memiliki spasi kosong atau judul terpotong?",
+      "a2": "Sesuaikan penomoran halaman dan font dalam pengaturan ekspor, dan pratinjau blok kode panjang, tabel, dan diagram Mermaid sebelum mengekspor.",
+      "q3": "Mengapa ada tanda air setelah masuk?",
+      "a3": "Pengguna yang masuk mendapatkan tanda air default dengan nama pengguna mereka. Anda dapat mengubah teks, opasitas, atau mematikannya di pengaturan Tanda Air. Jika tidak diubah, tanda air otomatis akan dihapus saat logout.",
+      "q4": "Apa yang dikumpulkan oleh statistik situs?",
+      "a4": "Hanya tampilan halaman agregat, pengunjung unik, ekspor PDF, dan dokumen baru. Tidak ada konten dokumen yang direkam. Kunjungi halaman Statistik situs untuk dasbor langsung."
+    }
+  },
+  "terms": {
+    "link": "Ketentuan Layanan",
+    "title": "Ketentuan Layanan",
+    "intro": "Selamat datang di Markdown di PDF. Dengan mengakses atau menggunakan situs ini, Anda mengonfirmasi bahwa Anda telah membaca dan menyetujui ketentuan ini. Jika Anda tidak setuju, silakan berhenti menggunakan situs ini.",
+    "helpNote": "Untuk informasi tentang penggunaan dan penyimpanan data, silakan lihat halaman Bantuan.",
+    "updated": "Terakhir diperbarui: {{date}}",
+    "sections": {
+      "service": {
+        "title": "Layanan",
+        "body": "Situs web ini menyediakan alat online untuk mengedit Markdown, mempratinjaunya, dan mengekspornya sebagai PDF. Layanan ini disediakan atas dasar “sebagaimana adanya” dan “sebagaimana tersedia” dan dapat terganggu, mengandung kesalahan, atau berubah."
+      },
+      "account": {
+        "title": "Akun",
+        "body": "Fitur pengeditan inti dan ekspor dapat digunakan tanpa akun. Pendaftaran dan login mengaktifkan fitur terkait akun. Jaga keamanan kata sandi Anda dan tetap bertanggung jawab atas aktivitas di akun Anda."
+      },
+      "use": {
+        "title": "Penggunaan yang dapat diterima",
+        "body": "Anda tidak boleh menggunakan situs ini untuk membuat, mempublikasikan atau mendistribusikan konten yang melanggar hukum atau melanggar hak orang lain. Anda tidak boleh menyerang, mengganggu, atau mengabaikan tindakan keamanan, atau menyalahgunakan antarmuka ekspor dan statistik."
+      },
+      "content": {
+        "title": "Konten dan kekayaan intelektual",
+        "body": "Anda tetap memiliki kepemilikan atas konten yang Anda masukkan, dan Anda bertanggung jawab untuk memiliki hak untuk menggunakannya. Antarmuka situs web, kode, dan tanda adalah milik pemiliknya masing-masing. Komponen sumber terbuka tunduk pada lisensinya sendiri."
+      },
+      "localData": {
+        "title": "Data dan cadangan",
+        "body": "Dokumen dan pengaturan disimpan di browser Anda secara default; kami tidak menyimpan isi Markdown Anda di server. Cadangkan sendiri konten penting. Menghapus data browser, mengganti perangkat, atau mengubah layanan dapat menyebabkan hilangnya konten lokal."
+      },
+      "privacy": {
+        "title": "Privasi dan statistik",
+        "body": "Untuk meningkatkan layanan, kami mencatat peristiwa agregat anonim (tampilan halaman, pengunjung unik, ekspor PDF, dan dokumen baru). Statistik peristiwa hanya berisi ID pengunjung lokal acak, jalur, dan jenis peristiwa; mereka tidak menyertakan alamat IP, informasi akun, atau konten dokumen. Lihat halaman Bantuan dan Statistik situs untuk rinciannya."
+      },
+      "disclaimer": {
+        "title": "Penafian",
+        "body": "Kami berupaya untuk menjaga layanan tetap tersedia dan aman, namun tidak menjamin bahwa layanan tersebut tidak akan terganggu, bebas dari kesalahan, atau bahwa hasil yang diekspor akan sepenuhnya akurat. Periksa keluaran Anda sebelum mengekspor dan simpan cadangan konten penting."
+      },
+      "changes": {
+        "title": "Perubahan pada ketentuan ini",
+        "body": "Kami dapat memperbarui ketentuan ini untuk alasan operasional atau hukum. Persyaratan yang diperbarui mulai berlaku saat diposting di halaman ini. Melanjutkan penggunaan situs setelah itu berarti Anda menerima persyaratan yang diperbarui."
+      },
+      "law": {
+        "title": "Hukum yang mengatur",
+        "body": "Ketentuan ini diatur oleh hukum Republik Rakyat Tiongkok. Jika timbul perselisihan, harap hubungi kami terlebih dahulu untuk mencoba menyelesaikannya dengan itikad baik; jika gagal, perselisihan dapat diajukan ke pengadilan yang berwenang di mana operator situs berada."
+      },
+      "contact": {
+        "title": "Kontak",
+        "body": "Ada pertanyaan tentang istilah-istilah ini? Buka masalah di repositori proyek:"
+      }
+    }
   }
 }

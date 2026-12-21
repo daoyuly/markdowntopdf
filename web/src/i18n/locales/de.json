@@ -139,5 +139,90 @@
     "topPages": "Top-Seiten",
     "noData": "Noch keine Daten.",
     "privacyNote": "Anonyme Statistik dieser Website. Es werden keine personenbezogenen Daten gespeichert."
+  },
+  "help": {
+    "link": "Hilfe",
+    "title": "Hilfe",
+    "intro": "Alles, was Sie über grundlegende Nutzung, lokale Datenspeicherung, Sicherheit und Datenschutz wissen müssen.",
+    "quickStart": {
+      "title": "Schnellstart",
+      "step1": "Geben oder fügen Sie Markdown in den Editor ein. Die Symbolleiste fügt Überschriften, fetten Text, Listen, Links, Formeln und mehr ein.",
+      "step2": "Klicken Sie auf „Vorschau“, um das gerenderte Ergebnis anzuzeigen, einschließlich Code-Hervorhebung, KaTeX-Mathematik, Mermaid-Diagrammen, Tabellen und Aufgabenlisten.",
+      "step3": "Klicken Sie auf PDF herunterladen, wählen Sie Exporteinstellungen wie Papiergröße und Schriftarten und laden Sie dann PDF herunter.",
+      "step4": "Verwenden Sie die Seitenleiste, um Dokumente zu erstellen, umzubenennen, zwischen ihnen zu wechseln und sie zu löschen. Sie können auch lokale .md-Dateien hochladen."
+    },
+    "localData": {
+      "title": "Ihre Daten bleiben in diesem Browser",
+      "paragraph1": "Dokumente, die Dokumentenliste und die Wasserzeicheneinstellungen werden nur im localStorage dieses Browsers (Schlüssel mdp_workspace_v1 und mdp_watermark_settings) gespeichert und nicht automatisch auf den Server hochgeladen.",
+      "paragraph2": "Durch das Löschen von Browserdaten, die Verwendung von privatem Surfen oder das Wechseln von Browsern oder Geräten können lokale Dokumente entfernt werden. Exportieren Sie wichtige PDFs oder bewahren Sie eine separate Sicherung des ursprünglichen Markdown auf.",
+      "paragraph3": "Derzeit gibt es keine Cloud-Synchronisierung: Lokale Dokumente werden nicht zwischen Geräten oder Browsern geteilt. Die Anmeldung wird für Kontofunktionen verwendet und lädt Ihre lokalen Entwürfe nicht hoch."
+    },
+    "security": {
+      "title": "Sicherheit und Privatsphäre",
+      "sanitize": "Inline-HTML in der Vorschau wird mit einer Zulassungsliste bereinigt; Skripte, Ereignisattribute und Javascript: Links werden entfernt.",
+      "privacy": "Site-Statistiken sind anonyme Aggregate. Es werden keine Markdown-Inhalte erfasst, Besucher-IDs werden nicht mit Konten verknüpft und Do Not Track wird respektiert. Weitere Informationen finden Sie unter Site-Statistiken.",
+      "account": "Bleiben Sie nicht auf einem gemeinsam genutzten Gerät angemeldet und fügen Sie keine Passwörter in Dokumente oder Wasserzeichen ein. Exportierte PDFs enthalten den von Ihnen konfigurierten Wasserzeichentext. Überprüfen Sie ihn daher vor der Freigabe.",
+      "pdf": "PDF-Dateien werden in Ihrem Browser generiert; Der Dokumentinhalt wird nicht zur Konvertierung auf den Server hochgeladen."
+    },
+    "faq": {
+      "title": "FAQ",
+      "q1": "Wann erfolgt die automatische Speicherung?",
+      "a1": "Ungefähr 400 ms, nachdem Sie mit der Eingabe aufgehört haben. Der Inhalt wird auch gespeichert, wenn Sie Dokumente wechseln oder die Seite ausblenden oder schließen.",
+      "q2": "Warum haben exportierte PDFs Leerzeichen oder abgeschnittene Überschriften?",
+      "a2": "Passen Sie Paginierung und Schriftarten in den Exporteinstellungen an und zeigen Sie vor dem Export eine Vorschau langer Codeblöcke, Tabellen und Mermaid-Diagramme an.",
+      "q3": "Warum gibt es nach der Anmeldung ein Wasserzeichen?",
+      "a3": "Angemeldete Benutzer erhalten ein Standardwasserzeichen mit ihrem Benutzernamen. Sie können den Text und die Deckkraft ändern oder sie in den Wasserzeicheneinstellungen deaktivieren. Wenn keine Änderungen vorgenommen werden, wird das automatische Wasserzeichen beim Abmelden entfernt.",
+      "q4": "Was erfasst die Website-Statistik?",
+      "a4": "Nur aggregierte Seitenaufrufe, einzelne Besucher, PDF-Exporte und neue Dokumente. Es werden keine Dokumentinhalte erfasst. Besuchen Sie die Seite „Site-Statistiken“ für das Live-Dashboard."
+    }
+  },
+  "terms": {
+    "link": "Nutzungsbedingungen",
+    "title": "Nutzungsbedingungen",
+    "intro": "Willkommen bei Markdown bei PDF. Durch den Zugriff auf oder die Nutzung dieser Website bestätigen Sie, dass Sie diese Bedingungen gelesen haben und ihnen zustimmen. Wenn Sie damit nicht einverstanden sind, beenden Sie bitte die Nutzung der Website.",
+    "helpNote": "Informationen zur Nutzung und Datenspeicherung finden Sie auf der Hilfeseite.",
+    "updated": "Letzte Aktualisierung: {{date}}",
+    "sections": {
+      "service": {
+        "title": "Der Dienst",
+        "body": "Diese Website bietet Online-Tools zum Bearbeiten von Markdown, zur Vorschau und zum Exportieren als PDF. Der Dienst wird „wie besehen“ und „wie verfügbar“ bereitgestellt und kann unterbrochen werden, Fehler enthalten oder sich ändern."
+      },
+      "account": {
+        "title": "Konten",
+        "body": "Die wichtigsten Bearbeitungs- und Exportfunktionen können ohne Konto genutzt werden. Durch Registrierung und Anmeldung werden kontobezogene Funktionen aktiviert. Bewahren Sie Ihr Passwort sicher auf und bleiben Sie für die Aktivitäten unter Ihrem Konto verantwortlich."
+      },
+      "use": {
+        "title": "Akzeptable Verwendung",
+        "body": "Sie dürfen diese Website nicht dazu nutzen, Inhalte zu erstellen, zu veröffentlichen oder zu verbreiten, die gegen das Gesetz verstoßen oder die Rechte anderer verletzen. Sie dürfen Sicherheitsmaßnahmen nicht angreifen, stören oder umgehen oder Export- und Statistikschnittstellen missbrauchen."
+      },
+      "content": {
+        "title": "Inhalt und geistiges Eigentum",
+        "body": "Sie behalten das Eigentum an den von Ihnen eingegebenen Inhalten und sind dafür verantwortlich, über die Nutzungsrechte zu verfügen. Die Benutzeroberfläche, der Code und die Marken der Website gehören ihren jeweiligen Eigentümern. Open-Source-Komponenten unterliegen eigenen Lizenzen."
+      },
+      "localData": {
+        "title": "Daten und Backups",
+        "body": "Dokumente und Einstellungen werden standardmäßig in Ihrem Browser gespeichert; Wir speichern Ihren Markdown-Körper nicht auf dem Server. Sichern Sie wichtige Inhalte selbst. Das Löschen von Browserdaten, das Wechseln von Geräten oder Dienständerungen kann dazu führen, dass lokale Inhalte verloren gehen."
+      },
+      "privacy": {
+        "title": "Datenschutz und Statistiken",
+        "body": "Um den Service zu verbessern, zeichnen wir anonyme aggregierte Ereignisse auf (Seitenaufrufe, einzelne Besucher, PDF-Exporte und neue Dokumente). Statistikereignisse enthalten nur eine zufällige lokale Besucher-ID, einen Pfad und einen Ereignistyp; Sie enthalten keine IP-Adressen, Kontoinformationen oder Dokumentinhalte. Weitere Informationen finden Sie auf der Hilfeseite und in den Site-Statistiken."
+      },
+      "disclaimer": {
+        "title": "Haftungsausschluss",
+        "body": "Wir arbeiten daran, den Dienst verfügbar und sicher zu halten, garantieren jedoch nicht, dass er ununterbrochen und fehlerfrei ist oder dass exportierte Ergebnisse völlig korrekt sind. Überprüfen Sie Ihre Ausgabe vor dem Exportieren und erstellen Sie Sicherungskopien wichtiger Inhalte."
+      },
+      "changes": {
+        "title": "Änderungen dieser Bedingungen",
+        "body": "Wir können diese Bedingungen aus betrieblichen oder rechtlichen Gründen aktualisieren. Aktualisierte Bedingungen treten in Kraft, wenn sie auf dieser Seite veröffentlicht werden. Wenn Sie die Website danach weiterhin nutzen, akzeptieren Sie die aktualisierten Bedingungen."
+      },
+      "law": {
+        "title": "Geltendes Recht",
+        "body": "Diese Bedingungen unterliegen den Gesetzen der Volksrepublik China. Sollte es zu Streitigkeiten kommen, kontaktieren Sie uns bitte zunächst, um zu versuchen, diese in gutem Glauben zu lösen; Schlägt dies fehl, kann die Streitigkeit dem zuständigen Gericht am Sitz des Seitenbetreibers vorgelegt werden."
+      },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Fragen zu diesen Begriffen? Öffnen Sie ein Problem im Projekt-Repository:"
+      }
+    }
   }
 }

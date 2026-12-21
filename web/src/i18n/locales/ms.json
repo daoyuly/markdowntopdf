@@ -139,5 +139,90 @@
     "topPages": "Halaman popular",
     "noData": "Tiada data lagi.",
     "privacyNote": "Statistik tanpa nama yang dikumpul oleh tapak ini. Tiada data peribadi disimpan."
+  },
+  "help": {
+    "link": "Bantuan",
+    "title": "Bantuan",
+    "intro": "Semua yang anda perlu tahu tentang penggunaan asas, penyimpanan data tempatan, keselamatan dan privasi.",
+    "quickStart": {
+      "title": "Permulaan cepat",
+      "step1": "Taip atau tampal Markdown dalam editor. Bar alat memasukkan tajuk, teks tebal, senarai, pautan, formula dan banyak lagi.",
+      "step2": "Klik Pratonton untuk melihat hasil yang diberikan, termasuk penyerlahan kod, matematik KaTeX, gambar rajah Mermaid, jadual dan senarai tugas.",
+      "step3": "Klik Muat Turun PDF, pilih tetapan eksport seperti saiz kertas dan fon, kemudian muat turun PDF.",
+      "step4": "Gunakan bar sisi untuk mencipta, menamakan semula, bertukar antara dan memadam dokumen. Anda juga boleh memuat naik fail .md setempat."
+    },
+    "localData": {
+      "title": "Data anda kekal dalam penyemak imbas ini",
+      "paragraph1": "Dokumen, senarai dokumen dan tetapan tera air disimpan hanya dalam localStorage penyemak imbas ini (kekunci mdp_workspace_v1 dan mdp_watermark_settings) dan tidak dimuat naik ke pelayan secara automatik.",
+      "paragraph2": "Membersihkan data penyemak imbas, menggunakan penyemakan imbas peribadi atau menukar penyemak imbas atau peranti boleh mengalih keluar dokumen setempat. Eksport PDFs penting atau simpan sandaran berasingan Markdown asal.",
+      "paragraph3": "Tiada penyegerakan awan pada masa ini: dokumen tempatan tidak dikongsi antara peranti atau penyemak imbas. Log masuk digunakan untuk ciri akaun dan tidak memuat naik draf setempat anda."
+    },
+    "security": {
+      "title": "Keselamatan dan privasi",
+      "sanitize": "HTML sebaris dalam pratonton dibersihkan dengan senarai yang dibenarkan; skrip, atribut acara dan javascript: pautan dialih keluar.",
+      "privacy": "Statistik tapak ialah agregat tanpa nama. Tiada kandungan Markdown dikumpulkan, ID pelawat tidak dipautkan ke akaun dan Do Not Track dihormati. Lihat statistik tapak untuk butiran.",
+      "account": "Jangan kekal log masuk pada peranti yang dikongsi dan jangan letak kata laluan dalam dokumen atau tera air. PDF yang dieksport termasuk teks tera air yang anda konfigurasikan, jadi semaknya sebelum berkongsi.",
+      "pdf": "Fail PDF dijana dalam penyemak imbas anda; kandungan dokumen tidak dimuat naik ke pelayan untuk penukaran."
+    },
+    "faq": {
+      "title": "Soalan Lazim",
+      "q1": "Bilakah autosimpan berlaku?",
+      "a1": "Kira-kira 400 ms selepas anda berhenti menaip. Kandungan juga disimpan apabila anda menukar dokumen atau menyembunyikan atau menutup halaman.",
+      "q2": "Mengapakah PDF yang dieksport mempunyai ruang kosong atau tajuk terputus?",
+      "a2": "Laraskan penomboran dan fon dalam tetapan eksport, dan pratonton blok kod panjang, jadual dan gambar rajah Mermaid sebelum mengeksport.",
+      "q3": "Mengapakah terdapat tera air selepas log masuk?",
+      "a3": "Pengguna yang dilog masuk mendapat tera air lalai dengan nama pengguna mereka. Anda boleh menukar teks, kelegapan atau mematikannya dalam tetapan Tera Air. Jika dibiarkan tanpa diubah suai, tera air automatik akan dialih keluar semasa log keluar.",
+      "q4": "Apakah yang dikumpulkan oleh statistik tapak?",
+      "a4": "Hanya paparan halaman agregat, pelawat unik, eksport PDF dan dokumen baharu. Tiada kandungan dokumen direkodkan. Lawati halaman statistik tapak untuk papan pemuka langsung."
+    }
+  },
+  "terms": {
+    "link": "Syarat Perkhidmatan",
+    "title": "Syarat Perkhidmatan",
+    "intro": "Selamat datang ke Markdown ke PDF. Dengan mengakses atau menggunakan tapak web ini, anda mengesahkan bahawa anda telah membaca dan bersetuju dengan syarat ini. Jika anda tidak bersetuju, sila berhenti menggunakan laman web ini.",
+    "helpNote": "Untuk maklumat tentang penggunaan dan penyimpanan data, sila lihat halaman Bantuan.",
+    "updated": "Kemas kini terakhir: {{date}}",
+    "sections": {
+      "service": {
+        "title": "Perkhidmatan",
+        "body": "Laman web ini menyediakan alatan dalam talian untuk mengedit Markdown, melihatnya dan mengeksportnya sebagai PDF. Perkhidmatan ini disediakan atas dasar \"seadanya\" dan \"sebagaimana tersedia\" dan mungkin terganggu, mengandungi ralat, atau perubahan."
+      },
+      "account": {
+        "title": "Akaun",
+        "body": "Ciri pengeditan dan eksport teras boleh digunakan tanpa akaun. Pendaftaran dan log masuk membolehkan ciri berkaitan akaun. Pastikan kata laluan anda selamat dan kekal bertanggungjawab untuk aktiviti di bawah akaun anda."
+      },
+      "use": {
+        "title": "Penggunaan yang boleh diterima",
+        "body": "Anda tidak boleh menggunakan tapak web ini untuk mencipta, menerbitkan atau mengedar kandungan yang melanggar undang-undang atau melanggar hak orang lain. Anda tidak boleh menyerang, mengganggu atau memintas langkah keselamatan, atau menyalahgunakan antara muka eksport dan statistik."
+      },
+      "content": {
+        "title": "Kandungan dan harta intelek",
+        "body": "Anda mengekalkan pemilikan kandungan yang anda masukkan, dan anda bertanggungjawab untuk mempunyai hak untuk menggunakannya. Antara muka, kod dan tanda tapak web adalah milik pemilik masing-masing. Komponen sumber terbuka tertakluk kepada lesen mereka sendiri."
+      },
+      "localData": {
+        "title": "Data dan sandaran",
+        "body": "Dokumen dan tetapan disimpan dalam penyemak imbas anda secara lalai; kami tidak menyimpan badan Markdown anda pada pelayan. Sandarkan kandungan penting sendiri. Mengosongkan data penyemak imbas, menukar peranti atau perubahan perkhidmatan boleh menyebabkan kandungan tempatan hilang."
+      },
+      "privacy": {
+        "title": "Privasi dan statistik",
+        "body": "Untuk meningkatkan perkhidmatan, kami merekodkan acara agregat tanpa nama (paparan halaman, pelawat unik, eksport PDF dan dokumen baharu). Peristiwa statistik mengandungi hanya ID pelawat setempat rawak, laluan dan jenis acara; ia tidak termasuk alamat IP, maklumat akaun atau kandungan dokumen. Lihat halaman Bantuan dan statistik tapak untuk mendapatkan butiran."
+      },
+      "disclaimer": {
+        "title": "Penafian",
+        "body": "Kami berusaha untuk memastikan perkhidmatan itu tersedia dan selamat, tetapi tidak menjamin bahawa ia tidak akan terganggu, bebas ralat atau hasil yang dieksport akan tepat sepenuhnya. Semak output anda sebelum mengeksport dan simpan sandaran kandungan penting."
+      },
+      "changes": {
+        "title": "Perubahan kepada syarat ini",
+        "body": "Kami mungkin mengemas kini syarat ini atas sebab operasi atau undang-undang. Syarat yang dikemas kini berkuat kuasa apabila disiarkan di halaman ini. Penggunaan tapak yang berterusan selepas itu bermakna anda menerima syarat yang dikemas kini."
+      },
+      "law": {
+        "title": "Undang-undang yang memerintah",
+        "body": "Syarat-syarat ini dikawal oleh undang-undang Republik Rakyat China. Jika pertikaian timbul, sila hubungi kami terlebih dahulu untuk cuba menyelesaikannya dengan suci hati; jika itu gagal, pertikaian itu boleh dikemukakan kepada mahkamah kompeten di mana pengendali tapak berada."
+      },
+      "contact": {
+        "title": "Kenalan",
+        "body": "Ada soalan tentang istilah ini? Buka isu dalam repositori projek:"
+      }
+    }
   }
 }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Routes, Route, Link, useLocation } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import Sidebar from './components/Sidebar'
 import Editor from './components/Editor'
 import LoginModal from './components/LoginModal'
@@ -8,8 +8,10 @@ import RegisterModal from './components/RegisterModal'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import WasmDemo from './components/WasmDemo'
-import IcpFilingLink from './components/IcpFilingLink'
+import SiteFooterLinks from './components/SiteFooterLinks'
 import StatsPage from './pages/StatsPage'
+import HelpPage from './pages/HelpPage'
+import TermsPage from './pages/TermsPage'
 import { trackStatEvent } from './services/analytics'
 import { useAuthStore } from './stores/authStore'
 import { useWatermarkStore } from './stores/watermarkStore'
@@ -59,6 +61,8 @@ function App() {
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/wasm-demo" element={<WasmDemo />} />
       <Route path="/stats" element={<StatsPage />} />
+      <Route path="/help" element={<HelpPage />} />
+      <Route path="/terms" element={<TermsPage />} />
       <Route path="/" element={
         <div className="flex h-screen flex-col bg-gray-100 overflow-hidden">
           {/* <Navigation /> */}
@@ -69,16 +73,7 @@ function App() {
             </div>
           </div>
           <footer className="bg-white border-t border-gray-200 py-1.5 text-center">
-            <div className="flex items-center justify-center gap-2">
-              <IcpFilingLink />
-              <span className="text-gray-300" aria-hidden="true">·</span>
-              <Link
-                to="/stats"
-                className="text-xs text-gray-500 transition-colors hover:text-gray-700 hover:underline"
-              >
-                {t('stats.link')}
-              </Link>
-            </div>
+            <SiteFooterLinks />
           </footer>
           {showLoginModal && (
             <LoginModal 

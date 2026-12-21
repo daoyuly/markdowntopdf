@@ -3,8 +3,8 @@ import { useForm } from 'react-hook-form'
 import { Lock } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '../stores/authStore'
-import { Link, useNavigate } from 'react-router-dom'
-import IcpFilingLink from '../components/IcpFilingLink'
+import { useNavigate } from 'react-router-dom'
+import SiteFooterLinks from '../components/SiteFooterLinks'
 import LanguageSwitcher from '../components/LanguageSwitcher'
 
 interface LoginFormData {
@@ -173,14 +173,7 @@ const LoginPage = () => {
         </div>
       </div>
       <footer className="mt-8 text-center">
-        <IcpFilingLink />
-        <span className="mx-2 text-gray-300" aria-hidden="true">·</span>
-        <Link
-          to="/stats"
-          className="text-xs text-gray-500 transition-colors hover:text-gray-700 hover:underline"
-        >
-          {t('stats.link')}
-        </Link>
+        <SiteFooterLinks />
       </footer>
     </div>
   )

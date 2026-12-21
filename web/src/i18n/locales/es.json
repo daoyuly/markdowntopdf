@@ -139,5 +139,90 @@
     "topPages": "Páginas más visitadas",
     "noData": "Aún no hay datos.",
     "privacyNote": "Estadísticas anónimas recopiladas por este sitio. No se almacenan datos personales."
+  },
+  "help": {
+    "link": "Ayuda",
+    "title": "Ayuda",
+    "intro": "Todo lo que necesitas saber sobre uso básico, almacenamiento de datos local, seguridad y privacidad.",
+    "quickStart": {
+      "title": "Inicio rápido",
+      "step1": "Escriba o pegue Markdown en el editor. La barra de herramientas inserta títulos, texto en negrita, listas, enlaces, fórmulas y más.",
+      "step2": "Haga clic en Vista previa para ver el resultado renderizado, incluido el código resaltado, matemáticas KaTeX, diagramas Mermaid, tablas y listas de tareas.",
+      "step3": "Haga clic en Descargar PDF, elija la configuración de exportación, como el tamaño del papel y las fuentes, luego descargue PDF.",
+      "step4": "Utilice la barra lateral para crear, cambiar el nombre, alternar y eliminar documentos. También puede cargar archivos .md locales."
+    },
+    "localData": {
+      "title": "Tus datos permanecen en este navegador",
+      "paragraph1": "Los documentos, la lista de documentos y la configuración de la marca de agua se almacenan únicamente en localStorage de este navegador (claves mdp_workspace_v1 y mdp_watermark_settings) y no se cargan automáticamente en el servidor.",
+      "paragraph2": "Borrar los datos del navegador, utilizar la navegación privada o cambiar de navegador o dispositivo puede eliminar documentos locales. Exporte PDF importantes o mantenga una copia de seguridad separada del Markdown original.",
+      "paragraph3": "Actualmente no existe sincronización en la nube: los documentos locales no se comparten entre dispositivos o navegadores. El inicio de sesión se utiliza para las funciones de la cuenta y no carga sus borradores locales."
+    },
+    "security": {
+      "title": "Seguridad y privacidad",
+      "sanitize": "El HTML en línea en la vista previa se desinfecta con una lista de permitidos; scripts, atributos de eventos y javascript: los enlaces se eliminan.",
+      "privacy": "Las estadísticas del sitio son agregados anónimos. No se recopila ningún contenido de Markdown, los ID de visitantes no están vinculados a las cuentas y se respeta Do Not Track. Consulte Estadísticas del sitio para obtener más detalles.",
+      "account": "No permanezca conectado en un dispositivo compartido y no coloque contraseñas en documentos o marcas de agua. Los PDF exportados incluyen el texto de marca de agua que usted configure, así que revíselos antes de compartirlos.",
+      "pdf": "Los archivos PDF se generan en su navegador; El contenido del documento no se carga en el servidor para su conversión."
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "q1": "¿Cuándo ocurre el guardado automático?",
+      "a1": "Aproximadamente 400 ms después de dejar de escribir. El contenido también se guarda cuando cambia de documento u oculta o cierra la página.",
+      "q2": "¿Por qué los PDF exportados tienen espacios en blanco o encabezados cortados?",
+      "a2": "Ajuste la paginación y las fuentes en la configuración de exportación y obtenga una vista previa de bloques de código largos, tablas y diagramas Mermaid antes de exportar.",
+      "q3": "¿Por qué aparece una marca de agua después de iniciar sesión?",
+      "a3": "Los usuarios que hayan iniciado sesión obtienen una marca de agua predeterminada con su nombre de usuario. Puedes cambiar el texto, la opacidad o desactivarlo en la configuración de Marca de agua. Si no se modifica, la marca de agua automática se elimina al cerrar sesión.",
+      "q4": "¿Qué recopilan las estadísticas del sitio?",
+      "a4": "Solo se agregan visitas a páginas, visitantes únicos, exportaciones PDF y documentos nuevos. No se registra ningún contenido del documento. Visite la página de estadísticas del sitio para ver el panel en vivo."
+    }
+  },
+  "terms": {
+    "link": "Términos de servicio",
+    "title": "Términos de servicio",
+    "intro": "Bienvenido a Markdown a PDF. Al acceder o utilizar este sitio web, usted confirma que ha leído y acepta estos términos. Si no está de acuerdo, deje de utilizar el sitio.",
+    "helpNote": "Para obtener información sobre el uso y el almacenamiento de datos, consulte la página de Ayuda.",
+    "updated": "Última actualización: {{date}}",
+    "sections": {
+      "service": {
+        "title": "el servicio",
+        "body": "Este sitio web proporciona herramientas en línea para editar Markdown, obtener una vista previa y exportarlo como PDF. El servicio se proporciona \"tal cual\" y \"según disponibilidad\" y puede interrumpirse, contener errores o cambios."
+      },
+      "account": {
+        "title": "Cuentas",
+        "body": "Las funciones principales de edición y exportación se pueden utilizar sin una cuenta. El registro y el inicio de sesión habilitan funciones relacionadas con la cuenta. Mantenga su contraseña segura y sea responsable de la actividad de su cuenta."
+      },
+      "use": {
+        "title": "Uso aceptable",
+        "body": "No debe utilizar este sitio web para crear, publicar o distribuir contenido que viole la ley o infrinja los derechos de otros. No debe atacar, interferir ni eludir las medidas de seguridad, ni abusar de las interfaces de exportación y estadísticas."
+      },
+      "content": {
+        "title": "Contenido y propiedad intelectual",
+        "body": "Usted conserva la propiedad del contenido que ingresa y es responsable de tener los derechos para usarlo. La interfaz, el código y las marcas del sitio web pertenecen a sus respectivos propietarios. Los componentes de código abierto están sujetos a sus propias licencias."
+      },
+      "localData": {
+        "title": "Datos y copias de seguridad",
+        "body": "Los documentos y las configuraciones se almacenan en su navegador de forma predeterminada; No almacenamos su cuerpo Markdown en el servidor. Haga una copia de seguridad del contenido importante usted mismo. Borrar los datos del navegador, cambiar de dispositivo o cambiar el servicio puede provocar la pérdida del contenido local."
+      },
+      "privacy": {
+        "title": "Privacidad y estadísticas",
+        "body": "Para mejorar el servicio, registramos eventos agregados anónimos (visitas a páginas, visitantes únicos, exportaciones de PDF y nuevos documentos). Los eventos estadísticos contienen solo un ID de visitante local aleatorio, una ruta y un tipo de evento; no incluyen direcciones IP, información de cuentas ni contenido de documentos. Consulte la página de ayuda y las estadísticas del sitio para obtener más detalles."
+      },
+      "disclaimer": {
+        "title": "Descargo de responsabilidad",
+        "body": "Trabajamos para mantener el servicio disponible y seguro, pero no garantizamos que sea ininterrumpido, libre de errores o que los resultados exportados sean completamente precisos. Verifique su salida antes de exportar y mantenga copias de seguridad del contenido importante."
+      },
+      "changes": {
+        "title": "Cambios a estos términos",
+        "body": "Podemos actualizar estos términos por razones operativas o legales. Los términos actualizados entran en vigor cuando se publican en esta página. El uso continuado del sitio después de eso significa que acepta los términos actualizados."
+      },
+      "law": {
+        "title": "Ley aplicable",
+        "body": "Estos términos se rigen por las leyes de la República Popular China. Si surge una disputa, comuníquese con nosotros primero para intentar resolverla de buena fe; si esto fracasa, la disputa podrá presentarse ante un tribunal competente donde se encuentre el operador del sitio."
+      },
+      "contact": {
+        "title": "Contacto",
+        "body": "¿Preguntas sobre estos términos? Abra una incidencia en el repositorio del proyecto:"
+      }
+    }
   }
 }

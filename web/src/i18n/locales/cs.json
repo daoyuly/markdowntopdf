@@ -139,5 +139,90 @@
     "topPages": "Nejoblíbenější stránky",
     "noData": "Zatím žádná data.",
     "privacyNote": "Anonymní statistiky shromažďované tímto webem. Neukládáme žádné osobní údaje."
+  },
+  "help": {
+    "link": "Pomoc",
+    "title": "Pomoc",
+    "intro": "Vše, co potřebujete vědět o základním použití, místním ukládání dat, zabezpečení a soukromí.",
+    "quickStart": {
+      "title": "Rychlý start",
+      "step1": "Zadejte nebo vložte Markdown v editoru. Panel nástrojů vkládá nadpisy, tučný text, seznamy, odkazy, vzorce a další.",
+      "step2": "Kliknutím na Náhled zobrazíte vykreslený výsledek, včetně zvýraznění kódu, matematiky KaTeX, diagramů Mermaid, tabulek a seznamů úkolů.",
+      "step3": "Klikněte na Stáhnout PDF, vyberte nastavení exportu, jako je velikost papíru a písma, a poté stáhněte PDF.",
+      "step4": "Pomocí postranního panelu můžete vytvářet, přejmenovávat, přepínat a mazat dokumenty. Můžete také nahrát místní soubory .md."
+    },
+    "localData": {
+      "title": "Vaše data zůstanou v tomto prohlížeči",
+      "paragraph1": "Dokumenty, seznam dokumentů a nastavení vodoznaku jsou uloženy pouze v localStorage tohoto prohlížeče (klávesy mdp_workspace_v1 a mdp_watermark_settings) a nejsou automaticky odesílány na server.",
+      "paragraph2": "Místní dokumenty můžete odstranit vymazáním dat prohlížeče, používáním soukromého prohlížení nebo přepínáním prohlížečů nebo zařízení. Exportujte důležité PDF nebo si ponechte samostatnou zálohu původního Markdown.",
+      "paragraph3": "V současné době neexistuje žádná synchronizace s cloudem: místní dokumenty nejsou sdíleny mezi zařízeními nebo prohlížeči. Přihlášení se používá pro funkce účtu a nenahrává místní koncepty."
+    },
+    "security": {
+      "title": "Bezpečnost a soukromí",
+      "sanitize": "Vložený HTML v náhledu je dezinfikován pomocí seznamu povolených; skripty, atributy událostí a javascript: odkazy jsou odstraněny.",
+      "privacy": "Statistiky stránek jsou anonymní souhrny. Neshromažďuje se žádný obsah Markdown, ID návštěvníků nejsou propojena s účty a je respektováno Do Not Track. Podrobnosti viz Statistika webu.",
+      "account": "Nezůstávejte přihlášeni na sdíleném zařízení a nevkládejte hesla do dokumentů ani vodoznaků. Exportované soubory PDF obsahují vámi nakonfigurovaný text vodoznaku, proto je před sdílením zkontrolujte.",
+      "pdf": "Soubory PDF se generují ve vašem prohlížeči; obsah dokumentu není nahrán na server ke konverzi."
+    },
+    "faq": {
+      "title": "FAQ",
+      "q1": "Kdy dojde k automatickému ukládání?",
+      "a1": "Asi 400 ms poté, co přestanete psát. Obsah se také uloží, když přepnete dokumenty nebo skryjete nebo zavřete stránku.",
+      "q2": "Proč mají exportované PDF prázdné místo nebo oříznuté nadpisy?",
+      "a2": "Upravte stránkování a písma v nastavení exportu a před exportem si prohlédněte dlouhé bloky kódu, tabulky a diagramy Mermaid.",
+      "q3": "Proč je po přihlášení vodoznak?",
+      "a3": "Přihlášení uživatelé získají výchozí vodoznak se svým uživatelským jménem. V nastavení vodoznaku můžete změnit text, neprůhlednost nebo je vypnout. Pokud zůstane nezměněn, automatický vodoznak se při odhlášení odstraní.",
+      "q4": "Co shromažďuje statistika webu?",
+      "a4": "Pouze souhrnné zobrazení stránek, unikátní návštěvníky, exporty PDF a nové dokumenty. Není zaznamenán žádný obsah dokumentu. Navštivte stránku statistik webu pro živý řídicí panel."
+    }
+  },
+  "terms": {
+    "link": "Podmínky služby",
+    "title": "Podmínky služby",
+    "intro": "Vítejte v Markdown až PDF. Vstupem na tento web nebo jeho používáním potvrzujete, že jste si přečetli tyto podmínky a souhlasíte s nimi. Pokud nesouhlasíte, přestaňte prosím stránky používat.",
+    "helpNote": "Informace o použití a ukládání dat naleznete na stránce nápovědy.",
+    "updated": "Poslední aktualizace: {{date}}",
+    "sections": {
+      "service": {
+        "title": "Služba",
+        "body": "Tento web poskytuje online nástroje pro úpravu Markdown, jeho náhled a export jako PDF. Služba je poskytována „tak jak je“ a „jak je dostupná“ a může být přerušena, může obsahovat chyby nebo se může změnit."
+      },
+      "account": {
+        "title": "Účty",
+        "body": "Funkce pro úpravy a export jádra lze používat bez účtu. Registrace a přihlášení umožňují funkce související s účtem. Udržujte své heslo v bezpečí a zůstaňte odpovědní za aktivitu pod svým účtem."
+      },
+      "use": {
+        "title": "Přijatelné použití",
+        "body": "Tyto webové stránky nesmíte používat k vytváření, publikování nebo distribuci obsahu, který porušuje zákon nebo porušuje práva ostatních. Nesmíte útočit, zasahovat nebo obcházet bezpečnostní opatření nebo zneužívat exportní a statistická rozhraní."
+      },
+      "content": {
+        "title": "Obsah a duševní vlastnictví",
+        "body": "Zachováváte si vlastnictví obsahu, který zadáte, a nesete odpovědnost za to, že máte práva k jeho použití. Rozhraní, kód a značky webových stránek patří jejich příslušným vlastníkům. Open-source komponenty podléhají vlastním licencím."
+      },
+      "localData": {
+        "title": "Data a zálohy",
+        "body": "Dokumenty a nastavení jsou ve výchozím nastavení uloženy ve vašem prohlížeči; vaše tělo Markdown neukládáme na serveru. Důležitý obsah si zálohujte sami. Vymazání dat prohlížeče, změna zařízení nebo změny služby mohou způsobit ztrátu místního obsahu."
+      },
+      "privacy": {
+        "title": "Soukromí a statistiky",
+        "body": "Pro zlepšení služby zaznamenáváme anonymní souhrnné události (zobrazení stránek, unikátní návštěvníky, exporty PDF a nové dokumenty). Události statistik obsahují pouze náhodné ID místního návštěvníka, cestu a typ události; nezahrnují adresy IP, informace o účtu nebo obsah dokumentu. Podrobnosti najdete na stránce nápovědy a statistikách webu."
+      },
+      "disclaimer": {
+        "title": "Zřeknutí se odpovědnosti",
+        "body": "Pracujeme na tom, aby byla služba dostupná a zabezpečená, ale nezaručujeme, že bude nepřerušovaná, bez chyb nebo že exportované výsledky budou zcela přesné. Před exportem zkontrolujte výstup a zálohujte si důležitý obsah."
+      },
+      "changes": {
+        "title": "Změny těchto podmínek",
+        "body": "Tyto podmínky můžeme aktualizovat z provozních nebo právních důvodů. Aktualizované podmínky vstoupí v platnost zveřejněním na této stránce. Pokračování v používání webu poté znamená, že přijímáte aktualizované podmínky."
+      },
+      "law": {
+        "title": "Rozhodné právo",
+        "body": "Tyto podmínky se řídí zákony Čínské lidové republiky. Pokud dojde ke sporu, kontaktujte nás prosím nejprve a pokuste se jej vyřešit v dobré víře; pokud se to nepodaří, může být spor předložen příslušnému soudu v místě sídla provozovatele stránky."
+      },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Máte otázky týkající se těchto podmínek? Otevřete problém v úložišti projektu:"
+      }
+    }
   }
 }

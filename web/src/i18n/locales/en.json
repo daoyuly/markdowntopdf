@@ -139,5 +139,90 @@
     "topPages": "Top pages",
     "noData": "No data yet.",
     "privacyNote": "Anonymous statistics collected by this site. No personal data is stored."
+  },
+  "help": {
+    "link": "Help",
+    "title": "Help",
+    "intro": "Everything you need to know about basic usage, local data storage, security and privacy.",
+    "quickStart": {
+      "title": "Quick start",
+      "step1": "Type or paste Markdown in the editor. The toolbar inserts headings, bold text, lists, links, formulas and more.",
+      "step2": "Click Preview to see the rendered result, including code highlighting, KaTeX math, Mermaid diagrams, tables and task lists.",
+      "step3": "Click Download PDF, choose export settings such as paper size and fonts, then download the PDF.",
+      "step4": "Use the sidebar to create, rename, switch between and delete documents. You can also upload local .md files."
+    },
+    "localData": {
+      "title": "Your data stays in this browser",
+      "paragraph1": "Documents, the document list and watermark settings are stored only in this browser's localStorage (keys mdp_workspace_v1 and mdp_watermark_settings) and are not uploaded to the server automatically.",
+      "paragraph2": "Clearing browser data, using private browsing, or switching browsers or devices can remove local documents. Export important PDFs or keep a separate backup of the original Markdown.",
+      "paragraph3": "There is no cloud sync at present: local documents are not shared between devices or browsers. Signing in is used for account features and does not upload your local drafts."
+    },
+    "security": {
+      "title": "Security and privacy",
+      "sanitize": "Inline HTML in the preview is sanitized with an allowlist; scripts, event attributes and javascript: links are removed.",
+      "privacy": "Site statistics are anonymous aggregates. No Markdown content is collected, visitor IDs are not linked to accounts, and Do Not Track is respected. See Site statistics for details.",
+      "account": "Do not stay signed in on a shared device, and do not put passwords in documents or watermarks. Exported PDFs include the watermark text you configure, so review them before sharing.",
+      "pdf": "PDF files are generated in your browser; document content is not uploaded to the server for conversion."
+    },
+    "faq": {
+      "title": "FAQ",
+      "q1": "When does auto-save happen?",
+      "a1": "About 400 ms after you stop typing. Content is also saved when you switch documents or hide or close the page.",
+      "q2": "Why do exported PDFs have blank space or cut-off headings?",
+      "a2": "Adjust pagination and fonts in the export settings, and preview long code blocks, tables and Mermaid diagrams before exporting.",
+      "q3": "Why is there a watermark after signing in?",
+      "a3": "Signed-in users get a default watermark with their username. You can change the text, opacity or turn it off in Watermark settings. If left unmodified, the automatic watermark is removed on logout.",
+      "q4": "What does site statistics collect?",
+      "a4": "Only aggregate page views, unique visitors, PDF exports and new documents. No document content is recorded. Visit the Site statistics page for the live dashboard."
+    }
+  },
+  "terms": {
+    "link": "Terms of Service",
+    "title": "Terms of Service",
+    "intro": "Welcome to Markdown to PDF. By accessing or using this website, you confirm that you have read and agree to these terms. If you do not agree, please stop using the site.",
+    "helpNote": "For information about usage and data storage, please see the Help page.",
+    "updated": "Last updated: {{date}}",
+    "sections": {
+      "service": {
+        "title": "The service",
+        "body": "This website provides online tools for editing Markdown, previewing it and exporting it as PDF. The service is provided on an “as is” and “as available” basis and may be interrupted, contain errors, or change."
+      },
+      "account": {
+        "title": "Accounts",
+        "body": "Core editing and export features can be used without an account. Registration and login enable account-related features. Keep your password safe and remain responsible for activity under your account."
+      },
+      "use": {
+        "title": "Acceptable use",
+        "body": "You must not use this website to create, publish or distribute content that violates the law or infringes others' rights. You must not attack, interfere with or bypass security measures, or abuse export and statistics interfaces."
+      },
+      "content": {
+        "title": "Content and intellectual property",
+        "body": "You retain ownership of the content you enter, and you are responsible for having the rights to use it. The website's interface, code and marks belong to their respective owners. Open-source components are subject to their own licenses."
+      },
+      "localData": {
+        "title": "Data and backups",
+        "body": "Documents and settings are stored in your browser by default; we do not store your Markdown body on the server. Back up important content yourself. Clearing browser data, changing devices or service changes may cause local content to be lost."
+      },
+      "privacy": {
+        "title": "Privacy and statistics",
+        "body": "To improve the service, we record anonymous aggregate events (page views, unique visitors, PDF exports and new documents). Statistics events contain only a random local visitor ID, path and event type; they do not include IP addresses, account information or document content. See the Help page and Site statistics for details."
+      },
+      "disclaimer": {
+        "title": "Disclaimer",
+        "body": "We work to keep the service available and secure, but do not warrant that it will be uninterrupted, error-free, or that exported results will be completely accurate. Check your output before exporting and keep backups of important content."
+      },
+      "changes": {
+        "title": "Changes to these terms",
+        "body": "We may update these terms for operational or legal reasons. Updated terms take effect when posted on this page. Continued use of the site after that means you accept the updated terms."
+      },
+      "law": {
+        "title": "Governing law",
+        "body": "These terms are governed by the laws of the People's Republic of China. If a dispute arises, please contact us first to try to resolve it in good faith; if that fails, the dispute may be submitted to a competent court where the site operator is located."
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "Questions about these terms? Open an issue in the project repository:"
+      }
+    }
   }
 }

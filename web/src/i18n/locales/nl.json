@@ -139,5 +139,90 @@
     "topPages": "Meest bezochte pagina’s",
     "noData": "Nog geen gegevens.",
     "privacyNote": "Anonieme statistieken van deze website. Er worden geen persoonsgegevens opgeslagen."
+  },
+  "help": {
+    "link": "Hulp",
+    "title": "Hulp",
+    "intro": "Alles wat u moet weten over basisgebruik, lokale gegevensopslag, beveiliging en privacy.",
+    "quickStart": {
+      "title": "Snel beginnen",
+      "step1": "Typ of plak Markdown in de editor. De werkbalk voegt koppen, vetgedrukte tekst, lijsten, koppelingen, formules en meer in.",
+      "step2": "Klik op Voorbeeld om het weergegeven resultaat te zien, inclusief codeaccentuering, KaTeX-wiskunde, Mermaid-diagrammen, tabellen en takenlijsten.",
+      "step3": "Klik op PDF downloaden, kies exportinstellingen zoals papierformaat en lettertypen en download vervolgens de PDF.",
+      "step4": "Gebruik de zijbalk om documenten te maken, hernoemen, schakelen tussen en verwijderen. U kunt ook lokale .md-bestanden uploaden."
+    },
+    "localData": {
+      "title": "Uw gegevens blijven in deze browser",
+      "paragraph1": "Documenten, de documentenlijst en watermerkinstellingen worden alleen opgeslagen in de localStorage van deze browser (sleutels mdp_workspace_v1 en mdp_watermark_settings) en worden niet automatisch naar de server geüpload.",
+      "paragraph2": "Door browsergegevens te wissen, privé browsen te gebruiken of van browser of apparaat te wisselen, kunnen lokale documenten worden verwijderd. Exporteer belangrijke PDF's of bewaar een aparte back-up van de originele Markdown.",
+      "paragraph3": "Er is momenteel geen cloudsynchronisatie: lokale documenten worden niet gedeeld tussen apparaten of browsers. Inloggen wordt gebruikt voor accountfuncties en uploadt niet uw lokale concepten."
+    },
+    "security": {
+      "title": "Beveiliging en privacy",
+      "sanitize": "Inline HTML in de preview wordt opgeschoond met een toelatingslijst; scripts, gebeurtenisattributen en javascript: links zijn verwijderd.",
+      "privacy": "Sitestatistieken zijn anonieme aggregaten. Er wordt geen Markdown-inhoud verzameld, bezoekers-ID's zijn niet gekoppeld aan accounts en Do Not Track wordt gerespecteerd. Zie Sitestatistieken voor details.",
+      "account": "Blijf niet ingelogd op een gedeeld apparaat en plaats geen wachtwoorden in documenten of watermerken. Geëxporteerde PDF's bevatten de watermerktekst die u configureert, dus bekijk ze voordat u ze deelt.",
+      "pdf": "PDF-bestanden worden gegenereerd in uw browser; documentinhoud wordt niet voor conversie naar de server geüpload."
+    },
+    "faq": {
+      "title": "Veelgestelde vragen",
+      "q1": "Wanneer gebeurt automatisch opslaan?",
+      "a1": "Ongeveer 400 ms nadat u bent gestopt met typen. Inhoud wordt ook opgeslagen wanneer u van document wisselt of de pagina verbergt of sluit.",
+      "q2": "Waarom hebben geëxporteerde PDF's lege ruimte of afgekapte kopjes?",
+      "a2": "Pas de paginering en lettertypen aan in de exportinstellingen en bekijk een voorbeeld van lange codeblokken, tabellen en Mermaid-diagrammen voordat u deze exporteert.",
+      "q3": "Waarom is er een watermerk na het inloggen?",
+      "a3": "Ingelogde gebruikers krijgen een standaardwatermerk bij hun gebruikersnaam. U kunt de tekst en de dekking wijzigen of uitschakelen in de Watermerkinstellingen. Als dit ongewijzigd blijft, wordt het automatische watermerk verwijderd bij het uitloggen.",
+      "q4": "Wat verzamelen sitestatistieken?",
+      "a4": "Alleen verzamelde paginaweergaven, unieke bezoekers, PDF-exports en nieuwe documenten. Er wordt geen documentinhoud vastgelegd. Bezoek de pagina Sitestatistieken voor het live dashboard."
+    }
+  },
+  "terms": {
+    "link": "Servicevoorwaarden",
+    "title": "Servicevoorwaarden",
+    "intro": "Welkom bij Markdown bij PDF. Door deze website te bezoeken of te gebruiken, bevestigt u dat u deze voorwaarden heeft gelezen en ermee akkoord gaat. Als u het er niet mee eens bent, stop dan met het gebruik van de site.",
+    "helpNote": "Voor informatie over gebruik en gegevensopslag kunt u de Help-pagina raadplegen.",
+    "updated": "Laatst bijgewerkt: {{date}}",
+    "sections": {
+      "service": {
+        "title": "De dienst",
+        "body": "Deze website biedt online tools voor het bewerken van Markdown, het bekijken ervan en het exporteren als PDF. De dienst wordt geleverd op een ‘as is’- en ‘asavailable’-basis en kan worden onderbroken, fouten bevatten of worden gewijzigd."
+      },
+      "account": {
+        "title": "Rekeningen",
+        "body": "Kernbewerkings- en exportfuncties kunnen zonder account worden gebruikt. Registratie en login maken accountgerelateerde functies mogelijk. Bewaar uw wachtwoord veilig en blijf verantwoordelijk voor de activiteiten onder uw account."
+      },
+      "use": {
+        "title": "Acceptabel gebruik",
+        "body": "U mag deze website niet gebruiken om inhoud te creëren, publiceren of distribueren die in strijd is met de wet of inbreuk maakt op de rechten van anderen. U mag beveiligingsmaatregelen niet aanvallen, verstoren of omzeilen, of export- en statistische interfaces misbruiken."
+      },
+      "content": {
+        "title": "Inhoud en intellectueel eigendom",
+        "body": "U behoudt het eigendom van de inhoud die u invoert en u bent verantwoordelijk voor de rechten om deze te gebruiken. De interface, code en merken van de website zijn eigendom van hun respectievelijke eigenaren. Open-sourcecomponenten zijn onderworpen aan hun eigen licenties."
+      },
+      "localData": {
+        "title": "Gegevens en back-ups",
+        "body": "Documenten en instellingen worden standaard in uw browser opgeslagen; wij slaan uw Markdown-body niet op de server op. Maak zelf een back-up van belangrijke inhoud. Het wissen van browsergegevens, het wijzigen van apparaten of servicewijzigingen kan ertoe leiden dat lokale inhoud verloren gaat."
+      },
+      "privacy": {
+        "title": "Privacy en statistieken",
+        "body": "Om de service te verbeteren, registreren we anonieme verzamelde gebeurtenissen (paginaweergaven, unieke bezoekers, PDF-exports en nieuwe documenten). Statistische gebeurtenissen bevatten alleen een willekeurige lokale bezoekers-ID, pad en gebeurtenistype; ze bevatten geen IP-adressen, accountinformatie of documentinhoud. Zie de Help-pagina en Sitestatistieken voor details."
+      },
+      "disclaimer": {
+        "title": "Vrijwaring",
+        "body": "We doen ons best om de service beschikbaar en veilig te houden, maar garanderen niet dat deze ononderbroken of foutloos zal zijn of dat geëxporteerde resultaten volledig accuraat zullen zijn. Controleer uw uitvoer voordat u deze exporteert en bewaar back-ups van belangrijke inhoud."
+      },
+      "changes": {
+        "title": "Wijzigingen in deze voorwaarden",
+        "body": "We kunnen deze voorwaarden om operationele of juridische redenen bijwerken. Bijgewerkte voorwaarden worden van kracht zodra ze op deze pagina worden geplaatst. Als u de site daarna blijft gebruiken, betekent dit dat u de bijgewerkte voorwaarden accepteert."
+      },
+      "law": {
+        "title": "Toepasselijk recht",
+        "body": "Op deze voorwaarden is het recht van de Volksrepubliek China van toepassing. Als er zich een geschil voordoet, neem dan eerst contact met ons op om te proberen het in goed vertrouwen op te lossen; Indien dat niet lukt, kan het geschil worden voorgelegd aan de bevoegde rechter in de vestigingsplaats van de exploitant van de site."
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "Vragen over deze voorwaarden? Open een issue in de projectrepository:"
+      }
+    }
   }
 }
