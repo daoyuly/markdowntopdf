@@ -30,24 +30,29 @@ const STORAGE_KEY = 'mdp_watermark_settings'
 
 const clampOpacity = (n: number) => Math.min(0.4, Math.max(0.05, n))
 
-const load = (): WatermarkSettings => {
+type StoredWatermarkState = WatermarkSettings & { autoUser: string | null }
+
+const load = (): StoredWatermarkState => {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    if (!raw) return { ...DEFAULT_WATERMARK_SETTINGS }
-    const parsed = JSON.parse(raw) as Partial<WatermarkSettings>
+    if (!raw) return { ...DEFAULT_WATERMARK_SETTINGS, autoUser: null }
+    const parsed = JSON.parse(raw) as Partial<WatermarkSettings> & {
+      autoUser?: unknown
+    }
     return {
       ...DEFAULT_WATERMARK_SETTINGS,
       ...parsed,
       opacity: clampOpacity(
         Number(parsed.opacity ?? DEFAULT_WATERMARK_SETTINGS.opacity)
       ),
+      autoUser: typeof parsed.autoUser === 'string' ? parsed.autoUser : null,
     }
   } catch {
-    return { ...DEFAULT_WATERMARK_SETTINGS }
+    return { ...DEFAULT_WATERMARK_SETTINGS, autoUser: null }
   }
 }
 
-const persist = (state: WatermarkSettings) => {
+const persist = (state: StoredWatermarkState) => {
   const {
     enabled,
     text,
@@ -59,6 +64,7 @@ const persist = (state: WatermarkSettings) => {
     color,
     bold,
     previewVisible,
+    autoUser,
   } = state
   localStorage.setItem(
     STORAGE_KEY,
@@ -73,11 +79,21 @@ const persist = (state: WatermarkSettings) => {
       color,
       bold,
       previewVisible,
+      autoUser,
     })
   )
 }
 
+const isDefaultWatermark = (state: WatermarkSettings): boolean => {
+  const keys = Object.keys(DEFAULT_WATERMARK_SETTINGS) as Array<
+    keyof WatermarkSettings
+  >
+  return keys.every((key) => state[key] === DEFAULT_WATERMARK_SETTINGS[key])
+}
+
 interface WatermarkState extends WatermarkSettings {
+  /** 当前水印是否由登录用户的默认水印生成（值为对应用户名） */
+  autoUser: string | null
   setEnabled: (v: boolean) => void
   setText: (v: string) => void
   setOpacity: (v: number) => void
@@ -88,7 +104,8 @@ interface WatermarkState extends WatermarkSettings {
   setColor: (v: string) => void
   setBold: (v: boolean) => void
   setPreviewVisible: (v: boolean) => void
-  resetToDefaults: () => void
+  resetToDefaults: (username?: string | null) => void
+  syncUserDefault: (username: string | null) => void
   getSnapshot: () => WatermarkSettings
 }
 
@@ -109,68 +126,100 @@ export const useWatermarkStore = create<WatermarkState>((set, get) => ({
   ...load(),
   setEnabled: (enabled) =>
     set((s) => {
-      const n = { ...pickSettings(s), enabled }
+      const n = { ...pickSettings(s), enabled, autoUser: null }
       persist(n)
       return n
     }),
   setText: (text) =>
     set((s) => {
-      const n = { ...pickSettings(s), text }
+      const n = { ...pickSettings(s), text, autoUser: null }
       persist(n)
       return n
     }),
   setOpacity: (opacity) =>
     set((s) => {
-      const n = { ...pickSettings(s), opacity: clampOpacity(opacity) }
+      const n = { ...pickSettings(s), opacity: clampOpacity(opacity), autoUser: null }
       persist(n)
       return n
     }),
   setFontSize: (fontSize) =>
     set((s) => {
-      const n = { ...pickSettings(s), fontSize }
+      const n = { ...pickSettings(s), fontSize, autoUser: null }
       persist(n)
       return n
     }),
   setRotate: (rotate) =>
     set((s) => {
-      const n = { ...pickSettings(s), rotate }
+      const n = { ...pickSettings(s), rotate, autoUser: null }
       persist(n)
       return n
     }),
   setGapX: (gapX) =>
     set((s) => {
-      const n = { ...pickSettings(s), gapX }
+      const n = { ...pickSettings(s), gapX, autoUser: null }
       persist(n)
       return n
     }),
   setGapY: (gapY) =>
     set((s) => {
-      const n = { ...pickSettings(s), gapY }
+      const n = { ...pickSettings(s), gapY, autoUser: null }
       persist(n)
       return n
     }),
   setColor: (color) =>
     set((s) => {
-      const n = { ...pickSettings(s), color }
+      const n = { ...pickSettings(s), color, autoUser: null }
       persist(n)
       return n
     }),
   setBold: (bold) =>
     set((s) => {
-      const n = { ...pickSettings(s), bold }
+      const n = { ...pickSettings(s), bold, autoUser: null }
       persist(n)
       return n
     }),
   setPreviewVisible: (previewVisible) =>
     set((s) => {
-      const n = { ...pickSettings(s), previewVisible }
+      const n = { ...pickSettings(s), previewVisible, autoUser: null }
       persist(n)
       return n
     }),
-  resetToDefaults: () => {
-    const n = { ...DEFAULT_WATERMARK_SETTINGS }
+  resetToDefaults: (username = null) => {
+    const n: StoredWatermarkState = username
+      ? {
+          ...DEFAULT_WATERMARK_SETTINGS,
+          enabled: true,
+          text: username,
+          autoUser: username,
+        }
+      : { ...DEFAULT_WATERMARK_SETTINGS, autoUser: null }
     persist(n)
     set(n)
+  },
+  syncUserDefault: (username) => {
+    const state = get()
+    if (username) {
+      if (state.autoUser === username) return
+      if (state.autoUser !== null || isDefaultWatermark(state)) {
+        const n: StoredWatermarkState = {
+          ...pickSettings(state),
+          enabled: true,
+          text: username,
+          autoUser: username,
+        }
+        persist(n)
+        set(n)
+      }
+      return
+    }
+    if (state.autoUser !== null) {
+      const n: StoredWatermarkState = {
+        ...DEFAULT_WATERMARK_SETTINGS,
+        autoUser: null,
+      }
+      persist(n)
+      set(n)
+    }
   },
   getSnapshot: () => pickSettings(get()),
 }))

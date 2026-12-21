@@ -11,6 +11,8 @@ import WasmDemo from './components/WasmDemo'
 import IcpFilingLink from './components/IcpFilingLink'
 import StatsPage from './pages/StatsPage'
 import { trackStatEvent } from './services/analytics'
+import { useAuthStore } from './stores/authStore'
+import { useWatermarkStore } from './stores/watermarkStore'
 
 function App() {
   const { t, i18n } = useTranslation()
@@ -31,6 +33,15 @@ function App() {
       trackStatEvent('page_view', location.pathname)
     }
   }, [location.pathname])
+
+  const isLoggedIn = useAuthStore((state) => state.isLoggedIn)
+  const userName = useAuthStore((state) => state.user?.name ?? null)
+
+  useEffect(() => {
+    useWatermarkStore
+      .getState()
+      .syncUserDefault(isLoggedIn && userName ? userName : null)
+  }, [isLoggedIn, userName])
 
   const handleSwitchToRegister = () => {
     setShowLoginModal(false)

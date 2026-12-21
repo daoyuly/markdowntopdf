@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useWatermarkStore } from '../stores/watermarkStore'
+import { useAuthStore } from '../stores/authStore'
 
 interface WatermarkSettingsModalProps {
   onClose: () => void
@@ -7,6 +8,7 @@ interface WatermarkSettingsModalProps {
 
 const WatermarkSettingsModal = ({ onClose }: WatermarkSettingsModalProps) => {
   const { t } = useTranslation()
+  const userName = useAuthStore((state) => state.user?.name ?? null)
   const {
     enabled,
     previewVisible,
@@ -190,7 +192,7 @@ const WatermarkSettingsModal = ({ onClose }: WatermarkSettingsModalProps) => {
           <button
             type="button"
             className="btn-secondary"
-            onClick={resetToDefaults}
+            onClick={() => resetToDefaults(userName)}
           >
             {t('watermark.reset')}
           </button>
