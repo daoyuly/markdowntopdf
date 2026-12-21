@@ -1,5 +1,5 @@
 from pydantic import BaseModel, EmailStr, Field
-from typing import Optional, List
+from typing import Optional, List, Literal
 from datetime import datetime
 from enum import Enum
 
@@ -109,4 +109,37 @@ class PaginatedResponse(BaseModel):
     total: int
     page: int
     size: int
-    pages: int 
+    pages: int
+
+
+# Site analytics schemas
+class SiteEventCreate(BaseModel):
+    event: Literal["page_view", "pdf_export", "new_document"]
+    path: Optional[str] = Field(default="/", max_length=255)
+    visitor_id: str = Field(..., min_length=8, max_length=64)
+
+
+class SiteStatsCounts(BaseModel):
+    views: int
+    visitors: int
+    pdf_exports: int
+    new_documents: int
+
+
+class SiteDailyStats(SiteStatsCounts):
+    date: str
+
+
+class SiteTopPage(BaseModel):
+    path: str
+    views: int
+
+
+class SiteStatsSummary(BaseModel):
+    generated_at: datetime
+    days: int
+    timezone: str = "UTC+8"
+    totals: SiteStatsCounts
+    today: SiteStatsCounts
+    daily: List[SiteDailyStats]
+    top_pages: List[SiteTopPage]

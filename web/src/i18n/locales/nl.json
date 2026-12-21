@@ -119,5 +119,25 @@
   "meta": {
     "title": "Markdown naar PDF Converter – Gratis online tool",
     "description": "Gratis online Markdown naar PDF converter. Zet uw Markdown-bestanden rechtstreeks in uw browser om in schone PDF-bestanden, zonder dat u zich hoeft aan te melden."
+  },
+  "stats": {
+    "title": "Sitestatistieken",
+    "link": "Sitestatistieken",
+    "backHome": "Terug naar de editor",
+    "loading": "Sitestatistieken laden…",
+    "loadFailed": "Kan sitestatistieken niet laden.",
+    "retry": "Opnieuw proberen",
+    "refresh": "Vernieuwen",
+    "lastDays": "Afgelopen {{days}} dagen",
+    "today": "Vandaag",
+    "allTime": "Totaal",
+    "views": "Paginaweergaven",
+    "visitors": "Unieke bezoekers",
+    "pdfExports": "PDF-exporten",
+    "newDocuments": "Nieuwe documenten",
+    "dailyTitle": "Dagelijkse paginaweergaven",
+    "topPages": "Meest bezochte pagina’s",
+    "noData": "Nog geen gegevens.",
+    "privacyNote": "Anonieme statistieken van deze website. Er worden geen persoonsgegevens opgeslagen."
   }
 }

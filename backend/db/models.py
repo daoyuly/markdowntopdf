@@ -2,6 +2,7 @@ from sqlalchemy import Column, Integer, String, Text, DateTime, Boolean, Foreign
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
+from datetime import datetime
 import enum
 
 Base = declarative_base()
@@ -80,4 +81,21 @@ class MarkdownDocument(Base):
     user = relationship("User", back_populates="markdown_documents")
     
     def __repr__(self):
-        return f"<MarkdownDocument(id={self.id}, title='{self.title}', user_id={self.user_id})>" 
+        return f"<MarkdownDocument(id={self.id}, title='{self.title}', user_id={self.user_id})>"
+
+
+class SiteEvent(Base):
+    """匿名站点统计事件（不含 IP、账号等个人数据）。"""
+    __tablename__ = "site_events"
+
+    id = Column(Integer, primary_key=True, index=True)
+    event_type = Column(String(32), nullable=False, index=True)
+    path = Column(String(255), nullable=True)
+    visitor_id = Column(String(64), nullable=False, index=True)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False, index=True)
+
+    def __repr__(self):
+        return (
+            f"<SiteEvent(id={self.id}, event_type='{self.event_type}', "
+            f"path='{self.path}')>"
+        )

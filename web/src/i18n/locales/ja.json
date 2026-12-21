@@ -119,5 +119,25 @@
   "meta": {
     "title": "Markdown から PDF への変換ツール – 無料オンラインツール",
     "description": "無料のオンライン Markdown to PDF 変換ツール。ブラウザ内で Markdown ファイルをきれいな PDF に変換できます。登録は不要です。"
+  },
+  "stats": {
+    "title": "サイトの統計",
+    "link": "サイトの統計",
+    "backHome": "エディターに戻る",
+    "loading": "サイトの統計を読み込んでいます…",
+    "loadFailed": "サイトの統計を読み込めませんでした。",
+    "retry": "再試行",
+    "refresh": "更新",
+    "lastDays": "直近 {{days}} 日間",
+    "today": "今日",
+    "allTime": "累計",
+    "views": "ページビュー",
+    "visitors": "ユニークビジター",
+    "pdfExports": "PDF エクスポート",
+    "newDocuments": "新規ドキュメント",
+    "dailyTitle": "日別のページビュー",
+    "topPages": "人気ページ",
+    "noData": "まだデータがありません。",
+    "privacyNote": "このサイトが収集する匿名の統計です。個人データは保存されません。"
   }
 }

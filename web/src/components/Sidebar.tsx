@@ -5,6 +5,7 @@ import { useAuthStore } from '../stores/authStore'
 import { useEditorStore } from '../stores/editorStore'
 import { getLanguageInfo } from '../i18n/config'
 import { formatDocumentTime, type LocalDocument } from '../utils/localDocuments'
+import { trackStatEvent } from '../services/analytics'
 import logo from '../assets/logo_t.png'
 
 interface SidebarProps {
@@ -51,7 +52,10 @@ const Sidebar = ({ onLoginClick }: SidebarProps) => {
       <div className="p-3">
         <button
           type="button"
-          onClick={() => addDocument({ untitledLabel: t('documents.untitled') })}
+          onClick={() => {
+            addDocument({ untitledLabel: t('documents.untitled') })
+            trackStatEvent('new_document')
+          }}
           className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-md bg-blue-600 hover:bg-blue-500 text-sm font-medium transition-colors"
           title={t('documents.newDocument')}
         >

@@ -119,5 +119,25 @@
   "meta": {
     "title": "Markdown hingga PDF Penukar – Alat Dalam Talian Percuma",
     "description": "Penukar Markdown hingga PDF dalam talian percuma. Tukar Markdown fail anda menjadi PDFs bersih terus dalam penyemak imbas anda — tiada pendaftaran diperlukan."
+  },
+  "stats": {
+    "title": "Statistik tapak",
+    "link": "Statistik tapak",
+    "backHome": "Kembali ke editor",
+    "loading": "Memuatkan statistik tapak…",
+    "loadFailed": "Tidak dapat memuatkan statistik tapak.",
+    "retry": "Cuba lagi",
+    "refresh": "Muat semula",
+    "lastDays": "{{days}} hari lepas",
+    "today": "Hari ini",
+    "allTime": "Jumlah keseluruhan",
+    "views": "Paparan halaman",
+    "visitors": "Pelawat unik",
+    "pdfExports": "Eksport PDF",
+    "newDocuments": "Dokumen baharu",
+    "dailyTitle": "Paparan halaman harian",
+    "topPages": "Halaman popular",
+    "noData": "Tiada data lagi.",
+    "privacyNote": "Statistik tanpa nama yang dikumpul oleh tapak ini. Tiada data peribadi disimpan."
   }
 }

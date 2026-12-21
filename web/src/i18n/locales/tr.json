@@ -119,5 +119,25 @@
   "meta": {
     "title": "Markdown ila PDF Dönüştürücü – Ücretsiz Çevrimiçi Araç",
     "description": "Ücretsiz çevrimiçi Markdown ila PDF dönüştürücü. Markdown dosyalarınızı doğrudan tarayıcınızda temiz PDF dosyalarına dönüştürün; kaydolmanıza gerek yok."
+  },
+  "stats": {
+    "title": "Site istatistikleri",
+    "link": "Site istatistikleri",
+    "backHome": "Editöre geri dön",
+    "loading": "Site istatistikleri yükleniyor…",
+    "loadFailed": "Site istatistikleri yüklenemedi.",
+    "retry": "Yeniden dene",
+    "refresh": "Yenile",
+    "lastDays": "Son {{days}} gün",
+    "today": "Bugün",
+    "allTime": "Toplam",
+    "views": "Sayfa görüntülemeleri",
+    "visitors": "Benzersiz ziyaretçiler",
+    "pdfExports": "PDF dışa aktarma",
+    "newDocuments": "Yeni belgeler",
+    "dailyTitle": "Günlük sayfa görüntülemeleri",
+    "topPages": "En çok ziyaret edilen sayfalar",
+    "noData": "Henüz veri yok.",
+    "privacyNote": "Bu site tarafından toplanan anonim istatistikler. Hiçbir kişisel veri saklanmaz."
   }
 }

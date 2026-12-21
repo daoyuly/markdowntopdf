@@ -119,5 +119,25 @@
   "meta": {
     "title": "Công cụ chuyển đổi Markdown sang PDF – Công cụ trực tuyến miễn phí",
     "description": "Công cụ chuyển đổi Markdown sang PDF trực tuyến miễn phí. Biến các tệp Markdown của bạn thành PDF sạch trực tiếp trong trình duyệt của bạn — không cần đăng ký."
+  },
+  "stats": {
+    "title": "Thống kê trang web",
+    "link": "Thống kê trang web",
+    "backHome": "Quay lại trình chỉnh sửa",
+    "loading": "Đang tải số liệu thống kê về trang web…",
+    "loadFailed": "Không thể tải số liệu thống kê trang web.",
+    "retry": "Thử lại",
+    "refresh": "Làm mới",
+    "lastDays": "{{days}} ngày qua",
+    "today": "Hôm nay",
+    "allTime": "Tổng cộng",
+    "views": "Lượt xem trang",
+    "visitors": "Khách truy cập duy nhất",
+    "pdfExports": "Xuất PDF",
+    "newDocuments": "Tài liệu mới",
+    "dailyTitle": "Lượt xem trang theo ngày",
+    "topPages": "Trang phổ biến",
+    "noData": "Chưa có dữ liệu.",
+    "privacyNote": "Thống kê ẩn danh do trang web này thu thập. Không lưu trữ dữ liệu cá nhân."
   }
 }

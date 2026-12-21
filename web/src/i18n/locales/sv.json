@@ -119,5 +119,25 @@
   "meta": {
     "title": "Markdown till PDF omvandlare – gratis onlineverktyg",
     "description": "Gratis online Markdown till PDF omvandlare. Förvandla dina Markdown-filer till rena PDFs direkt i din webbläsare – ingen registrering krävs."
+  },
+  "stats": {
+    "title": "Webbplatsstatistik",
+    "link": "Webbplatsstatistik",
+    "backHome": "Tillbaka till editorn",
+    "loading": "Läser in webbplatsstatistik...",
+    "loadFailed": "Det gick inte att läsa in webbplatsstatistik.",
+    "retry": "Försök igen",
+    "refresh": "Uppdatera",
+    "lastDays": "Senaste {{days}} dagar",
+    "today": "I dag",
+    "allTime": "Totalt",
+    "views": "Sidvisningar",
+    "visitors": "Unika besökare",
+    "pdfExports": "PDF-export",
+    "newDocuments": "Nya dokument",
+    "dailyTitle": "Dagliga sidvisningar",
+    "topPages": "Populära sidor",
+    "noData": "Inga uppgifter ännu.",
+    "privacyNote": "Anonym statistik som samlas in av den här webbplatsen. Inga personuppgifter sparas."
   }
 }

@@ -119,5 +119,25 @@
   "meta": {
     "title": "Markdown - PDF 변환기 – 무료 온라인 도구",
     "description": "무료 온라인 Markdown - PDF 변환기. Markdown 파일을 브라우저에서 직접 깔끔한 PDF 파일로 변환하세요. 가입이 필요하지 않습니다."
+  },
+  "stats": {
+    "title": "사이트 통계",
+    "link": "사이트 통계",
+    "backHome": "편집기로 돌아가기",
+    "loading": "사이트 통계 로드 중…",
+    "loadFailed": "사이트 통계를 로드할 수 없습니다.",
+    "retry": "다시 시도",
+    "refresh": "새로고침",
+    "lastDays": "최근 {{days}}일",
+    "today": "오늘",
+    "allTime": "전체",
+    "views": "페이지 조회수",
+    "visitors": "순 방문자수",
+    "pdfExports": "PDF 내보내기",
+    "newDocuments": "새 문서",
+    "dailyTitle": "일별 페이지 조회수",
+    "topPages": "인기 페이지",
+    "noData": "아직 데이터가 없습니다.",
+    "privacyNote": "이 사이트에서 수집하는 익명 통계입니다. 개인 데이터는 저장되지 않습니다."
   }
 }

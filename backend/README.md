@@ -208,6 +208,10 @@ uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 - `POST /api/documents/{id}/convert` - 转换为PDF
 - `GET /api/documents/{id}/download` - 下载PDF
 
+### 站点统计
+- `POST /api/stats/events` - 记录匿名事件（`page_view` / `pdf_export` / `new_document`）
+- `GET /api/stats/summary?days=30` - 获取今日/累计统计、每日趋势与热门页面（UTC+8 自然日）
+
 ## 🔐 认证说明
 
 ### JWT令牌
@@ -388,4 +392,4 @@ CMD ["uv", "run", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "800
 
 ## �� 许可证
 
-MIT License 
+MIT License

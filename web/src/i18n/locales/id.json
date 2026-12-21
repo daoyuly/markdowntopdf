@@ -119,5 +119,25 @@
   "meta": {
     "title": "Konverter Markdown ke PDF – Alat Online Gratis",
     "description": "Konverter Markdown ke PDF online gratis. Ubah file Markdown Anda menjadi PDF bersih langsung di browser Anda — tidak perlu mendaftar."
+  },
+  "stats": {
+    "title": "Statistik situs",
+    "link": "Statistik situs",
+    "backHome": "Kembali ke editor",
+    "loading": "Memuat statistik situs…",
+    "loadFailed": "Tidak dapat memuat statistik situs.",
+    "retry": "Coba lagi",
+    "refresh": "Segarkan",
+    "lastDays": "{{days}} hari terakhir",
+    "today": "Hari ini",
+    "allTime": "Total",
+    "views": "Tampilan halaman",
+    "visitors": "Pengunjung unik",
+    "pdfExports": "Ekspor PDF",
+    "newDocuments": "Dokumen baru",
+    "dailyTitle": "Tampilan halaman harian",
+    "topPages": "Halaman terpopuler",
+    "noData": "Belum ada datanya.",
+    "privacyNote": "Statistik anonim yang dikumpulkan situs ini. Tidak ada data pribadi yang disimpan."
   }
 }

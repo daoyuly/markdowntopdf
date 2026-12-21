@@ -8,7 +8,7 @@ import uvicorn
 import os
 
 from app.config import settings
-from app.api import auth, users, documents
+from app.api import auth, users, documents, stats
 from db.database import create_tables
 
 @asynccontextmanager
@@ -55,6 +55,7 @@ app.add_middleware(
 app.include_router(auth.router, prefix="/api")
 app.include_router(users.router, prefix="/api")
 app.include_router(documents.router, prefix="/api")
+app.include_router(stats.router, prefix="/api")
 
 # 根路径 - 提供HTML页面
 @app.get("/", response_class=HTMLResponse)
@@ -93,7 +94,7 @@ async def template_demo(request: Request):
     """模板演示页面"""
     if templates is None:
         return HTMLResponse(content="<h1>模板目录不存在</h1>")
-    
+
     return templates.TemplateResponse("base.html", {
         "request": request,
         "title": "模板演示页面",
@@ -130,4 +131,4 @@ if __name__ == "__main__":
         port=8000,
         reload=settings.debug,
         log_level="info"
-    ) 
+    )

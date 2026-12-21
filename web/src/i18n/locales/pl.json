@@ -119,5 +119,25 @@
   "meta": {
     "title": "Konwerter Markdown na PDF – bezpłatne narzędzie online",
     "description": "Darmowy konwerter online Markdown na PDF. Zamień swoje pliki Markdown w czyste PDF bezpośrednio w przeglądarce — nie jest wymagana rejestracja."
+  },
+  "stats": {
+    "title": "Statystyki serwisu",
+    "link": "Statystyki serwisu",
+    "backHome": "Powrót do edytora",
+    "loading": "Ładowanie statystyk witryny…",
+    "loadFailed": "Nie udało się wczytać statystyk witryny.",
+    "retry": "Spróbuj ponownie",
+    "refresh": "Odśwież",
+    "lastDays": "Ostatnie {{days}} dni",
+    "today": "Dzisiaj",
+    "allTime": "Łącznie",
+    "views": "Wyświetlenia strony",
+    "visitors": "Unikalni odwiedzający",
+    "pdfExports": "Eksport PDF",
+    "newDocuments": "Nowe dokumenty",
+    "dailyTitle": "Dzienne odsłony",
+    "topPages": "Najczęściej odwiedzane strony",
+    "noData": "Brak danych.",
+    "privacyNote": "Anonimowe statystyki zbierane przez tę stronę. Nie przechowujemy danych osobowych."
   }
 }

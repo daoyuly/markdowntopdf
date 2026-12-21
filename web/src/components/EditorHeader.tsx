@@ -6,6 +6,7 @@ import { useEditorStore } from '../stores/editorStore'
 import { useWatermarkStore } from '../stores/watermarkStore'
 import { generatePDF } from '../utils/pdfGenerator'
 import { formatClockTime } from '../utils/localDocuments'
+import { trackStatEvent } from '../services/analytics'
 import { Link } from 'react-router-dom'
 import LanguageSwitcher from './LanguageSwitcher'
 import WatermarkSettingsModal from './WatermarkSettingsModal'
@@ -51,6 +52,7 @@ const EditorHeader = () => {
     setIsExporting(true)
     try {
       await generatePDF(content, documentName)
+      trackStatEvent('pdf_export')
     } catch (err) {
       console.error('PDF generation failed:', err)
       setError(t('editor.errors.exportFailed'))

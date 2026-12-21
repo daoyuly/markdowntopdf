@@ -119,5 +119,25 @@
   "meta": {
     "title": "Převodník Markdown na PDF – bezplatný online nástroj",
     "description": "Bezplatný online převodník Markdown na PDF. Proměňte své soubory Markdown na čisté soubory PDF přímo ve svém prohlížeči – není nutná žádná registrace."
+  },
+  "stats": {
+    "title": "Statistiky stránek",
+    "link": "Statistiky stránek",
+    "backHome": "Zpět k editoru",
+    "loading": "Načítání statistik webu…",
+    "loadFailed": "Statistiky webu nelze načíst.",
+    "retry": "Zkusit znovu",
+    "refresh": "Obnovit",
+    "lastDays": "Posledních {{days}} dnů",
+    "today": "Dnes",
+    "allTime": "Celkem",
+    "views": "Zobrazení stránek",
+    "visitors": "Unikátní návštěvníci",
+    "pdfExports": "Export PDF",
+    "newDocuments": "Nové dokumenty",
+    "dailyTitle": "Denní zobrazení stránek",
+    "topPages": "Nejoblíbenější stránky",
+    "noData": "Zatím žádná data.",
+    "privacyNote": "Anonymní statistiky shromažďované tímto webem. Neukládáme žádné osobní údaje."
   }
 }

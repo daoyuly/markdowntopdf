@@ -119,5 +119,25 @@
   "meta": {
     "title": "Markdown 轉 PDF 轉換器 – 免費線上工具",
     "description": "免費線上 Markdown 轉 PDF 轉換器，直接在瀏覽器中將 Markdown 檔案轉換為 PDF，無須註冊。"
+  },
+  "stats": {
+    "title": "網站統計",
+    "link": "網站統計",
+    "backHome": "返回編輯器",
+    "loading": "正在載入網站統計資料...",
+    "loadFailed": "無法載入網站統計資料。",
+    "retry": "再試一次",
+    "refresh": "重新整理",
+    "lastDays": "最近 {{days}} 天",
+    "today": "今天",
+    "allTime": "累計",
+    "views": "頁面瀏覽量",
+    "visitors": "獨立訪客",
+    "pdfExports": "PDF 匯出",
+    "newDocuments": "新文件",
+    "dailyTitle": "每日瀏覽量",
+    "topPages": "熱門頁面",
+    "noData": "還沒有數據。",
+    "privacyNote": "本站匿名統計，不儲存個人資料。"
   }
 }
