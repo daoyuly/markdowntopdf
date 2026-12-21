@@ -205,3 +205,9 @@ WantedBy=multi-user.target
 - 新增：浏览器本地文档工作区（`localStorage` 键 `mdp_workspace_v1`）——保存文档列表、当前文档、标题与内容；停止输入约 400ms 自动保存，`pagehide` / `beforeunload` / 页面隐藏时立即写入。
 - 新增：侧边栏「新建 Markdown 文档」、文档切换与删除（删除当前文档后切到最近编辑的文档；删除最后一篇后自动创建空白文档）；顶部「上传」与编辑器拖入 `.md/.markdown/.txt` 都作为新文档打开，不覆盖当前文档；标题修改也自动保存。
 - 验证：`npm run build` 通过；新增 `web/src/utils/localDocuments.test.ts`、`web/src/stores/editorStore.test.ts`，与既有 `watermarkLayout.test.ts`、`pdfPagination.test.ts` 全部通过；无头 Chrome 在本地与 https://markdowntopdf.cn 上都验证了新建、输入并自动保存、刷新恢复、切换、删除、上传新文档、编辑后未等 debounce 立即刷新仍通过 pagehide 落盘；无 console error。
+
+### 功能迭代：备案号展示（2026-12-21）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261221T135706Z`，`REVISION` 为 commit `b5ece4ffd5f58c904d19c3e2123beb76d5874259`。
+- 首页底部新增全宽页脚，展示 `京ICP备16032693号-8` 并链接到 `https://beian.miit.gov.cn/`（新窗口、`noopener noreferrer`）；登录页、注册页也展示同一备案链接。首页增加页脚后侧边栏改为自适应高度，编辑器区域仍保持整屏无页面滚动。
+- 验证：`npm run build` 通过；无头 Chrome 检查 `/`、`/login`、`/register` 均展示精确的备案号并正确链接到工信部备案系统，页脚在视口内、无横向溢出；本地与线上完整自动保存/多文档回归测试继续通过。
