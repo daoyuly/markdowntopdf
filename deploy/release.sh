@@ -50,6 +50,9 @@ rsync -a \
     "$repo_dir/backend/" "$stage/backend/"
 cp -R "$repo_dir/web/dist/." "$stage/dist/"
 git -C "$repo_dir" rev-parse HEAD > "$stage/REVISION"
+if command -v xattr >/dev/null 2>&1; then
+    xattr -cr "$stage"
+fi
 
 remote_release="$remote_root/releases/$release_id"
 ssh "$host" "set -euo pipefail; test ! -e '$remote_release'; mkdir -p '$remote_release'"
@@ -65,7 +68,7 @@ chmod -R a+rX '$remote_release'
 
 if [ -f '$db_path' ]; then
     install -d -m 700 '$backup_dir'
-    sqlite3 '$db_path' \".backup '$backup_dir/app-$release_id.db'\"
+    sqlite3 '$db_path' ".backup '$backup_dir/app-$release_id.db'"
     chmod 600 '$backup_dir/app-$release_id.db'
 fi
 
