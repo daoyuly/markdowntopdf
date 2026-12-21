@@ -1,5 +1,6 @@
 import { Edit3 } from 'lucide-react'
 import { useAuthStore } from '../stores/authStore'
+import logo from '../assets/logo_t.png'
 
 interface SidebarProps {
   onLoginClick: () => void
@@ -12,7 +13,7 @@ const Sidebar = ({ onLoginClick }: SidebarProps) => {
     <div className="w-64 bg-gray-800 text-white p-6 h-screen overflow-y-auto flex-shrink-0">
       <div className="flex items-center gap-2 mb-6">
         <div className="w-8 h-8 rounded flex items-center justify-center bg-white">
-          <img src="/src/assets/logo_t.png" alt="logo" className="w-8 h-8" />
+          <img src={logo} alt="logo" className="w-8 h-8" />
         </div>
         <span className="text-sm">New document</span>
         <Edit3 size={16} className="text-gray-400" />
@@ -44,4 +45,4 @@ const Sidebar = ({ onLoginClick }: SidebarProps) => {
   )
 }
 
-export default Sidebar 
+export default Sidebar
