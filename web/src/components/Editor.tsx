@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { useEditorStore } from '../stores/editorStore'
+import { DEFAULT_DOCUMENT_TITLE } from '../utils/localDocuments'
 import MarkdownPreview from './MarkdownPreview'
 import FileUploader from './FileUploader'
 import EditorHeader from './EditorHeader'
@@ -29,10 +30,9 @@ import {
 } from 'lucide-react'
 
 const Editor = () => {
-  const { content, setContent, setDocumentName } = useEditorStore()
+  const { content, setContent, addDocument, activeDocumentId } = useEditorStore()
   const [isPreview, setIsPreview] = useState(false)
   const [isFullscreen, setIsFullscreen] = useState(false)
-  const [editorKey, setEditorKey] = useState(0) // 用于强制重新渲染编辑器
   const editorRef = useRef<HTMLDivElement>(null)
   const editorViewRef = useRef<EditorView | null>(null)
 
@@ -137,7 +137,7 @@ const Editor = () => {
     }
   }, [])
 
-  // 初始化编辑器
+  // 初始化（或重建）编辑器。切换文档时也重建，避免把上一个文档的撤销历史带过来。
   const initializeEditor = useCallback(() => {
     if (!editorRef.current) return
 
@@ -145,7 +145,8 @@ const Editor = () => {
     cleanupEditor()
 
     const state = EditorState.create({
-      doc: content,
+      // 从最新状态读取，避免切换/导入文档后拿到旧的 content
+      doc: useEditorStore.getState().content,
       extensions: createExtensions()
     })
     
@@ -157,42 +158,18 @@ const Editor = () => {
     editorViewRef.current = view
     
     // 确保编辑器正确渲染
-    setTimeout(() => {
-      if (editorViewRef.current) {
-        editorViewRef.current.requestMeasure()
-      }
-    }, 0)
-  }, [createExtensions, cleanupEditor]) // 移除content依赖
+    requestAnimationFrame(() => editorViewRef.current?.requestMeasure())
+  }, [createExtensions, cleanupEditor])
 
-  // 当切换到编辑模式时，确保编辑器存在
+  // 进入编辑模式或切换当前文档时，重建编辑器
   useEffect(() => {
-    if (!isPreview) {
-      if (!editorViewRef.current) {
-        // 只有在编辑器不存在时才创建
-        setEditorKey(prev => prev + 1)
-        setTimeout(() => {
-          initializeEditor()
-        }, 100)
-      }
-    } else {
-      // 预览模式时清理编辑器
+    if (isPreview) {
       cleanupEditor()
+      return
     }
-  }, [isPreview, initializeEditor, cleanupEditor])
-
-  // 组件挂载时初始化编辑器
-  useEffect(() => {
-    if (!isPreview) {
-      initializeEditor()
-    }
-  }, []) // 只在挂载时执行一次
-
-  // 组件卸载时清理
-  useEffect(() => {
-    return () => {
-      cleanupEditor()
-    }
-  }, [cleanupEditor])
+    initializeEditor()
+    return cleanupEditor
+  }, [isPreview, activeDocumentId, initializeEditor, cleanupEditor])
 
   // 更新内容 - 只在编辑器存在且内容不匹配时更新
   useEffect(() => {
@@ -370,7 +347,6 @@ const Editor = () => {
         {/* 编辑器 */}
         <div className="flex-1 relative min-h-0">
           <div 
-            key={`editor-${editorKey}`}
             ref={editorRef}
             className="w-full h-full editor-codemirror"
           />
@@ -396,8 +372,10 @@ const Editor = () => {
     const reader = new FileReader()
     reader.onload = (event) => {
       const text = String(event.target?.result ?? '')
-      setContent(text)
-      setDocumentName(file.name.replace(/\.[^/.]+$/, '') || 'Untitled')
+      addDocument({
+        title: file.name.replace(/\.[^/.]+$/, '') || DEFAULT_DOCUMENT_TITLE,
+        content: text,
+      })
     }
     reader.readAsText(file)
   }

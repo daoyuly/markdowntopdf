@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react'
-import { Download, LogIn, Upload, Loader2, Stamp } from 'lucide-react'
+import { AlertCircle, Check, Download, LogIn, Upload, Loader2, Stamp } from 'lucide-react'
 import { useAuthStore } from '../stores/authStore'
 import { useEditorStore } from '../stores/editorStore'
 import { useWatermarkStore } from '../stores/watermarkStore'
 import { generatePDF } from '../utils/pdfGenerator'
+import { DEFAULT_DOCUMENT_TITLE, formatClockTime } from '../utils/localDocuments'
 import { Link } from 'react-router-dom'
 import LanguageSwitcher from './LanguageSwitcher'
 import WatermarkSettingsModal from './WatermarkSettingsModal'
@@ -15,7 +16,15 @@ const isMarkdownFile = (file: File) =>
 
 const EditorHeader = () => {
   const { isLoggedIn } = useAuthStore()
-  const { content, documentName, setContent, setDocumentName } = useEditorStore()
+  const {
+    content,
+    documentName,
+    saveStatus,
+    savedAt,
+    saveError,
+    setDocumentName,
+    addDocument,
+  } = useEditorStore()
   const watermarkEnabled = useWatermarkStore((s) => s.enabled)
   const [isExporting, setIsExporting] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -51,9 +60,8 @@ const EditorHeader = () => {
     const reader = new FileReader()
     reader.onload = (e) => {
       const text = String(e.target?.result ?? '')
-      const fileName = file.name.replace(/\.[^/.]+$/, '')
-      setContent(text)
-      setDocumentName(fileName || 'Untitled')
+      const fileName = file.name.replace(/\.[^/.]+$/, '') || DEFAULT_DOCUMENT_TITLE
+      addDocument({ title: fileName, content: text })
       setError(null)
     }
     reader.onerror = () => setError('读取文件失败')
@@ -70,8 +78,39 @@ const EditorHeader = () => {
             onChange={(e) => setDocumentName(e.target.value)}
             className="text-lg font-semibold text-gray-800 bg-transparent border-b border-transparent focus:border-gray-300 focus:outline-none w-full max-w-md"
             aria-label="文档名称"
+            placeholder={DEFAULT_DOCUMENT_TITLE}
           />
-          <p className="text-sm text-gray-600">Markdown to PDF</p>
+          <div className="text-sm text-gray-600 flex items-center gap-2 flex-wrap">
+            <span>Markdown to PDF</span>
+            <span
+              aria-live="polite"
+              title={saveError ?? '文档自动保存在当前浏览器'}
+              className={`inline-flex items-center gap-1 text-xs ${
+                saveStatus === 'error'
+                  ? 'text-red-600'
+                  : saveStatus === 'saving'
+                    ? 'text-gray-500'
+                    : 'text-green-700'
+              }`}
+            >
+              {saveStatus === 'saving' ? (
+                <>
+                  <Loader2 size={12} className="animate-spin" />
+                  正在保存…
+                </>
+              ) : saveStatus === 'error' ? (
+                <>
+                  <AlertCircle size={12} />
+                  自动保存失败
+                </>
+              ) : (
+                <>
+                  <Check size={12} />
+                  {savedAt ? `已保存到本地 ${formatClockTime(savedAt)}` : '自动保存到本地'}
+                </>
+              )}
+            </span>
+          </div>
         </div>
         <div className="flex gap-2 flex-shrink-0 items-center">
           <LanguageSwitcher />
@@ -79,7 +118,7 @@ const EditorHeader = () => {
             type="button"
             onClick={() => fileInputRef.current?.click()}
             className="btn-secondary"
-            title="上传 Markdown 文件"
+            title="上传 Markdown 文件（作为新文档）"
           >
             <Upload size={16} />
             上传
@@ -116,6 +155,11 @@ const EditorHeader = () => {
         </div>
       </div>
       {error && <p className="text-sm text-red-600">{error}</p>}
+      {saveStatus === 'error' && saveError && (
+        <p className="text-sm text-red-600" role="alert">
+          {saveError}
+        </p>
+      )}
       <input
         ref={fileInputRef}
         type="file"

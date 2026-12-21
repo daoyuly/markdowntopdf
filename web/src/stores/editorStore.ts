@@ -1,16 +1,36 @@
 import { create } from 'zustand'
+import {
+  WORKSPACE_STORAGE_KEY,
+  createLocalDocument,
+  nextUntitledTitle,
+  parseWorkspace,
+  serializeWorkspace,
+  type LocalDocument,
+} from '../utils/localDocuments'
 
-interface EditorState {
+export type SaveStatus = 'saved' | 'saving' | 'error'
+
+export interface EditorState {
+  documents: LocalDocument[]
+  activeDocumentId: string
   content: string
   documentName: string
+  saveStatus: SaveStatus
+  savedAt: number | null
+  saveError: string | null
+
   setContent: (content: string) => void
   setDocumentName: (name: string) => void
   clearContent: () => void
+
+  addDocument: (options?: { title?: string; content?: string }) => string
+  selectDocument: (id: string) => void
+  deleteDocument: (id: string) => void
 }
 
 const defaultContent = `# Markdown to PDF
 
-欢迎使用本地 Markdown 编辑器。你可以在左侧编辑，切换到「预览」查看效果，然后一键导出 PDF。
+欢迎使用本地 Markdown 编辑器。文档会自动保存在当前浏览器；你可以在左侧新建、切换多个文档，编辑后切换到「预览」查看效果，然后一键导出 PDF。
 
 ## 支持的语法
 
@@ -57,10 +77,205 @@ function greet(name: string) {
 导出前可先点「预览」，确认排版与 PDF 一致后再下载。
 `
 
-export const useEditorStore = create<EditorState>((set) => ({
+const initialDocument = createLocalDocument({
+  title: 'Markdown to PDF',
   content: defaultContent,
-  documentName: 'Markdown to PDF',
-  setContent: (content: string) => set({ content }),
-  setDocumentName: (name: string) => set({ documentName: name }),
-  clearContent: () => set({ content: '' }),
+})
+
+type EditorSnapshot = Pick<
+  EditorState,
+  | 'documents'
+  | 'activeDocumentId'
+  | 'content'
+  | 'documentName'
+  | 'saveStatus'
+  | 'savedAt'
+  | 'saveError'
+>
+
+const createFreshSnapshot = (): EditorSnapshot => ({
+  documents: [initialDocument],
+  activeDocumentId: initialDocument.id,
+  content: initialDocument.content,
+  documentName: initialDocument.title,
+  saveStatus: 'saved',
+  savedAt: null,
+  saveError: null,
+})
+
+const loadInitialSnapshot = (): EditorSnapshot => {
+  let raw: string | null = null
+  try {
+    raw = typeof localStorage === 'undefined' ? null : localStorage.getItem(WORKSPACE_STORAGE_KEY)
+  } catch {
+    raw = null
+  }
+
+  const workspace = parseWorkspace(raw)
+  if (!workspace) return createFreshSnapshot()
+
+  const active =
+    workspace.documents.find((doc) => doc.id === workspace.activeDocumentId) ??
+    workspace.documents[0]
+
+  return {
+    documents: workspace.documents,
+    activeDocumentId: active.id,
+    content: active.content,
+    documentName: active.title,
+    saveStatus: 'saved',
+    savedAt: active.updatedAt,
+    saveError: null,
+  }
+}
+
+export const useEditorStore = create<EditorState>((set, get) => ({
+  ...loadInitialSnapshot(),
+
+  setContent: (content: string) => {
+    if (get().content === content) return
+    const now = Date.now()
+    set((state) => ({
+      content,
+      documents: state.documents.map((doc) =>
+        doc.id === state.activeDocumentId ? { ...doc, content, updatedAt: now } : doc
+      ),
+      saveStatus: 'saving',
+      saveError: null,
+    }))
+    scheduleWorkspaceSave()
+  },
+
+  setDocumentName: (name: string) => {
+    if (get().documentName === name) return
+    const now = Date.now()
+    set((state) => ({
+      documentName: name,
+      documents: state.documents.map((doc) =>
+        doc.id === state.activeDocumentId ? { ...doc, title: name, updatedAt: now } : doc
+      ),
+      saveStatus: 'saving',
+      saveError: null,
+    }))
+    scheduleWorkspaceSave()
+  },
+
+  clearContent: () => {
+    get().setContent('')
+  },
+
+  addDocument: (options = {}) => {
+    const state = get()
+    const title =
+      options.title ?? nextUntitledTitle(state.documents.map((doc) => doc.title))
+    const document = createLocalDocument({
+      title,
+      content: options.content ?? '',
+    })
+
+    set({
+      documents: [document, ...state.documents],
+      activeDocumentId: document.id,
+      content: document.content,
+      documentName: document.title,
+      saveStatus: 'saving',
+      saveError: null,
+    })
+    scheduleWorkspaceSave()
+    return document.id
+  },
+
+  selectDocument: (id: string) => {
+    const state = get()
+    if (state.activeDocumentId === id) return
+    const document = state.documents.find((doc) => doc.id === id)
+    if (!document) return
+
+    set({
+      activeDocumentId: document.id,
+      content: document.content,
+      documentName: document.title,
+    })
+    // Remember the selected document across reloads too.
+    scheduleWorkspaceSave()
+  },
+
+  deleteDocument: (id: string) => {
+    const state = get()
+    if (!state.documents.some((doc) => doc.id === id)) return
+
+    let documents = state.documents.filter((doc) => doc.id !== id)
+    let active = documents.find((doc) => doc.id === state.activeDocumentId)
+
+    if (!active) {
+      active = documents.reduce<LocalDocument | undefined>(
+        (latest, doc) => (!latest || doc.updatedAt > latest.updatedAt ? doc : latest),
+        undefined
+      )
+    }
+    if (!active) {
+      active = createLocalDocument()
+      documents = [active]
+    }
+
+    set({
+      documents,
+      activeDocumentId: active.id,
+      content: active.content,
+      documentName: active.title,
+      saveStatus: 'saving',
+      saveError: null,
+    })
+    scheduleWorkspaceSave()
+  },
 }))
+
+const SAVE_DEBOUNCE_MS = 400
+let saveTimer: ReturnType<typeof setTimeout> | null = null
+
+const storageErrorMessage = (error: unknown): string => {
+  const name =
+    error && typeof error === 'object' ? (error as { name?: string }).name : ''
+  if (name === 'QuotaExceededError' || name === 'NS_ERROR_DOM_QUOTA_REACHED') {
+    return '浏览器本地存储空间不足，请删除不需要的文档后重试。'
+  }
+  return '自动保存失败：无法写入浏览器本地存储。'
+}
+
+const writeWorkspaceNow = (): void => {
+  const { documents, activeDocumentId } = useEditorStore.getState()
+  try {
+    localStorage.setItem(
+      WORKSPACE_STORAGE_KEY,
+      serializeWorkspace({ documents, activeDocumentId })
+    )
+    useEditorStore.setState({ saveStatus: 'saved', savedAt: Date.now(), saveError: null })
+  } catch (error) {
+    useEditorStore.setState({ saveStatus: 'error', saveError: storageErrorMessage(error) })
+  }
+}
+
+/** Cancel the debounce and write the workspace immediately. */
+export const flushWorkspaceSave = (): void => {
+  if (saveTimer !== null) {
+    clearTimeout(saveTimer)
+    saveTimer = null
+  }
+  writeWorkspaceNow()
+}
+
+const scheduleWorkspaceSave = (): void => {
+  if (saveTimer !== null) clearTimeout(saveTimer)
+  saveTimer = setTimeout(() => {
+    saveTimer = null
+    writeWorkspaceNow()
+  }, SAVE_DEBOUNCE_MS)
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('pagehide', flushWorkspaceSave)
+  window.addEventListener('beforeunload', flushWorkspaceSave)
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushWorkspaceSave()
+  })
+}

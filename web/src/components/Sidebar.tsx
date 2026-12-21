@@ -1,5 +1,8 @@
-import { Edit3 } from 'lucide-react'
+import { useMemo } from 'react'
+import { FilePlus2, FileText, LogIn, LogOut, Trash2 } from 'lucide-react'
 import { useAuthStore } from '../stores/authStore'
+import { useEditorStore } from '../stores/editorStore'
+import { DEFAULT_DOCUMENT_TITLE, formatDocumentTime, type LocalDocument } from '../utils/localDocuments'
 import logo from '../assets/logo_t.png'
 
 interface SidebarProps {
@@ -8,40 +11,125 @@ interface SidebarProps {
 
 const Sidebar = ({ onLoginClick }: SidebarProps) => {
   const { isLoggedIn, user, logout } = useAuthStore()
+  const documents = useEditorStore((state) => state.documents)
+  const activeDocumentId = useEditorStore((state) => state.activeDocumentId)
+  const addDocument = useEditorStore((state) => state.addDocument)
+  const selectDocument = useEditorStore((state) => state.selectDocument)
+  const deleteDocument = useEditorStore((state) => state.deleteDocument)
+
+  const sortedDocuments = useMemo(
+    () => [...documents].sort((a, b) => b.updatedAt - a.updatedAt),
+    [documents]
+  )
+
+  const getTitle = (document: LocalDocument) =>
+    document.title.trim() || DEFAULT_DOCUMENT_TITLE
+
+  const handleDelete = (document: LocalDocument) => {
+    const title = getTitle(document)
+    if (window.confirm(`确定删除「${title}」吗？删除后无法恢复。`)) {
+      deleteDocument(document.id)
+    }
+  }
 
   return (
-    <div className="w-64 bg-gray-800 text-white p-6 h-screen overflow-y-auto flex-shrink-0">
-      <div className="flex items-center gap-2 mb-6">
-        <div className="w-8 h-8 rounded flex items-center justify-center bg-white">
+    <aside className="w-64 bg-gray-800 text-white h-screen flex flex-col flex-shrink-0">
+      <div className="p-4 flex items-center gap-2 border-b border-gray-700">
+        <div className="w-8 h-8 rounded flex items-center justify-center bg-white flex-shrink-0">
           <img src={logo} alt="logo" className="w-8 h-8" />
         </div>
-        <span className="text-sm">New document</span>
-        <Edit3 size={16} className="text-gray-400" />
+        <div className="min-w-0">
+          <p className="text-sm font-semibold truncate">Markdown to PDF</p>
+          <p className="text-xs text-gray-400">本地 Markdown 编辑器</p>
+        </div>
       </div>
 
-      <h3 className="text-lg font-semibold mb-4">Documents</h3>
-
-      {!isLoggedIn ? (
+      <div className="p-3">
         <button
-          onClick={onLoginClick}
-          className="w-full bg-gray-700 text-white px-4 py-2 rounded-md hover:bg-gray-600 transition-colors duration-200"
+          type="button"
+          onClick={() => addDocument()}
+          className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-md bg-blue-600 hover:bg-blue-500 text-sm font-medium transition-colors"
+          title="新建 Markdown 文档"
         >
-          Login to access your documents.
+          <FilePlus2 size={16} />
+          新建 Markdown 文档
         </button>
-      ) : (
-        <div className="space-y-2">
-          <div className="text-sm text-gray-300 mb-4">
-            Welcome, {user?.name}
-          </div>
+      </div>
+
+      <div className="px-4 pb-1 flex items-center justify-between text-xs text-gray-400">
+        <span>本地文档</span>
+        <span>{documents.length}</span>
+      </div>
+
+      <div className="flex-1 overflow-y-auto px-2 pb-2 space-y-1">
+        {sortedDocuments.map((document) => {
+          const title = getTitle(document)
+          const isActive = document.id === activeDocumentId
+          return (
+            <div
+              key={document.id}
+              className={`group flex items-start gap-1 rounded-md px-2 py-1.5 transition-colors ${
+                isActive ? 'bg-gray-700' : 'hover:bg-gray-700/60'
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => selectDocument(document.id)}
+                aria-current={isActive ? 'true' : undefined}
+                className="flex-1 min-w-0 text-left"
+                title={title}
+              >
+                <span className="flex items-center gap-2">
+                  <FileText
+                    size={14}
+                    className={isActive ? 'text-blue-300 flex-shrink-0' : 'text-gray-400 flex-shrink-0'}
+                  />
+                  <span className="truncate text-sm">{title}</span>
+                </span>
+                <span className="mt-0.5 block pl-5 text-[11px] text-gray-400">
+                  {formatDocumentTime(document.updatedAt)}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleDelete(document)}
+                aria-label={`删除 ${title}`}
+                title="删除文档"
+                className="opacity-0 group-hover:opacity-100 focus:opacity-100 p-1 rounded text-gray-400 hover:text-red-300 hover:bg-gray-600 transition-opacity"
+              >
+                <Trash2 size={14} />
+              </button>
+            </div>
+          )
+        })}
+      </div>
+
+      <div className="border-t border-gray-700 p-3">
+        <p className="text-[11px] text-gray-500 pb-2">文档自动保存在当前浏览器</p>
+        {!isLoggedIn ? (
           <button
-            onClick={logout}
-            className="w-full bg-gray-700 text-white px-4 py-2 rounded-md hover:bg-gray-600 transition-colors duration-200"
+            type="button"
+            onClick={onLoginClick}
+            className="w-full flex items-center justify-center gap-2 bg-gray-700 text-white px-4 py-2 rounded-md hover:bg-gray-600 transition-colors duration-200 text-sm"
           >
-            Logout
+            <LogIn size={14} />
+            登录 / 注册
           </button>
-        </div>
-      )}
-    </div>
+        ) : (
+          <div className="space-y-2">
+            <div className="text-sm text-gray-300 truncate">欢迎，{user?.name}</div>
+            <button
+              type="button"
+              onClick={logout}
+              className="w-full flex items-center justify-center gap-2 bg-gray-700 text-white px-4 py-2 rounded-md hover:bg-gray-600 transition-colors duration-200 text-sm"
+            >
+              <LogOut size={14} />
+              退出登录
+            </button>
+          </div>
+        )}
+      </div>
+    </aside>
   )
 }
 
