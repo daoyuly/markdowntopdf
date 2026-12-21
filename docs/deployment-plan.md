@@ -219,3 +219,11 @@ WantedBy=multi-user.target
 - 自动检测浏览器语言并记住选择；语言切换器改为可点击的 24 语言面板（可滚动，支持 Escape 与点击外部关闭）；登录、注册页也加入切换器；`<html lang dir>` 与页面标题/描述同步；阿拉伯语、希伯来语使用 RTL。
 - 全量 UI 文案接入 i18n：侧边栏、编辑器工具栏、自动保存状态、上传、水印设置、空状态、登录/注册页面与校验提示；新建文档默认标题随当前语言；文档时间用 Intl 本地化；保存失败改为错误码并在 UI 中翻译。
 - 验证：`npm run build` 通过；新增 `web/src/i18n/locales.test.ts` 验证 24 个 locale 与 en 的 98 个键及占位符完全一致，既有单测全部通过；无头 Chrome 在本地和线上逐一验证 24 种语言切换（html lang、方向、侧边栏文案、无横向溢出）、语言持久化、日文默认文档标题与保存状态、登录/注册页翻译；多文档自动保存回归继续通过，无 console error。
+
+### 功能迭代：增强 Markdown 格式支持（2026-12-21）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261221T143520Z`，`REVISION` 为 commit `035ce7870c6214694a20d4bb50bdbefc67ac6e4c`。
+- 对照 markdowntopdf.com 的 Markdown Syntax Guide 补齐：Code fence 语法高亮（highlight.js）、行内/块级 KaTeX 数学公式及 `math`/`latex`/`katex` 代码围栏（remark-math + rehype-katex）、Mermaid 图表（动态加载 mermaid，错误源码显示错误块）、rehype-raw 内联 HTML + rehype-sanitize 白名单清洗、rehype-slug 标题锚点与目录跳转、表格列对齐、任务列表样式、脚注。
+- PDF：导出等待 Mermaid 图表与字体就绪后再截图；Mermaid 使用 SVG 文本标签（`htmlLabels: false`），避免 html2canvas 丢失图形文字。
+- 安全：禁止 script、事件属性与 `javascript:` 链接；HTML 注释不渲染；允许的 className 以保留插件样式。
+- 验证：`npm run build` 通过；新增 `web/src/components/MarkdownDocument.test.ts` 覆盖公式、代码高亮、HTML 清洗、锚点、表格对齐、任务列表、Mermaid 占位；locale 一致性测试更新为 24 × 99 键；浏览器实测预览渲染、内部锚点跳转、编辑器模式与预览模式 PDF 导出（含 Mermaid 文字）、无效 Mermaid 错误块，无 console error。
