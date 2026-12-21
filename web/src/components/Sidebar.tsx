@@ -1,8 +1,10 @@
 import { useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 import { FilePlus2, FileText, LogIn, LogOut, Trash2 } from 'lucide-react'
 import { useAuthStore } from '../stores/authStore'
 import { useEditorStore } from '../stores/editorStore'
-import { DEFAULT_DOCUMENT_TITLE, formatDocumentTime, type LocalDocument } from '../utils/localDocuments'
+import { getLanguageInfo } from '../i18n/config'
+import { formatDocumentTime, type LocalDocument } from '../utils/localDocuments'
 import logo from '../assets/logo_t.png'
 
 interface SidebarProps {
@@ -10,6 +12,8 @@ interface SidebarProps {
 }
 
 const Sidebar = ({ onLoginClick }: SidebarProps) => {
+  const { t, i18n } = useTranslation()
+  const locale = getLanguageInfo(i18n.resolvedLanguage ?? i18n.language).locale
   const { isLoggedIn, user, logout } = useAuthStore()
   const documents = useEditorStore((state) => state.documents)
   const activeDocumentId = useEditorStore((state) => state.activeDocumentId)
@@ -23,12 +27,12 @@ const Sidebar = ({ onLoginClick }: SidebarProps) => {
   )
 
   const getTitle = (document: LocalDocument) =>
-    document.title.trim() || DEFAULT_DOCUMENT_TITLE
+    document.title.trim() || t('documents.untitled')
 
   const handleDelete = (document: LocalDocument) => {
     const title = getTitle(document)
-    if (window.confirm(`确定删除「${title}」吗？删除后无法恢复。`)) {
-      deleteDocument(document.id)
+    if (window.confirm(t('documents.deleteConfirm', { title }))) {
+      deleteDocument(document.id, t('documents.untitled'))
     }
   }
 
@@ -40,24 +44,24 @@ const Sidebar = ({ onLoginClick }: SidebarProps) => {
         </div>
         <div className="min-w-0">
           <p className="text-sm font-semibold truncate">Markdown to PDF</p>
-          <p className="text-xs text-gray-400">本地 Markdown 编辑器</p>
+          <p className="text-xs text-gray-400">{t('documents.subtitle')}</p>
         </div>
       </div>
 
       <div className="p-3">
         <button
           type="button"
-          onClick={() => addDocument()}
+          onClick={() => addDocument({ untitledLabel: t('documents.untitled') })}
           className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-md bg-blue-600 hover:bg-blue-500 text-sm font-medium transition-colors"
-          title="新建 Markdown 文档"
+          title={t('documents.newDocument')}
         >
           <FilePlus2 size={16} />
-          新建 Markdown 文档
+          {t('documents.newDocument')}
         </button>
       </div>
 
       <div className="px-4 pb-1 flex items-center justify-between text-xs text-gray-400">
-        <span>本地文档</span>
+        <span>{t('documents.localDocuments')}</span>
         <span>{documents.length}</span>
       </div>
 
@@ -87,14 +91,14 @@ const Sidebar = ({ onLoginClick }: SidebarProps) => {
                   <span className="truncate text-sm">{title}</span>
                 </span>
                 <span className="mt-0.5 block pl-5 text-[11px] text-gray-400">
-                  {formatDocumentTime(document.updatedAt)}
+                  {formatDocumentTime(document.updatedAt, Date.now(), locale)}
                 </span>
               </button>
               <button
                 type="button"
                 onClick={() => handleDelete(document)}
-                aria-label={`删除 ${title}`}
-                title="删除文档"
+                aria-label={t('documents.deleteAria', { title })}
+                title={t('documents.deleteTitle')}
                 className="opacity-0 group-hover:opacity-100 focus:opacity-100 p-1 rounded text-gray-400 hover:text-red-300 hover:bg-gray-600 transition-opacity"
               >
                 <Trash2 size={14} />
@@ -105,7 +109,7 @@ const Sidebar = ({ onLoginClick }: SidebarProps) => {
       </div>
 
       <div className="border-t border-gray-700 p-3">
-        <p className="text-[11px] text-gray-500 pb-2">文档自动保存在当前浏览器</p>
+        <p className="text-[11px] text-gray-500 pb-2">{t('documents.savedNote')}</p>
         {!isLoggedIn ? (
           <button
             type="button"
@@ -113,18 +117,20 @@ const Sidebar = ({ onLoginClick }: SidebarProps) => {
             className="w-full flex items-center justify-center gap-2 bg-gray-700 text-white px-4 py-2 rounded-md hover:bg-gray-600 transition-colors duration-200 text-sm"
           >
             <LogIn size={14} />
-            登录 / 注册
+            {t('documents.loginRegister')}
           </button>
         ) : (
           <div className="space-y-2">
-            <div className="text-sm text-gray-300 truncate">欢迎，{user?.name}</div>
+            <div className="text-sm text-gray-300 truncate">
+              {t('documents.welcome', { name: user?.name ?? '' })}
+            </div>
             <button
               type="button"
               onClick={logout}
               className="w-full flex items-center justify-center gap-2 bg-gray-700 text-white px-4 py-2 rounded-md hover:bg-gray-600 transition-colors duration-200 text-sm"
             >
               <LogOut size={14} />
-              退出登录
+              {t('auth.logout')}
             </button>
           </div>
         )}

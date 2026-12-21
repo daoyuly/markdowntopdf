@@ -1,0 +1,122 @@
+{
+  "common": {
+    "close": "Chiudi",
+    "language": "Lingua"
+  },
+  "auth": {
+    "login": "Accedi",
+    "register": "Registrati",
+    "logout": "Esci",
+    "email": "E-mail",
+    "password": "Password",
+    "confirmPassword": "Conferma password",
+    "name": "Nome",
+    "forgotPassword": "Hai dimenticato la password?",
+    "alreadyRegistered": "Già registrato?",
+    "dontHaveAccount": "Non hai un account?",
+    "needHelp": "Hai bisogno di aiuto?",
+    "contactSupport": "Contatta l'assistenza",
+    "loginFailed": "Accesso non riuscito. Per favore riprova.",
+    "registrationFailed": "La registrazione non è riuscita. Per favore riprova.",
+    "invalidCredentials": "E-mail o password non valide",
+    "passwordsDoNotMatch": "Le password non corrispondono",
+    "emailRequired": "L'e-mail è obbligatoria",
+    "passwordRequired": "È richiesta la password",
+    "nameRequired": "Il nome è obbligatorio",
+    "confirmPasswordRequired": "Per favore conferma la tua password",
+    "invalidEmail": "Si prega di inserire un indirizzo email valido",
+    "passwordTooShort": "La password deve contenere almeno 6 caratteri",
+    "nameTooShort": "Il nome deve contenere almeno 2 caratteri",
+    "enterEmail": "Inserisci la tua email",
+    "enterPassword": "Inserisci la tua password",
+    "enterName": "Inserisci il tuo nome",
+    "confirmYourPassword": "Conferma la tua password",
+    "signInTitle": "Accedi al tuo account",
+    "signInSubtitle": "Converti il ​​tuo Markdown in PDF con facilità",
+    "registerTitle": "Crea il tuo account",
+    "registerSubtitle": "Inizia a convertire il tuo Markdown in PDF"
+  },
+  "editor": {
+    "editor": "Editor",
+    "preview": "Anteprima",
+    "fullscreen": "A schermo intero",
+    "exitFullscreen": "Esci dallo schermo intero",
+    "upload": "Carica",
+    "uploadFileTitle": "Carica un file Markdown come nuovo documento",
+    "uploadAria": "Carica file Markdown",
+    "watermark": "Filigrana",
+    "downloadPdf": "Scarica PDF",
+    "exporting": "Esportazione…",
+    "documentName": "Nome del documento",
+    "errors": {
+      "emptyExport": "Il documento è vuoto, quindi non può essere esportato.",
+      "exportFailed": "Esportazione PDF non riuscita. Per favore riprova.",
+      "invalidFileType": "Carica un file .md, .markdown o .txt.",
+      "readFileFailed": "Impossibile leggere il file."
+    },
+    "autosave": {
+      "saving": "Salvataggio…",
+      "saved": "Salvato localmente",
+      "savedAt": "Salvato localmente alle {{time}}",
+      "failed": "Salvataggio automatico non riuscito",
+      "tooltip": "I documenti vengono salvati automaticamente in questo browser",
+      "quotaError": "La memoria del browser è piena. Elimina un documento che non ti serve più e riprova.",
+      "unavailableError": "Salvataggio automatico non riuscito: la memoria locale del browser non è disponibile."
+    },
+    "toolbar": {
+      "heading1": "Titolo 1",
+      "heading2": "Titolo 2",
+      "heading3": "Titolo 3",
+      "bold": "Grassetto",
+      "italic": "Corsivo",
+      "inlineCode": "Codice in linea",
+      "bulletList": "Elenco puntato",
+      "numberedList": "Elenco numerato",
+      "quote": "Citazione",
+      "link": "Collegamento",
+      "image": "Immagine",
+      "horizontalRule": "Regola orizzontale"
+    }
+  },
+  "documents": {
+    "subtitle": "Editor Markdown locale",
+    "newDocument": "Nuovo documento Markdown",
+    "localDocuments": "Documenti locali",
+    "untitled": "Documento senza titolo",
+    "deleteConfirm": "Eliminare \"{{title}}\"? Questa operazione non può essere annullata.",
+    "deleteTitle": "Elimina documento",
+    "deleteAria": "Elimina {{title}}",
+    "savedNote": "I documenti vengono salvati automaticamente in questo browser",
+    "loginRegister": "Accedi / Registrati",
+    "welcome": "Benvenuto, {{name}}"
+  },
+  "watermark": {
+    "settings": "Impostazioni della filigrana",
+    "enable": "Abilita filigrana",
+    "showInPreview": "Mostra in anteprima",
+    "text": "Testo in filigrana",
+    "textPlaceholder": "es. Riservato",
+    "textRequired": "Inserisci il testo della filigrana",
+    "opacity": "Opacità ({{value}})",
+    "fontSize": "Dimensione carattere ({{value}}px)",
+    "rotation": "Rotazione ({{value}}°)",
+    "gapX": "Spaziatura orizzontale",
+    "gapY": "Spaziatura verticale",
+    "color": "Colore",
+    "bold": "Grassetto",
+    "reset": "Ripristina le impostazioni predefinite",
+    "done": "Fine",
+    "storageNote": "Le impostazioni vengono memorizzate solo in questo browser (localStorage) e non vengono caricate sul server."
+  },
+  "uploader": {
+    "dropHere": "Trascina il tuo file Markdown qui oppure",
+    "clickToBrowse": "fare clic per navigare"
+  },
+  "markdown": {
+    "empty": "Nessun contenuto ancora Inizia a scrivere Markdown."
+  },
+  "meta": {
+    "title": "Convertitore da Markdown a PDF: strumento online gratuito",
+    "description": "Convertitore online gratuito da Markdown a PDF. Trasforma i tuoi file Markdown in PDF puliti direttamente nel tuo browser, senza registrazione."
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "common": {
+    "close": "Menutup",
+    "language": "Bahasa"
+  },
+  "auth": {
+    "login": "Masuk",
+    "register": "Mendaftar",
+    "logout": "Keluar",
+    "email": "E-mail",
+    "password": "Kata sandi",
+    "confirmPassword": "Konfirmasikan kata sandi",
+    "name": "Nama",
+    "forgotPassword": "Lupa kata sandi Anda?",
+    "alreadyRegistered": "Sudah terdaftar?",
+    "dontHaveAccount": "Belum punya akun?",
+    "needHelp": "Butuh bantuan?",
+    "contactSupport": "Hubungi dukungan",
+    "loginFailed": "Gagal masuk. Silakan coba lagi.",
+    "registrationFailed": "Pendaftaran gagal. Silakan coba lagi.",
+    "invalidCredentials": "Email atau kata sandi tidak valid",
+    "passwordsDoNotMatch": "Kata sandi tidak cocok",
+    "emailRequired": "Email diperlukan",
+    "passwordRequired": "Kata sandi diperlukan",
+    "nameRequired": "Nama wajib diisi",
+    "confirmPasswordRequired": "Harap konfirmasi kata sandi Anda",
+    "invalidEmail": "Silakan masukkan alamat email yang valid",
+    "passwordTooShort": "Kata sandi minimal harus 6 karakter",
+    "nameTooShort": "Nama harus terdiri dari minimal 2 karakter",
+    "enterEmail": "Masukkan email Anda",
+    "enterPassword": "Masukkan kata sandi Anda",
+    "enterName": "Masukkan nama Anda",
+    "confirmYourPassword": "Konfirmasikan kata sandi Anda",
+    "signInTitle": "Masuk ke akun Anda",
+    "signInSubtitle": "Ubah Markdown Anda menjadi PDF dengan mudah",
+    "registerTitle": "Buat akun Anda",
+    "registerSubtitle": "Mulai konversi Markdown Anda menjadi PDF"
+  },
+  "editor": {
+    "editor": "Editor",
+    "preview": "Pratinjau",
+    "fullscreen": "Layar penuh",
+    "exitFullscreen": "Keluar dari layar penuh",
+    "upload": "Unggah",
+    "uploadFileTitle": "Unggah file Markdown sebagai dokumen baru",
+    "uploadAria": "Unggah file Markdown",
+    "watermark": "Tanda air",
+    "downloadPdf": "Unduh PDF",
+    "exporting": "Mengekspor…",
+    "documentName": "Nama dokumen",
+    "errors": {
+      "emptyExport": "Dokumennya kosong, jadi tidak bisa diekspor.",
+      "exportFailed": "PDF ekspor gagal. Silakan coba lagi.",
+      "invalidFileType": "Harap unggah file .md, .markdown, atau .txt.",
+      "readFileFailed": "Tidak dapat membaca file."
+    },
+    "autosave": {
+      "saving": "Menyimpan…",
+      "saved": "Disimpan secara lokal",
+      "savedAt": "Disimpan secara lokal di {{time}}",
+      "failed": "Penyimpanan otomatis gagal",
+      "tooltip": "Dokumen disimpan secara otomatis di browser ini",
+      "quotaError": "Penyimpanan browser penuh. Hapus dokumen yang tidak lagi Anda perlukan dan coba lagi.",
+      "unavailableError": "Penyimpanan otomatis gagal: penyimpanan lokal browser tidak tersedia."
+    },
+    "toolbar": {
+      "heading1": "Judul 1",
+      "heading2": "Judul 2",
+      "heading3": "Judul 3",
+      "bold": "Tebal",
+      "italic": "Miring",
+      "inlineCode": "Kode sebaris",
+      "bulletList": "Daftar berpoin",
+      "numberedList": "Daftar bernomor",
+      "quote": "Kutipan",
+      "link": "Link",
+      "image": "Gambar",
+      "horizontalRule": "Aturan horisontal"
+    }
+  },
+  "documents": {
+    "subtitle": "Editor Markdown lokal",
+    "newDocument": "Dokumen Markdown baru",
+    "localDocuments": "Dokumen lokal",
+    "untitled": "Dokumen tanpa judul",
+    "deleteConfirm": "Hapus “{{title}}”? Hal ini tidak dapat dibatalkan.",
+    "deleteTitle": "Hapus dokumen",
+    "deleteAria": "Hapus {{title}}",
+    "savedNote": "Dokumen disimpan secara otomatis di browser ini",
+    "loginRegister": "Masuk / Daftar",
+    "welcome": "Selamat datang, {{name}}"
+  },
+  "watermark": {
+    "settings": "Pengaturan tanda air",
+    "enable": "Aktifkan tanda air",
+    "showInPreview": "Tampilkan di pratinjau",
+    "text": "Teks tanda air",
+    "textPlaceholder": "mis. Rahasia",
+    "textRequired": "Silakan masukkan teks tanda air",
+    "opacity": "Opasitas ({{value}})",
+    "fontSize": "Ukuran font ({{value}}px)",
+    "rotation": "Rotasi ({{value}}°)",
+    "gapX": "Jarak horizontal",
+    "gapY": "Jarak vertikal",
+    "color": "Warna",
+    "bold": "Tebal",
+    "reset": "Atur ulang ke default",
+    "done": "Selesai",
+    "storageNote": "Pengaturan hanya disimpan di browser ini (localStorage) dan tidak diunggah ke server."
+  },
+  "uploader": {
+    "dropHere": "Letakkan file Markdown Anda di sini atau",
+    "clickToBrowse": "klik untuk menelusuri"
+  },
+  "markdown": {
+    "empty": "Belum ada konten. Mulai menulis Markdown."
+  },
+  "meta": {
+    "title": "Konverter Markdown ke PDF – Alat Online Gratis",
+    "description": "Konverter Markdown ke PDF online gratis. Ubah file Markdown Anda menjadi PDF bersih langsung di browser Anda — tidak perlu mendaftar."
+  }
+}

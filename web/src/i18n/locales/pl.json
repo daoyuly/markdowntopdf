@@ -1,0 +1,122 @@
+{
+  "common": {
+    "close": "Zamknąć",
+    "language": "Język"
+  },
+  "auth": {
+    "login": "Zaloguj się",
+    "register": "Zarejestruj się",
+    "logout": "Wyloguj się",
+    "email": "E-mail",
+    "password": "Hasło",
+    "confirmPassword": "Potwierdź hasło",
+    "name": "Nazwa",
+    "forgotPassword": "Zapomniałeś hasła?",
+    "alreadyRegistered": "Już zarejestrowany?",
+    "dontHaveAccount": "Nie masz konta?",
+    "needHelp": "Potrzebujesz pomocy?",
+    "contactSupport": "Skontaktuj się z pomocą techniczną",
+    "loginFailed": "Logowanie nie powiodło się. Spróbuj ponownie.",
+    "registrationFailed": "Rejestracja nie powiodła się. Spróbuj ponownie.",
+    "invalidCredentials": "Nieprawidłowy adres e-mail lub hasło",
+    "passwordsDoNotMatch": "Hasła nie pasują",
+    "emailRequired": "Adres e-mail jest wymagany",
+    "passwordRequired": "Hasło jest wymagane",
+    "nameRequired": "Imię i nazwisko jest wymagane",
+    "confirmPasswordRequired": "Proszę potwierdzić swoje hasło",
+    "invalidEmail": "Proszę podać prawidłowy adres e-mail",
+    "passwordTooShort": "Hasło musi mieć co najmniej 6 znaków",
+    "nameTooShort": "Nazwa musi składać się z co najmniej 2 znaków",
+    "enterEmail": "Wpisz swój adres e-mail",
+    "enterPassword": "Wpisz swoje hasło",
+    "enterName": "Wpisz swoje imię i nazwisko",
+    "confirmYourPassword": "Potwierdź swoje hasło",
+    "signInTitle": "Zaloguj się na swoje konto",
+    "signInSubtitle": "Z łatwością przekonwertuj Markdown na PDF",
+    "registerTitle": "Utwórz swoje konto",
+    "registerSubtitle": "Zacznij konwertować swój Markdown na PDF"
+  },
+  "editor": {
+    "editor": "Edytor",
+    "preview": "Podgląd",
+    "fullscreen": "Pełny ekran",
+    "exitFullscreen": "Wyjdź z pełnego ekranu",
+    "upload": "Prześlij",
+    "uploadFileTitle": "Prześlij plik Markdown jako nowy dokument",
+    "uploadAria": "Prześlij plik Markdown",
+    "watermark": "Filigran",
+    "downloadPdf": "Pobierz PDF",
+    "exporting": "Eksportuję…",
+    "documentName": "Nazwa dokumentu",
+    "errors": {
+      "emptyExport": "Dokument jest pusty, więc nie można go wyeksportować.",
+      "exportFailed": "PDF eksport nie powiódł się. Spróbuj ponownie.",
+      "invalidFileType": "Prześlij plik .md, .markdown lub .txt.",
+      "readFileFailed": "Nie można odczytać pliku."
+    },
+    "autosave": {
+      "saving": "Zapisywanie…",
+      "saved": "Zapisano lokalnie",
+      "savedAt": "Zapisano lokalnie w {{time}}",
+      "failed": "Autozapis nie powiódł się",
+      "tooltip": "Dokumenty są zapisywane automatycznie w tej przeglądarce",
+      "quotaError": "Pamięć przeglądarki jest pełna. Usuń dokument, którego już nie potrzebujesz, i spróbuj ponownie.",
+      "unavailableError": "Autozapis nie powiódł się: lokalna pamięć przeglądarki jest niedostępna."
+    },
+    "toolbar": {
+      "heading1": "Nagłówek 1",
+      "heading2": "Nagłówek 2",
+      "heading3": "Nagłówek 3",
+      "bold": "Pogrubiony",
+      "italic": "Kursywa",
+      "inlineCode": "Kod wbudowany",
+      "bulletList": "Lista punktowana",
+      "numberedList": "Lista numerowana",
+      "quote": "Cytat",
+      "link": "Łącze",
+      "image": "Obraz",
+      "horizontalRule": "Reguła pozioma"
+    }
+  },
+  "documents": {
+    "subtitle": "Lokalny edytor Markdown",
+    "newDocument": "Nowy Markdown dokument",
+    "localDocuments": "Dokumenty lokalne",
+    "untitled": "Dokument bez tytułu",
+    "deleteConfirm": "Usunąć „{{title}}”? Tego nie można cofnąć.",
+    "deleteTitle": "Usuń dokument",
+    "deleteAria": "Usuń {{title}}",
+    "savedNote": "Dokumenty są zapisywane automatycznie w tej przeglądarce",
+    "loginRegister": "Zaloguj się / Zarejestruj się",
+    "welcome": "Witamy, {{name}}"
+  },
+  "watermark": {
+    "settings": "Ustawienia znaku wodnego",
+    "enable": "Włącz znak wodny",
+    "showInPreview": "Pokaż w podglądzie",
+    "text": "Tekst znaku wodnego",
+    "textPlaceholder": "np. Poufne",
+    "textRequired": "Wprowadź tekst znaku wodnego",
+    "opacity": "Krycie ({{value}})",
+    "fontSize": "Rozmiar czcionki ({{value}}px)",
+    "rotation": "Obrót ({{value}}°)",
+    "gapX": "Odstępy poziome",
+    "gapY": "Odstęp pionowy",
+    "color": "Kolor",
+    "bold": "Pogrubiony",
+    "reset": "Przywróć ustawienia domyślne",
+    "done": "Gotowe",
+    "storageNote": "Ustawienia zapisywane są wyłącznie w tej przeglądarce (localStorage) i nie są przesyłane na serwer."
+  },
+  "uploader": {
+    "dropHere": "Upuść tutaj swój plik Markdown lub",
+    "clickToBrowse": "kliknij, aby przeglądać"
+  },
+  "markdown": {
+    "empty": "Brak treści. Zacznij pisać Markdown."
+  },
+  "meta": {
+    "title": "Konwerter Markdown na PDF – bezpłatne narzędzie online",
+    "description": "Darmowy konwerter online Markdown na PDF. Zamień swoje pliki Markdown w czyste PDF bezpośrednio w przeglądarce — nie jest wymagana rejestracja."
+  }
+}

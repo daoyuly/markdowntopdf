@@ -9,6 +9,7 @@
 - 📄 **PDF导出** - 一键将Markdown转换为PDF文件
 - 💾 **本地自动保存** - 编辑内容自动保存在浏览器本地，刷新或重新打开后仍在
 - 🗂️ **多文档管理** - 新建 Markdown 文档，在侧边栏切换、重命名和删除
+- 🌍 **多语言界面** - 支持 24 种语言（含繁體中文、日本語、Español、Français、Português 等），自动检测浏览器语言并支持 RTL
 - 🔐 **用户认证** - 完整的登录和注册系统
 - 📁 **文件上传** - 支持拖拽上传Markdown文件
 - 📱 **响应式设计** - 适配各种屏幕尺寸
@@ -95,6 +96,13 @@ src/
 - 编辑停止约 400ms 后自动保存；切换文档、页面隐藏或关闭时也会立即写入。
 - 上传 `.md` / `.markdown` / `.txt` 文件会新增一篇文档，不会覆盖正在编辑的内容。
 - 浏览器本地存储不足时会显示「自动保存失败」提示，当前编辑内容仍保留在页面中。
+
+### 多语言
+
+- 支持：English (US)、简体中文、繁體中文、日本語、Español、Français、Português、Deutsch、Italiano、Nederlands、Polski、Русский、Українська、한국어、العربية、हिन्दी、Bahasa Indonesia、Bahasa Melayu、Türkçe、Tiếng Việt、ไทย、Svenska、Čeština、עברית。
+- 首次访问按浏览器语言自动匹配，语言选择保存在 `localStorage` 的 `i18nextLng` 中；首页顶部和登录/注册页右上角都有语言切换器。
+- 阿拉伯语、希伯来语自动切换为 RTL 排版；页面 `lang` / `dir` 会随语言更新，浏览器标签标题与描述也会同步翻译。
+- 语言包在 `web/src/i18n/locales/*.json`，由 `web/src/i18n/locales.test.ts` 检查各语言键值与占位符是否一致。
 
 ### PDF生成
 

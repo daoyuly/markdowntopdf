@@ -1,0 +1,122 @@
+{
+  "common": {
+    "close": "Blízko",
+    "language": "Jazyk"
+  },
+  "auth": {
+    "login": "Přihlaste se",
+    "register": "Zaregistrujte se",
+    "logout": "Odhlaste se",
+    "email": "E-mail",
+    "password": "Heslo",
+    "confirmPassword": "Potvrďte heslo",
+    "name": "Jméno",
+    "forgotPassword": "Zapomněli jste heslo?",
+    "alreadyRegistered": "Jste již zaregistrováni?",
+    "dontHaveAccount": "Nemáte účet?",
+    "needHelp": "Potřebujete pomoc?",
+    "contactSupport": "Kontaktujte podporu",
+    "loginFailed": "Přihlášení se nezdařilo. Zkuste to prosím znovu.",
+    "registrationFailed": "Registrace se nezdařila. Zkuste to prosím znovu.",
+    "invalidCredentials": "Neplatný e-mail nebo heslo",
+    "passwordsDoNotMatch": "Hesla se neshodují",
+    "emailRequired": "E-mail je povinný",
+    "passwordRequired": "Je vyžadováno heslo",
+    "nameRequired": "Jméno je povinné",
+    "confirmPasswordRequired": "Potvrďte prosím své heslo",
+    "invalidEmail": "Zadejte prosím platnou e-mailovou adresu",
+    "passwordTooShort": "Heslo musí mít alespoň 6 znaků",
+    "nameTooShort": "Název musí mít alespoň 2 znaky",
+    "enterEmail": "Zadejte svůj email",
+    "enterPassword": "Zadejte své heslo",
+    "enterName": "Zadejte své jméno",
+    "confirmYourPassword": "Potvrďte své heslo",
+    "signInTitle": "Přihlaste se ke svému účtu",
+    "signInSubtitle": "Převeďte své Markdown na PDF snadno",
+    "registerTitle": "Vytvořte si účet",
+    "registerSubtitle": "Začněte převádět své Markdown na PDF"
+  },
+  "editor": {
+    "editor": "Editor",
+    "preview": "Náhled",
+    "fullscreen": "Celá obrazovka",
+    "exitFullscreen": "Ukončete celou obrazovku",
+    "upload": "Nahrát",
+    "uploadFileTitle": "Nahrajte soubor Markdown jako nový dokument",
+    "uploadAria": "Nahrajte soubor markdown",
+    "watermark": "Vodoznak",
+    "downloadPdf": "Stáhnout PDF",
+    "exporting": "Exportování…",
+    "documentName": "Název dokumentu",
+    "errors": {
+      "emptyExport": "Dokument je prázdný, takže jej nelze exportovat.",
+      "exportFailed": "PDF export se nezdařil. Zkuste to prosím znovu.",
+      "invalidFileType": "Nahrajte prosím soubor .md, .markdown nebo .txt.",
+      "readFileFailed": "Soubor nelze přečíst."
+    },
+    "autosave": {
+      "saving": "Ukládání…",
+      "saved": "Uloženo lokálně",
+      "savedAt": "Uloženo místně na {{time}}",
+      "failed": "Automatické ukládání se nezdařilo",
+      "tooltip": "Dokumenty se v tomto prohlížeči ukládají automaticky",
+      "quotaError": "Úložiště prohlížeče je plné. Odstraňte dokument, který již nepotřebujete, a zkuste to znovu.",
+      "unavailableError": "Automatické ukládání se nezdařilo: místní úložiště prohlížeče je nedostupné."
+    },
+    "toolbar": {
+      "heading1": "Nadpis 1",
+      "heading2": "Nadpis 2",
+      "heading3": "Nadpis 3",
+      "bold": "Tučné",
+      "italic": "Kurzíva",
+      "inlineCode": "Vložený kód",
+      "bulletList": "Seznam s odrážkami",
+      "numberedList": "Číslovaný seznam",
+      "quote": "Citace",
+      "link": "Odkaz",
+      "image": "Obraz",
+      "horizontalRule": "Horizontální pravidlo"
+    }
+  },
+  "documents": {
+    "subtitle": "Místní editor Markdown",
+    "newDocument": "Nový dokument Markdown",
+    "localDocuments": "Místní dokumenty",
+    "untitled": "Dokument bez názvu",
+    "deleteConfirm": "Smazat „{{title}}“? Toto nelze vrátit zpět.",
+    "deleteTitle": "Smazat dokument",
+    "deleteAria": "Smazat {{title}}",
+    "savedNote": "Dokumenty se v tomto prohlížeči ukládají automaticky",
+    "loginRegister": "Přihlaste se / Zaregistrujte se",
+    "welcome": "Vítejte, {{name}}"
+  },
+  "watermark": {
+    "settings": "Nastavení vodoznaku",
+    "enable": "Povolit vodoznak",
+    "showInPreview": "Zobrazit v náhledu",
+    "text": "Text vodoznaku",
+    "textPlaceholder": "např. Důvěrné",
+    "textRequired": "Zadejte text vodoznaku",
+    "opacity": "Neprůhlednost ({{value}})",
+    "fontSize": "Velikost písma ({{value}}px)",
+    "rotation": "Rotace ({{value}}°)",
+    "gapX": "Horizontální rozteč",
+    "gapY": "Vertikální rozestup",
+    "color": "Barva",
+    "bold": "Tučné",
+    "reset": "Obnovit výchozí nastavení",
+    "done": "Hotovo",
+    "storageNote": "Nastavení jsou uložena pouze v tomto prohlížeči (localStorage) a nejsou nahrána na server."
+  },
+  "uploader": {
+    "dropHere": "Přetáhněte svůj soubor Markdown sem nebo",
+    "clickToBrowse": "klikněte pro procházení"
+  },
+  "markdown": {
+    "empty": "Zatím žádný obsah. Začněte psát Markdown."
+  },
+  "meta": {
+    "title": "Převodník Markdown na PDF – bezplatný online nástroj",
+    "description": "Bezplatný online převodník Markdown na PDF. Proměňte své soubory Markdown na čisté soubory PDF přímo ve svém prohlížeči – není nutná žádná registrace."
+  }
+}

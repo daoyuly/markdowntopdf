@@ -1,0 +1,122 @@
+{
+  "common": {
+    "close": "Cerrar",
+    "language": "Idioma"
+  },
+  "auth": {
+    "login": "Iniciar sesión",
+    "register": "Registrarse",
+    "logout": "Cerrar sesión",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "confirmPassword": "Confirmar contraseña",
+    "name": "Nombre",
+    "forgotPassword": "¿Olvidaste tu contraseña?",
+    "alreadyRegistered": "¿Ya tienes cuenta?",
+    "dontHaveAccount": "¿No tienes una cuenta?",
+    "needHelp": "¿Necesitas ayuda?",
+    "contactSupport": "Contactar con soporte",
+    "loginFailed": "No se pudo iniciar sesión. Inténtalo de nuevo.",
+    "registrationFailed": "El registro falló. Inténtalo de nuevo.",
+    "invalidCredentials": "Correo electrónico o contraseña incorrectos",
+    "passwordsDoNotMatch": "Las contraseñas no coinciden",
+    "emailRequired": "El correo electrónico es obligatorio",
+    "passwordRequired": "La contraseña es obligatoria",
+    "nameRequired": "El nombre es obligatorio",
+    "confirmPasswordRequired": "Confirma tu contraseña",
+    "invalidEmail": "Introduce una dirección de correo electrónico válida",
+    "passwordTooShort": "La contraseña debe tener al menos 6 caracteres",
+    "nameTooShort": "El nombre debe tener al menos 2 caracteres",
+    "enterEmail": "Introduce tu correo electrónico",
+    "enterPassword": "Introduce tu contraseña",
+    "enterName": "Introduce tu nombre",
+    "confirmYourPassword": "Confirma tu contraseña",
+    "signInTitle": "Inicia sesión en tu cuenta",
+    "signInSubtitle": "Convierte tu Markdown a PDF fácilmente",
+    "registerTitle": "Crea tu cuenta",
+    "registerSubtitle": "Empieza a convertir tu Markdown a PDF"
+  },
+  "editor": {
+    "editor": "Editor",
+    "preview": "Vista previa",
+    "fullscreen": "Pantalla completa",
+    "exitFullscreen": "Salir de pantalla completa",
+    "upload": "Subir",
+    "uploadFileTitle": "Subir un archivo Markdown como documento nuevo",
+    "uploadAria": "Subir archivo Markdown",
+    "watermark": "Marca de agua",
+    "downloadPdf": "Descargar PDF",
+    "exporting": "Exportando…",
+    "documentName": "Nombre del documento",
+    "errors": {
+      "emptyExport": "El documento está vacío y no se puede exportar.",
+      "exportFailed": "No se pudo exportar el PDF. Inténtalo de nuevo.",
+      "invalidFileType": "Sube un archivo .md, .markdown o .txt.",
+      "readFileFailed": "No se pudo leer el archivo."
+    },
+    "autosave": {
+      "saving": "Guardando…",
+      "saved": "Guardado localmente",
+      "savedAt": "Guardado localmente a las {{time}}",
+      "failed": "Error de guardado automático",
+      "tooltip": "Los documentos se guardan automáticamente en este navegador",
+      "quotaError": "El almacenamiento del navegador está lleno. Elimina un documento que ya no necesites e inténtalo de nuevo.",
+      "unavailableError": "No se pudo guardar automáticamente: el almacenamiento local del navegador no está disponible."
+    },
+    "toolbar": {
+      "heading1": "Título 1",
+      "heading2": "Título 2",
+      "heading3": "Título 3",
+      "bold": "Negrita",
+      "italic": "Cursiva",
+      "inlineCode": "Código en línea",
+      "bulletList": "Lista con viñetas",
+      "numberedList": "Lista numerada",
+      "quote": "Cita",
+      "link": "Enlace",
+      "image": "Imagen",
+      "horizontalRule": "Línea horizontal"
+    }
+  },
+  "documents": {
+    "subtitle": "Editor local de Markdown",
+    "newDocument": "Nuevo documento Markdown",
+    "localDocuments": "Documentos locales",
+    "untitled": "Documento sin título",
+    "deleteConfirm": "¿Eliminar «{{title}}»? Esta acción no se puede deshacer.",
+    "deleteTitle": "Eliminar documento",
+    "deleteAria": "Eliminar {{title}}",
+    "savedNote": "Los documentos se guardan automáticamente en este navegador",
+    "loginRegister": "Iniciar sesión / Registrarse",
+    "welcome": "Bienvenido, {{name}}"
+  },
+  "watermark": {
+    "settings": "Configuración de la marca de agua",
+    "enable": "Activar marca de agua",
+    "showInPreview": "Mostrar en la vista previa",
+    "text": "Texto de la marca de agua",
+    "textPlaceholder": "p. ej., Confidencial",
+    "textRequired": "Introduce el texto de la marca de agua",
+    "opacity": "Opacidad ({{value}})",
+    "fontSize": "Tamaño de fuente ({{value}}px)",
+    "rotation": "Rotación ({{value}}°)",
+    "gapX": "Espaciado horizontal",
+    "gapY": "Espaciado vertical",
+    "color": "Color",
+    "bold": "Negrita",
+    "reset": "Restablecer valores predeterminados",
+    "done": "Listo",
+    "storageNote": "La configuración se guarda solo en este navegador (localStorage) y no se sube al servidor."
+  },
+  "uploader": {
+    "dropHere": "Suelta aquí tu archivo Markdown o",
+    "clickToBrowse": "haz clic para seleccionarlo"
+  },
+  "markdown": {
+    "empty": "Aún no hay contenido. Empieza a escribir Markdown."
+  },
+  "meta": {
+    "title": "Convertidor de Markdown a PDF: herramienta gratuita en línea",
+    "description": "Convertidor gratuito de Markdown a PDF. Convierte tus archivos Markdown en PDF limpios directamente en el navegador, sin necesidad de registrarte."
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "common": {
+    "close": "Đóng",
+    "language": "Ngôn ngữ"
+  },
+  "auth": {
+    "login": "Đăng nhập",
+    "register": "Đăng ký",
+    "logout": "Đăng xuất",
+    "email": "E-mail",
+    "password": "Mật khẩu",
+    "confirmPassword": "Xác nhận mật khẩu",
+    "name": "Tên",
+    "forgotPassword": "Bạn quên mật khẩu?",
+    "alreadyRegistered": "Đã đăng ký chưa?",
+    "dontHaveAccount": "Bạn chưa có tài khoản?",
+    "needHelp": "Cần giúp đỡ?",
+    "contactSupport": "Liên hệ hỗ trợ",
+    "loginFailed": "Đăng nhập không thành công. Vui lòng thử lại.",
+    "registrationFailed": "Đăng ký không thành công. Vui lòng thử lại.",
+    "invalidCredentials": "Email hoặc mật khẩu không hợp lệ",
+    "passwordsDoNotMatch": "Mật khẩu không khớp",
+    "emailRequired": "Email là bắt buộc",
+    "passwordRequired": "Cần có mật khẩu",
+    "nameRequired": "Tên là bắt buộc",
+    "confirmPasswordRequired": "Vui lòng xác nhận mật khẩu của bạn",
+    "invalidEmail": "Vui lòng nhập địa chỉ email hợp lệ",
+    "passwordTooShort": "Mật khẩu phải có ít nhất 6 ký tự",
+    "nameTooShort": "Tên phải có ít nhất 2 ký tự",
+    "enterEmail": "Nhập email của bạn",
+    "enterPassword": "Nhập mật khẩu của bạn",
+    "enterName": "Nhập tên của bạn",
+    "confirmYourPassword": "Xác nhận mật khẩu của bạn",
+    "signInTitle": "Đăng nhập vào tài khoản của bạn",
+    "signInSubtitle": "Chuyển đổi Markdown thành PDF của bạn một cách dễ dàng",
+    "registerTitle": "Tạo tài khoản của bạn",
+    "registerSubtitle": "Bắt đầu chuyển đổi Markdown của bạn thành PDF"
+  },
+  "editor": {
+    "editor": "Trình soạn thảo",
+    "preview": "Xem trước",
+    "fullscreen": "Toàn màn hình",
+    "exitFullscreen": "Thoát toàn màn hình",
+    "upload": "Tải lên",
+    "uploadFileTitle": "Tải tệp Markdown lên làm tài liệu mới",
+    "uploadAria": "Tải lên tệp Markdown",
+    "watermark": "Hình mờ",
+    "downloadPdf": "Tải xuống PDF",
+    "exporting": "Đang xuất…",
+    "documentName": "Tên tài liệu",
+    "errors": {
+      "emptyExport": "Tài liệu trống nên không thể xuất được.",
+      "exportFailed": "PDF xuất không thành công. Vui lòng thử lại.",
+      "invalidFileType": "Vui lòng tải lên tệp .md, .markdown hoặc .txt.",
+      "readFileFailed": "Không thể đọc tập tin."
+    },
+    "autosave": {
+      "saving": "Đang lưu…",
+      "saved": "Đã lưu cục bộ",
+      "savedAt": "Được lưu cục bộ tại {{time}}",
+      "failed": "Tự động lưu không thành công",
+      "tooltip": "Tài liệu được lưu tự động trong trình duyệt này",
+      "quotaError": "Bộ nhớ trình duyệt đã đầy. Xóa tài liệu bạn không còn cần nữa và thử lại.",
+      "unavailableError": "Tự động lưu không thành công: bộ nhớ cục bộ của trình duyệt không khả dụng."
+    },
+    "toolbar": {
+      "heading1": "Tiêu đề 1",
+      "heading2": "Tiêu đề 2",
+      "heading3": "Tiêu đề 3",
+      "bold": "In đậm",
+      "italic": "Nghiêng",
+      "inlineCode": "Mã nội tuyến",
+      "bulletList": "Danh sách có dấu đầu dòng",
+      "numberedList": "Danh sách đánh số",
+      "quote": "Trích dẫn",
+      "link": "Liên kết",
+      "image": "Hình ảnh",
+      "horizontalRule": "Đường kẻ ngang"
+    }
+  },
+  "documents": {
+    "subtitle": "Biên tập viên địa phương Markdown",
+    "newDocument": "Tài liệu Markdown mới",
+    "localDocuments": "Tài liệu địa phương",
+    "untitled": "Tài liệu không có tiêu đề",
+    "deleteConfirm": "Xóa “{{title}}”? Điều này không thể hoàn tác được.",
+    "deleteTitle": "Xóa tài liệu",
+    "deleteAria": "Xóa {{title}}",
+    "savedNote": "Tài liệu được lưu tự động trong trình duyệt này",
+    "loginRegister": "Đăng nhập/Đăng ký",
+    "welcome": "Chào mừng, {{name}}"
+  },
+  "watermark": {
+    "settings": "Cài đặt hình mờ",
+    "enable": "Bật hình mờ",
+    "showInPreview": "Hiển thị trong bản xem trước",
+    "text": "Văn bản hình mờ",
+    "textPlaceholder": "vd: Bảo mật",
+    "textRequired": "Vui lòng nhập văn bản hình mờ",
+    "opacity": "Độ mờ ({{value}})",
+    "fontSize": "Cỡ chữ ({{value}}px)",
+    "rotation": "Xoay ({{value}}°)",
+    "gapX": "Khoảng cách ngang",
+    "gapY": "Khoảng cách dọc",
+    "color": "Màu sắc",
+    "bold": "In đậm",
+    "reset": "Đặt lại về mặc định",
+    "done": "Xong",
+    "storageNote": "Cài đặt chỉ được lưu trữ trong trình duyệt này (localStorage) và không được tải lên máy chủ."
+  },
+  "uploader": {
+    "dropHere": "Thả tập tin Markdown của bạn vào đây hoặc",
+    "clickToBrowse": "bấm vào để duyệt"
+  },
+  "markdown": {
+    "empty": "Chưa có nội dung. Bắt đầu viết Markdown."
+  },
+  "meta": {
+    "title": "Công cụ chuyển đổi Markdown sang PDF – Công cụ trực tuyến miễn phí",
+    "description": "Công cụ chuyển đổi Markdown sang PDF trực tuyến miễn phí. Biến các tệp Markdown của bạn thành PDF sạch trực tiếp trong trình duyệt của bạn — không cần đăng ký."
+  }
+}

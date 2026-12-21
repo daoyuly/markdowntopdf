@@ -1,250 +1,78 @@
 # 国际化 (i18n) 系统
 
-本项目使用 `react-i18next` 实现国际化功能，支持多语言切换。
-
-## 功能特性
-
-- 🌍 支持多语言（英文、中文）
-- 🔄 自动语言检测
-- 💾 本地存储语言偏好
-- 🎯 类型安全的翻译键
-- 🚀 高性能语言切换
-- 📱 响应式语言切换器
+项目使用 `react-i18next`，界面覆盖 24 种语言，支持自动检测、手动切换、持久化与 RTL。
 
 ## 支持的语言
 
-- 🇺🇸 English (en)
-- 🇨🇳 中文 (zh)
+English (US)、简体中文、繁體中文、日本語、Español、Français、Português、Deutsch、Italiano、Nederlands、Polski、Русский、Українська、한국어、العربية、हिन्दी、Bahasa Indonesia、Bahasa Melayu、Türkçe、Tiếng Việt、ไทย、Svenska、Čeština、עברית。
 
-## 快速开始
+阿拉伯语和希伯来语为 RTL；切换语言时会同步更新 `<html lang dir>`、页面标题和 description。
 
-### 1. 在组件中使用翻译
+## 目录结构
+
+| 文件 | 作用 |
+|---|---|
+| `config.ts` | `LANGUAGE_DEFINITIONS`（代码、本地语言名、locale、旗帜、方向）、`normalizeLanguageCode` |
+| `types.ts` | `LanguageCode` / `LanguageInfo` 类型 |
+| `index.ts` | 引入全部 `locales/*.json`，初始化 i18next、检测器，并同步 `<html lang dir>` |
+| `locales/*.json` | 每种语言一份翻译（en.json 为基准） |
+| `locales.test.ts` | 检查各语言与 en 的键和 `{{placeholder}}` 是否一致 |
+| `utils.ts` | 日期/数字/货币格式化和语言辅助函数 |
+| `hooks.ts` | `useI18n` / `useLanguageSwitcher`（演示用途） |
+
+## 翻译键结构
+
+```text
+common.{close,language}
+auth.*                 登录、注册、校验提示、登录/注册页标题
+editor.{editor,preview,fullscreen,exitFullscreen,upload,uploadFileTitle,
+        uploadAria,watermark,downloadPdf,exporting,documentName}
+editor.errors.*        导出/上传错误
+editor.autosave.*      保存状态、失败提示和 tooltip
+editor.toolbar.*       标题、加粗、列表、引用、链接等工具栏提示
+documents.*            侧边栏、默认文档名、欢迎语、删除确认
+watermark.*            水印设置弹窗
+uploader.*             空文档时的上传提示
+markdown.empty         预览空状态
+meta.{title,description} 浏览器标签标题与描述
+```
+
+所有语言必须有与 `en.json` 相同的键，且保留相同的 `{{name}}`／`{{time}}`／`{{value}}` 占位符。
+带数字的值用 `Intl.RelativeTimeFormat` / `Intl.DateTimeFormat` 格式化，不写死中文日期。
+
+## 使用
 
 ```tsx
 import { useTranslation } from 'react-i18next'
 
-const MyComponent = () => {
-  const { t } = useTranslation()
-  
-  return (
-    <div>
-      <h1>{t('common.welcome')}</h1>
-      <p>{t('auth.login')}</p>
-    </div>
-  )
-}
+const { t } = useTranslation()
+t('documents.newDocument')
+t('documents.deleteConfirm', { title })
 ```
 
-### 2. 使用自定义 Hook
+切换语言使用 `LanguageSwitcher` 组件（点击展开、24 种语言、支持 Escape 与点击外部关闭）。
+首次访问按 `localStorage.i18nextLng` → `navigator.language` → `<html lang>` 的顺序检测，并写入
+`i18nextLng` 记住选择。地区语言会归一化：`zh-HK` / `zh-MO` / `zh-Hant*` → `zh-TW`，`zh-CN` → `zh`，
+`en-*` → `en`，未知语言回退到 `en`。
 
-```tsx
-import { useI18n } from '../i18n/hooks'
+## 添加一种语言
 
-const MyComponent = () => {
-  const { t, currentLanguage, switchLanguage } = useI18n()
-  
-  const handleLanguageChange = () => {
-    switchLanguage('zh')
-  }
-  
-  return (
-    <div>
-      <p>当前语言: {currentLanguage}</p>
-      <button onClick={handleLanguageChange}>
-        切换到中文
-      </button>
-    </div>
-  )
-}
-```
+1. 在 `locales/` 新增 `<code>.json`，键结构与 `en.json` 完全一致（可先复制英文后逐项翻译）。
+2. 在 `config.ts` 的 `LANGUAGE_DEFINITIONS` 中加入 `{ code, name, englishName, flag, locale, direction }`。
+3. 在 `types.ts` 的 `LanguageCode` union 中加入该语言代码。
+4. 在 `index.ts` 中 `import` 该 JSON 并加入 `resources`。
+5. 运行 locale 一致性测试（`locales.test.ts`）和 `npm run build`。
 
-### 3. 语言切换器组件
-
-```tsx
-import LanguageSwitcher from '../components/LanguageSwitcher'
-
-const Header = () => {
-  return (
-    <header>
-      <h1>我的应用</h1>
-      <LanguageSwitcher />
-    </header>
-  )
-}
-```
-
-## 翻译键结构
-
-### 通用 (common)
-- `loading` - 加载中
-- `error` - 错误
-- `success` - 成功
-- `cancel` - 取消
-- `confirm` - 确认
-
-### 认证 (auth)
-- `login` - 登录
-- `register` - 注册
-- `logout` - 退出登录
-- `email` - 邮箱
-- `password` - 密码
-
-### 编辑器 (editor)
-- `markdownEditor` - Markdown 编辑器
-- `preview` - 预览
-- `export` - 导出
-- `save` - 保存
-
-### 导航 (navigation)
-- `home` - 首页
-- `dashboard` - 仪表板
-- `documents` - 文档
-- `settings` - 设置
-
-### 验证 (validation)
-- `required` - 必填项
-- `minLength` - 最小长度
-- `maxLength` - 最大长度
-- `email` - 邮箱格式
-
-### 消息 (messages)
-- `welcome` - 欢迎信息
-- `documentSaved` - 文档已保存
-- `fileUploaded` - 文件上传成功
-
-## 添加新语言
-
-### 1. 创建语言包文件
-
-在 `src/i18n/locales/` 目录下创建新的语言文件，例如 `ja.json`：
-
-```json
-{
-  "common": {
-    "loading": "読み込み中...",
-    "error": "エラー",
-    "success": "成功"
-  }
-}
-```
-
-### 2. 更新配置
-
-在 `src/i18n/config.ts` 中添加新语言：
+## 格式化工具
 
 ```ts
-export const i18nConfig = {
-  supportedLanguages: ['en', 'zh', 'ja'],
-  // ... 其他配置
-}
+import { formatDate, formatNumber, formatCurrency, getTextDirection } from './utils'
 ```
 
-### 3. 更新类型定义
-
-在 `src/i18n/types.ts` 中添加新语言：
-
-```ts
-export type LanguageCode = 'en' | 'zh' | 'ja'
-```
-
-## 高级用法
-
-### 插值
-
-```tsx
-// 翻译文件
-{
-  "validation.minLength": "至少需要 {{min}} 个字符"
-}
-
-// 使用
-t('validation.minLength', { min: 6 })
-```
-
-### 复数形式
-
-```tsx
-// 翻译文件
-{
-  "items": "{{count}} 个项目",
-  "items_0": "没有项目",
-  "items_one": "1 个项目",
-  "items_other": "{{count}} 个项目"
-}
-
-// 使用
-t('items', { count: 5 })
-```
-
-### 命名空间
-
-```tsx
-// 使用不同的命名空间
-const { t } = useTranslation('admin')
-
-// 或者
-t('admin:users.title')
-```
-
-## 工具函数
-
-### 格式化日期
-
-```tsx
-import { formatDate } from '../i18n/utils'
-
-const date = new Date()
-const formattedDate = formatDate(date) // 根据当前语言格式化
-```
-
-### 格式化数字
-
-```tsx
-import { formatNumber } from '../i18n/utils'
-
-const number = 1234.56
-const formattedNumber = formatNumber(number) // 根据当前语言格式化
-```
-
-### 格式化货币
-
-```tsx
-import { formatCurrency } from '../i18n/utils'
-
-const amount = 99.99
-const formattedCurrency = formatCurrency(amount, 'USD') // 根据当前语言格式化
-```
-
-## 最佳实践
-
-1. **使用有意义的键名**：键名应该清晰描述其用途
-2. **保持键的层次结构**：使用点号分隔的层次结构组织翻译键
-3. **避免硬编码文本**：所有用户可见的文本都应该使用翻译键
-4. **提供默认值**：为重要的翻译键提供默认值
-5. **测试多语言**：确保在不同语言下界面布局正常
-
-## 故障排除
-
-### 翻译不显示
-
-1. 检查翻译键是否正确
-2. 确认语言包文件已正确导入
-3. 检查 i18n 是否已初始化
-
-### 语言切换不生效
-
-1. 检查 localStorage 权限
-2. 确认语言代码正确
-3. 检查语言包是否已加载
-
-### 类型错误
-
-1. 确保已安装 `@types/react-i18next`
-2. 检查翻译键类型定义是否正确
-3. 确认 TypeScript 配置正确
+`getSupportedLanguages()` 返回 `LANGUAGE_DEFINITIONS`，`getLanguageName(code)` 返回本地语言名。
 
 ## 相关链接
 
 - [react-i18next 文档](https://react.i18next.com/)
 - [i18next 文档](https://www.i18next.com/)
-- [国际化最佳实践](https://www.i18next.com/overview/best-practices)
+- [i18next 最佳实践](https://www.i18next.com/overview/best-practices)

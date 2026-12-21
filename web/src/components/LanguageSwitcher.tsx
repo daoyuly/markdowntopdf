@@ -1,51 +1,90 @@
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Globe } from 'lucide-react'
+import { Check, ChevronDown, Globe } from 'lucide-react'
+import { LANGUAGE_DEFINITIONS, getLanguageInfo } from '../i18n/config'
+import type { LanguageCode } from '../i18n/types'
 
 const LanguageSwitcher = () => {
   const { i18n, t } = useTranslation()
+  const [isOpen, setIsOpen] = useState(false)
+  const containerRef = useRef<HTMLDivElement>(null)
+  const current = getLanguageInfo(i18n.resolvedLanguage ?? i18n.language)
 
-  const languages = [
-    { code: 'en', name: t('languages.en'), flag: '🇺🇸' },
-    { code: 'zh', name: t('languages.zh'), flag: '🇨🇳' }
-  ]
+  useEffect(() => {
+    if (!isOpen) return
 
-  const handleLanguageChange = (languageCode: string) => {
-    i18n.changeLanguage(languageCode)
+    const handlePointerDown = (event: MouseEvent) => {
+      if (!containerRef.current?.contains(event.target as Node)) {
+        setIsOpen(false)
+      }
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsOpen(false)
+    }
+
+    document.addEventListener('mousedown', handlePointerDown)
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isOpen])
+
+  const handleLanguageChange = (languageCode: LanguageCode) => {
+    void i18n.changeLanguage(languageCode)
+    setIsOpen(false)
   }
 
   return (
-    <div className="relative group">
-      <button className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-colors">
+    <div className="relative" ref={containerRef}>
+      <button
+        type="button"
+        onClick={() => setIsOpen((open) => !open)}
+        aria-haspopup="listbox"
+        aria-expanded={isOpen}
+        aria-label={t('common.language')}
+        title={t('common.language')}
+        className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-colors"
+      >
         <Globe size={16} />
-        <span>{languages.find(lang => lang.code === i18n.language)?.flag}</span>
-        <span className="hidden sm:inline">
-          {languages.find(lang => lang.code === i18n.language)?.name}
-        </span>
+        <span>{current.flag}</span>
+        <span className="hidden sm:inline">{current.name}</span>
+        <ChevronDown size={14} className={`transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </button>
-      
-      <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-        <div className="py-1">
-          {languages.map((language) => (
-            <button
-              key={language.code}
-              onClick={() => handleLanguageChange(language.code)}
-              className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-100 transition-colors ${
-                i18n.language === language.code
-                  ? 'bg-blue-50 text-blue-700 font-medium'
-                  : 'text-gray-700'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <span className="text-lg">{language.flag}</span>
-                <span>{language.name}</span>
-                {i18n.language === language.code && (
-                  <span className="ml-auto text-blue-600">✓</span>
-                )}
-              </div>
-            </button>
-          ))}
+
+      {isOpen && (
+        <div
+          role="listbox"
+          aria-label={t('common.language')}
+          className="absolute right-0 mt-2 w-[22rem] max-w-[calc(100vw-2rem)] max-h-[70vh] overflow-y-auto rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 z-50 p-2"
+        >
+          <div className="grid grid-cols-2 gap-1">
+            {LANGUAGE_DEFINITIONS.map((language) => {
+              const isActive = current.code === language.code
+              return (
+                <button
+                  key={language.code}
+                  type="button"
+                  role="option"
+                  aria-selected={isActive}
+                  lang={language.locale}
+                  dir={language.direction}
+                  onClick={() => handleLanguageChange(language.code)}
+                  className={`flex items-center gap-2 w-full text-left px-2 py-1.5 rounded text-sm transition-colors ${
+                    isActive
+                      ? 'bg-blue-50 text-blue-700 font-medium'
+                      : 'text-gray-700 hover:bg-gray-100'
+                  }`}
+                >
+                  <span className="text-base flex-shrink-0">{language.flag}</span>
+                  <span className="truncate flex-1">{language.name}</span>
+                  {isActive && <Check size={14} className="flex-shrink-0 text-blue-600" />}
+                </button>
+              )
+            })}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   )
 }

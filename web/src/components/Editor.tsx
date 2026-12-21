@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useEditorStore } from '../stores/editorStore'
 import { DEFAULT_DOCUMENT_TITLE } from '../utils/localDocuments'
 import MarkdownPreview from './MarkdownPreview'
@@ -30,6 +31,7 @@ import {
 } from 'lucide-react'
 
 const Editor = () => {
+  const { t } = useTranslation()
   const { content, setContent, addDocument, activeDocumentId } = useEditorStore()
   const [isPreview, setIsPreview] = useState(false)
   const [isFullscreen, setIsFullscreen] = useState(false)
@@ -237,21 +239,21 @@ const Editor = () => {
         <button
           onClick={toolbarActions.heading1}
           className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
-          title="标题 1"
+          title={t('editor.toolbar.heading1')}
         >
           <Heading1 size={16} />
         </button>
         <button
           onClick={toolbarActions.heading2}
           className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
-          title="标题 2"
+          title={t('editor.toolbar.heading2')}
         >
           <Heading2 size={16} />
         </button>
         <button
           onClick={toolbarActions.heading3}
           className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
-          title="标题 3"
+          title={t('editor.toolbar.heading3')}
         >
           <Heading3 size={16} />
         </button>
@@ -263,21 +265,21 @@ const Editor = () => {
         <button
           onClick={toolbarActions.bold}
           className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
-          title="粗体"
+          title={t('editor.toolbar.bold')}
         >
           <Bold size={16} />
         </button>
         <button
           onClick={toolbarActions.italic}
           className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
-          title="斜体"
+          title={t('editor.toolbar.italic')}
         >
           <Italic size={16} />
         </button>
         <button
           onClick={toolbarActions.code}
           className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
-          title="行内代码"
+          title={t('editor.toolbar.inlineCode')}
         >
           <Code size={16} />
         </button>
@@ -289,21 +291,21 @@ const Editor = () => {
         <button
           onClick={toolbarActions.list}
           className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
-          title="无序列表"
+          title={t('editor.toolbar.bulletList')}
         >
           <List size={16} />
         </button>
         <button
           onClick={toolbarActions.orderedList}
           className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
-          title="有序列表"
+          title={t('editor.toolbar.numberedList')}
         >
           <ListOrdered size={16} />
         </button>
         <button
           onClick={toolbarActions.quote}
           className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
-          title="引用"
+          title={t('editor.toolbar.quote')}
         >
           <Quote size={16} />
         </button>
@@ -315,21 +317,21 @@ const Editor = () => {
         <button
           onClick={toolbarActions.link}
           className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
-          title="链接"
+          title={t('editor.toolbar.link')}
         >
           <Link size={16} />
         </button>
         <button
           onClick={toolbarActions.image}
           className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
-          title="图片"
+          title={t('editor.toolbar.image')}
         >
           <Image size={16} />
         </button>
         <button
           onClick={toolbarActions.horizontalRule}
           className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
-          title="分割线"
+          title={t('editor.toolbar.horizontalRule')}
         >
           <Minus size={16} />
         </button>
@@ -397,7 +399,7 @@ const Editor = () => {
             }`}
           >
             <Type size={14} className="inline mr-1" />
-            编辑器
+            {t('editor.editor')}
           </button>
           <button
             onClick={() => setIsPreview(true)}
@@ -408,7 +410,7 @@ const Editor = () => {
             }`}
           >
             <Type size={14} className="inline mr-1" />
-            预览
+            {t('editor.preview')}
           </button>
           
           <div className="flex-1" />
@@ -416,9 +418,9 @@ const Editor = () => {
           <button
             onClick={() => setIsFullscreen(!isFullscreen)}
             className="px-3 py-1 rounded text-sm bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors"
-            title={isFullscreen ? "退出全屏" : "全屏"}
+            title={isFullscreen ? t('editor.exitFullscreen') : t('editor.fullscreen')}
           >
-            {isFullscreen ? "退出全屏" : "全屏"}
+            {isFullscreen ? t('editor.exitFullscreen') : t('editor.fullscreen')}
           </button>
         </div>
       </div>

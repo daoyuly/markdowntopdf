@@ -1,0 +1,122 @@
+{
+  "common": {
+    "close": "إغلاق",
+    "language": "اللغة"
+  },
+  "auth": {
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "logout": "تسجيل الخروج",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "confirmPassword": "تأكيد كلمة المرور",
+    "name": "الاسم",
+    "forgotPassword": "هل نسيت كلمة المرور؟",
+    "alreadyRegistered": "هل لديك حساب بالفعل؟",
+    "dontHaveAccount": "ليس لديك حساب؟",
+    "needHelp": "تحتاج إلى مساعدة؟",
+    "contactSupport": "تواصل مع الدعم",
+    "loginFailed": "فشل تسجيل الدخول. يرجى المحاولة مرة أخرى.",
+    "registrationFailed": "فشل التسجيل. يرجى المحاولة مرة أخرى.",
+    "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+    "passwordsDoNotMatch": "كلمتا المرور غير متطابقتين",
+    "emailRequired": "البريد الإلكتروني مطلوب",
+    "passwordRequired": "كلمة المرور مطلوبة",
+    "nameRequired": "الاسم مطلوب",
+    "confirmPasswordRequired": "يرجى تأكيد كلمة المرور",
+    "invalidEmail": "يرجى إدخال بريد إلكتروني صالح",
+    "passwordTooShort": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل",
+    "nameTooShort": "يجب أن يتكون الاسم من حرفين على الأقل",
+    "enterEmail": "أدخل بريدك الإلكتروني",
+    "enterPassword": "أدخل كلمة المرور",
+    "enterName": "أدخل اسمك",
+    "confirmYourPassword": "أكد كلمة المرور",
+    "signInTitle": "تسجيل الدخول إلى حسابك",
+    "signInSubtitle": "حوّل Markdown إلى PDF بسهولة",
+    "registerTitle": "أنشئ حسابك",
+    "registerSubtitle": "ابدأ تحويل Markdown إلى PDF"
+  },
+  "editor": {
+    "editor": "محرر",
+    "preview": "معاينة",
+    "fullscreen": "ملء الشاشة",
+    "exitFullscreen": "الخروج من ملء الشاشة",
+    "upload": "رفع",
+    "uploadFileTitle": "رفع ملف Markdown كمستند جديد",
+    "uploadAria": "رفع ملف Markdown",
+    "watermark": "علامة مائية",
+    "downloadPdf": "تنزيل PDF",
+    "exporting": "جارٍ التصدير…",
+    "documentName": "اسم المستند",
+    "errors": {
+      "emptyExport": "المستند فارغ، لذا لا يمكن تصديره.",
+      "exportFailed": "PDF فشل التصدير. يرجى المحاولة مرة أخرى.",
+      "invalidFileType": "يرجى تحميل ملف .md، .markdown، أو .txt.",
+      "readFileFailed": "لا يمكن قراءة الملف."
+    },
+    "autosave": {
+      "saving": "جارٍ الحفظ…",
+      "saved": "تم الحفظ محليًا",
+      "savedAt": "تم الحفظ محليًا في {{time}}",
+      "failed": "فشل الحفظ التلقائي",
+      "tooltip": "يتم حفظ المستندات تلقائيًا في هذا المتصفح",
+      "quotaError": "مساحة تخزين المتصفح ممتلئة. احذف مستندًا لم تعد بحاجة إليه وحاول مرة أخرى.",
+      "unavailableError": "فشل الحفظ التلقائي: وحدة التخزين المحلية للمتصفح غير متوفرة."
+    },
+    "toolbar": {
+      "heading1": "عنوان 1",
+      "heading2": "عنوان 2",
+      "heading3": "عنوان 3",
+      "bold": "غامق",
+      "italic": "مائل",
+      "inlineCode": "رمز مضمّن",
+      "bulletList": "قائمة نقطية",
+      "numberedList": "قائمة مرقمة",
+      "quote": "اقتباس",
+      "link": "رابط",
+      "image": "صورة",
+      "horizontalRule": "خط أفقي"
+    }
+  },
+  "documents": {
+    "subtitle": "محرر Markdown المحلي",
+    "newDocument": "مستند Markdown جديد",
+    "localDocuments": "المستندات المحلية",
+    "untitled": "وثيقة بلا عنوان",
+    "deleteConfirm": "هل تريد حذف \"{{title}}\"؟ لا يمكن التراجع عن هذا الإجراء.",
+    "deleteTitle": "حذف المستند",
+    "deleteAria": "حذف {{title}}",
+    "savedNote": "يتم حفظ المستندات تلقائيًا في هذا المتصفح",
+    "loginRegister": "تسجيل الدخول / إنشاء حساب",
+    "welcome": "مرحبًا، {{name}}"
+  },
+  "watermark": {
+    "settings": "إعدادات العلامة المائية",
+    "enable": "تمكين العلامة المائية",
+    "showInPreview": "إظهار في المعاينة",
+    "text": "نص العلامة المائية",
+    "textPlaceholder": "مثال: سري",
+    "textRequired": "يرجى إدخال نص العلامة المائية",
+    "opacity": "العتامة ({{value}})",
+    "fontSize": "حجم الخط ({{value}}px)",
+    "rotation": "زاوية الدوران ({{value}}°)",
+    "gapX": "التباعد الأفقي",
+    "gapY": "التباعد العمودي",
+    "color": "اللون",
+    "bold": "غامق",
+    "reset": "إعادة التعيين إلى الإعدادات الافتراضية",
+    "done": "تم",
+    "storageNote": "يتم تخزين الإعدادات فقط في هذا المتصفح (localStorage) ولا يتم تحميلها على الخادم."
+  },
+  "uploader": {
+    "dropHere": "أفلِت ملف Markdown هنا أو",
+    "clickToBrowse": "انقر للتصفح"
+  },
+  "markdown": {
+    "empty": "لا يوجد محتوى بعد. ابدأ بكتابة Markdown."
+  },
+  "meta": {
+    "title": "محول Markdown إلى PDF – أداة مجانية على الإنترنت",
+    "description": "محول Markdown إلى PDF مجاني عبر الإنترنت. قم بتحويل ملفات Markdown إلى ملفات PDF نظيفة مباشرةً في متصفحك — دون الحاجة إلى الاشتراك."
+  }
+}

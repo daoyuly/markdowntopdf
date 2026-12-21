@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useEditorStore } from '../stores/editorStore'
 
 interface FileUploaderProps {
@@ -6,6 +7,7 @@ interface FileUploaderProps {
 }
 
 const FileUploader = ({ onFileUpload }: FileUploaderProps) => {
+  const { t } = useTranslation()
   const { setContent, setDocumentName } = useEditorStore()
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -74,12 +76,12 @@ const FileUploader = ({ onFileUpload }: FileUploaderProps) => {
       onDrop={handleDrop}
     >
       <div className="text-center text-gray-400">
-        <p>Drop your Markdown file here or</p>
+        <p>{t('uploader.dropHere')}</p>
         <button
           onClick={handleClick}
           className="text-blue-500 hover:underline pointer-events-auto"
         >
-          click to browse
+          {t('uploader.clickToBrowse')}
         </button>
       </div>
       
@@ -89,7 +91,7 @@ const FileUploader = ({ onFileUpload }: FileUploaderProps) => {
         accept=".md,.markdown,.txt"
         onChange={handleFileUpload}
         className="hidden"
-        aria-label="Upload markdown file"
+        aria-label={t('editor.uploadAria')}
       />
     </div>
   )

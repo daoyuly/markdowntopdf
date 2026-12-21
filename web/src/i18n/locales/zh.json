@@ -1,18 +1,7 @@
 {
   "common": {
-    "loading": "加载中...",
-    "error": "错误",
-    "success": "成功",
-    "cancel": "取消",
-    "confirm": "确认",
-    "save": "保存",
-    "delete": "删除",
-    "edit": "编辑",
     "close": "关闭",
-    "submit": "提交",
-    "back": "返回",
-    "next": "下一步",
-    "previous": "上一步"
+    "language": "语言"
   },
   "auth": {
     "login": "登录",
@@ -22,7 +11,6 @@
     "password": "密码",
     "confirmPassword": "确认密码",
     "name": "姓名",
-    "username": "用户名",
     "forgotPassword": "忘记密码？",
     "alreadyRegistered": "已有账户？",
     "dontHaveAccount": "没有账户？",
@@ -42,60 +30,93 @@
     "enterEmail": "请输入邮箱",
     "enterPassword": "请输入密码",
     "enterName": "请输入姓名",
-    "confirmYourPassword": "请确认密码"
+    "confirmYourPassword": "请确认密码",
+    "signInTitle": "登录你的账户",
+    "signInSubtitle": "轻松将 Markdown 转换为 PDF",
+    "registerTitle": "创建账户",
+    "registerSubtitle": "开始将 Markdown 转换为 PDF"
   },
   "editor": {
-    "markdownEditor": "Markdown 编辑器",
+    "editor": "编辑器",
     "preview": "预览",
-    "export": "导出",
-    "exportToPdf": "导出为 PDF",
-    "exportToHtml": "导出为 HTML",
-    "exportToWord": "导出为 Word",
-    "save": "保存文档",
-    "open": "打开文档",
-    "new": "新建文档",
-    "settings": "设置",
-    "theme": "主题",
-    "fontSize": "字体大小",
-    "lineHeight": "行高",
-    "autoSave": "自动保存",
-    "wordWrap": "自动换行",
-    "spellCheck": "拼写检查"
+    "fullscreen": "全屏",
+    "exitFullscreen": "退出全屏",
+    "upload": "上传",
+    "uploadFileTitle": "上传 Markdown 文件（作为新文档）",
+    "uploadAria": "上传 Markdown 文件",
+    "watermark": "水印",
+    "downloadPdf": "下载 PDF",
+    "exporting": "导出中…",
+    "documentName": "文档名称",
+    "errors": {
+      "emptyExport": "文档内容为空，无法导出",
+      "exportFailed": "PDF 导出失败，请重试",
+      "invalidFileType": "请上传 .md / .markdown / .txt 文件",
+      "readFileFailed": "读取文件失败"
+    },
+    "autosave": {
+      "saving": "正在保存…",
+      "saved": "已保存到本地",
+      "savedAt": "已保存到本地 {{time}}",
+      "failed": "自动保存失败",
+      "tooltip": "文档自动保存在当前浏览器",
+      "quotaError": "浏览器本地存储空间不足，请删除不需要的文档后重试。",
+      "unavailableError": "自动保存失败：无法写入浏览器本地存储。"
+    },
+    "toolbar": {
+      "heading1": "标题 1",
+      "heading2": "标题 2",
+      "heading3": "标题 3",
+      "bold": "粗体",
+      "italic": "斜体",
+      "inlineCode": "行内代码",
+      "bulletList": "无序列表",
+      "numberedList": "有序列表",
+      "quote": "引用",
+      "link": "链接",
+      "image": "图片",
+      "horizontalRule": "分割线"
+    }
   },
-  "navigation": {
-    "home": "首页",
-    "dashboard": "仪表板",
-    "documents": "文档",
-    "templates": "模板",
-    "help": "帮助",
-    "about": "关于",
-    "profile": "个人资料",
-    "settings": "设置"
+  "documents": {
+    "subtitle": "本地 Markdown 编辑器",
+    "newDocument": "新建 Markdown 文档",
+    "localDocuments": "本地文档",
+    "untitled": "未命名文档",
+    "deleteConfirm": "确定删除「{{title}}」吗？删除后无法恢复。",
+    "deleteTitle": "删除文档",
+    "deleteAria": "删除 {{title}}",
+    "savedNote": "文档自动保存在当前浏览器",
+    "loginRegister": "登录 / 注册",
+    "welcome": "欢迎，{{name}}"
   },
-  "validation": {
-    "required": "此字段为必填项",
-    "minLength": "至少需要 {{min}} 个字符",
-    "maxLength": "不能超过 {{max}} 个字符",
-    "email": "请输入有效的邮箱地址",
-    "password": "密码至少需要6个字符",
-    "passwordMatch": "密码必须匹配"
+  "watermark": {
+    "settings": "水印设置",
+    "enable": "启用水印",
+    "showInPreview": "预览中显示",
+    "text": "文案",
+    "textPlaceholder": "例如：机密",
+    "textRequired": "请填写水印文字",
+    "opacity": "透明度（{{value}}）",
+    "fontSize": "字号（{{value}}px）",
+    "rotation": "旋转角度（{{value}}°）",
+    "gapX": "水平间距",
+    "gapY": "垂直间距",
+    "color": "颜色",
+    "bold": "加粗",
+    "reset": "重置默认",
+    "done": "完成",
+    "storageNote": "设置仅保存在本机浏览器（localStorage），不会上传到服务器。"
   },
-  "messages": {
-    "welcome": "欢迎使用 Markdown 转 PDF",
-    "documentSaved": "文档保存成功",
-    "documentDeleted": "文档删除成功",
-    "changesDiscarded": "更改已丢弃",
-    "unsavedChanges": "您有未保存的更改。确定要离开吗？",
-    "fileUploaded": "文件上传成功",
-    "fileUploadFailed": "文件上传失败",
-    "processing": "处理中...",
-    "conversionComplete": "转换完成",
-    "conversionFailed": "转换失败"
+  "uploader": {
+    "dropHere": "将 Markdown 文件拖到此处，或",
+    "clickToBrowse": "点击选择文件"
   },
-  "languages": {
-    "en": "English",
-    "zh": "中文",
-    "ja": "日本語",
-    "ko": "한국어"
+  "markdown": {
+    "empty": "暂无内容，开始编写 Markdown 吧。"
+  },
+  "meta": {
+    "title": "Markdown转PDF转换器 - 免费在线工具",
+    "description": "免费在线 Markdown 转 PDF 转换器。使用网页工具即时将 Markdown 文件转换为 PDF，无需下载软件，支持 GitHub 风格 Markdown 语法。"
   }
 }

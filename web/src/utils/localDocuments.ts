@@ -111,30 +111,44 @@ export const serializeWorkspace = (workspace: LocalWorkspace): string =>
 const MINUTE_MS = 60_000
 const HOUR_MS = 60 * MINUTE_MS
 
-/** Short relative timestamp shown under each document in the sidebar. */
-export const formatDocumentTime = (timestamp: number, now: number = Date.now()): string => {
+/** Short, locale-aware timestamp shown under each document in the sidebar. */
+export const formatDocumentTime = (
+  timestamp: number,
+  now: number = Date.now(),
+  locale: string = 'zh-CN'
+): string => {
   if (!Number.isFinite(timestamp)) return ''
   const elapsed = now - timestamp
-  if (elapsed >= 0 && elapsed < MINUTE_MS) return '刚刚'
+  const relative = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' })
+  if (elapsed >= 0 && elapsed < MINUTE_MS) return relative.format(0, 'second')
   if (elapsed >= 0 && elapsed < HOUR_MS) {
-    return `${Math.floor(elapsed / MINUTE_MS)} 分钟前`
+    return relative.format(-Math.floor(elapsed / MINUTE_MS), 'minute')
   }
 
   const date = new Date(timestamp)
   const current = new Date(now)
-  const pad = (value: number) => String(value).padStart(2, '0')
 
   if (
     date.getFullYear() === current.getFullYear() &&
     date.getMonth() === current.getMonth() &&
     date.getDate() === current.getDate()
   ) {
-    return `今天 ${pad(date.getHours())}:${pad(date.getMinutes())}`
+    return new Intl.DateTimeFormat(locale, {
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(date)
   }
   if (date.getFullYear() === current.getFullYear()) {
-    return `${date.getMonth() + 1}月${date.getDate()}日`
+    return new Intl.DateTimeFormat(locale, {
+      month: 'short',
+      day: 'numeric',
+    }).format(date)
   }
-  return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日`
+  return new Intl.DateTimeFormat(locale, {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  }).format(date)
 }
 
 export const formatClockTime = (timestamp: number): string => {

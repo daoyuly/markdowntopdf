@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useWatermarkStore } from '../stores/watermarkStore'
 
 interface WatermarkSettingsModalProps {
@@ -5,6 +6,7 @@ interface WatermarkSettingsModalProps {
 }
 
 const WatermarkSettingsModal = ({ onClose }: WatermarkSettingsModalProps) => {
+  const { t } = useTranslation()
   const {
     enabled,
     previewVisible,
@@ -38,19 +40,19 @@ const WatermarkSettingsModal = ({ onClose }: WatermarkSettingsModalProps) => {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold text-gray-900">水印设置</h2>
+          <h2 className="text-lg font-semibold text-gray-900">{t('watermark.settings')}</h2>
           <button
             type="button"
             onClick={onClose}
             className="text-gray-500 hover:text-gray-800 text-sm"
           >
-            关闭
+            {t('common.close')}
           </button>
         </div>
 
         <div className="space-y-4 text-sm">
           <label className="flex items-center justify-between gap-4">
-            <span className="text-gray-800">启用水印</span>
+            <span className="text-gray-800">{t('watermark.enable')}</span>
             <input
               type="checkbox"
               checked={enabled}
@@ -63,7 +65,7 @@ const WatermarkSettingsModal = ({ onClose }: WatermarkSettingsModalProps) => {
               enabled ? '' : 'opacity-50'
             }`}
           >
-            <span className="text-gray-800">预览中显示</span>
+            <span className="text-gray-800">{t('watermark.showInPreview')}</span>
             <input
               type="checkbox"
               checked={previewVisible}
@@ -74,7 +76,7 @@ const WatermarkSettingsModal = ({ onClose }: WatermarkSettingsModalProps) => {
 
           <div>
             <label className="block text-gray-800 mb-1" htmlFor="wm-text">
-              文案
+              {t('watermark.text')}
             </label>
             <input
               id="wm-text"
@@ -82,15 +84,17 @@ const WatermarkSettingsModal = ({ onClose }: WatermarkSettingsModalProps) => {
               value={text}
               onChange={(e) => setText(e.target.value)}
               className="input-field w-full"
-              placeholder="例如：机密"
+              placeholder={t('watermark.textPlaceholder')}
             />
             {showEmptyHint && (
-              <p className="mt-1 text-amber-600 text-xs">请填写水印文字</p>
+              <p className="mt-1 text-amber-600 text-xs">{t('watermark.textRequired')}</p>
             )}
           </div>
 
           <label className="block">
-            <span className="text-gray-800">透明度（{opacity.toFixed(2)}）</span>
+            <span className="text-gray-800">
+              {t('watermark.opacity', { value: opacity.toFixed(2) })}
+            </span>
             <input
               type="range"
               min={0.05}
@@ -103,7 +107,7 @@ const WatermarkSettingsModal = ({ onClose }: WatermarkSettingsModalProps) => {
           </label>
 
           <label className="block">
-            <span className="text-gray-800">字号（{fontSize}px）</span>
+            <span className="text-gray-800">{t('watermark.fontSize', { value: fontSize })}</span>
             <input
               type="range"
               min={14}
@@ -116,7 +120,7 @@ const WatermarkSettingsModal = ({ onClose }: WatermarkSettingsModalProps) => {
           </label>
 
           <label className="block">
-            <span className="text-gray-800">旋转角度（{rotate}°）</span>
+            <span className="text-gray-800">{t('watermark.rotation', { value: rotate })}</span>
             <input
               type="range"
               min={-60}
@@ -130,7 +134,7 @@ const WatermarkSettingsModal = ({ onClose }: WatermarkSettingsModalProps) => {
 
           <div className="grid grid-cols-2 gap-3">
             <label className="block">
-              <span className="text-gray-800">水平间距</span>
+              <span className="text-gray-800">{t('watermark.gapX')}</span>
               <input
                 type="number"
                 min={60}
@@ -141,7 +145,7 @@ const WatermarkSettingsModal = ({ onClose }: WatermarkSettingsModalProps) => {
               />
             </label>
             <label className="block">
-              <span className="text-gray-800">垂直间距</span>
+              <span className="text-gray-800">{t('watermark.gapY')}</span>
               <input
                 type="number"
                 min={60}
@@ -155,7 +159,7 @@ const WatermarkSettingsModal = ({ onClose }: WatermarkSettingsModalProps) => {
 
           <div className="flex items-center gap-3">
             <label className="text-gray-800" htmlFor="wm-color">
-              颜色
+              {t('watermark.color')}
             </label>
             <input
               id="wm-color"
@@ -173,7 +177,7 @@ const WatermarkSettingsModal = ({ onClose }: WatermarkSettingsModalProps) => {
           </div>
 
           <label className="flex items-center justify-between gap-4">
-            <span className="text-gray-800">加粗</span>
+            <span className="text-gray-800">{t('watermark.bold')}</span>
             <input
               type="checkbox"
               checked={bold}
@@ -188,15 +192,15 @@ const WatermarkSettingsModal = ({ onClose }: WatermarkSettingsModalProps) => {
             className="btn-secondary"
             onClick={resetToDefaults}
           >
-            重置默认
+            {t('watermark.reset')}
           </button>
           <button type="button" className="btn-primary" onClick={onClose}>
-            完成
+            {t('watermark.done')}
           </button>
         </div>
 
         <p className="mt-3 text-xs text-gray-500">
-          设置仅保存在本机浏览器（localStorage），不会上传到服务器。
+          {t('watermark.storageNote')}
         </p>
       </div>
     </div>

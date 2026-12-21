@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import {
+  DEFAULT_DOCUMENT_TITLE,
   WORKSPACE_STORAGE_KEY,
   createLocalDocument,
   nextUntitledTitle,
@@ -9,6 +10,7 @@ import {
 } from '../utils/localDocuments'
 
 export type SaveStatus = 'saved' | 'saving' | 'error'
+export type SaveError = 'quota' | 'unavailable'
 
 export interface EditorState {
   documents: LocalDocument[]
@@ -17,15 +19,19 @@ export interface EditorState {
   documentName: string
   saveStatus: SaveStatus
   savedAt: number | null
-  saveError: string | null
+  saveError: SaveError | null
 
   setContent: (content: string) => void
   setDocumentName: (name: string) => void
   clearContent: () => void
 
-  addDocument: (options?: { title?: string; content?: string }) => string
+  addDocument: (options?: {
+    title?: string
+    content?: string
+    untitledLabel?: string
+  }) => string
   selectDocument: (id: string) => void
-  deleteDocument: (id: string) => void
+  deleteDocument: (id: string, untitledLabel?: string) => void
 }
 
 const defaultContent = `# Markdown to PDF
@@ -166,8 +172,10 @@ export const useEditorStore = create<EditorState>((set, get) => ({
 
   addDocument: (options = {}) => {
     const state = get()
-    const title =
-      options.title ?? nextUntitledTitle(state.documents.map((doc) => doc.title))
+    const untitledLabel = options.untitledLabel ?? DEFAULT_DOCUMENT_TITLE
+    const title = options.title?.trim()
+      ? options.title
+      : nextUntitledTitle(state.documents.map((doc) => doc.title), untitledLabel)
     const document = createLocalDocument({
       title,
       content: options.content ?? '',
@@ -200,7 +208,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
     scheduleWorkspaceSave()
   },
 
-  deleteDocument: (id: string) => {
+  deleteDocument: (id: string, untitledLabel = DEFAULT_DOCUMENT_TITLE) => {
     const state = get()
     if (!state.documents.some((doc) => doc.id === id)) return
 
@@ -214,7 +222,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
       )
     }
     if (!active) {
-      active = createLocalDocument()
+      active = createLocalDocument({ title: untitledLabel })
       documents = [active]
     }
 
@@ -233,13 +241,13 @@ export const useEditorStore = create<EditorState>((set, get) => ({
 const SAVE_DEBOUNCE_MS = 400
 let saveTimer: ReturnType<typeof setTimeout> | null = null
 
-const storageErrorMessage = (error: unknown): string => {
+const storageErrorCode = (error: unknown): SaveError => {
   const name =
     error && typeof error === 'object' ? (error as { name?: string }).name : ''
   if (name === 'QuotaExceededError' || name === 'NS_ERROR_DOM_QUOTA_REACHED') {
-    return '浏览器本地存储空间不足，请删除不需要的文档后重试。'
+    return 'quota'
   }
-  return '自动保存失败：无法写入浏览器本地存储。'
+  return 'unavailable'
 }
 
 const writeWorkspaceNow = (): void => {
@@ -251,7 +259,7 @@ const writeWorkspaceNow = (): void => {
     )
     useEditorStore.setState({ saveStatus: 'saved', savedAt: Date.now(), saveError: null })
   } catch (error) {
-    useEditorStore.setState({ saveStatus: 'error', saveError: storageErrorMessage(error) })
+    useEditorStore.setState({ saveStatus: 'error', saveError: storageErrorCode(error) })
   }
 }
 

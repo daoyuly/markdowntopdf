@@ -1,0 +1,122 @@
+{
+  "common": {
+    "close": "बंद करना",
+    "language": "भाषा"
+  },
+  "auth": {
+    "login": "लॉग इन करें",
+    "register": "साइन अप करें",
+    "logout": "लॉग आउट",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "confirmPassword": "पासवर्ड की पुष्टि कीजिये",
+    "name": "नाम",
+    "forgotPassword": "अपना कूट शब्द भूल गए?",
+    "alreadyRegistered": "पहले से ही पंजीकृत?",
+    "dontHaveAccount": "कोई खाता नहीं है?",
+    "needHelp": "मदद की ज़रूरत है?",
+    "contactSupport": "समर्थन से संपर्क करें",
+    "loginFailed": "लॉगिन विफल। कृपया पुन: प्रयास करें।",
+    "registrationFailed": "पंजीकरण विफल रहा। कृपया पुन: प्रयास करें।",
+    "invalidCredentials": "अमान्य ईमेल या पासवर्ड",
+    "passwordsDoNotMatch": "सांकेतिक शब्द मेल नहीं खाते",
+    "emailRequired": "ईमेल की जरूरत है",
+    "passwordRequired": "पासवर्ड आवश्यक है",
+    "nameRequired": "नाम आवश्यक है",
+    "confirmPasswordRequired": "कृपया अपने पासवर्ड की पुष्टि करें",
+    "invalidEmail": "कृपया एक मान्य ईमेल पता प्रविष्ट करें",
+    "passwordTooShort": "पासवर्ड कम से कम 6 अंकों का होना चाहिए",
+    "nameTooShort": "नाम कम से कम 2 अक्षर का होना चाहिए",
+    "enterEmail": "अपना ईमेल दर्ज करें",
+    "enterPassword": "अपना कूटशब्द भरें",
+    "enterName": "अपना नाम दर्ज करें",
+    "confirmYourPassword": "अपने पासवर्ड की पुष्टि करें",
+    "signInTitle": "अपने खाते में साइन इन करें",
+    "signInSubtitle": "अपने Markdown को आसानी से PDF में बदलें",
+    "registerTitle": "अपना खाता बनाएं",
+    "registerSubtitle": "अपने Markdown को PDF में परिवर्तित करना प्रारंभ करें"
+  },
+  "editor": {
+    "editor": "एडिटर",
+    "preview": "पूर्वावलोकन",
+    "fullscreen": "पूर्ण स्क्रीन",
+    "exitFullscreen": "फ़ुलस्क्रीन से बाहर निकलें",
+    "upload": "अपलोड करें",
+    "uploadFileTitle": "एक Markdown फ़ाइल को नए दस्तावेज़ के रूप में अपलोड करें",
+    "uploadAria": "मार्कडाउन फ़ाइल अपलोड करें",
+    "watermark": "वाटर-मार्क",
+    "downloadPdf": "PDF डाउनलोड करें",
+    "exporting": "निर्यात हो रहा है...",
+    "documentName": "दस्तावेज़ का नाम",
+    "errors": {
+      "emptyExport": "दस्तावेज़ खाली है, इसलिए इसे निर्यात नहीं किया जा सकता.",
+      "exportFailed": "PDF निर्यात विफल रहा. कृपया पुन: प्रयास करें।",
+      "invalidFileType": "कृपया एक .md, .markdown, या .txt फ़ाइल अपलोड करें।",
+      "readFileFailed": "फ़ाइल को पढ़ा नहीं जा सका."
+    },
+    "autosave": {
+      "saving": "सहेजा जा रहा है...",
+      "saved": "स्थानीय स्तर पर सहेजा गया",
+      "savedAt": "{{time}} पर स्थानीय रूप से सहेजा गया",
+      "failed": "स्वतः सहेजना विफल",
+      "tooltip": "इस ब्राउज़र में दस्तावेज़ स्वचालित रूप से सहेजे जाते हैं",
+      "quotaError": "ब्राउज़र का संग्रहण भर गया है. वह दस्तावेज़ हटाएँ जिसकी अब आपको आवश्यकता नहीं है और पुनः प्रयास करें।",
+      "unavailableError": "स्वतः सहेजना विफल: ब्राउज़र का स्थानीय संग्रहण अनुपलब्ध है।"
+    },
+    "toolbar": {
+      "heading1": "शीर्षक 1",
+      "heading2": "शीर्षक 2",
+      "heading3": "शीर्षक 3",
+      "bold": "बोल्ड",
+      "italic": "तिरछा",
+      "inlineCode": "इनलाइन कोड",
+      "bulletList": "बुलेटेड सूची",
+      "numberedList": "क्रमांकित सूची",
+      "quote": "उद्धरण",
+      "link": "लिंक",
+      "image": "छवि",
+      "horizontalRule": "क्षैतिज रेखा"
+    }
+  },
+  "documents": {
+    "subtitle": "स्थानीय Markdown संपादक",
+    "newDocument": "नया Markdown दस्तावेज़",
+    "localDocuments": "स्थानीय दस्तावेज़",
+    "untitled": "शीर्षक विहीन दस्तावेज़",
+    "deleteConfirm": "\"{{title}}\" हटाएं? इसे असंपादित नहीं किया जा सकता है।",
+    "deleteTitle": "दस्तावेज़ हटाएँ",
+    "deleteAria": "हटाएं{{title}}",
+    "savedNote": "इस ब्राउज़र में दस्तावेज़ स्वचालित रूप से सहेजे जाते हैं",
+    "loginRegister": "लॉग इन / साइन अप",
+    "welcome": "स्वागत है, {{name}}"
+  },
+  "watermark": {
+    "settings": "वॉटरमार्क सेटिंग्स",
+    "enable": "वॉटरमार्क सक्षम करें",
+    "showInPreview": "पूर्वावलोकन में दिखाएँ",
+    "text": "वॉटरमार्क पाठ",
+    "textPlaceholder": "जैसे गोपनीय",
+    "textRequired": "कृपया वॉटरमार्क टेक्स्ट दर्ज करें",
+    "opacity": "अपारदर्शिता ({{value}})",
+    "fontSize": "फ़ॉन्ट आकार ({{value}}px)",
+    "rotation": "घूर्णन ({{value}}°)",
+    "gapX": "क्षैतिज दूरी",
+    "gapY": "लंबवत रिक्ति",
+    "color": "रंग",
+    "bold": "बोल्ड",
+    "reset": "डिफ़ॉल्ट पर पुनः सेट करें",
+    "done": "हो गया",
+    "storageNote": "सेटिंग्स केवल इस ब्राउज़र (localStorage) में संग्रहीत की जाती हैं और सर्वर पर अपलोड नहीं की जाती हैं।"
+  },
+  "uploader": {
+    "dropHere": "अपनी Markdown फ़ाइल यहां छोड़ें या",
+    "clickToBrowse": "ब्राउज़ करने के लिए क्लिक करें"
+  },
+  "markdown": {
+    "empty": "अभी तक कोई सामग्री नहीं है. Markdown लिखना प्रारंभ करें."
+  },
+  "meta": {
+    "title": "Markdown से PDF कन्वर्टर - मुफ़्त ऑनलाइन टूल",
+    "description": "निःशुल्क ऑनलाइन Markdown से PDF कनवर्टर। अपनी Markdown फ़ाइलों को सीधे अपने ब्राउज़र में साफ़ PDF में बदलें - किसी साइन-अप की आवश्यकता नहीं है।"
+  }
+}

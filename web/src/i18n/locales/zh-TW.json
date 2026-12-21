@@ -1,0 +1,122 @@
+{
+  "common": {
+    "close": "關閉",
+    "language": "語言"
+  },
+  "auth": {
+    "login": "登入",
+    "register": "註冊",
+    "logout": "登出",
+    "email": "電子郵件",
+    "password": "密碼",
+    "confirmPassword": "確認密碼",
+    "name": "姓名",
+    "forgotPassword": "忘記密碼？",
+    "alreadyRegistered": "已有帳號？",
+    "dontHaveAccount": "還沒有帳號？",
+    "needHelp": "需要幫忙嗎？",
+    "contactSupport": "聯絡客服",
+    "loginFailed": "登入失敗，請再試一次。",
+    "registrationFailed": "註冊失敗，請再試一次。",
+    "invalidCredentials": "電子郵件或密碼錯誤",
+    "passwordsDoNotMatch": "密碼不一致",
+    "emailRequired": "請輸入電子郵件",
+    "passwordRequired": "請輸入密碼",
+    "nameRequired": "請輸入姓名",
+    "confirmPasswordRequired": "請再次輸入密碼",
+    "invalidEmail": "電子郵件格式不正確",
+    "passwordTooShort": "密碼長度至少需要 6 個字元",
+    "nameTooShort": "姓名長度至少需要 2 個字元",
+    "enterEmail": "請輸入電子郵件",
+    "enterPassword": "請輸入密碼",
+    "enterName": "請輸入姓名",
+    "confirmYourPassword": "請再次輸入密碼",
+    "signInTitle": "登入帳號",
+    "signInSubtitle": "輕鬆將 Markdown 轉換為 PDF",
+    "registerTitle": "建立帳號",
+    "registerSubtitle": "開始將 Markdown 轉換為 PDF"
+  },
+  "editor": {
+    "editor": "編輯器",
+    "preview": "預覽",
+    "fullscreen": "全螢幕",
+    "exitFullscreen": "結束全螢幕",
+    "upload": "上傳",
+    "uploadFileTitle": "上傳 Markdown 檔案（作為新文件）",
+    "uploadAria": "上傳 Markdown 檔案",
+    "watermark": "浮水印",
+    "downloadPdf": "下載 PDF",
+    "exporting": "匯出中…",
+    "documentName": "文件名稱",
+    "errors": {
+      "emptyExport": "文件內容為空，無法匯出。",
+      "exportFailed": "PDF 匯出失敗，請再試一次。",
+      "invalidFileType": "請上傳 .md、.markdown 或 .txt 檔案。",
+      "readFileFailed": "讀取檔案失敗。"
+    },
+    "autosave": {
+      "saving": "儲存中…",
+      "saved": "已儲存到本機",
+      "savedAt": "已儲存到本機 {{time}}",
+      "failed": "自動儲存失敗",
+      "tooltip": "文件會自動儲存在此瀏覽器中",
+      "quotaError": "瀏覽器儲存空間已滿，請刪除不需要的文件後再試。",
+      "unavailableError": "自動儲存失敗：無法寫入瀏覽器本機儲存空間。"
+    },
+    "toolbar": {
+      "heading1": "標題 1",
+      "heading2": "標題 2",
+      "heading3": "標題 3",
+      "bold": "粗體",
+      "italic": "斜體",
+      "inlineCode": "行內程式碼",
+      "bulletList": "項目符號清單",
+      "numberedList": "編號清單",
+      "quote": "引用",
+      "link": "連結",
+      "image": "圖片",
+      "horizontalRule": "水平分隔線"
+    }
+  },
+  "documents": {
+    "subtitle": "本機 Markdown 編輯器",
+    "newDocument": "新增 Markdown 文件",
+    "localDocuments": "本機文件",
+    "untitled": "未命名文件",
+    "deleteConfirm": "確定要刪除「{{title}}」嗎？此操作無法復原。",
+    "deleteTitle": "刪除文件",
+    "deleteAria": "刪除 {{title}}",
+    "savedNote": "文件會自動儲存在此瀏覽器中",
+    "loginRegister": "登入 / 註冊",
+    "welcome": "歡迎，{{name}}"
+  },
+  "watermark": {
+    "settings": "浮水印設定",
+    "enable": "啟用浮水印",
+    "showInPreview": "在預覽中顯示",
+    "text": "浮水印文字",
+    "textPlaceholder": "例如：機密",
+    "textRequired": "請輸入浮水印文字",
+    "opacity": "不透明度（{{value}}）",
+    "fontSize": "字級（{{value}}px）",
+    "rotation": "旋轉角度（{{value}}°）",
+    "gapX": "水平間距",
+    "gapY": "垂直間距",
+    "color": "顏色",
+    "bold": "粗體",
+    "reset": "重設為預設值",
+    "done": "完成",
+    "storageNote": "設定僅儲存在本機瀏覽器（localStorage），不會上傳到伺服器。"
+  },
+  "uploader": {
+    "dropHere": "將 Markdown 檔案拖曳到這裡，或",
+    "clickToBrowse": "點擊選擇檔案"
+  },
+  "markdown": {
+    "empty": "尚無內容，開始撰寫 Markdown 吧。"
+  },
+  "meta": {
+    "title": "Markdown 轉 PDF 轉換器 – 免費線上工具",
+    "description": "免費線上 Markdown 轉 PDF 轉換器，直接在瀏覽器中將 Markdown 檔案轉換為 PDF，無須註冊。"
+  }
+}

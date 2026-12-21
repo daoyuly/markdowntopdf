@@ -1,0 +1,122 @@
+{
+  "common": {
+    "close": "Schließen",
+    "language": "Sprache"
+  },
+  "auth": {
+    "login": "Anmelden",
+    "register": "Registrieren",
+    "logout": "Abmelden",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "confirmPassword": "Passwort bestätigen",
+    "name": "Name",
+    "forgotPassword": "Passwort vergessen?",
+    "alreadyRegistered": "Schon registriert?",
+    "dontHaveAccount": "Sie haben noch kein Konto?",
+    "needHelp": "Brauchen Sie Hilfe?",
+    "contactSupport": "Kontaktieren Sie den Support",
+    "loginFailed": "Fehler bei der Anmeldung. Bitte versuchen Sie es erneut.",
+    "registrationFailed": "Die Registrierung ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "invalidCredentials": "Ungültige E-Mail-Adresse oder ungültiges Passwort",
+    "passwordsDoNotMatch": "Passwörter stimmen nicht überein",
+    "emailRequired": "E-Mail ist erforderlich",
+    "passwordRequired": "Passwort ist erforderlich",
+    "nameRequired": "Name ist erforderlich",
+    "confirmPasswordRequired": "Bitte bestätigen Sie Ihr Passwort",
+    "invalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+    "passwordTooShort": "Das Passwort muss mindestens 6 Zeichen lang sein",
+    "nameTooShort": "Der Name muss mindestens 2 Zeichen lang sein",
+    "enterEmail": "Geben Sie Ihre E-Mail-Adresse ein",
+    "enterPassword": "Geben Sie Ihr Passwort ein",
+    "enterName": "Geben Sie Ihren Namen ein",
+    "confirmYourPassword": "Bestätigen Sie Ihr Passwort",
+    "signInTitle": "Melden Sie sich bei Ihrem Konto an",
+    "signInSubtitle": "Konvertieren Sie Ihr Markdown ganz einfach in PDF",
+    "registerTitle": "Erstellen Sie Ihr Konto",
+    "registerSubtitle": "Beginnen Sie mit der Konvertierung Ihres Markdown in PDF"
+  },
+  "editor": {
+    "editor": "Editor",
+    "preview": "Vorschau",
+    "fullscreen": "Vollbild",
+    "exitFullscreen": "Beenden Sie den Vollbildmodus",
+    "upload": "Hochladen",
+    "uploadFileTitle": "Laden Sie eine Markdown-Datei als neues Dokument hoch",
+    "uploadAria": "Markdown-Datei hochladen",
+    "watermark": "Wasserzeichen",
+    "downloadPdf": "PDF herunterladen",
+    "exporting": "Exportieren…",
+    "documentName": "Dokumentname",
+    "errors": {
+      "emptyExport": "Das Dokument ist leer und kann daher nicht exportiert werden.",
+      "exportFailed": "Der Export von PDF ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+      "invalidFileType": "Bitte laden Sie eine .md-, .markdown- oder .txt-Datei hoch.",
+      "readFileFailed": "Die Datei konnte nicht gelesen werden."
+    },
+    "autosave": {
+      "saving": "Speichern…",
+      "saved": "Lokal gespeichert",
+      "savedAt": "Lokal gespeichert um {{time}}",
+      "failed": "Die automatische Speicherung ist fehlgeschlagen",
+      "tooltip": "Dokumente werden automatisch in diesem Browser gespeichert",
+      "quotaError": "Der Browserspeicher ist voll. Löschen Sie ein Dokument, das Sie nicht mehr benötigen, und versuchen Sie es erneut.",
+      "unavailableError": "Automatische Speicherung fehlgeschlagen: Der lokale Speicher des Browsers ist nicht verfügbar."
+    },
+    "toolbar": {
+      "heading1": "Überschrift 1",
+      "heading2": "Überschrift 2",
+      "heading3": "Überschrift 3",
+      "bold": "Fett",
+      "italic": "Kursiv",
+      "inlineCode": "Inline-Code",
+      "bulletList": "Liste mit Aufzählungszeichen",
+      "numberedList": "Nummerierte Liste",
+      "quote": "Zitat",
+      "link": "Link",
+      "image": "Bild",
+      "horizontalRule": "Horizontale Regel"
+    }
+  },
+  "documents": {
+    "subtitle": "Lokaler Markdown-Editor",
+    "newDocument": "Neues Markdown-Dokument",
+    "localDocuments": "Lokale Dokumente",
+    "untitled": "Unbenanntes Dokument",
+    "deleteConfirm": "„{{title}}“ löschen? Dies kann nicht rückgängig gemacht werden.",
+    "deleteTitle": "Dokument löschen",
+    "deleteAria": "{{title}} löschen",
+    "savedNote": "Dokumente werden automatisch in diesem Browser gespeichert",
+    "loginRegister": "Anmelden / Registrieren",
+    "welcome": "Willkommen, {{name}}"
+  },
+  "watermark": {
+    "settings": "Wasserzeicheneinstellungen",
+    "enable": "Wasserzeichen aktivieren",
+    "showInPreview": "In der Vorschau anzeigen",
+    "text": "Wasserzeichentext",
+    "textPlaceholder": "z.B. Vertraulich",
+    "textRequired": "Bitte geben Sie den Wasserzeichentext ein",
+    "opacity": "Deckkraft ({{value}})",
+    "fontSize": "Schriftgröße ({{value}}px)",
+    "rotation": "Drehung ({{value}}°)",
+    "gapX": "Horizontaler Abstand",
+    "gapY": "Vertikaler Abstand",
+    "color": "Farbe",
+    "bold": "Fett",
+    "reset": "Auf Standardeinstellungen zurücksetzen",
+    "done": "Fertig",
+    "storageNote": "Einstellungen werden nur in diesem Browser (localStorage) gespeichert und nicht auf den Server hochgeladen."
+  },
+  "uploader": {
+    "dropHere": "Legen Sie Ihre Markdown-Datei hier ab oder",
+    "clickToBrowse": "Klicken Sie zum Durchsuchen"
+  },
+  "markdown": {
+    "empty": "Noch kein Inhalt. Beginnen Sie mit dem Schreiben von Markdown."
+  },
+  "meta": {
+    "title": "Markdown zu PDF Konverter – Kostenloses Online-Tool",
+    "description": "Kostenloser Online-Konverter von Markdown zu PDF. Verwandeln Sie Ihre Markdown-Dateien direkt in Ihrem Browser in saubere PDFs – keine Anmeldung erforderlich."
+  }
+}

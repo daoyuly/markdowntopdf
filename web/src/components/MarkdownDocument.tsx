@@ -1,6 +1,7 @@
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import type { Components } from 'react-markdown'
+import { useTranslation } from 'react-i18next'
 
 export type MarkdownDocumentMode = 'preview' | 'pdf'
 
@@ -117,6 +118,7 @@ const createComponents = (mode: MarkdownDocumentMode): Components => {
 }
 
 const MarkdownDocument = ({ content, mode = 'preview' }: MarkdownDocumentProps) => {
+  const { t } = useTranslation()
   const empty = !content.trim()
 
   return (
@@ -128,7 +130,7 @@ const MarkdownDocument = ({ content, mode = 'preview' }: MarkdownDocumentProps) 
       }
     >
       {empty ? (
-        <p className="text-gray-400 italic">暂无内容，开始编写 Markdown 吧。</p>
+        <p className="text-gray-400 italic">{t('markdown.empty')}</p>
       ) : (
         <ReactMarkdown remarkPlugins={[remarkGfm]} components={createComponents(mode)}>
           {content}

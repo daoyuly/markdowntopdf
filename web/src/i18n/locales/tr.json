@@ -1,0 +1,122 @@
+{
+  "common": {
+    "close": "Kapat",
+    "language": "Dil"
+  },
+  "auth": {
+    "login": "Giriş yap",
+    "register": "Kayıt ol",
+    "logout": "Oturumu kapat",
+    "email": "E-posta",
+    "password": "Şifre",
+    "confirmPassword": "Şifreyi onayla",
+    "name": "İsim",
+    "forgotPassword": "Şifrenizi mi unuttunuz?",
+    "alreadyRegistered": "Zaten kayıtlı mısınız?",
+    "dontHaveAccount": "Hesabınız yok mu?",
+    "needHelp": "Yardıma mı ihtiyacınız var?",
+    "contactSupport": "Desteğe başvurun",
+    "loginFailed": "Giriş başarısız oldu. Lütfen tekrar deneyin.",
+    "registrationFailed": "Kayıt başarısız oldu. Lütfen tekrar deneyin.",
+    "invalidCredentials": "Geçersiz e-posta veya şifre",
+    "passwordsDoNotMatch": "Şifreler eşleşmiyor",
+    "emailRequired": "E-posta gerekli",
+    "passwordRequired": "Şifre gerekli",
+    "nameRequired": "Ad gerekli",
+    "confirmPasswordRequired": "Lütfen şifrenizi onaylayın",
+    "invalidEmail": "Geçerli bir e",
+    "passwordTooShort": "Şifre en az 6 karakter olmalıdır",
+    "nameTooShort": "Ad en az 2 karakter olmalıdır",
+    "enterEmail": "E-postanızı girin",
+    "enterPassword": "Şifrenizi girin",
+    "enterName": "Adınızı girin",
+    "confirmYourPassword": "Şifrenizi onaylayın",
+    "signInTitle": "Hesabınızda oturum açın",
+    "signInSubtitle": "Markdown'nizi kolaylıkla PDF'ye dönüştürün",
+    "registerTitle": "Hesabınızı oluşturun",
+    "registerSubtitle": "Markdown'nizi PDF'ye dönüştürmeye başlayın"
+  },
+  "editor": {
+    "editor": "Editör",
+    "preview": "Önizleme",
+    "fullscreen": "Tam ekran",
+    "exitFullscreen": "Tam ekrandan çık",
+    "upload": "Yükle",
+    "uploadFileTitle": "Markdown dosyasını yeni belge olarak yükleyin",
+    "uploadAria": "Markdown dosyasını yükle",
+    "watermark": "Filigran",
+    "downloadPdf": "PDF indir",
+    "exporting": "Dışa aktarılıyor…",
+    "documentName": "Belge adı",
+    "errors": {
+      "emptyExport": "Belge boş olduğundan dışa aktarılamaz.",
+      "exportFailed": "PDF dışa aktarma başarısız oldu. Lütfen tekrar deneyin.",
+      "invalidFileType": "Lütfen bir .md, .markdown veya .txt dosyası yükleyin.",
+      "readFileFailed": "Dosya okunamadı."
+    },
+    "autosave": {
+      "saving": "Kaydediliyor…",
+      "saved": "Yerel olarak kaydedildi",
+      "savedAt": "{{time}} adresinde yerel olarak kaydedildi",
+      "failed": "Otomatik kaydetme başarısız oldu",
+      "tooltip": "Belgeler bu tarayıcıya otomatik olarak kaydedilir",
+      "quotaError": "Tarayıcı depolama alanı dolu. Artık ihtiyacınız olmayan bir belgeyi silin ve tekrar deneyin.",
+      "unavailableError": "Otomatik kaydetme başarısız oldu: Tarayıcının yerel depolama alanı kullanılamıyor."
+    },
+    "toolbar": {
+      "heading1": "Başlık 1",
+      "heading2": "Başlık 2",
+      "heading3": "Başlık 3",
+      "bold": "Kalın",
+      "italic": "İtalik",
+      "inlineCode": "Satır içi kod",
+      "bulletList": "Madde işaretli liste",
+      "numberedList": "Numaralı liste",
+      "quote": "Alıntı",
+      "link": "Bağlantı",
+      "image": "Resim",
+      "horizontalRule": "Yatay kural"
+    }
+  },
+  "documents": {
+    "subtitle": "Yerel Markdown düzenleyici",
+    "newDocument": "Yeni Markdown doküman",
+    "localDocuments": "Yerel belgeler",
+    "untitled": "Başlıksız belge",
+    "deleteConfirm": "“{{title}}” silinsin mi? Bu geri alınamaz.",
+    "deleteTitle": "Belgeyi sil",
+    "deleteAria": "{{title}} sil",
+    "savedNote": "Belgeler bu tarayıcıya otomatik olarak kaydedilir",
+    "loginRegister": "Giriş yap / Kayıt ol",
+    "welcome": "Hoş geldiniz, {{name}}"
+  },
+  "watermark": {
+    "settings": "Filigran ayarları",
+    "enable": "Filigranı etkinleştir",
+    "showInPreview": "Önizlemede göster",
+    "text": "Filigran metni",
+    "textPlaceholder": "örneğin Gizli",
+    "textRequired": "Lütfen filigran metnini girin",
+    "opacity": "Opaklık ({{value}})",
+    "fontSize": "Yazı tipi boyutu ({{value}}px)",
+    "rotation": "Döndürme ({{value}}°)",
+    "gapX": "Yatay aralık",
+    "gapY": "Dikey aralık",
+    "color": "Renk",
+    "bold": "Kalın",
+    "reset": "Varsayılanlara sıfırla",
+    "done": "Tamam",
+    "storageNote": "Ayarlar yalnızca bu tarayıcıda (localStorage) saklanır ve sunucuya yüklenmez."
+  },
+  "uploader": {
+    "dropHere": "Markdown dosyanızı buraya bırakın veya",
+    "clickToBrowse": "göz atmak için tıklayın"
+  },
+  "markdown": {
+    "empty": "Henüz içerik yok. Markdown yazmaya başlayın."
+  },
+  "meta": {
+    "title": "Markdown ila PDF Dönüştürücü – Ücretsiz Çevrimiçi Araç",
+    "description": "Ücretsiz çevrimiçi Markdown ila PDF dönüştürücü. Markdown dosyalarınızı doğrudan tarayıcınızda temiz PDF dosyalarına dönüştürün; kaydolmanıza gerek yok."
+  }
+}

@@ -97,7 +97,7 @@ failWrites = true
 current().setContent('will fail')
 flushWorkspaceSave()
 assert.equal(current().saveStatus, 'error')
-assert.match(current().saveError ?? '', /空间不足/)
+assert.equal(current().saveError, 'quota')
 failWrites = false
 current().setContent('will succeed')
 flushWorkspaceSave()

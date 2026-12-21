@@ -1,0 +1,122 @@
+{
+  "common": {
+    "close": "닫다",
+    "language": "언어"
+  },
+  "auth": {
+    "login": "로그인",
+    "register": "회원가입",
+    "logout": "로그아웃",
+    "email": "이메일",
+    "password": "비밀번호",
+    "confirmPassword": "비밀번호 확인",
+    "name": "이름",
+    "forgotPassword": "비밀번호를 잊으셨나요?",
+    "alreadyRegistered": "이미 등록하셨나요?",
+    "dontHaveAccount": "계정이 없나요?",
+    "needHelp": "도움이 필요하신가요?",
+    "contactSupport": "지원팀에 문의",
+    "loginFailed": "로그인에 실패했습니다. 다시 시도해 주세요.",
+    "registrationFailed": "등록에 실패했습니다. 다시 시도해 주세요.",
+    "invalidCredentials": "잘못된 이메일 또는 비밀번호",
+    "passwordsDoNotMatch": "비밀번호가 일치하지 않습니다.",
+    "emailRequired": "이메일은 필수입니다",
+    "passwordRequired": "비밀번호가 필요합니다",
+    "nameRequired": "이름은 필수입니다",
+    "confirmPasswordRequired": "비밀번호를 확인해 주세요",
+    "invalidEmail": "유효한 이메일 주소를 입력하세요.",
+    "passwordTooShort": "비밀번호는 6자 이상이어야 합니다.",
+    "nameTooShort": "이름은 2자 이상이어야 합니다.",
+    "enterEmail": "이메일을 입력하세요",
+    "enterPassword": "비밀번호를 입력하세요",
+    "enterName": "이름을 입력하세요",
+    "confirmYourPassword": "비밀번호를 확인하세요",
+    "signInTitle": "귀하의 계정에 로그인하세요",
+    "signInSubtitle": "Markdown을 PDF로 쉽게 변환하세요",
+    "registerTitle": "계정 만들기",
+    "registerSubtitle": "Markdown을 PDF로 변환 시작하기"
+  },
+  "editor": {
+    "editor": "편집기",
+    "preview": "미리보기",
+    "fullscreen": "전체 화면",
+    "exitFullscreen": "전체 화면 종료",
+    "upload": "업로드",
+    "uploadFileTitle": "Markdown 파일을 새 문서로 업로드",
+    "uploadAria": "마크다운 파일 업로드",
+    "watermark": "워터마크",
+    "downloadPdf": "PDF 다운로드",
+    "exporting": "내보내는 중…",
+    "documentName": "문서 이름",
+    "errors": {
+      "emptyExport": "문서가 비어 있으므로 내보낼 수 없습니다.",
+      "exportFailed": "PDF 내보내기에 실패했습니다. 다시 시도해 주세요.",
+      "invalidFileType": ".md, .markdown 또는 .txt 파일을 업로드하세요.",
+      "readFileFailed": "파일을 읽을 수 없습니다."
+    },
+    "autosave": {
+      "saving": "저장 중…",
+      "saved": "로컬에 저장됨",
+      "savedAt": "{{time}}에 로컬로 저장됨",
+      "failed": "자동 저장 실패",
+      "tooltip": "문서는 이 브라우저에 자동으로 저장됩니다.",
+      "quotaError": "브라우저 저장공간이 가득 찼습니다. 더 이상 필요하지 않은 문서를 삭제하고 다시 시도해 보세요.",
+      "unavailableError": "자동 저장 실패: 브라우저의 로컬 저장소를 사용할 수 없습니다."
+    },
+    "toolbar": {
+      "heading1": "제목 1",
+      "heading2": "제목 2",
+      "heading3": "제목 3",
+      "bold": "굵게",
+      "italic": "이탤릭체",
+      "inlineCode": "인라인 코드",
+      "bulletList": "글머리 기호 목록",
+      "numberedList": "번호가 매겨진 목록",
+      "quote": "인용",
+      "link": "링크",
+      "image": "이미지",
+      "horizontalRule": "가로 구분선"
+    }
+  },
+  "documents": {
+    "subtitle": "로컬 Markdown 편집기",
+    "newDocument": "새로운 Markdown 문서",
+    "localDocuments": "로컬 문서",
+    "untitled": "제목 없는 문서",
+    "deleteConfirm": "'{{title}}'을 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
+    "deleteTitle": "문서 삭제",
+    "deleteAria": "{{title}} 삭제",
+    "savedNote": "문서는 이 브라우저에 자동으로 저장됩니다.",
+    "loginRegister": "로그인 / 회원가입",
+    "welcome": "환영합니다, {{name}}"
+  },
+  "watermark": {
+    "settings": "워터마크 설정",
+    "enable": "워터마크 활성화",
+    "showInPreview": "미리보기에 표시",
+    "text": "워터마크 텍스트",
+    "textPlaceholder": "예: 기밀",
+    "textRequired": "워터마크 텍스트를 입력하세요.",
+    "opacity": "불투명도({{value}})",
+    "fontSize": "글꼴 크기({{value}}px)",
+    "rotation": "회전({{value}}°)",
+    "gapX": "가로 간격",
+    "gapY": "수직 간격",
+    "color": "색상",
+    "bold": "굵게",
+    "reset": "기본값으로 재설정",
+    "done": "완료",
+    "storageNote": "설정은 이 브라우저(localStorage)에만 저장되며 서버에는 업로드되지 않습니다."
+  },
+  "uploader": {
+    "dropHere": "Markdown 파일을 여기에 놓거나",
+    "clickToBrowse": "찾아보려면 클릭하세요"
+  },
+  "markdown": {
+    "empty": "아직 콘텐츠가 없습니다. Markdown 쓰기를 시작하세요."
+  },
+  "meta": {
+    "title": "Markdown - PDF 변환기 – 무료 온라인 도구",
+    "description": "무료 온라인 Markdown - PDF 변환기. Markdown 파일을 브라우저에서 직접 깔끔한 PDF 파일로 변환하세요. 가입이 필요하지 않습니다."
+  }
+}

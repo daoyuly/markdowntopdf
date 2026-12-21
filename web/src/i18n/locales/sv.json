@@ -1,0 +1,122 @@
+{
+  "common": {
+    "close": "Stäng",
+    "language": "Språk"
+  },
+  "auth": {
+    "login": "Logga in",
+    "register": "Anmäl dig",
+    "logout": "Logga ut",
+    "email": "E-post",
+    "password": "Lösenord",
+    "confirmPassword": "Bekräfta lösenord",
+    "name": "Namn",
+    "forgotPassword": "Glömt ditt lösenord?",
+    "alreadyRegistered": "Redan registrerad?",
+    "dontHaveAccount": "Har du inget konto?",
+    "needHelp": "Behöver du hjälp?",
+    "contactSupport": "Kontakta supporten",
+    "loginFailed": "Inloggningen misslyckades. Försök igen.",
+    "registrationFailed": "Registreringen misslyckades. Försök igen.",
+    "invalidCredentials": "Ogiltig e-postadress eller lösenord",
+    "passwordsDoNotMatch": "Lösenord stämmer inte överens",
+    "emailRequired": "E-post krävs",
+    "passwordRequired": "Lösenord krävs",
+    "nameRequired": "Namn krävs",
+    "confirmPasswordRequired": "Vänligen bekräfta ditt lösenord",
+    "invalidEmail": "Ange en giltig e-postadress",
+    "passwordTooShort": "Lösenordet måste bestå av minst 6 tecken",
+    "nameTooShort": "Namnet måste bestå av minst 2 tecken",
+    "enterEmail": "Ange din e-postadress",
+    "enterPassword": "Ange ditt lösenord",
+    "enterName": "Ange ditt namn",
+    "confirmYourPassword": "Bekräfta ditt lösenord",
+    "signInTitle": "Logga in på ditt konto",
+    "signInSubtitle": "Konvertera din Markdown till PDF med lätthet",
+    "registerTitle": "Skapa ditt konto",
+    "registerSubtitle": "Börja konvertera din Markdown till PDF"
+  },
+  "editor": {
+    "editor": "Redigerare",
+    "preview": "Förhandsvisning",
+    "fullscreen": "Helskärm",
+    "exitFullscreen": "Avsluta helskärm",
+    "upload": "Ladda upp",
+    "uploadFileTitle": "Ladda upp en Markdown fil som ett nytt dokument",
+    "uploadAria": "Ladda upp markdown-fil",
+    "watermark": "Vattenstämpel",
+    "downloadPdf": "Ladda ner PDF",
+    "exporting": "Exporterar...",
+    "documentName": "Dokumentnamn",
+    "errors": {
+      "emptyExport": "Dokumentet är tomt, så det kan inte exporteras.",
+      "exportFailed": "PDF export misslyckades. Försök igen.",
+      "invalidFileType": "Ladda upp en .md-, .markdown- eller .txt-fil.",
+      "readFileFailed": "Kunde inte läsa filen."
+    },
+    "autosave": {
+      "saving": "Sparar…",
+      "saved": "Sparad lokalt",
+      "savedAt": "Sparad lokalt på {{time}}",
+      "failed": "Autospara misslyckades",
+      "tooltip": "Dokument sparas automatiskt i den här webbläsaren",
+      "quotaError": "Webbläsarens lagringsutrymme är fullt. Ta bort ett dokument som du inte längre behöver och försök igen.",
+      "unavailableError": "Autosave misslyckades: webbläsarens lokala lagringsutrymme är inte tillgängligt."
+    },
+    "toolbar": {
+      "heading1": "Rubrik 1",
+      "heading2": "Rubrik 2",
+      "heading3": "Rubrik 3",
+      "bold": "Fet",
+      "italic": "Kursiv",
+      "inlineCode": "Inline-kod",
+      "bulletList": "Punktlista",
+      "numberedList": "Numrerad lista",
+      "quote": "Citat",
+      "link": "Länk",
+      "image": "Bild",
+      "horizontalRule": "Horisontell regel"
+    }
+  },
+  "documents": {
+    "subtitle": "Lokal Markdown redaktör",
+    "newDocument": "Nytt Markdown dokument",
+    "localDocuments": "Lokala dokument",
+    "untitled": "Namnlöst dokument",
+    "deleteConfirm": "Ta bort \"{{title}}\"? Detta kan inte ångras.",
+    "deleteTitle": "Ta bort dokument",
+    "deleteAria": "Ta bort {{title}}",
+    "savedNote": "Dokument sparas automatiskt i den här webbläsaren",
+    "loginRegister": "Logga in / Registrera dig",
+    "welcome": "Välkommen, {{name}}"
+  },
+  "watermark": {
+    "settings": "Vattenstämpelinställningar",
+    "enable": "Aktivera vattenstämpel",
+    "showInPreview": "Visa i förhandsgranskning",
+    "text": "Vattenstämpel text",
+    "textPlaceholder": "till exempel Konfidentiell",
+    "textRequired": "Vänligen ange vattenstämpeltext",
+    "opacity": "Opacitet ({{value}})",
+    "fontSize": "Teckenstorlek ({{value}}px)",
+    "rotation": "Rotation ({{value}}°)",
+    "gapX": "Horisontellt avstånd",
+    "gapY": "Vertikalt avstånd",
+    "color": "Färg",
+    "bold": "Fet",
+    "reset": "Återställ till standardinställningar",
+    "done": "Klar",
+    "storageNote": "Inställningarna lagras endast i den här webbläsaren (localStorage) och laddas inte upp till servern."
+  },
+  "uploader": {
+    "dropHere": "Släpp din Markdown-fil här eller",
+    "clickToBrowse": "klicka för att bläddra"
+  },
+  "markdown": {
+    "empty": "Inget innehåll ännu. Börja skriva Markdown."
+  },
+  "meta": {
+    "title": "Markdown till PDF omvandlare – gratis onlineverktyg",
+    "description": "Gratis online Markdown till PDF omvandlare. Förvandla dina Markdown-filer till rena PDFs direkt i din webbläsare – ingen registrering krävs."
+  }
+}

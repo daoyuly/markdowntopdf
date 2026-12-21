@@ -1,0 +1,122 @@
+{
+  "common": {
+    "close": "tutup",
+    "language": "Bahasa"
+  },
+  "auth": {
+    "login": "Log masuk",
+    "register": "Daftar",
+    "logout": "Log keluar",
+    "email": "E-mel",
+    "password": "Kata laluan",
+    "confirmPassword": "Sahkan kata laluan",
+    "name": "Nama",
+    "forgotPassword": "Terlupa kata laluan anda?",
+    "alreadyRegistered": "Sudah mendaftar?",
+    "dontHaveAccount": "Tiada akaun?",
+    "needHelp": "Perlukan bantuan?",
+    "contactSupport": "Hubungi sokongan",
+    "loginFailed": "Log masuk gagal. Sila cuba lagi.",
+    "registrationFailed": "Pendaftaran gagal. Sila cuba lagi.",
+    "invalidCredentials": "E-mel atau kata laluan tidak sah",
+    "passwordsDoNotMatch": "Kata laluan tidak sepadan",
+    "emailRequired": "E-mel diperlukan",
+    "passwordRequired": "Kata laluan diperlukan",
+    "nameRequired": "Nama diperlukan",
+    "confirmPasswordRequired": "Sila sahkan kata laluan anda",
+    "invalidEmail": "Sila masukkan alamat e-mel yang sah",
+    "passwordTooShort": "Kata laluan mestilah sekurang-kurangnya 6 aksara",
+    "nameTooShort": "Nama mestilah sekurang-kurangnya 2 aksara",
+    "enterEmail": "Masukkan e-mel anda",
+    "enterPassword": "Masukkan kata laluan anda",
+    "enterName": "Masukkan nama anda",
+    "confirmYourPassword": "Sahkan kata laluan anda",
+    "signInTitle": "Log masuk ke akaun anda",
+    "signInSubtitle": "Tukarkan Markdown anda kepada PDF dengan mudah",
+    "registerTitle": "Buat akaun anda",
+    "registerSubtitle": "Mula menukar Markdown anda kepada PDF"
+  },
+  "editor": {
+    "editor": "Editor",
+    "preview": "Pratonton",
+    "fullscreen": "Skrin penuh",
+    "exitFullscreen": "Keluar dari skrin penuh",
+    "upload": "Muat naik",
+    "uploadFileTitle": "Muat naik fail Markdown sebagai dokumen baharu",
+    "uploadAria": "Muat naik fail markdown",
+    "watermark": "Tera air",
+    "downloadPdf": "Muat turun PDF",
+    "exporting": "Mengeksport…",
+    "documentName": "Nama dokumen",
+    "errors": {
+      "emptyExport": "Dokumen itu kosong, jadi ia tidak boleh dieksport.",
+      "exportFailed": "PDF eksport gagal. Sila cuba lagi.",
+      "invalidFileType": "Sila muat naik fail .md, .markdown atau .txt.",
+      "readFileFailed": "Tidak dapat membaca fail."
+    },
+    "autosave": {
+      "saving": "Menyimpan…",
+      "saved": "Disimpan secara tempatan",
+      "savedAt": "Disimpan secara setempat di {{time}}",
+      "failed": "Autosimpan gagal",
+      "tooltip": "Dokumen disimpan secara automatik dalam penyemak imbas ini",
+      "quotaError": "Storan penyemak imbas penuh. Padamkan dokumen yang anda tidak perlukan lagi dan cuba lagi.",
+      "unavailableError": "Autosimpan gagal: storan setempat penyemak imbas tidak tersedia."
+    },
+    "toolbar": {
+      "heading1": "Tajuk 1",
+      "heading2": "Tajuk 2",
+      "heading3": "Tajuk 3",
+      "bold": "Tebal",
+      "italic": "Italic",
+      "inlineCode": "Kod sebaris",
+      "bulletList": "Senarai bertitik tumpu mata",
+      "numberedList": "Senarai bernombor",
+      "quote": "Petikan",
+      "link": "Pautan",
+      "image": "Imej",
+      "horizontalRule": "Peraturan mendatar"
+    }
+  },
+  "documents": {
+    "subtitle": "Editor Markdown tempatan",
+    "newDocument": "Dokumen Markdown baharu",
+    "localDocuments": "Dokumen tempatan",
+    "untitled": "Dokumen tanpa tajuk",
+    "deleteConfirm": "Padamkan “{{title}}”? Ini tidak boleh dibuat asal.",
+    "deleteTitle": "Padamkan dokumen",
+    "deleteAria": "Padamkan {{title}}",
+    "savedNote": "Dokumen disimpan secara automatik dalam penyemak imbas ini",
+    "loginRegister": "Log masuk / Daftar",
+    "welcome": "Selamat datang, {{name}}"
+  },
+  "watermark": {
+    "settings": "Tetapan tera air",
+    "enable": "Dayakan tera air",
+    "showInPreview": "Tunjukkan dalam pratonton",
+    "text": "Teks tera air",
+    "textPlaceholder": "cth. Sulit",
+    "textRequired": "Sila masukkan teks tera air",
+    "opacity": "Kelegapan ({{value}})",
+    "fontSize": "Saiz fon ({{value}}px)",
+    "rotation": "Putaran ({{value}}°)",
+    "gapX": "Jarak mendatar",
+    "gapY": "Jarak menegak",
+    "color": "warna",
+    "bold": "Tebal",
+    "reset": "Tetapkan semula kepada lalai",
+    "done": "Selesai",
+    "storageNote": "Tetapan disimpan hanya dalam penyemak imbas ini (localStorage) dan tidak dimuat naik ke pelayan."
+  },
+  "uploader": {
+    "dropHere": "Letakkan fail Markdown anda di sini atau",
+    "clickToBrowse": "klik untuk menyemak imbas"
+  },
+  "markdown": {
+    "empty": "Tiada kandungan lagi. Mula menulis Markdown."
+  },
+  "meta": {
+    "title": "Markdown hingga PDF Penukar – Alat Dalam Talian Percuma",
+    "description": "Penukar Markdown hingga PDF dalam talian percuma. Tukar Markdown fail anda menjadi PDFs bersih terus dalam penyemak imbas anda — tiada pendaftaran diperlukan."
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "common": {
+    "close": "閉じる",
+    "language": "言語"
+  },
+  "auth": {
+    "login": "ログイン",
+    "register": "新規登録",
+    "logout": "ログアウト",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "confirmPassword": "パスワードの確認",
+    "name": "名前",
+    "forgotPassword": "パスワードをお忘れですか？",
+    "alreadyRegistered": "すでにアカウントをお持ちですか？",
+    "dontHaveAccount": "アカウントをお持ちでないですか？",
+    "needHelp": "お困りですか？",
+    "contactSupport": "お問い合わせ",
+    "loginFailed": "ログインに失敗しました。もう一度お試しください。",
+    "registrationFailed": "登録に失敗しました。もう一度お試しください。",
+    "invalidCredentials": "メールアドレスまたはパスワードが正しくありません",
+    "passwordsDoNotMatch": "パスワードが一致しません",
+    "emailRequired": "メールアドレスを入力してください",
+    "passwordRequired": "パスワードを入力してください",
+    "nameRequired": "名前を入力してください",
+    "confirmPasswordRequired": "パスワードを再入力してください",
+    "invalidEmail": "正しいメールアドレスを入力してください",
+    "passwordTooShort": "パスワードは6文字以上にしてください",
+    "nameTooShort": "名前は2文字以上にしてください",
+    "enterEmail": "メールアドレスを入力",
+    "enterPassword": "パスワードを入力",
+    "enterName": "名前を入力",
+    "confirmYourPassword": "パスワードを確認",
+    "signInTitle": "アカウントにログイン",
+    "signInSubtitle": "Markdown を手軽に PDF に変換",
+    "registerTitle": "アカウントを作成",
+    "registerSubtitle": "Markdown から PDF への変換を始めましょう"
+  },
+  "editor": {
+    "editor": "エディター",
+    "preview": "プレビュー",
+    "fullscreen": "全画面表示",
+    "exitFullscreen": "全画面表示を終了",
+    "upload": "アップロード",
+    "uploadFileTitle": "Markdown ファイルを新しいドキュメントとしてアップロード",
+    "uploadAria": "Markdown ファイルをアップロード",
+    "watermark": "透かし",
+    "downloadPdf": "PDF をダウンロード",
+    "exporting": "エクスポート中…",
+    "documentName": "ドキュメント名",
+    "errors": {
+      "emptyExport": "ドキュメントが空のためエクスポートできません。",
+      "exportFailed": "PDF のエクスポートに失敗しました。もう一度お試しください。",
+      "invalidFileType": ".md、.markdown、.txt のいずれかのファイルをアップロードしてください。",
+      "readFileFailed": "ファイルを読み込めませんでした。"
+    },
+    "autosave": {
+      "saving": "保存中…",
+      "saved": "ローカルに保存済み",
+      "savedAt": "ローカルに保存済み（{{time}}）",
+      "failed": "自動保存に失敗しました",
+      "tooltip": "ドキュメントはこのブラウザに自動保存されます",
+      "quotaError": "ブラウザの保存容量がいっぱいです。不要なドキュメントを削除してから、もう一度お試しください。",
+      "unavailableError": "自動保存に失敗しました：ブラウザのローカルストレージを利用できません。"
+    },
+    "toolbar": {
+      "heading1": "見出し 1",
+      "heading2": "見出し 2",
+      "heading3": "見出し 3",
+      "bold": "太字",
+      "italic": "斜体",
+      "inlineCode": "インラインコード",
+      "bulletList": "箇条書きリスト",
+      "numberedList": "番号付きリスト",
+      "quote": "引用",
+      "link": "リンク",
+      "image": "画像",
+      "horizontalRule": "水平線"
+    }
+  },
+  "documents": {
+    "subtitle": "ローカル Markdown エディター",
+    "newDocument": "新しい Markdown ドキュメント",
+    "localDocuments": "ローカルのドキュメント",
+    "untitled": "無題のドキュメント",
+    "deleteConfirm": "「{{title}}」を削除しますか？この操作は元に戻せません。",
+    "deleteTitle": "ドキュメントを削除",
+    "deleteAria": "{{title}} を削除",
+    "savedNote": "ドキュメントはこのブラウザに自動保存されます",
+    "loginRegister": "ログイン / 新規登録",
+    "welcome": "ようこそ、{{name}} さん"
+  },
+  "watermark": {
+    "settings": "透かしの設定",
+    "enable": "透かしを有効にする",
+    "showInPreview": "プレビューに表示",
+    "text": "透かしの文字",
+    "textPlaceholder": "例：社外秘",
+    "textRequired": "透かしの文字を入力してください",
+    "opacity": "不透明度（{{value}}）",
+    "fontSize": "文字サイズ（{{value}}px）",
+    "rotation": "回転角度（{{value}}°）",
+    "gapX": "横方向の間隔",
+    "gapY": "縦方向の間隔",
+    "color": "色",
+    "bold": "太字",
+    "reset": "初期設定に戻す",
+    "done": "完了",
+    "storageNote": "設定はこのブラウザ（localStorage）にのみ保存され、サーバーには送信されません。"
+  },
+  "uploader": {
+    "dropHere": "Markdown ファイルをここにドロップ、または",
+    "clickToBrowse": "クリックして選択"
+  },
+  "markdown": {
+    "empty": "まだ内容がありません。Markdown を書いてみましょう。"
+  },
+  "meta": {
+    "title": "Markdown から PDF への変換ツール – 無料オンラインツール",
+    "description": "無料のオンライン Markdown to PDF 変換ツール。ブラウザ内で Markdown ファイルをきれいな PDF に変換できます。登録は不要です。"
+  }
+}

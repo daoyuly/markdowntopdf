@@ -1,33 +1,21 @@
 {
   "common": {
-    "loading": "Loading...",
-    "error": "Error",
-    "success": "Success",
-    "cancel": "Cancel",
-    "confirm": "Confirm",
-    "save": "Save",
-    "delete": "Delete",
-    "edit": "Edit",
     "close": "Close",
-    "submit": "Submit",
-    "back": "Back",
-    "next": "Next",
-    "previous": "Previous"
+    "language": "Language"
   },
   "auth": {
-    "login": "Login",
-    "register": "Register",
-    "logout": "Logout",
+    "login": "Log in",
+    "register": "Sign up",
+    "logout": "Log out",
     "email": "Email",
     "password": "Password",
-    "confirmPassword": "Confirm Password",
+    "confirmPassword": "Confirm password",
     "name": "Name",
-    "username": "Username",
     "forgotPassword": "Forgot your password?",
     "alreadyRegistered": "Already registered?",
     "dontHaveAccount": "Don't have an account?",
     "needHelp": "Need help?",
-    "contactSupport": "contact support",
+    "contactSupport": "Contact support",
     "loginFailed": "Login failed. Please try again.",
     "registrationFailed": "Registration failed. Please try again.",
     "invalidCredentials": "Invalid email or password",
@@ -36,66 +24,99 @@
     "passwordRequired": "Password is required",
     "nameRequired": "Name is required",
     "confirmPasswordRequired": "Please confirm your password",
-    "invalidEmail": "Invalid email address",
+    "invalidEmail": "Please enter a valid email address",
     "passwordTooShort": "Password must be at least 6 characters",
     "nameTooShort": "Name must be at least 2 characters",
     "enterEmail": "Enter your email",
     "enterPassword": "Enter your password",
     "enterName": "Enter your name",
-    "confirmYourPassword": "Confirm your password"
+    "confirmYourPassword": "Confirm your password",
+    "signInTitle": "Sign in to your account",
+    "signInSubtitle": "Convert your Markdown to PDF with ease",
+    "registerTitle": "Create your account",
+    "registerSubtitle": "Start converting your Markdown to PDF"
   },
   "editor": {
-    "markdownEditor": "Markdown Editor",
+    "editor": "Editor",
     "preview": "Preview",
-    "export": "Export",
-    "exportToPdf": "Export to PDF",
-    "exportToHtml": "Export to HTML",
-    "exportToWord": "Export to Word",
-    "save": "Save Document",
-    "open": "Open Document",
-    "new": "New Document",
-    "settings": "Settings",
-    "theme": "Theme",
-    "fontSize": "Font Size",
-    "lineHeight": "Line Height",
-    "autoSave": "Auto Save",
-    "wordWrap": "Word Wrap",
-    "spellCheck": "Spell Check"
+    "fullscreen": "Fullscreen",
+    "exitFullscreen": "Exit fullscreen",
+    "upload": "Upload",
+    "uploadFileTitle": "Upload a Markdown file as a new document",
+    "uploadAria": "Upload markdown file",
+    "watermark": "Watermark",
+    "downloadPdf": "Download PDF",
+    "exporting": "Exporting…",
+    "documentName": "Document name",
+    "errors": {
+      "emptyExport": "The document is empty, so it cannot be exported.",
+      "exportFailed": "PDF export failed. Please try again.",
+      "invalidFileType": "Please upload a .md, .markdown, or .txt file.",
+      "readFileFailed": "Could not read the file."
+    },
+    "autosave": {
+      "saving": "Saving…",
+      "saved": "Saved locally",
+      "savedAt": "Saved locally at {{time}}",
+      "failed": "Autosave failed",
+      "tooltip": "Documents are saved automatically in this browser",
+      "quotaError": "Browser storage is full. Delete a document you no longer need and try again.",
+      "unavailableError": "Autosave failed: the browser's local storage is unavailable."
+    },
+    "toolbar": {
+      "heading1": "Heading 1",
+      "heading2": "Heading 2",
+      "heading3": "Heading 3",
+      "bold": "Bold",
+      "italic": "Italic",
+      "inlineCode": "Inline code",
+      "bulletList": "Bulleted list",
+      "numberedList": "Numbered list",
+      "quote": "Quote",
+      "link": "Link",
+      "image": "Image",
+      "horizontalRule": "Horizontal rule"
+    }
   },
-  "navigation": {
-    "home": "Home",
-    "dashboard": "Dashboard",
-    "documents": "Documents",
-    "templates": "Templates",
-    "help": "Help",
-    "about": "About",
-    "profile": "Profile",
-    "settings": "Settings"
+  "documents": {
+    "subtitle": "Local Markdown editor",
+    "newDocument": "New Markdown document",
+    "localDocuments": "Local documents",
+    "untitled": "Untitled document",
+    "deleteConfirm": "Delete “{{title}}”? This cannot be undone.",
+    "deleteTitle": "Delete document",
+    "deleteAria": "Delete {{title}}",
+    "savedNote": "Documents are saved automatically in this browser",
+    "loginRegister": "Log in / Sign up",
+    "welcome": "Welcome, {{name}}"
   },
-  "validation": {
-    "required": "This field is required",
-    "minLength": "Must be at least {{min}} characters",
-    "maxLength": "Must be no more than {{max}} characters",
-    "email": "Please enter a valid email address",
-    "password": "Password must be at least 6 characters",
-    "passwordMatch": "Passwords must match"
+  "watermark": {
+    "settings": "Watermark settings",
+    "enable": "Enable watermark",
+    "showInPreview": "Show in preview",
+    "text": "Watermark text",
+    "textPlaceholder": "e.g. Confidential",
+    "textRequired": "Please enter watermark text",
+    "opacity": "Opacity ({{value}})",
+    "fontSize": "Font size ({{value}}px)",
+    "rotation": "Rotation ({{value}}°)",
+    "gapX": "Horizontal spacing",
+    "gapY": "Vertical spacing",
+    "color": "Color",
+    "bold": "Bold",
+    "reset": "Reset to defaults",
+    "done": "Done",
+    "storageNote": "Settings are stored only in this browser (localStorage) and are not uploaded to the server."
   },
-  "messages": {
-    "welcome": "Welcome to Markdown to PDF",
-    "documentSaved": "Document saved successfully",
-    "documentDeleted": "Document deleted successfully",
-    "changesDiscarded": "Changes discarded",
-    "unsavedChanges": "You have unsaved changes. Are you sure you want to leave?",
-    "fileUploaded": "File uploaded successfully",
-    "fileUploadFailed": "File upload failed",
-    "processing": "Processing...",
-    "conversionComplete": "Conversion complete",
-    "conversionFailed": "Conversion failed"
+  "uploader": {
+    "dropHere": "Drop your Markdown file here or",
+    "clickToBrowse": "click to browse"
   },
-  "languages": {
-    "en": "English",
-    "zh": "中文",
-    "ja": "日本語",
-    "ko": "한국어"
+  "markdown": {
+    "empty": "No content yet. Start writing Markdown."
+  },
+  "meta": {
+    "title": "Markdown to PDF Converter – Free Online Tool",
+    "description": "Free online Markdown to PDF converter. Turn your Markdown files into clean PDFs directly in your browser — no sign-up required."
   }
 }

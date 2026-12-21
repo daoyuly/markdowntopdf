@@ -1,0 +1,122 @@
+{
+  "common": {
+    "close": "סגור",
+    "language": "שָׂפָה"
+  },
+  "auth": {
+    "login": "התחברות",
+    "register": "הרשמה",
+    "logout": "התנתקות",
+    "email": "דוא״ל",
+    "password": "סיסמה",
+    "confirmPassword": "אימות סיסמה",
+    "name": "שם",
+    "forgotPassword": "שכחת את הסיסמה שלך?",
+    "alreadyRegistered": "כבר רשום?",
+    "dontHaveAccount": "אין לך חשבון?",
+    "needHelp": "צריך עזרה?",
+    "contactSupport": "צור קשר עם התמיכה",
+    "loginFailed": "הכניסה נכשלה. אנא נסה שוב.",
+    "registrationFailed": "ההרשמה נכשלה. אנא נסה שוב.",
+    "invalidCredentials": "אימייל או סיסמה לא חוקיים",
+    "passwordsDoNotMatch": "הסיסמאות אינן תואמות",
+    "emailRequired": "נדרש אימייל",
+    "passwordRequired": "נדרשת סיסמה",
+    "nameRequired": "נדרש שם",
+    "confirmPasswordRequired": "נא לאשר את הסיסמה שלך",
+    "invalidEmail": "נא להזין כתובת אימייל חוקית",
+    "passwordTooShort": "הסיסמה חייבת להיות לפחות 6 תווים",
+    "nameTooShort": "השם חייב להיות בן 2 תווים לפחות",
+    "enterEmail": "הזן את המייל שלך",
+    "enterPassword": "הזן את הסיסמה שלך",
+    "enterName": "הזן את שמך",
+    "confirmYourPassword": "אשר את הסיסמה שלך",
+    "signInTitle": "היכנס לחשבון שלך",
+    "signInSubtitle": "המר את Markdown ל-PDF בקלות",
+    "registerTitle": "צור את החשבון שלך",
+    "registerSubtitle": "התחל להמיר את ה-Markdown שלך ל-PDF"
+  },
+  "editor": {
+    "editor": "עורך",
+    "preview": "תצוגה מקדימה",
+    "fullscreen": "מסך מלא",
+    "exitFullscreen": "צא ממסך מלא",
+    "upload": "העלאה",
+    "uploadFileTitle": "העלה קובץ Markdown כמסמך חדש",
+    "uploadAria": "העלה קובץ Markdown",
+    "watermark": "סימן מים",
+    "downloadPdf": "הורד את PDF",
+    "exporting": "מייצא...",
+    "documentName": "שם המסמך",
+    "errors": {
+      "emptyExport": "המסמך ריק ולכן לא ניתן לייצאו.",
+      "exportFailed": "ייצוא PDF נכשל. אנא נסה שוב.",
+      "invalidFileType": "אנא העלה קובץ .md, .markdown או .txt.",
+      "readFileFailed": "לא ניתן היה לקרוא את הקובץ."
+    },
+    "autosave": {
+      "saving": "שומר…",
+      "saved": "נשמר באופן מקומי",
+      "savedAt": "נשמר באופן מקומי ב-{{time}}",
+      "failed": "השמירה האוטומטית נכשלה",
+      "tooltip": "מסמכים נשמרים אוטומטית בדפדפן זה",
+      "quotaError": "אחסון הדפדפן מלא. מחק מסמך שכבר אין לך צורך בו ונסה שוב.",
+      "unavailableError": "השמירה האוטומטית נכשלה: האחסון המקומי של הדפדפן אינו זמין."
+    },
+    "toolbar": {
+      "heading1": "כותרת 1",
+      "heading2": "כותרת 2",
+      "heading3": "כותרת 3",
+      "bold": "מודגש",
+      "italic": "נטוי",
+      "inlineCode": "קוד מוטבע",
+      "bulletList": "רשימת תבליטים",
+      "numberedList": "רשימה ממוספרת",
+      "quote": "ציטוט",
+      "link": "קישור",
+      "image": "תְמוּנָה",
+      "horizontalRule": "כלל אופקי"
+    }
+  },
+  "documents": {
+    "subtitle": "עורך Markdown מקומי",
+    "newDocument": "מסמך Markdown חדש",
+    "localDocuments": "מסמכים מקומיים",
+    "untitled": "מסמך ללא כותרת",
+    "deleteConfirm": "למחוק את \"{{title}}\"? לא ניתן לבטל זאת.",
+    "deleteTitle": "מחק מסמך",
+    "deleteAria": "מחק {{title}}",
+    "savedNote": "מסמכים נשמרים אוטומטית בדפדפן זה",
+    "loginRegister": "התחבר / הירשם",
+    "welcome": "ברוך הבא, {{name}}"
+  },
+  "watermark": {
+    "settings": "הגדרות סימן מים",
+    "enable": "אפשר סימן מים",
+    "showInPreview": "הצג בתצוגה מקדימה",
+    "text": "טקסט סימן מים",
+    "textPlaceholder": "לדוגמה: סודי",
+    "textRequired": "נא להזין טקסט של סימן מים",
+    "opacity": "אטימות ({{value}})",
+    "fontSize": "גודל גופן ({{value}}px)",
+    "rotation": "סיבוב ({{value}}°)",
+    "gapX": "מרווח אופקי",
+    "gapY": "מרווח אנכי",
+    "color": "צֶבַע",
+    "bold": "מודגש",
+    "reset": "איפוס לברירת מחדל",
+    "done": "סיום",
+    "storageNote": "ההגדרות מאוחסנות רק בדפדפן זה (localStorage) ואינן מועלות לשרת."
+  },
+  "uploader": {
+    "dropHere": "שחרר את קובץ ה-Markdown שלך כאן או",
+    "clickToBrowse": "לחץ כדי לדפדף"
+  },
+  "markdown": {
+    "empty": "עדיין אין תוכן. התחל לכתוב Markdown."
+  },
+  "meta": {
+    "title": "ממיר Markdown לPDF - כלי מקוון בחינם",
+    "description": "ממיר מקוון Markdown לPDF בחינם. הפוך את קבצי ה-Markdown ל-PDF נקיים ישירות בדפדפן - אין צורך בהרשמה."
+  }
+}

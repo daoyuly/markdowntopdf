@@ -1,43 +1,37 @@
 import i18n from './index'
+import { LANGUAGE_DEFINITIONS, getLanguageInfo } from './config'
+import type { LanguageCode, LanguageInfo } from './types'
 
 /**
- * 获取当前语言
+ * 获取当前语言（始终返回受支持的语言代码）
  */
-export const getCurrentLanguage = (): string => {
-  return i18n.language
-}
+export const getCurrentLanguage = (): LanguageCode =>
+  getLanguageInfo(i18n.resolvedLanguage ?? i18n.language).code
 
 /**
  * 切换语言
  */
-export const changeLanguage = async (language: string): Promise<void> => {
+export const changeLanguage = async (language: LanguageCode | string): Promise<void> => {
   await i18n.changeLanguage(language)
-  // 保存到 localStorage
   localStorage.setItem('i18nextLng', language)
 }
 
 /**
  * 获取支持的语言列表
  */
-export const getSupportedLanguages = () => {
-  return [
-    { code: 'en', name: 'English', flag: '🇺🇸' },
-    { code: 'zh', name: '中文', flag: '🇨🇳' }
-  ]
-}
+export const getSupportedLanguages = (): LanguageInfo[] => LANGUAGE_DEFINITIONS
 
 /**
  * 格式化日期
  */
 export const formatDate = (date: Date, options?: Intl.DateTimeFormatOptions): string => {
-  const currentLang = getCurrentLanguage()
-  const locale = currentLang === 'zh' ? 'zh-CN' : 'en-US'
-  
+  const locale = getLanguageInfo(getCurrentLanguage()).locale
+
   return new Intl.DateTimeFormat(locale, {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
-    ...options
+    ...options,
   }).format(date)
 }
 
@@ -45,9 +39,8 @@ export const formatDate = (date: Date, options?: Intl.DateTimeFormatOptions): st
  * 格式化数字
  */
 export const formatNumber = (number: number, options?: Intl.NumberFormatOptions): string => {
-  const currentLang = getCurrentLanguage()
-  const locale = currentLang === 'zh' ? 'zh-CN' : 'en-US'
-  
+  const locale = getLanguageInfo(getCurrentLanguage()).locale
+
   return new Intl.NumberFormat(locale, options).format(number)
 }
 
@@ -55,22 +48,19 @@ export const formatNumber = (number: number, options?: Intl.NumberFormatOptions)
  * 格式化货币
  */
 export const formatCurrency = (amount: number, currency: string = 'USD'): string => {
-  const currentLang = getCurrentLanguage()
-  const locale = currentLang === 'zh' ? 'zh-CN' : 'en-US'
-  
+  const locale = getLanguageInfo(getCurrentLanguage()).locale
+
   return new Intl.NumberFormat(locale, {
     style: 'currency',
-    currency
+    currency,
   }).format(amount)
 }
 
 /**
  * 获取语言方向 (LTR/RTL)
  */
-export const getTextDirection = (): 'ltr' | 'rtl' => {
-  // 目前只支持 LTR 语言，未来可以扩展支持 RTL 语言
-  return 'ltr'
-}
+export const getTextDirection = (): 'ltr' | 'rtl' =>
+  getLanguageInfo(getCurrentLanguage()).direction
 
 /**
  * 检查是否为当前语言
@@ -83,7 +73,5 @@ export const isCurrentLanguage = (language: string): boolean => {
  * 获取语言名称
  */
 export const getLanguageName = (languageCode: string): string => {
-  const languages = getSupportedLanguages()
-  const language = languages.find(lang => lang.code === languageCode)
-  return language?.name || languageCode
+  return getLanguageInfo(languageCode).name
 }

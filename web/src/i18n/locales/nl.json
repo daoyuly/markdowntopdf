@@ -1,0 +1,122 @@
+{
+  "common": {
+    "close": "Sluiten",
+    "language": "Taal"
+  },
+  "auth": {
+    "login": "Inloggen",
+    "register": "Registreren",
+    "logout": "Uitloggen",
+    "email": "E-mail",
+    "password": "Wachtwoord",
+    "confirmPassword": "Bevestig wachtwoord",
+    "name": "Naam",
+    "forgotPassword": "Wachtwoord vergeten?",
+    "alreadyRegistered": "Al geregistreerd?",
+    "dontHaveAccount": "Heeft u geen account?",
+    "needHelp": "Hulp nodig?",
+    "contactSupport": "Neem contact op met ondersteuning",
+    "loginFailed": "Inloggen mislukt. Probeer het opnieuw.",
+    "registrationFailed": "Registratie mislukt. Probeer het opnieuw.",
+    "invalidCredentials": "Ongeldig e-mailadres of wachtwoord",
+    "passwordsDoNotMatch": "Wachtwoorden komen niet overeen",
+    "emailRequired": "E-mail is vereist",
+    "passwordRequired": "Wachtwoord is vereist",
+    "nameRequired": "Naam is vereist",
+    "confirmPasswordRequired": "Bevestig uw wachtwoord",
+    "invalidEmail": "Voer een geldig e-mailadres in",
+    "passwordTooShort": "Wachtwoord moet minimaal 6 tekens lang zijn",
+    "nameTooShort": "Naam moet minimaal 2 tekens bevatten",
+    "enterEmail": "Voer uw e-mailadres in",
+    "enterPassword": "Voer uw wachtwoord in",
+    "enterName": "Voer uw naam in",
+    "confirmYourPassword": "Bevestig uw wachtwoord",
+    "signInTitle": "Meld u aan bij uw account",
+    "signInSubtitle": "Converteer uw Markdown eenvoudig naar PDF",
+    "registerTitle": "Maak uw account aan",
+    "registerSubtitle": "Begin met het omzetten van uw Markdown naar PDF"
+  },
+  "editor": {
+    "editor": "Editor",
+    "preview": "Voorvertoning",
+    "fullscreen": "Volledig scherm",
+    "exitFullscreen": "Volledig scherm afsluiten",
+    "upload": "Uploaden",
+    "uploadFileTitle": "Upload een Markdown bestand als nieuw document",
+    "uploadAria": "Upload een Markdown-bestand",
+    "watermark": "Watermerk",
+    "downloadPdf": "PDF downloaden",
+    "exporting": "Exporteren…",
+    "documentName": "Documentnaam",
+    "errors": {
+      "emptyExport": "Het document is leeg en kan dus niet worden geëxporteerd.",
+      "exportFailed": "PDF exporteren mislukt. Probeer het opnieuw.",
+      "invalidFileType": "Upload een .md-, .markdown- of .txt-bestand.",
+      "readFileFailed": "Kon het bestand niet lezen."
+    },
+    "autosave": {
+      "saving": "Opslaan…",
+      "saved": "Lokaal opgeslagen",
+      "savedAt": "Lokaal opgeslagen op {{time}}",
+      "failed": "Automatisch opslaan mislukt",
+      "tooltip": "Documenten worden automatisch in deze browser opgeslagen",
+      "quotaError": "Browseropslag is vol. Verwijder een document dat u niet langer nodig heeft en probeer het opnieuw.",
+      "unavailableError": "Automatisch opslaan mislukt: de lokale opslag van de browser is niet beschikbaar."
+    },
+    "toolbar": {
+      "heading1": "Kop 1",
+      "heading2": "Kop 2",
+      "heading3": "Kop 3",
+      "bold": "Vetgedrukt",
+      "italic": "Cursief",
+      "inlineCode": "Inline-code",
+      "bulletList": "Lijst met opsommingstekens",
+      "numberedList": "Genummerde lijst",
+      "quote": "Citaat",
+      "link": "Link",
+      "image": "Afbeelding",
+      "horizontalRule": "Horizontale regel"
+    }
+  },
+  "documents": {
+    "subtitle": "Lokale Markdown-editor",
+    "newDocument": "Nieuw Markdown document",
+    "localDocuments": "Lokale documenten",
+    "untitled": "Naamloos document",
+    "deleteConfirm": "“{{title}}” verwijderen? Dit kan niet ongedaan worden gemaakt.",
+    "deleteTitle": "Document verwijderen",
+    "deleteAria": "Verwijder {{title}}",
+    "savedNote": "Documenten worden automatisch in deze browser opgeslagen",
+    "loginRegister": "Inloggen / Registreren",
+    "welcome": "Welkom, {{name}}"
+  },
+  "watermark": {
+    "settings": "Watermerk instellingen",
+    "enable": "Watermerk inschakelen",
+    "showInPreview": "Weergeven in voorvertoning",
+    "text": "Watermerk tekst",
+    "textPlaceholder": "bijv. Vertrouwelijk",
+    "textRequired": "Voer een watermerktekst in",
+    "opacity": "Dekking ({{value}})",
+    "fontSize": "Lettergrootte ({{value}}px)",
+    "rotation": "Rotatie ({{value}}°)",
+    "gapX": "Horizontale afstand",
+    "gapY": "Verticale afstand",
+    "color": "Kleur",
+    "bold": "Vetgedrukt",
+    "reset": "Resetten naar standaardwaarden",
+    "done": "Klaar",
+    "storageNote": "Instellingen worden alleen in deze browser opgeslagen (localStorage) en worden niet naar de server geüpload."
+  },
+  "uploader": {
+    "dropHere": "Plaats uw Markdown-bestand hier of",
+    "clickToBrowse": "klik om te bladeren"
+  },
+  "markdown": {
+    "empty": "Nog geen inhoud. Begin met schrijven Markdown."
+  },
+  "meta": {
+    "title": "Markdown naar PDF Converter – Gratis online tool",
+    "description": "Gratis online Markdown naar PDF converter. Zet uw Markdown-bestanden rechtstreeks in uw browser om in schone PDF-bestanden, zonder dat u zich hoeft aan te melden."
+  }
+}

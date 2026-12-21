@@ -80,16 +80,23 @@ assert.equal(normalizeWorkspace({ documents: [] }), null)
 
 {
   const now = new Date(2026, 11, 21, 12, 0, 0).getTime()
-  assert.equal(formatDocumentTime(now - 30_000, now), '刚刚')
-  assert.equal(formatDocumentTime(now - 5 * 60_000, now), '5 分钟前')
+  const zhRelative = new Intl.RelativeTimeFormat('zh-CN', { numeric: 'auto' })
+  assert.equal(formatDocumentTime(now - 30_000, now), zhRelative.format(0, 'second'))
+  assert.equal(formatDocumentTime(now - 5 * 60_000, now), zhRelative.format(-5, 'minute'))
   assert.equal(
     formatDocumentTime(new Date(2026, 11, 21, 9, 5, 0).getTime(), now),
-    '今天 09:05'
+    new Intl.DateTimeFormat('zh-CN', { hour: '2-digit', minute: '2-digit' }).format(
+      new Date(2026, 11, 21, 9, 5, 0)
+    )
   )
   assert.equal(formatDocumentTime(new Date(2026, 0, 2, 9, 5, 0).getTime(), now), '1月2日')
   assert.equal(
     formatDocumentTime(new Date(2025, 11, 30, 9, 5, 0).getTime(), now),
     '2025年12月30日'
+  )
+  assert.equal(
+    formatDocumentTime(now - 5 * 60_000, now, 'en-US'),
+    new Intl.RelativeTimeFormat('en-US', { numeric: 'auto' }).format(-5, 'minute')
   )
   assert.equal(formatDocumentTime(Number.NaN, now), '')
 }

@@ -1,0 +1,122 @@
+{
+  "common": {
+    "close": "ปิด",
+    "language": "ภาษา"
+  },
+  "auth": {
+    "login": "เข้าสู่ระบบ",
+    "register": "ลงทะเบียน",
+    "logout": "ออกจากระบบ",
+    "email": "อีเมล",
+    "password": "รหัสผ่าน",
+    "confirmPassword": "ยืนยันรหัสผ่าน",
+    "name": "ชื่อ",
+    "forgotPassword": "ลืมรหัสผ่าน?",
+    "alreadyRegistered": "ลงทะเบียนแล้ว?",
+    "dontHaveAccount": "ยังไม่มีบัญชี?",
+    "needHelp": "ต้องการความช่วยเหลือ?",
+    "contactSupport": "ติดต่อฝ่ายสนับสนุน",
+    "loginFailed": "การเข้าสู่ระบบล้มเหลว โปรดลองอีกครั้ง",
+    "registrationFailed": "การลงทะเบียนล้มเหลว โปรดลองอีกครั้ง",
+    "invalidCredentials": "อีเมลหรือรหัสผ่านไม่ถูกต้อง",
+    "passwordsDoNotMatch": "รหัสผ่านไม่ตรงกัน",
+    "emailRequired": "จำเป็นต้องระบุอีเมล",
+    "passwordRequired": "ต้องใช้รหัสผ่าน",
+    "nameRequired": "ต้องระบุชื่อ",
+    "confirmPasswordRequired": "กรุณายืนยันรหัสผ่านของคุณ",
+    "invalidEmail": "กรุณากรอกที่อยู่อีเมลที่ถูกต้อง",
+    "passwordTooShort": "รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร",
+    "nameTooShort": "ชื่อต้องมีอย่างน้อย 2 ตัวอักษร",
+    "enterEmail": "ใส่อีเมลของคุณ",
+    "enterPassword": "ใส่รหัสผ่านของคุณ",
+    "enterName": "ใส่ชื่อของคุณ",
+    "confirmYourPassword": "ยืนยันรหัสผ่านของคุณ",
+    "signInTitle": "ลงชื่อเข้าใช้บัญชีของคุณ",
+    "signInSubtitle": "แปลง Markdown ของคุณเป็น PDF ได้อย่างง่ายดาย",
+    "registerTitle": "สร้างบัญชีของคุณ",
+    "registerSubtitle": "เริ่มแปลง Markdown ของคุณเป็น PDF"
+  },
+  "editor": {
+    "editor": "ตัวแก้ไข",
+    "preview": "ดูตัวอย่าง",
+    "fullscreen": "เต็มจอ",
+    "exitFullscreen": "ออกจากโหมดเต็มหน้าจอ",
+    "upload": "อัปโหลด",
+    "uploadFileTitle": "อัปโหลดไฟล์ Markdown เป็นเอกสารใหม่",
+    "uploadAria": "อัปโหลดไฟล์มาร์กดาวน์",
+    "watermark": "ลายน้ำ",
+    "downloadPdf": "ดาวน์โหลดPDF",
+    "exporting": "กำลังส่งออก...",
+    "documentName": "ชื่อเอกสาร",
+    "errors": {
+      "emptyExport": "เอกสารว่างเปล่า จึงไม่สามารถส่งออกได้",
+      "exportFailed": "PDF การส่งออกล้มเหลว โปรดลองอีกครั้ง",
+      "invalidFileType": "โปรดอัปโหลดไฟล์ .md, .markdown หรือ .txt",
+      "readFileFailed": "ไม่สามารถอ่านไฟล์ได้"
+    },
+    "autosave": {
+      "saving": "กำลังบันทึก…",
+      "saved": "บันทึกไว้ในเครื่อง",
+      "savedAt": "บันทึกในเครื่องเมื่อ {{time}}",
+      "failed": "บันทึกอัตโนมัติล้มเหลว",
+      "tooltip": "เอกสารจะถูกบันทึกโดยอัตโนมัติในเบราว์เซอร์นี้",
+      "quotaError": "พื้นที่เก็บข้อมูลเบราว์เซอร์เต็ม ลบเอกสารที่คุณไม่ต้องการอีกต่อไปแล้วลองอีกครั้ง",
+      "unavailableError": "บันทึกอัตโนมัติล้มเหลว: พื้นที่เก็บข้อมูลในเครื่องของเบราว์เซอร์ไม่พร้อมใช้งาน"
+    },
+    "toolbar": {
+      "heading1": "หัวข้อ 1",
+      "heading2": "หัวข้อ 2",
+      "heading3": "หัวข้อ 3",
+      "bold": "ตัวหนา",
+      "italic": "ตัวเอียง",
+      "inlineCode": "รหัสอินไลน์",
+      "bulletList": "รายการหัวข้อย่อย",
+      "numberedList": "รายการลำดับเลข",
+      "quote": "อ้างอิง",
+      "link": "ลิงค์",
+      "image": "ภาพ",
+      "horizontalRule": "เส้นแนวนอน"
+    }
+  },
+  "documents": {
+    "subtitle": "บรรณาธิการ Markdown ท้องถิ่น",
+    "newDocument": "เอกสาร Markdown ใหม่",
+    "localDocuments": "เอกสารท้องถิ่น",
+    "untitled": "เอกสารที่ไม่มีชื่อ",
+    "deleteConfirm": "ลบ “{{title}}” หรือไม่ สิ่งนี้ไม่สามารถยกเลิกได้",
+    "deleteTitle": "ลบเอกสาร",
+    "deleteAria": "ลบ {{title}}",
+    "savedNote": "เอกสารจะถูกบันทึกโดยอัตโนมัติในเบราว์เซอร์นี้",
+    "loginRegister": "เข้าสู่ระบบ / ลงทะเบียน",
+    "welcome": "ยินดีต้อนรับ {{name}}"
+  },
+  "watermark": {
+    "settings": "การตั้งค่าลายน้ำ",
+    "enable": "เปิดใช้งานลายน้ำ",
+    "showInPreview": "แสดงในหน้าตัวอย่าง",
+    "text": "ข้อความลายน้ำ",
+    "textPlaceholder": "เช่น: ข้อมูลลับ",
+    "textRequired": "กรุณากรอกข้อความลายน้ำ",
+    "opacity": "ความทึบ ({{value}})",
+    "fontSize": "ขนาดตัวอักษร ({{value}}px)",
+    "rotation": "การหมุน ({{value}}°)",
+    "gapX": "ระยะห่างแนวนอน",
+    "gapY": "ระยะห่างแนวตั้ง",
+    "color": "สี",
+    "bold": "ตัวหนา",
+    "reset": "รีเซ็ตเป็นค่าเริ่มต้น",
+    "done": "เสร็จแล้ว",
+    "storageNote": "การตั้งค่าจะถูกเก็บไว้ในเบราว์เซอร์นี้เท่านั้น (localStorage) และไม่ได้อัปโหลดไปยังเซิร์ฟเวอร์"
+  },
+  "uploader": {
+    "dropHere": "วางไฟล์ Markdown ของคุณที่นี่หรือ",
+    "clickToBrowse": "คลิกเพื่อเรียกดู"
+  },
+  "markdown": {
+    "empty": "ยังไม่มีเนื้อหา เริ่มเขียน Markdown."
+  },
+  "meta": {
+    "title": "ตัวแปลง Markdown ถึง PDF – เครื่องมือออนไลน์ฟรี",
+    "description": "แปลง Markdown ถึง PDF ออนไลน์ฟรี เปลี่ยนไฟล์ Markdown ของคุณให้เป็น PDF ที่สะอาดได้โดยตรงในเบราว์เซอร์ของคุณ โดยไม่ต้องลงทะเบียน"
+  }
+}
