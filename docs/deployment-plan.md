@@ -347,3 +347,13 @@ WantedBy=multi-user.target
 - 可用性：`AVAILABILITY_ROUNDS=10` 探测 10 个入口共 100 次请求，100/100 通过；nginx 与 markdowntopdf 服务 active、`NRestarts=0`；SQLite `PRAGMA integrity_check` 为 `ok`，发布备份存在。
 - 存储可靠性/持久性：18 项断言全部通过——400ms 防抖前刷新/跳转的 pagehide flush、配额失败提示与内存内容保留、恢复保存、1MB 文档跨刷新完整、损坏 JSON 安全回退、Chrome 完全重启后数据仍在；0 console error。
 - 已知边界：损坏 localStorage 回退不保留坏数据备份；多标签页无冲突合并；清除站点数据/换设备会丢本地数据；无离线 Service Worker。
+
+
+### 性能优化：文字版 PDF 的字体子集与按需回退（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T031944Z`，`REVISION` 为 commit `3ec1ea8`（在 `a8684db` 书签/锚点/排版与 `75692ee` 编辑状态优化之后）。
+- 背景：第一次真文字 PDF 导出需要加载 4.69MB 的 Source Han Sans 常规、10.59MB 的 Noto Sans SC 粗体、0.54MB JetBrains Mono 与 0.51MB KaTeX 字体；线上实测下载速率约 137 KB/s，字体加载约 42 秒。
+- 方案：用 fontTools 生成「常用 3500 字 + 标点/假名/符号」子集 `SourceHanSansSC-Regular-Common.ttf`（2.04MB）与 `NotoSansSC-Bold-Common.ttf`（1.36MB），默认只加载它们。导出前用 `needsFullFontCoverage()` 对照子集 cmap（自动生成在 `pdfFontCoverage.ts`）；文档出现子集外、但完整字体包含的汉字时，自动改用完整字体（15.27MB 的常规+粗体），不会缺字。KaTeX 的隐藏 MathML 注记（含 `^`、`∫`、`∞` 等）通过 `collectCoverageText()` 排除，避免把整篇文档误判为需要完整字体。
+- Nginx：`gzip_types` 增加 `font/ttf`；新增 `location /fonts/` 显式 `types { font/ttf ttf; }`、`Cache-Control: public, max-age=604800`（7 天）。备份 `/var/backups/markdowntopdf/nginx.conf.20261222T110244` 后替换、`nginx -t` 通过并 reload；线上 `/fonts/NotoSansSC-Bold.ttf` 返回 `content-type: font/ttf`、`content-encoding: gzip`。
+- 验证：线上用 10 页长文导出（含公式、Mermaid、脚注、水印）请求的是 `*-Common.ttf` 字体，10 页、66 个书签、Tagged PDF 正常；含生僻字「龘靐」的文档自动使用完整字体且可提取。`tsc --noEmit`、`npm run build` 与 9 个测试文件通过（`MarkdownDocument.test.ts` 需用 CSS import stub loader 绕过其 CSS 导入，属于并行提交的测试环境问题）。
+- 剩余：子集之外字符会回退到较大的完整字体（首次较慢，HTTP 缓存 7 天）；KaTeX 仍加载完整的 20 个字体；尚未覆盖阿拉伯语、泰语、印地语等非 CJK 字体。
