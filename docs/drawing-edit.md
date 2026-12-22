@@ -66,6 +66,8 @@ node scripts/drawing-edit-check.mjs http://127.0.0.1:4178
 - `web/src/components/MarkdownDocument.test.ts`：引用标签经 sanitize 保留；preview 生成编辑按钮与可访问名称；PDF 不含编辑按钮。
 - 原有 `drawing-integration-check.mjs` 19 断言仍通过。
 
+线上验证：线上最终版本 `20261222T060556Z`（`REVISION 2ce6051`，与并行粘贴图片提交合并）上，`drawing-edit-check.mjs` 23 断言与 `drawing-integration-check.mjs` 19 断言均通过，0 console error；`pasteImage.test.ts` 也通过。编辑功能首次发布为 `20261222T060410Z`（`REVISION 8d907c8`），合并后已重新发布。测试产生的 page_view 已清理。
+
 ## 边界
 
 - 旧图片没有保存独立场景时只能回退到文档最近一次场景；如果有多个老图片，无法精确恢复各自原始场景，提示文案会说明这一点。

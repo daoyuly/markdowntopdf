@@ -480,3 +480,12 @@ WantedBy=multi-user.target
 - 单文件上限 2MB（base64 仍受 localStorage 容量约束）；超过时底部错误提示，不修改文档；读失败同样提示。alt 使用文件名去扩展名，空则用工具栏 Image 的本地化文案。新增 2 个翻译键，28 个 locale 保持一致。
 - 验证：新增 `pasteImage.test.ts`（alt 转义、剪贴板文件提取、单/多图插入、选区到文末替换、引用定义与光标位置）；本地与线上无头 Chrome 验证合成 ClipboardEvent 与真实 Ctrl/Cmd+V 粘贴、选区替换、多图、只文本粘贴不受影响、超 2MB 提示、预览渲染插入的 data 图片；`tsc --noEmit`、`npm run build`、全部单测与既有编辑体验检查通过。
 - 已知：不支持在预览模式直接粘贴（需在编辑模式使用）；未实现拖拽图片文件；图片内嵌 base64 会使文档快速占用 localStorage 配额。
+
+### 功能：预览中点击已插入画图并原地编辑（2026-12-22）
+
+- 首次发布 `20261222T060410Z`（`REVISION 8d907c8`）；随后与并行提交的「编辑器粘贴图片」合并，最终线上版本为 `20261222T060556Z`（`REVISION 2ce6051`），同时包含画图编辑与粘贴图片。
+- 预览中的画图图片右上角显示「编辑画图」按钮；点击打开对应 Excalidraw 场景（弹窗变为编辑模式，按钮为「更新图片」），保存后使用 `replaceDrawingReferenceData` 原地替换同一 `mdp-drawing-…` 引用定义的 PNG data URL，不新增图片，也不改变图片引用、alt 或位置。
+- 场景绑定：保留文档级最近场景 `mdp_drawing_scene_v1:<documentId>` 供新建画图，另为每张新画图保存 `mdp_drawing_scene_v1:<documentId>:<label>`。旧图片无专属场景时回退文档最近场景并显示提示，关闭/保存后绑定；没有场景时从空白画板开始并提示。
+- `MarkdownDocument` 用 remark 插件给 `imageReference` 传入 drawing label，sanitize 白名单接受 `data-drawing-label`/`dataDrawingLabel`；仅 preview 包裹可点击按钮（PDF 无按钮），按钮带可访问名称与「编辑画图」徽标。`MarkdownPreview` → `Editor` → `DrawingModal` 传递 `drawingSession` 与 `onEditDrawing`；`DrawingModal` 的 `onInsert` 改为返回 boolean，写回失败保持弹窗并显示 `drawing.writeFailed`。
+- 28 语言新增 6 个画图编辑文案；新增 `drawingReferences.test.ts`、`MarkdownDocument.test.ts` 覆盖，以及 `drawing-edit-check.mjs` 23 断言（点击图片→编辑→画第二矩形→原地更新→验证引用与原数据 URL 改变、per-image scene 2 个矩形→模拟 legacy 场景回退提示与重新绑定）。
+- 验证：干净构建及线上通过 `drawing-edit-check` 23、`drawing-integration-check` 19、`MarkdownDocument.test.ts`、`drawingReferences.test.ts`、`pasteImage.test.ts`；editor-experience、mindmap、offline、responsive 回归通过，0 console error。线上测试产生的 page_view 已清理（保留既有 #183–#184）。
