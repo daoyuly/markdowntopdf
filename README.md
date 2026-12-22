@@ -164,3 +164,4 @@ MIT License
 - `web/public/llms.txt` 和 `web/public/llms-full.txt` 面向生成式引擎（GEO / Generative Engine Optimization）提供站点事实、页面索引、使用方法与 FAQ。
 - `web/src/seo/pageSeo.ts` / `usePageSeo.ts` 按路由与界面语言更新 title、description、canonical、Open Graph、Twitter Card 与 robots 指令；帮助页输出 HowTo + FAQPage + BreadcrumbList 结构化数据，条款与隐私页输出 WebPage 结构化数据；登录、注册、统计页为 noindex。
 - `web/index.html` 内嵌 WebSite / WebApplication / Organization JSON-LD、`<noscript>` 静态内容与完整分享标签。
+- `npm run build` 在 Vite 构建后执行 `web/scripts/prerender-seo.mjs`，为 `/help`、`/terms`、`/privacy` 生成带正文、页面级 meta 与 JSON-LD 的静态 HTML，不执行 JavaScript 的爬虫也能读取内容。

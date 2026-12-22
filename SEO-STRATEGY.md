@@ -253,3 +253,4 @@
 - 社交分享：新增 1200×630 `web/public/og-image.png`，Open Graph/Twitter 使用绝对 URL。
 - GEO（Generative Engine Optimization）：新增 `llms.txt` 与 `llms-full.txt`，汇总产品事实、页面链接、支持语法、使用步骤、隐私说明与 FAQ，便于 AI 搜索/问答引擎引用；robots.txt 明确允许常见 AI 爬虫。
 - 静态兜底：`index.html` 增加 `<noscript>` 页面摘要和核心链接。
+- 预渲染：构建时执行 `web/scripts/prerender-seo.mjs`，为 `/help`、`/terms`、`/privacy` 生成中文静态 HTML（正文 + route meta + JSON-LD），不执行 JS 的爬虫也能直接读取正文。
