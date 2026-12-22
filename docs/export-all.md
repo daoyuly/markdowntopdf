@@ -61,6 +61,8 @@ node scripts/export-all-check.mjs http://127.0.0.1:4178
 
 30 个断言：按钮可用/标题、时间戳 ZIP 下载、条目数量与唯一性、manifest、4 篇正文逐字节一致、重复标题、非法字符、空标题、时间戳元数据、成功反馈、重复导出、导出状态恢复、刚输入未自动保存内容被导出、0 console error。
 
+线上验证：发布 `20261222T044359Z`（`REVISION f6339a9`）后，用同一套 30 断言脚本对 https://markdowntopdf.cn 验证通过，0 console error；测试产生的 1 条 page_view 已清理。
+
 ## 边界
 
 - 当前只做导出，不做导入恢复；`manifest.json` 已保留恢复所需的 id、标题与时间。

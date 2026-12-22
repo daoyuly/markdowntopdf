@@ -435,3 +435,12 @@ WantedBy=multi-user.target
 - 安全：Markmap 的 markdown-it 设 `html:false` 且不启用 checkbox HTML 插件；压平列表空容器节点；测试覆盖 `<script>`/`<img onerror>` 不执行。
 - 稳定性：快速切换视图会触发 Markmap ResizeObserver 在销毁后的 D3 `SVGLength NotSupportedError`；已在 `<svg>` 加初始 `viewBox="0 0 800 600"`，并把 10 次快速切换加入回归。
 - 验证：`web/scripts/mindmap-check.mjs` 27 断言本地与线上通过；编辑体验、Markdown/PDF、i18n、响应式、离线回归通过，0 console error。离线预缓存增至 347 URL / 19.7MB。
+
+### 功能：导出全部 Markdown 数据（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T044359Z`，`REVISION` 为 commit `f6339a9`。
+- 侧栏「新建 Markdown 文档」下方新增「导出全部 Markdown」：一键下载 `markdowntopdf-markdown-YYYY-MM-DD-HHmm.zip`。ZIP 内每篇本地文档一个 `.md`（UTF-8，正文原样），按侧栏同顺序（updatedAt 从新到旧），另附 `manifest.json`（format/version/exportedAt 与每篇 fileName、id、title、contentLength、createdAt、updatedAt）。
+- 导出读取 store 的当前内容，刚输入、尚未等到 400ms 自动保存的内容也会被导出；文件名清理非法字符并截断、空标题用当前语言的「未命名文档」、重名追加 ` (2)`/` (3)`、Windows 保留名加 `-document`。
+- 实现：`web/src/utils/exportDocuments.ts` + `Sidebar.tsx` 按钮/状态/反馈；28 语言新增 5 个 `documents.export*` 文案；`fflate@0.8.2` 改为直接依赖并动态加载（独立 chunk 31.5KB / gzip 12.05KB，首屏不下载，离线预缓存自动包含）；Blob URL 下载，导出期间禁用避免重复点击，不经过网络上传。
+- 验证：单测 `exportDocuments.test.ts`；浏览器端 `web/scripts/export-all-check.mjs` 30 断言（ZIP 内容/条目/逐字节一致、重名与非法文件名、空标题、manifest、反馈、重复导出、刚输入未自动保存内容、0 console error）在干净构建本地与线上均通过；locale parity 221 键、响应式、编辑体验、离线、思维导图回归通过。离线预缓存增至 348 URL / 19.8MB（Cache Storage 349 含 manifest）。
+- 本轮线上测试产生 1 条 page_view 已清理（保留此前已有的 site_events #177）。
