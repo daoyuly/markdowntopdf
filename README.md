@@ -18,7 +18,8 @@
 - 🎞️ **幻灯片演示** - 顶部「演示」进入 16:9 幻灯片视图：按标题层级、显式分隔线（多条 `---` 或 `<!-- slide -->`）抽取页面，过长的标题章节自动拆成续页；支持键盘/按钮翻页、浏览器全屏和 Esc 退出，正文、代码、公式、Mermaid、表格与图片照常渲染；右上角可选经典、午夜、纸感、薄荷、极光 5 套样式模板并记住选择
 - 🔠 **字体缩放** - 编辑器工具栏提供 A− / A+ 与当前比例按钮，只缩放编辑区内的文字（80%–200%），其他界面与预览保持不变；设置保存在本地，导出 PDF 版式不受影响
 - 🧠 **发送到 DeepSeek** - 左侧栏「用 DeepSeek 继续讨论」把编辑器选中的文本（没有选区时为当前文档全文）通过 `chat.deepseek.com/?q=` 带入新对话输入框；编码后 URL 超过 6000 字符时改为复制文本并打开首页，且提供手动复制弹窗
-- 📋 **粘贴图片** - 在编辑器中粘贴剪贴板里的截图或图片，会插入 Markdown 图片引用并在文末追加 data URL 定义；支持一次粘贴多张，超过 2 MB 提示，剪贴板同时有纯文字时仍按普通文本粘贴
+- 📋 **粘贴图片** - 在编辑器中粘贴剪贴板里的截图或图片，会插入 Markdown 图片引用并在文末追加 data URL 定义；支持一次粘贴多张，超过 2 MB 提示。没有纯文本的截图/复制图片优先按图片内嵌
+- 📝 **富文本粘贴** - 从网页、Google Docs、Word、Excel 复制的带格式内容转为 Markdown：标题、粗体/斜体/删除线/下划线、链接、图片、嵌套列表、引用、代码块与 GFM 表格；不安全的脚本、事件属性与 `javascript:` 链接会被剔除；纯文本/Markdown 源码仍原样粘贴
 - 💧 **文字水印** - 支持对角平铺文字水印设置；登录后默认开启并以用户名为水印文字，可手动修改或关闭
 - 📊 **站点统计** - 匿名统计页面浏览、独立访客、PDF 导出与新建文档，提供 `/stats` 仪表盘；生产环境使用百度统计（遵循 Do Not Track）。当前 `SHOW_SITE_STATS=false`，仪表盘入口暂不公开展示
 - 📚 **帮助、协议与隐私** - 页脚提供帮助页面（基本使用、数据本地保存、安全与隐私）、服务协议和隐私政策入口，以及「问题反馈-盗愚斎」专题链接
@@ -236,4 +237,5 @@ MIT License
 - 幻灯片内容抽取：`web/src/utils/slidesExtraction.test.ts`（分隔线/标题层级、围栏代码、引用定义、长节拆页、块分组），说明见 `docs/slides.md`。
 - 默认语言：`web/scripts/language-default-check.mjs`（未手动选择时跟随系统语言、自动检测不缓存、手动选择后持久化），说明见 `web/src/i18n/README.md`。
 - 性能：`web/scripts/performance-check.mjs`（Editor modulepreload、四个重型视图懒加载、hover/focus 预取），方案与基准见 `docs/performance.md`。
+- 富文本粘贴：`web/scripts/rich-paste-check.mjs`（27 断言，HTML→Markdown、Google Docs/Excel/Word 兼容、安全清洗、选区替换、图片优先级），说明见 `docs/rich-paste.md`。
 - 可靠性与持久性：`web/scripts/storage-reliability-check.mjs`（刷新/跳转前 flush、配额失败恢复、1MB 文档、损坏数据回退、浏览器重启）；方案与结果见 `docs/reliability-test-plan.md`。

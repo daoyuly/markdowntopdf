@@ -15,6 +15,7 @@ import {
   MAX_PASTED_IMAGE_BYTES,
   readImageFileAsDataUrl,
 } from '../utils/pasteImage'
+import { shouldConvertClipboardHtml } from '../utils/clipboardPaste'
 import { replaceDrawingReferenceData } from '../utils/drawingReferences'
 import {
   toggleBullet,
@@ -117,6 +118,7 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
   const [pasteNotice, setPasteNotice] = useState<string | null>(null)
   const pasteNoticeTimerRef = useRef<number | null>(null)
   const pastedImageHandlerRef = useRef<((view: EditorView, files: File[]) => void) | null>(null)
+  const pastedHtmlHandlerRef = useRef<((view: EditorView, html: string, plainText: string) => void) | null>(null)
   const editorRef = useRef<HTMLDivElement>(null)
   const editorViewRef = useRef<EditorView | null>(null)
   const editorDocIdRef = useRef<string | null>(null)
@@ -257,15 +259,33 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
       paste: (event, view) => {
         const clipboard = (event as ClipboardEvent).clipboardData
         if (!clipboard) return false
-        const imageFiles = getClipboardImageFiles(clipboard)
-        if (imageFiles.length === 0) return false
-        // Mixed clipboard content (e.g. copying an Excel range) should keep
-        // the normal text paste. A screenshot/copy-image has no plain text.
+        let html = ''
+        let plainText = ''
         try {
-          if (clipboard.getData('text/plain').trim().length > 0) return false
+          html = clipboard.getData('text/html')
+          plainText = clipboard.getData('text/plain')
         } catch {
-          // Some browsers restrict getData; proceed with the image.
+          // Some browsers restrict getData; fall through to image/plain paste.
         }
+        const imageFiles = getClipboardImageFiles(clipboard)
+        // A screenshot/copy-image usually has no plain text. Prefer embedding
+        // it even if a browser also exposes an image-only HTML representation.
+        if (imageFiles.length > 0 && plainText.trim().length === 0) {
+          event.preventDefault()
+          pastedImageHandlerRef.current?.(view, imageFiles)
+          return true
+        }
+        if (shouldConvertClipboardHtml(html)) {
+          // Copying from a web page, Google Docs, Word, or a spreadsheet
+          // carries rich HTML. Convert it to Markdown instead of dropping the
+          // formatting with a plain-text paste.
+          event.preventDefault()
+          pastedHtmlHandlerRef.current?.(view, html, plainText)
+          return true
+        }
+        if (imageFiles.length === 0) return false
+        // Mixed content without convertible HTML keeps the normal text paste.
+        if (plainText.trim().length > 0) return false
         event.preventDefault()
         pastedImageHandlerRef.current?.(view, imageFiles)
         return true
@@ -857,6 +877,24 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
 
   pastedImageHandlerRef.current = (view, files) => {
     void handlePastedImages(view, files)
+  }
+
+  const handlePastedHtml = async (view: EditorView, html: string, plainText: string) => {
+    let markdown = plainText
+    try {
+      const { convertClipboardHtmlToMarkdown } = await import('../utils/clipboardHtmlToMarkdown')
+      const converted = convertClipboardHtmlToMarkdown(html)
+      if (converted.trim()) markdown = converted
+    } catch (error) {
+      console.error('Converting pasted HTML failed:', error)
+    }
+    if (!view.dom.isConnected || !markdown) return
+    view.dispatch({ ...view.state.replaceSelection(markdown), scrollIntoView: true })
+    view.focus()
+  }
+
+  pastedHtmlHandlerRef.current = (view, html, plainText) => {
+    void handlePastedHtml(view, html, plainText)
   }
 
   const handleEditorDrop = (e: React.DragEvent) => {

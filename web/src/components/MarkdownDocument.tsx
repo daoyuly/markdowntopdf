@@ -94,7 +94,7 @@ const remarkDrawingReferenceLabels = () => (tree: unknown) => {
  */
 const markdownSanitizeSchema = {
   ...defaultSchema,
-  tagNames: [...(defaultSchema.tagNames ?? []), 'section'],
+  tagNames: [...(defaultSchema.tagNames ?? []), 'section', 'u'],
   attributes: {
     ...defaultSchema.attributes,
     '*': [...(defaultSchema.attributes?.['*'] ?? []), 'className'],
