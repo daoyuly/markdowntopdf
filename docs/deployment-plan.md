@@ -512,3 +512,12 @@ WantedBy=multi-user.target
 - 同时修复预览图片 data URL 白名单：从仅 PNG 改为 png/jpeg/jpg/gif/webp/bmp/avif（SVG 仍拒绝），使粘贴的 JPEG/WebP 图片在预览与幻灯片中正常显示。
 - 响应式：新增第六个视图按钮后 390px 下会溢出；为 `.editor-view-bar` 增加窄屏紧凑字号/内边距并保持按钮 44px 最小宽（不影响格式工具栏），responsive 回归通过。
 - 验证：新增 `slidesExtraction.test.ts`（空文档、主导层级、单/多分隔线、注释分隔、围栏隔离、引用定义回填、长节拆页、无标题块分组、代码空白保留）；全部 18 个单测文件通过；`tsc --noEmit`、build、editor-experience 与 responsive 回归通过；本地与线上无头 Chrome 通过 23 断言（默认 11 页、键盘/按钮、16:9、body 锁定、Esc 回归、3 页显式分隔与跨页图片定义、空状态、深标题层级回退）。详见 `docs/slides.md`。
+
+
+### 功能：5 套可选幻灯片样式模板（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T062934Z`，`REVISION` 为 commit `7cd4c47`。
+- 演示界面右上角新增调色板「主题」菜单：经典 Classic（白/蓝，默认）、午夜 Midnight（深蓝/浅色字/蓝色强调）、纸感 Paper（米色衬线字/焦糖色）、薄荷 Mint（浅绿/深绿）、极光 Aurora（深紫渐变/青色强调）。
+- 主题以 `.slides-canvas.slides-theme-<id>` 的 CSS 变量驱动背景/渐变、标题/正文/弱化文字、强调色、边框、表头、代码背景等，并对 MarkdownDocument 的 Tailwind 颜色类做覆盖；Paper 切换为宋体/衬线字体；代码块在所有主题保留浅色表面 + GitHub 高亮，暗色主题 Mermaid 加浅色底板。
+- 选择立即生效并写入 `localStorage` 的 `mdp_slides_theme_v1`，下次进入演示/刷新后沿用；非法值或存储不可用回退 Classic。菜单含 3 色色样、选中态（menuitemradio / aria-checked），Esc 先关菜单（不会退出演示），点击外部关闭，选中项自动聚焦。
+- 新增 `slideThemes.ts` / `slideThemes.test.ts`；28 语言新增 6 个主题文案键（共 253 键）；全部 19 个单测文件、tsc、build 通过；本地与线上无头 Chrome 验证主题菜单五项、选中态、Esc 优先级、五套主题即时生效、离开/刷新保持、Midnight 背景/标题色、Paper 衬线字体、深色主题代码块与行内代码对比度。
