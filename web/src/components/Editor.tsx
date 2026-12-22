@@ -38,12 +38,14 @@ import {
   Heading2, 
   Heading3,
   Minus,
+  Network,
   PencilRuler,
   Type
 } from 'lucide-react'
 
 const MarkdownPreview = lazy(() => import('./MarkdownPreview'))
 const DrawingModal = lazy(() => import('./DrawingModal'))
+const MindMapView = lazy(() => import('./MindMapView'))
 
 // Same as CodeMirror's selectLine command, but without the trailing line
 // break, so the cursor stays on the selected line instead of moving to the
@@ -72,9 +74,10 @@ interface PendingToolbarPlaceholder {
 
 const Editor = () => {
   const { t } = useTranslation()
-  const { content, setContent, addDocument, activeDocumentId } = useEditorStore()
+  const { content, documentName, setContent, addDocument, activeDocumentId } = useEditorStore()
   const fontScale = useFontScaleStore((state) => state.scale)
-  const [isPreview, setIsPreview] = useState(false)
+  const [viewMode, setViewMode] = useState<'editor' | 'preview' | 'mindmap'>('editor')
+  const isPreview = viewMode === 'preview'
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [showDrawing, setShowDrawing] = useState(false)
   const editorRef = useRef<HTMLDivElement>(null)
@@ -324,17 +327,17 @@ const Editor = () => {
 
   // 进入编辑模式或切换当前文档时，重建编辑器
   useEffect(() => {
-    if (isPreview) {
+    if (viewMode !== 'editor') {
       cleanupEditor()
       return
     }
     initializeEditor()
     return cleanupEditor
-  }, [isPreview, activeDocumentId, initializeEditor, cleanupEditor])
+  }, [viewMode, activeDocumentId, initializeEditor, cleanupEditor])
 
   // 更新内容 - 只在编辑器存在且内容不匹配时更新
   useEffect(() => {
-    if (editorViewRef.current && !isPreview && content !== editorViewRef.current.state.doc.toString()) {
+    if (editorViewRef.current && viewMode === 'editor' && content !== editorViewRef.current.state.doc.toString()) {
       const transaction = editorViewRef.current.state.update({
         changes: {
           from: 0,
@@ -344,7 +347,7 @@ const Editor = () => {
       })
       editorViewRef.current.dispatch(transaction)
     }
-  }, [content, isPreview])
+  }, [content, viewMode])
 
   // 字号变化后让 CodeMirror 重新测量字体和行高。
   useEffect(() => {
@@ -687,7 +690,7 @@ const Editor = () => {
       const marker = `![${safeAlt}][${label}]`
       const view = editorViewRef.current
 
-      if (view && !isPreview) {
+      if (view && viewMode === 'editor') {
         const { from } = view.state.selection.main
         const doc = view.state.doc
         const before = doc.sliceString(Math.max(0, from - 1), from)
@@ -728,7 +731,7 @@ const Editor = () => {
       }
       setShowDrawing(false)
     },
-    [isPreview, setContent]
+    [viewMode, setContent]
   )
 
   const handleEditorDrop = (e: React.DragEvent) => {
@@ -765,11 +768,11 @@ const Editor = () => {
       <div className="bg-white border-b border-gray-200 p-2 flex-shrink-0">
         <div className="flex gap-2 items-center">
           <button
-            onClick={() => setIsPreview(false)}
-            aria-pressed={!isPreview}
+            onClick={() => setViewMode('editor')}
+            aria-pressed={viewMode === 'editor'}
             className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
-              !isPreview 
-                ? 'bg-blue-500 text-white shadow-sm' 
+              viewMode === 'editor'
+                ? 'bg-blue-500 text-white shadow-sm'
                 : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
             }`}
           >
@@ -777,18 +780,31 @@ const Editor = () => {
             {t('editor.editor')}
           </button>
           <button
-            onClick={() => setIsPreview(true)}
-            aria-pressed={isPreview}
+            onClick={() => setViewMode('preview')}
+            aria-pressed={viewMode === 'preview'}
             className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
-              isPreview 
-                ? 'bg-blue-500 text-white shadow-sm' 
+              viewMode === 'preview'
+                ? 'bg-blue-500 text-white shadow-sm'
                 : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
             }`}
           >
             <Type size={14} className="inline mr-1" />
             {t('editor.preview')}
           </button>
-          
+          <button
+            onClick={() => setViewMode('mindmap')}
+            aria-pressed={viewMode === 'mindmap'}
+            className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
+              viewMode === 'mindmap'
+                ? 'bg-blue-500 text-white shadow-sm'
+                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+            }`}
+            title={t('mindmap.hint')}
+          >
+            <Network size={14} className="inline mr-1" />
+            {t('mindmap.title')}
+          </button>
+
           <button
             onClick={() => setShowDrawing(true)}
             className="px-3 py-1 rounded text-sm bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors"
@@ -820,7 +836,23 @@ const Editor = () => {
         }}
         onDrop={handleEditorDrop}
       >
-        {isPreview ? (
+        {viewMode === 'mindmap' ? (
+          <div className="h-full">
+            <Suspense
+              fallback={
+                <div className="flex h-full items-center justify-center">
+                  <div
+                    className="h-8 w-8 animate-spin rounded-full border-2 border-blue-500 border-t-transparent"
+                    role="status"
+                    aria-label="Loading"
+                  />
+                </div>
+              }
+            >
+              <MindMapView content={content} documentName={documentName} />
+            </Suspense>
+          </div>
+        ) : isPreview ? (
           <div className="editor-content h-full overflow-auto">
             <Suspense
               fallback={
@@ -839,7 +871,7 @@ const Editor = () => {
         ) : (
           renderEditorContent()
         )}
-        {content.trim().length === 0 && <FileUploader />}
+        {viewMode === 'editor' && content.trim().length === 0 && <FileUploader />}
       </div>
 
       {showDrawing && (

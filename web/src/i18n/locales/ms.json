@@ -299,5 +299,12 @@
     "manualTitle": "Salin teks secara manual",
     "manualHint": "Salinan automatik gagal. Pilih semua teks di bawah, salin dan tampal ke DeepSeek.",
     "blocked": "Tidak dapat membuka tab baharu. Benarkan pop-up untuk tapak ini dan cuba lagi."
+  },
+  "mindmap": {
+    "title": "Peta minda",
+    "hint": "Dijana daripada tajuk dan struktur senarai dokumen. Seret untuk mengalihkan, skrol untuk zum, klik nod untuk melipat cabangnya.",
+    "fit": "Muatkan paparan",
+    "downloadSvg": "Muat turun SVG",
+    "error": "Tidak dapat membina peta minda."
   }
 }

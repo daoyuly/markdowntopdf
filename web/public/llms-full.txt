@@ -47,6 +47,12 @@ Users can create, rename, switch and delete local documents from the sidebar. Ch
 - Documents, the document list, watermark settings, interface language and login state are stored in browser localStorage; the editor does not upload local drafts for conversion.
 - Clearing browser data, using private browsing or switching browsers/devices can remove local documents. Users should export PDFs or back up Markdown originals.
 
+## Mind maps
+
+- Click the "Mind map" tab to render the current document's heading/list structure as an interactive Markmap. Drag to pan, scroll to zoom, click a node to fold, and use "Fit view" or "Download SVG".
+- The mind map is generated locally in the browser; raw HTML is disabled in mind map node content (scripts do not execute).
+- Mermaid `mindmap` code fences also render in preview and PDF.
+
 ## Offline use
 
 - After the first online visit, a service worker precaches the app shell, JS/CSS chunks, KaTeX fonts and common CJK PDF fonts. The app and client-side routes work offline; an offline banner is shown.

@@ -5,7 +5,7 @@
 ## 使用方式
 
 1. 在线打开 https://markdowntopdf.cn/ 并等待首屏加载完成。
-2. 页面 `load` 后注册 `/sw.js`，Service Worker 在后台把整套站点资源写入 Cache Storage（首次约 19.3 MB，gzip 约 8 MB）。
+2. 页面 `load` 后注册 `/sw.js`，Service Worker 在后台把整套站点资源写入 Cache Storage（首次约 19.7 MB，gzip 约 8 MB）。
 3. 断网后刷新页面：应用、编辑器、预览、画图、PDF 导出、帮助页都能从缓存加载；页面底部显示「当前离线，可以继续编辑；已缓存的功能仍可使用。」
 4. 在支持 PWA 的浏览器中，站点还可通过 manifest 安装为独立应用。
 
@@ -50,7 +50,7 @@ node scripts/offline-check.mjs http://127.0.0.1:4178
 
 `offline-check.mjs` 用独立临时 Chrome profile 和 CDP 直接切换网络为离线，20 个断言：
 
-1. Service Worker 激活并接管页面；离线 manifest 版本存在；Cache Storage 条目数与离线清单一致（≥ 345 条）。
+1. Service Worker 激活并接管页面；离线 manifest 版本存在；Cache Storage 条目数与离线清单一致（≥ 347 条）。
 2. 缓存中包含 `/index.html`、Editor chunk 与 common CJK 字体。
 3. manifest 名称/start_url/图标正确，`<link rel=manifest>` 存在，Chrome installability errors 为空。
 4. 断网后出现离线提示，再刷新仍可加载编辑器；资源来自 Service Worker；离线提示仍在。
@@ -61,7 +61,7 @@ node scripts/offline-check.mjs http://127.0.0.1:4178
 9. 恢复网络后离线提示自动消失。
 10. 全程 0 条 console error / 未处理异常。
 
-本轮执行：本地 `vite preview` 与线上（发布 `20261222T035206Z`，`REVISION 4439611`）均跑完这 20 个断言，全部通过（线上 Service Worker 缓存条目 346，含 345 个预缓存 URL + 运行时进入的 `offline-manifest.json`）。
+本轮执行：本地 `vite preview` 与线上（发布 `20261222T035206Z`，`REVISION 4439611`）均跑完这 20 个断言，全部通过（线上 Service Worker 缓存条目 348，含 347 个预缓存 URL + 运行时进入的 `offline-manifest.json`）。
 
 ## 已知边界
 

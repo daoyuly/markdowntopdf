@@ -299,5 +299,12 @@
     "manualTitle": "Copy the text manually",
     "manualHint": "Automatic copy failed. Select all the text below and copy it, then paste it into DeepSeek.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again."
+  },
+  "mindmap": {
+    "title": "བསམ་བློའི་འཆར་གཞི།",
+    "hint": "ཡིག་ཆའི་མགོ་འཕང་དང་ཐོ་འགོད་ཀྱི་རིམ་པ་ལས་བཟོས་པའོ། འཁྱེར་ནས་འགྱུར་བར་བྱེད་པ། འཕར་སྒྲིལ་བྱེད་པར་འཁྱར་བ། སྡེ་ཚན་ཞིག་ལ་གནོན་ནས་དེའི་ཡན་ལག་སྒྲིལ་བར་བྱེད་པ།",
+    "fit": "མཐོང་སྣང་བསྟུན་པ།",
+    "downloadSvg": "SVG ཕབ་ལེན་བྱོས།",
+    "error": "བསམ་བློའི་འཆར་གཞི་བཟོ་ཐུབ་མ་སོང་།"
   }
 }

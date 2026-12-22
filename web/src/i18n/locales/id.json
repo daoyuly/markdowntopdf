@@ -299,5 +299,12 @@
     "manualTitle": "Salin teks secara manual",
     "manualHint": "Penyalinan otomatis gagal. Pilih semua teks di bawah, salin, lalu tempel di DeepSeek.",
     "blocked": "Tidak dapat membuka tab baru. Izinkan pop-up untuk situs ini dan coba lagi."
+  },
+  "mindmap": {
+    "title": "Peta pikiran",
+    "hint": "Dihasilkan dari judul dan struktur daftar dokumen. Seret untuk menggeser, gulir untuk memperbesar, klik simpul untuk melipat cabangnya.",
+    "fit": "Sesuaikan tampilan",
+    "downloadSvg": "Unduh SVG",
+    "error": "Tidak dapat membuat peta pikiran."
   }
 }

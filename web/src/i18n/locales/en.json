@@ -299,5 +299,12 @@
     "manualTitle": "Copy the text manually",
     "manualHint": "Automatic copy failed. Select all the text below and copy it, then paste it into DeepSeek.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again."
+  },
+  "mindmap": {
+    "title": "Mind map",
+    "hint": "Generated from the document's heading and list structure. Drag to pan, scroll to zoom, click a node to fold its branch.",
+    "fit": "Fit view",
+    "downloadSvg": "Download SVG",
+    "error": "Could not build the mind map."
   }
 }

@@ -299,5 +299,12 @@
     "manualTitle": "Copier le texte manuellement",
     "manualHint": "La copie automatique a échoué. Sélectionnez tout le texte ci-dessous, copiez-le, puis collez-le dans DeepSeek.",
     "blocked": "Impossible d’ouvrir un nouvel onglet. Autorisez les fenêtres pop-up pour ce site, puis réessayez."
+  },
+  "mindmap": {
+    "title": "Carte heuristique",
+    "hint": "Générée à partir du titre et de la structure de liste du document. Faites glisser pour effectuer un panoramique, faites défiler pour zoomer, cliquez sur un nœud pour replier sa branche.",
+    "fit": "Ajuster la vue",
+    "downloadSvg": "Télécharger le SVG",
+    "error": "Impossible de créer la carte mentale."
   }
 }

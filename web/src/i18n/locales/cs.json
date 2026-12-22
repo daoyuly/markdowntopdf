@@ -299,5 +299,12 @@
     "manualTitle": "Zkopírujte text ručně",
     "manualHint": "Automatické kopírování selhalo. Vyberte všechen text níže, zkopírujte jej a vložte do DeepSeek.",
     "blocked": "Nelze otevřít novou kartu. Povolte pro tento web vyskakovací okna a zkuste to znovu."
+  },
+  "mindmap": {
+    "title": "Myšlenková mapa",
+    "hint": "Vytvořeno z nadpisu dokumentu a struktury seznamu. Přetažením posunete, posouváním přiblížíte, kliknutím na uzel skryjete jeho větev.",
+    "fit": "Přizpůsobit zobrazení",
+    "downloadSvg": "Stáhnout SVG",
+    "error": "Myšlenkovou mapu se nepodařilo vytvořit."
   }
 }

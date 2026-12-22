@@ -299,5 +299,12 @@
     "manualTitle": "Copia il testo manualmente",
     "manualHint": "La copia automatica non è riuscita. Seleziona tutto il testo qui sotto, copialo e incollalo in DeepSeek.",
     "blocked": "Impossibile aprire una nuova scheda. Consenti i pop-up per questo sito e riprova."
+  },
+  "mindmap": {
+    "title": "Mappa mentale",
+    "hint": "Generata dal titolo e dalla struttura degli elenchi del documento. Trascina per spostare, scorri per ingrandire, clicca su un nodo per comprimere il suo ramo.",
+    "fit": "Adatta visualizzazione",
+    "downloadSvg": "Scarica SVG",
+    "error": "Impossibile creare la mappa mentale."
   }
 }

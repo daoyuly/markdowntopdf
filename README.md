@@ -13,6 +13,7 @@
 - 🌍 **多语言界面** - 支持 28 种语言（含繁體中文、日本語、Español、Français、Português，以及藏语、维吾尔语、蒙古语、哈萨克语等少数民族语言），自动检测浏览器语言并支持 RTL
 - 🧩 **增强 Markdown 渲染** - GFM 表格/任务列表/脚注、代码高亮、KaTeX 公式、Mermaid 图表、内联 HTML、标题锚点
 - 🎨 **内置画图** - 点击编辑器顶部「画图」打开 Excalidraw 画板，手绘流程图/草图后以 PNG 插图插入文档，预览与 PDF 导出都可显示
+- 🧠 **思维导图** - 「思维导图」视图可按文档的标题和列表自动生成可交互思维导图，支持缩放、折叠与下载 SVG；正文也支持 Mermaid mindmap 代码块
 - 🔠 **字体缩放** - 编辑器工具栏提供 A− / A+ 与当前比例按钮，只缩放编辑区内的文字（80%–200%），其他界面与预览保持不变；设置保存在本地，导出 PDF 版式不受影响
 - 🧠 **发送到 DeepSeek** - 左侧栏「用 DeepSeek 继续讨论」把编辑器选中的文本（没有选区时为当前文档全文）通过 `chat.deepseek.com/?q=` 带入新对话输入框；编码后 URL 超过 6000 字符时改为复制文本并打开首页，且提供手动复制弹窗
 - 💧 **文字水印** - 支持对角平铺文字水印设置；登录后默认开启并以用户名为水印文字，可手动修改或关闭
@@ -40,6 +41,7 @@
 - **React Markdown** - Markdown渲染
 - **dompdf.js（WASM）** - 文字版 PDF 生成（默认）；jsPDF + html2canvas 保留为图片版回退
 - **Excalidraw** - 按需加载的手绘画图板
+- **Markmap** - 按需加载的 Markdown 思维导图渲染
 
 ## 快速开始
 
@@ -205,4 +207,5 @@ MIT License
 - 编辑体验：`web/scripts/editor-experience-check.mjs`，方案与结果见 `docs/editor-experience-test-plan.md`。
 - 可用性：`web/scripts/availability-check.mjs`（生产 10 入口多轮探测）。
 - 页面适配：`web/scripts/responsive-layout-check.mjs`（700–1440px、28 语言下 header 高度/溢出/可访问性回归），说明见 `docs/responsive-layout.md`。
+- 思维导图：`web/scripts/mindmap-check.mjs`（大纲生成、懒加载、SVG 下载、HTML 安全、空状态与切回编辑），说明见 `docs/mindmap.md`。
 - 可靠性与持久性：`web/scripts/storage-reliability-check.mjs`（刷新/跳转前 flush、配额失败恢复、1MB 文档、损坏数据回退、浏览器重启）；方案与结果见 `docs/reliability-test-plan.md`。

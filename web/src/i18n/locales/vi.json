@@ -299,5 +299,12 @@
     "manualTitle": "Sao chép văn bản thủ công",
     "manualHint": "Sao chép tự động thất bại. Hãy chọn toàn bộ văn bản bên dưới, sao chép rồi dán vào DeepSeek.",
     "blocked": "Không thể mở tab mới. Hãy cho phép cửa sổ bật lên cho trang này và thử lại."
+  },
+  "mindmap": {
+    "title": "Sơ đồ tư duy",
+    "hint": "Được tạo từ tiêu đề và cấu trúc danh sách của tài liệu. Kéo để di chuyển, cuộn để phóng to, nhấp vào một nút để thu gọn nhánh của nút đó.",
+    "fit": "Vừa với chế độ xem",
+    "downloadSvg": "Tải xuống SVG",
+    "error": "Không thể xây dựng sơ đồ tư duy."
   }
 }

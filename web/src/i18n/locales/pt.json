@@ -299,5 +299,12 @@
     "manualTitle": "Copiar o texto manualmente",
     "manualHint": "A cópia automática falhou. Selecione todo o texto abaixo, copie-o e cole-o no DeepSeek.",
     "blocked": "Não foi possível abrir uma nova aba. Permita pop-ups para este site e tente novamente."
+  },
+  "mindmap": {
+    "title": "Mapa mental",
+    "hint": "Gerado a partir do título e da estrutura de lista do documento. Arraste para mover, role para ampliar, clique em um nó para recolher seu ramo.",
+    "fit": "Ajustar visualização",
+    "downloadSvg": "Baixar SVG",
+    "error": "Não foi possível criar o mapa mental."
   }
 }

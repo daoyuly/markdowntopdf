@@ -299,5 +299,12 @@
     "manualTitle": "Skopiuj tekst ręcznie",
     "manualHint": "Automatyczne kopiowanie nie powiodło się. Zaznacz cały tekst poniżej, skopiuj go i wklej do DeepSeek.",
     "blocked": "Nie udało się otworzyć nowej karty. Zezwól na wyskakujące okna dla tej witryny i spróbuj ponownie."
+  },
+  "mindmap": {
+    "title": "Mapa myśli",
+    "hint": "Wygenerowana na podstawie nagłówka dokumentu i struktury listy. Przeciągnij, aby przesunąć, przewiń, aby powiększyć, kliknij węzeł, aby zwinąć jego gałąź.",
+    "fit": "Dopasuj widok",
+    "downloadSvg": "Pobierz plik SVG",
+    "error": "Nie udało się utworzyć mapy myśli."
   }
 }

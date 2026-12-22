@@ -299,5 +299,12 @@
     "manualTitle": "Metni el ile kopyala",
     "manualHint": "Otomatik kopyalama başarısız oldu. Aşağıdaki metnin tamamını seçip kopyalayın ve DeepSeek'e yapıştırın.",
     "blocked": "Yeni sekme açılamadı. Bu site için açılır pencerelere izin verip yeniden deneyin."
+  },
+  "mindmap": {
+    "title": "Zihin haritası",
+    "hint": "Belgenin başlığı ve liste yapısından oluşturulmuştur. Kaydırmak için sürükleyin, yakınlaştırmak için kaydırın, dalını katlamak için bir düğüme tıklayın.",
+    "fit": "Görünümü sığdır",
+    "downloadSvg": "SVG'yi indir",
+    "error": "Zihin haritası oluşturulamadı."
   }
 }

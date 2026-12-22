@@ -299,5 +299,12 @@
     "manualTitle": "Tekst handmatig kopiëren",
     "manualHint": "Automatisch kopiëren is mislukt. Selecteer alle tekst hieronder, kopieer deze en plak in DeepSeek.",
     "blocked": "Kan geen nieuw tabblad openen. Sta pop-ups voor deze site toe en probeer het opnieuw."
+  },
+  "mindmap": {
+    "title": "Mindmap",
+    "hint": "Gegenereerd op basis van de kop- en lijststructuur van het document. Sleep om te pannen, scrol om in/uit te zoomen, klik op een knooppunt om de tak in te klappen.",
+    "fit": "Weergave aanpassen",
+    "downloadSvg": "SVG downloaden",
+    "error": "Kon de mindmap niet maken."
   }
 }

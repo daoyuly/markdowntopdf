@@ -299,5 +299,12 @@
     "manualTitle": "Text manuell kopieren",
     "manualHint": "Das automatische Kopieren ist fehlgeschlagen. Wählen Sie den gesamten Text unten aus, kopieren Sie ihn und fügen Sie ihn in DeepSeek ein.",
     "blocked": "Ein neuer Tab konnte nicht geöffnet werden. Erlauben Sie Pop-ups für diese Website und versuchen Sie es erneut."
+  },
+  "mindmap": {
+    "title": "Mindmap",
+    "hint": "Generiert aus der Überschrift und der Listenstruktur des Dokuments. Ziehen, um zu schwenken, scrollen, um zu zoomen, auf einen Knoten klicken, um seinen Zweig einzuklappen.",
+    "fit": "Ansicht anpassen",
+    "downloadSvg": "SVG herunterladen",
+    "error": "Die Mindmap konnte nicht erstellt werden."
   }
 }
