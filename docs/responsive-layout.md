@@ -102,3 +102,9 @@ node scripts/responsive-layout-check.mjs http://127.0.0.1:4178
 - 移动端验证使用 Chrome 的设备模拟（`mobile: true`、`pointer: coarse`、390×844 等），未在真机 iOS Safari / Android Chrome 上做过软键盘、手势与性能测试。
 - 横向滑动的工具栏与视图栏没有额外滚动提示；部分语言下最右侧按钮需滑动才能看到（原 390px 中文 5 个视图按钮刚好可见）。
 - 320px 宽度下顶栏操作区仍会换成两行（header 174px，编辑器高度 532px / 800px 视口）。
+
+### 后续变化：web-lmstudio 协同入口（2026-12-22）
+
+- 编辑器视图栏新增第七个动作「用 web-lmstudio 协同」：390px 下视图栏恢复横向滑动（390px 时 `scrollWidth - clientWidth = 122`；640px 时 4px；680px 及以上无需滚动）。单行标签、44px 触控高度与页面本身无横向溢出仍保持不变。
+- `web/scripts/responsive-layout-check.mjs` 的「390px 五个视图按钮无需滚动」断言改为「≥680px 无需滚动」；640px 及以下由 `overflow-x-auto` 承接（该栏本来就允许横向滑动，见上文）。其余 320–1023px、28 语言、RTL、抽屉与页面溢出断言全部通过。
+- 编辑器既有 `editor-experience-check.mjs` 也通过（0 console error）。

@@ -13,3 +13,5 @@ public/*
 !public/icons/*
 .env
 
+!public/web-lmstudio/
+!public/web-lmstudio/**

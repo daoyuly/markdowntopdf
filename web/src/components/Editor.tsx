@@ -9,6 +9,17 @@ import {
 import { DEFAULT_DOCUMENT_TITLE } from '../utils/localDocuments'
 import { setActiveEditorView } from '../utils/editorSelection'
 import {
+  WEB_LMSTUDIO_CHANNEL,
+  buildWebLmStudioUrl,
+  chooseWebLmStudioTarget,
+  createWebLmStudioSessionId,
+  getWebLmStudioEditorId,
+  isWebLmStudioBridgeMessage,
+  type WebLmStudioApplyResult,
+  type WebLmStudioContextUpdate,
+  type WebLmStudioHandoff,
+} from '../utils/webLmStudioLink'
+import {
   buildImageReferenceInsertion,
   createPastedImageLabel,
   getClipboardImageFiles,
@@ -50,6 +61,7 @@ import {
   Network,
   PencilRuler,
   Presentation,
+  Sparkles,
   Type
 } from 'lucide-react'
 
@@ -86,6 +98,13 @@ const selectLineContent = (view: EditorView): boolean => {
   return true
 }
 
+// Insert a block at `pos`, adding the blank lines Markdown needs around it.
+const createInsertionChange = (document: string, pos: number, text: string) => {
+  const prefix = pos > 0 && document[pos - 1] !== '\n' ? '\n\n' : ''
+  const suffix = pos < document.length && document[pos] !== '\n' ? '\n' : ''
+  return { from: pos, to: pos, insert: `${prefix}${text}${suffix}` }
+}
+
 interface DrawingSession {
   mode: 'new' | 'edit'
   label: string
@@ -117,6 +136,8 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
   const [drawingSession, setDrawingSession] = useState<DrawingSession | null>(null)
   const [pasteNotice, setPasteNotice] = useState<string | null>(null)
   const pasteNoticeTimerRef = useRef<number | null>(null)
+  const [webLmStudioNotice, setWebLmStudioNotice] = useState<string | null>(null)
+  const webLmStudioNoticeTimerRef = useRef<number | null>(null)
   const pastedImageHandlerRef = useRef<((view: EditorView, files: File[]) => void) | null>(null)
   const pastedHtmlHandlerRef = useRef<((view: EditorView, html: string, plainText: string) => void) | null>(null)
   const editorRef = useRef<HTMLDivElement>(null)
@@ -129,6 +150,9 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
   useEffect(
     () => () => {
       if (pasteNoticeTimerRef.current !== null) window.clearTimeout(pasteNoticeTimerRef.current)
+      if (webLmStudioNoticeTimerRef.current !== null) {
+        window.clearTimeout(webLmStudioNoticeTimerRef.current)
+      }
     },
     []
   )
@@ -138,6 +162,167 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
     if (pasteNoticeTimerRef.current !== null) window.clearTimeout(pasteNoticeTimerRef.current)
     pasteNoticeTimerRef.current = window.setTimeout(() => setPasteNotice(null), 7000)
   }
+
+  const showWebLmStudioNotice = useCallback((message: string) => {
+    setWebLmStudioNotice(message)
+    if (webLmStudioNoticeTimerRef.current !== null) {
+      window.clearTimeout(webLmStudioNoticeTimerRef.current)
+    }
+    webLmStudioNoticeTimerRef.current = window.setTimeout(
+      () => setWebLmStudioNotice(null),
+      7000
+    )
+  }, [])
+
+  const readWebLmStudioHandoff = useCallback((sessionId: string): WebLmStudioHandoff => {
+    const view = editorViewRef.current
+    const current = useEditorStore.getState()
+    const document = view ? view.state.doc.toString() : current.content
+    const selection = view?.state.selection.main
+    const selectionText =
+      selection && !selection.empty ? document.slice(selection.from, selection.to) : ''
+    const target = chooseWebLmStudioTarget(
+      document,
+      selectionText,
+      selection?.from ?? 0,
+      selection?.to ?? 0
+    )
+    return {
+      version: 1,
+      sessionId,
+      docId: current.activeDocumentId,
+      documentTitle: current.documentName,
+      document,
+      text: target.text,
+      scope: target.scope,
+      from: target.from,
+      to: target.to,
+      cursor: selection?.from ?? 0,
+      createdAt: Date.now(),
+    }
+  }, [])
+
+  const handleOpenWebLmStudio = useCallback(() => {
+    const sessionId = createWebLmStudioSessionId()
+    const handoff = readWebLmStudioHandoff(sessionId)
+    if (!handoff.text.trim()) {
+      showWebLmStudioNotice(t('webLmStudio.empty'))
+      return
+    }
+    const url = buildWebLmStudioUrl(sessionId, { editorId: getWebLmStudioEditorId() })
+    const opened = window.open(url, '_blank')
+    if (!opened) {
+      showWebLmStudioNotice(t('webLmStudio.blocked'))
+      return
+    }
+    opened.opener = null
+  }, [readWebLmStudioHandoff, showWebLmStudioNotice, t])
+
+  // One channel per editor tab. Messages include the editor id that opened
+  // web-lmstudio, so multiple editor tabs never overwrite each other's text.
+  useEffect(() => {
+    if (typeof BroadcastChannel === 'undefined') return
+    const editorId = getWebLmStudioEditorId()
+    const channel = new BroadcastChannel(WEB_LMSTUDIO_CHANNEL)
+
+    channel.onmessage = (event: MessageEvent<unknown>) => {
+      if (!isWebLmStudioBridgeMessage(event.data)) return
+      const message = event.data
+
+      if (message.type === 'context.request') {
+        if (message.editorId !== editorId) return
+        const handoff = readWebLmStudioHandoff(message.sessionId)
+        channel.postMessage({
+          type: 'context.update',
+          handoff,
+        } satisfies WebLmStudioContextUpdate)
+        return
+      }
+
+      if (message.type !== 'apply' || message.editorId !== editorId) return
+
+      const current = useEditorStore.getState()
+      const respond = (ok: boolean, reply: string) => {
+        const result: WebLmStudioApplyResult = {
+          type: 'apply.result',
+          requestId: message.requestId,
+          ok,
+          message: reply,
+        }
+        channel.postMessage(result)
+        showWebLmStudioNotice(reply)
+      }
+
+      if (message.docId !== current.activeDocumentId) {
+        respond(false, t('webLmStudio.docSwitched'))
+        return
+      }
+      const view = editorViewRef.current
+      const document = view ? view.state.doc.toString() : current.content
+      const replacement = message.text
+      if (!replacement.trim()) {
+        respond(false, t('webLmStudio.empty'))
+        return
+      }
+
+      let change: { from: number; to: number; insert: string } | null = null
+      let reply = ''
+
+      if (message.mode === 'replace') {
+        if (message.scope === 'document') {
+          if (document !== message.expected) {
+            respond(false, t('webLmStudio.documentChanged'))
+            return
+          }
+          change = { from: 0, to: document.length, insert: replacement }
+          reply = t('webLmStudio.appliedReplace')
+        } else {
+          const expected = message.expected
+          const sameRange =
+            message.from >= 0 &&
+            message.to > message.from &&
+            message.to <= document.length &&
+            document.slice(message.from, message.to) === expected
+          const firstMatch = expected ? document.indexOf(expected) : -1
+          const uniqueMatch =
+            firstMatch >= 0 && document.indexOf(expected, firstMatch + expected.length) === -1
+          if (sameRange) {
+            change = { from: message.from, to: message.to, insert: replacement }
+            reply = t('webLmStudio.appliedReplace')
+          } else if (uniqueMatch) {
+            change = { from: firstMatch, to: firstMatch + expected.length, insert: replacement }
+            reply = t('webLmStudio.appliedReplace')
+          } else {
+            const pos = view
+              ? view.state.selection.main.from
+              : Math.min(message.to, document.length)
+            change = createInsertionChange(document, pos, replacement)
+            reply = t('webLmStudio.appliedFallback')
+          }
+        }
+      } else {
+        const pos = view ? view.state.selection.main.to : document.length
+        change = createInsertionChange(document, pos, replacement)
+        reply = t('webLmStudio.appliedInsert')
+      }
+
+      if (!change) return
+      if (view) {
+        view.dispatch({
+          changes: change,
+          selection: { anchor: change.from + change.insert.length },
+          scrollIntoView: true,
+        })
+      } else {
+        current.setContent(
+          `${document.slice(0, change.from)}${change.insert}${document.slice(change.to)}`
+        )
+      }
+      respond(true, reply)
+    }
+
+    return () => channel.close()
+  }, [readWebLmStudioHandoff, showWebLmStudioNotice, t])
 
   // 创建CodeMirror扩展配置
   const createExtensions = useCallback(() => {
@@ -998,6 +1183,17 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
             {t('drawing.open')}
           </button>
 
+          <button
+            type="button"
+            onClick={handleOpenWebLmStudio}
+            className="shrink-0 whitespace-nowrap px-2 py-1.5 rounded text-sm font-medium border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 transition-colors lg:px-3 lg:py-1"
+            title={t('webLmStudio.linkTitle')}
+            aria-label={t('webLmStudio.link')}
+          >
+            <Sparkles size={14} className="inline mr-1" aria-hidden="true" />
+            {t('webLmStudio.link')}
+          </button>
+
           <div className="flex-1" />
           
           <button
@@ -1082,6 +1278,15 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
           className="fixed bottom-4 right-4 z-[70] max-w-sm rounded-md bg-gray-800 px-3 py-2 text-sm text-white shadow-lg"
         >
           {pasteNotice}
+        </div>
+      )}
+
+      {webLmStudioNotice && (
+        <div
+          role="status"
+          className="fixed bottom-4 right-4 z-[71] max-w-sm rounded-md bg-gray-800 px-3 py-2 text-sm text-white shadow-lg"
+        >
+          {webLmStudioNotice}
         </div>
       )}
 

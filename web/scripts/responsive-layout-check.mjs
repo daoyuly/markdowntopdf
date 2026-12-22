@@ -155,7 +155,10 @@ try {
     assert(s.toggleLabel && s.toggleControls === 'documents-sidebar' && s.expanded === 'false', 'mobile menu toggle is described and collapsed at ' + width + 'px')
     assert(s.viewBarButtonsWrapped === 0 && s.viewBarHeight <= 44, 'view-mode labels stay on one line at ' + width + 'px')
     assert(s.coarsePointer && s.smallTouchTargets === 0, 'touch controls are at least 44px tall at ' + width + 'px')
-    if (width >= 390) assert(s.viewBarOverflow === 0, 'the five view-mode buttons fit without scrolling at ' + width + 'px')
+    // A seventh action (the web-lmstudio collaboration link) was added to the
+    // view bar. On phone widths the bar is intentionally swipeable; from 680px
+    // up, all view-mode actions must still fit without scrolling (measured).
+    if (width >= 680) assert(s.viewBarOverflow === 0, 'the view-mode actions fit without scrolling at ' + width + 'px')
     assert(s.editorHeight >= 220, 'editor keeps usable height at ' + width + 'px')
   }
 

@@ -18,6 +18,7 @@
 - 🎞️ **幻灯片演示** - 顶部「演示」进入 16:9 幻灯片视图：按标题层级、显式分隔线（多条 `---` 或 `<!-- slide -->`）抽取页面，过长的标题章节自动拆成续页；支持键盘/按钮翻页、浏览器全屏和 Esc 退出，正文、代码、公式、Mermaid、表格与图片照常渲染；右上角可选经典、午夜、纸感、薄荷、极光 5 套样式模板并记住选择
 - 🔠 **字体缩放** - 编辑器工具栏提供 A− / A+ 与当前比例按钮，只缩放编辑区内的文字（80%–200%），其他界面与预览保持不变；设置保存在本地，导出 PDF 版式不受影响
 - 🧠 **发送到 DeepSeek** - 左侧栏「用 DeepSeek 继续讨论」把编辑器选中的文本（没有选区时为当前文档全文）通过 `chat.deepseek.com/?q=` 带入新对话输入框；编码后 URL 超过 6000 字符时改为复制文本并打开首页，且提供手动复制弹窗
+- 🧩 **web-lmstudio 文本协同** - 编辑器视图栏的「用 web-lmstudio 协同」会打开 `/web-lmstudio/index.html`；有选区时带选区，否则带全文。web-lmstudio 通过同源 BroadcastChannel 读取上下文，回答可「替换选区 / 替换全文 / 插入到编辑器」，且保留编辑器撤销。也可在模型库连接 LM Studio 本地 OpenAI 兼容服务，让对话真实走本地模型流式生成
 - 📋 **粘贴图片** - 在编辑器中粘贴剪贴板里的截图或图片，会插入 Markdown 图片引用并在文末追加 data URL 定义；支持一次粘贴多张，超过 2 MB 提示。没有纯文本的截图/复制图片优先按图片内嵌
 - 📝 **富文本粘贴** - 从网页、Google Docs、Word、Excel 复制的带格式内容转为 Markdown：标题、粗体/斜体/删除线/下划线、链接、图片、嵌套列表、引用、代码块与 GFM 表格；不安全的脚本、事件属性与 `javascript:` 链接会被剔除；纯文本/Markdown 源码仍原样粘贴
 - 💧 **文字水印** - 支持对角平铺文字水印设置；登录后默认开启并以用户名为水印文字，可手动修改或关闭
@@ -197,6 +198,15 @@ MIT License
 - 工具栏按钮补齐了本地化 `aria-label`，编辑器/预览/全屏切换有 `aria-pressed` 状态。
 - 编辑体验的自动化测试见 [`web/scripts/editor-experience-check.mjs`](web/scripts/editor-experience-check.mjs)，测试设计与验收记录见 [`docs/editor-experience-test-plan.md`](docs/editor-experience-test-plan.md)。
 
+## web-lmstudio 文本协同
+
+- 编辑器视图栏在「画图」之后提供 **「用 web-lmstudio 协同」**：使用当前 CodeMirror 选区；没有选区时用当前文档全文。点击后在新标签页打开 `/web-lmstudio/index.html?session=…&editor=…`。
+- 子应用（`web-lmstudio/`，构建产物同步到 `web/public/web-lmstudio/`）通过同源 BroadcastChannel 索取上下文，并显示「EDITOR CONTEXT」卡片与「润色 / 更简洁 / 提炼要点 / 续写 / 译成英文」快捷动作。生成后可一键「替换选区 / 替换全文」或「插入到编辑器」。
+- 写回由 CodeMirror 事务完成、进入撤销栈；会校验原范围与当前文档：选区已变时唯一匹配替换或插入到光标，全文已变时拒绝覆盖；不会改到另一篇文档。多编辑器标签页用 `editorId` 隔离。
+- web-lmstudio 的「模型库 → LM Studio 本地服务」现在可 `GET /v1/models` 测通、选择模型并启用，对话用 SSE 真实流式调用 `/v1/chat/completions`（支持停止、首字/tok/s、错误块）；未启用时仍是明确标注的演示回复。**WebGPU 模型目录/下载/加载仍为设计演示**；Beta 默认隐藏这些入口，设计预览可加 `?mode=design`。
+- 28 个 locale 新增 9 个 `webLmStudio.*` 文案键；手写测试 `webLmStudioLink.test.ts`、协同 E2E `verify-editor-collab.mjs`（10 断言）全部通过。
+- 完整设计、协议、冲突处理与验证见 [`docs/web-lmstudio-integration.md`](docs/web-lmstudio-integration.md)；子应用说明见 [`web-lmstudio/README.md`](web-lmstudio/README.md)。
+
 ## 手机端
 
 - 宽度小于 1024px 时左侧文档侧栏收起：点编辑器标题左侧的菜单按钮打开抽屉，可新建、切换、删除文档以及登录、使用 DeepSeek 链接；点遮罩、关闭按钮或按 Esc 收起，焦点会回到菜单按钮。
@@ -229,6 +239,7 @@ MIT License
 ## 质量验证
 
 - 编辑体验：`web/scripts/editor-experience-check.mjs`，方案与结果见 `docs/editor-experience-test-plan.md`。
+- web-lmstudio 协同：`web-lmstudio/scripts/verify-editor-collab.mjs`（编辑器选区 → 新标签页上下文 → 本地服务 SSE → 写回选区 / 插入 / 刷新 / 全文），说明见 `docs/web-lmstudio-integration.md`。
 - 可用性：`web/scripts/availability-check.mjs`（生产 10 入口多轮探测）。
 - 页面适配：`web/scripts/responsive-layout-check.mjs`（320–1440px、28 语言下 header 高度/溢出/可访问性回归，含手机抽屉、焦点、触控尺寸与 RTL），说明见 `docs/responsive-layout.md`。
 - 思维导图：`web/scripts/mindmap-check.mjs`（大纲生成、懒加载、SVG 下载、HTML 安全、空状态与切回编辑），说明见 `docs/mindmap.md`。

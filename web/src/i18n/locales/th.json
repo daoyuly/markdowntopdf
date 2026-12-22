@@ -346,5 +346,16 @@
     "themePaper": "กระดาษ",
     "themeMint": "มินต์",
     "themeAurora": "ออโรรา"
+  },
+  "webLmStudio": {
+    "link": "Collaborate in web-lmstudio",
+    "linkTitle": "Open the selected text (or the whole document) in web-lmstudio and bring the result back to the editor",
+    "empty": "The current document is empty — there is no text to collaborate on.",
+    "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
+    "appliedReplace": "Replaced the text with the web-lmstudio reply.",
+    "appliedInsert": "Inserted the web-lmstudio reply into the editor.",
+    "appliedFallback": "The original selection changed. Inserted the reply at the cursor instead.",
+    "documentChanged": "The document changed since the context was sent. Refresh the context in web-lmstudio or insert instead.",
+    "docSwitched": "The editor moved to another document, so the reply was not written back."
   }
 }

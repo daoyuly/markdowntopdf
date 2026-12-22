@@ -346,5 +346,16 @@
     "themePaper": "ペーパー",
     "themeMint": "ミント",
     "themeAurora": "オーロラ"
+  },
+  "webLmStudio": {
+    "link": "web-lmstudio で共同編集",
+    "linkTitle": "選択したテキスト（または文書全体）を web-lmstudio で開き、結果をエディターに書き戻します",
+    "empty": "現在の文書は空です。共同編集できるテキストがありません。",
+    "blocked": "新しいタブを開けませんでした。このサイトのポップアップを許可して、もう一度お試しください。",
+    "appliedReplace": "web-lmstudio の回答でテキストを置き換えました。",
+    "appliedInsert": "web-lmstudio の回答をエディターに挿入しました。",
+    "appliedFallback": "元の選択範囲が変わったため、カーソル位置に回答を挿入しました。",
+    "documentChanged": "文書が変更されたため、全文を上書きしていません。web-lmstudio で文脈を更新するか、挿入を使ってください。",
+    "docSwitched": "エディターの文書が切り替わったため、書き戻しませんでした。"
   }
 }

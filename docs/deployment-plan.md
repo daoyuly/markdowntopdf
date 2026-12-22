@@ -537,11 +537,11 @@ WantedBy=multi-user.target
 - 验证：新增 `scripts/performance-check.mjs` 17 断言：HTML Editor preload、vendor preload 保留、四视图首屏未加载、缓存禁用下 Editor 请求早于 DCL、真实鼠标 hover preview 预取、键盘 focus 导图预取、不切换视图/重复下载、0 console error。本地干净构建与线上通过；editor-experience、mindmap、responsive、offline 回归通过。
 - 基准（CDP `Network.emulateNetworkConditions`：1.6Mbps、100ms RTT、cache disabled，多次采样）：恢复 preload 后 editorReady 中位约 2.12s→2.01s；代价是首屏并发下载 Editor，应用内容首帧约 0.86s→1.15s、boot FCP 约 0.38–0.42s。若以后以 LCP 为唯一目标，可再做连接感知的 preload 开关。详见 `docs/performance.md`。
 
-### 功能：富文本剪贴板转 Markdown（2026-12-22）
+### 功能：web-lmstudio 文本协同与本地服务对话（2026-12-22）
 
-- 发布：`/work/markdowntopdf.cn/releases/20261222T072148Z`，`REVISION` 为 commit `03f5671`。
-- 用户反馈复制来的内容格式不兼容：编辑器此前只按 CodeMirror 的 `text/plain` 粘贴，复制自网页、Google Docs、Word、Excel 的标题、列表、链接、表格、强调会丢失。
-- 修复：paste 事件若存在结构化 HTML（或 style / mso-list 内联格式），`preventDefault` 后动态导入 `utils/clipboardHtmlToMarkdown.ts`，用 Turndown 7.2.0 + GFM 插件转 Markdown 并以事务替换当前选区。保留标题、粗斜体、删除线、下划线/上下标、链接、图片、嵌套列表、引用、代码块、GFM 表格、任务列表；清洗 script/style/iframe、`on*`、危险 URL；Google Docs 普通字重 `<b>` 包装、CSS 强调、Word `mso-list`、无表头 Excel 表格均做了归一化。保留原截图/复制图片优先内嵌（data URL）与纯文本/Markdown 原样粘贴路径。
-- 安全：`DOMParser` 惰性解析，清洗后仍经过原 `rehype-sanitize`；预览白名单只为转换出的 `<u>` 放开下划线标签（`<br>` 原本允许）。
-- 测试：新增 `web/scripts/rich-paste-check.mjs` 27 断言（真实 Chrome CDP、合成 ClipboardEvent）、`clipboardPaste.test.ts`；`pasteImage.test.ts`、`MarkdownDocument.test.ts`、editor-experience、responsive、offline 回归通过，0 console error。转换器动态 chunk 17.39KB / gzip 6.17KB，只在首次富文本粘贴时加载，不进入首屏。
-- 线上验证：`rich-paste-check.mjs https://markdowntopdf.cn` 27 断言通过；测试设置 DNT，未见新增 site_events（基线 #208）。文档见 `docs/rich-paste.md`。
+- 将上一轮的设计提案 `Localist` 暂定名为 **web-lmstudio**，来源与设计文档位于 `web-lmstudio/`；构建产物作为同源静态子应用进入 `web/public/web-lmstudio/`，入口 `/web-lmstudio/index.html`，随主站 Vite 构建与离线 precache 一起发布（本轮 build：376 URL / 20.8 MB）。
+- 编辑器视图栏新增「用 web-lmstudio 协同」：有选区发送选区、无选区发送全文。新标签页带 `session` + `editor` id；双方用同源 BroadcastChannel 交换 `context.request` / `context.update`，不把正文写入 storage/URL。多编辑器标签页按 `editorId` 隔离。
+- web-lmstudio 显示 `EDITOR CONTEXT` 卡与快捷动作（润色 / 更简洁 / 提炼要点 / 续写 / 译成英文），回答提供「替换选区 / 替换全文」「插入到编辑器」。编辑器对 `apply` 校验文档 id、范围与 expected 快照：选择范围变化时唯一匹配替换、否则插入到当前光标；全文变了则拒绝覆盖；写入走 CodeMirror transaction（保留撤销栈）；成功后自动刷新上下文。文档切换/空文档/弹窗被拦截有对应提示。
+- 本地模型：web-lmstudio 模型库的「LM Studio 本地服务」改为 `GET /models` → 选择模型 → 启用 → 真正 `POST /chat/completions`（SSE 流式、停止、首字/tok/s、错误块）；系统提示词与隐藏的 `<editor_context>` 随 messages 发送。未启用时保留原演示回复并明确标注；WebGPU 模型目录/下载/加载与 Chrome 内置 AI 对话仍未实现。Beta 默认隐藏 WebGPU 模型目录与下载/加载按钮（模型库显示“暂未开放”），设计预览通过 `?mode=design` 或 localStorage 标志开启。
+- 新增：`web/src/utils/webLmStudioLink.ts`（+test）、`web-lmstudio/src/lib/editorBridge.ts`、`web-lmstudio/scripts/verify-editor-collab.mjs`；修改 `web/src/components/Editor.tsx`、`web-lmstudio/src/{store.tsx,views/ChatView.tsx,views/ModelsView.tsx,components/Inspector.tsx,components/TopBar.tsx,lib/reply.ts}` 等；28 个 locale 新增 9 个 `webLmStudio.*` 键（共 263 键）。
+- 验证：主站 `npx tsc --noEmit`、`npm run build`（含 prerender、offline）通过；`editor-experience-check` 与 `responsive-layout-check` 通过（视图栏第 7 个动作使 <680px 该栏横向滑动，断言改为 ≥680px 不滚动）；vite preview 生产产物下 E2E 10/10 通过；`webLmStudioLink.test.ts`、locale parity 28×263 通过；web-lmstudio `verify-ui` 23/23、`verify-extension` 7/7；`verify-editor-collab.mjs` 10/10（选区打开 → 演示回复插入 → mock 本地模型流式 → 替换选区 → 刷新 → 全文 scope）；截图 `web-lmstudio/docs/screenshots/16-editor-entry.png`、`17-editor-collaboration.png`。设计与协议详见 `docs/web-lmstudio-integration.md`。

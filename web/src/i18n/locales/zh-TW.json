@@ -346,5 +346,16 @@
     "themePaper": "紙感",
     "themeMint": "薄荷",
     "themeAurora": "極光"
+  },
+  "webLmStudio": {
+    "link": "用 web-lmstudio 協同",
+    "linkTitle": "在 web-lmstudio 中開啟選取區或全文，並將結果寫回編輯器",
+    "empty": "目前文件是空的，沒有可協同的文字。",
+    "blocked": "無法開啟新分頁，請允許本站彈出視窗後重試。",
+    "appliedReplace": "已將回覆寫回編輯器。",
+    "appliedInsert": "已將回覆插入編輯器。",
+    "appliedFallback": "原選取區已變更，已將回覆插入至游標位置。",
+    "documentChanged": "文件已變更，未覆蓋全文。請回到 web-lmstudio 重新整理上下文，或改用插入。",
+    "docSwitched": "編輯器已切換至另一份文件，未寫回。"
   }
 }

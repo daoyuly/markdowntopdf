@@ -1,0 +1,125 @@
+{
+  "generatedAt": "2026-12-22T07:38:39.437Z",
+  "browser": "Chrome 159.0.8154.113",
+  "viewport": "1440x1000 desktop / 390x844 mobile",
+  "network": "local static server; no external network requests required for the flow",
+  "passed": 23,
+  "failed": 0,
+  "results": [
+    {
+      "name": "shell: seed conversation and chat chrome render",
+      "ok": true,
+      "ms": 344
+    },
+    {
+      "name": "models: real capability probe, records and runtime cards",
+      "ok": true,
+      "ms": 84
+    },
+    {
+      "name": "models: detail modal opens and closes",
+      "ok": true,
+      "ms": 255
+    },
+    {
+      "name": "prompts and developer views render",
+      "ok": true,
+      "ms": 374
+    },
+    {
+      "name": "chat: new conversation shows starter prompts",
+      "ok": true,
+      "ms": 41
+    },
+    {
+      "name": "chat: send prompt, stream answer and render code",
+      "ok": true,
+      "ms": 2496
+    },
+    {
+      "name": "chat: stop generation keeps partial text; regenerate completes",
+      "ok": true,
+      "ms": 2680
+    },
+    {
+      "name": "chat: state survives a page reload",
+      "ok": true,
+      "ms": 682
+    },
+    {
+      "name": "chat: model picker lists installed models",
+      "ok": true,
+      "ms": 50
+    },
+    {
+      "name": "models: filter tabs change the visible model rows",
+      "ok": true,
+      "ms": 105
+    },
+    {
+      "name": "models: download, integrity toast, load and switch active model",
+      "ok": true,
+      "ms": 4670
+    },
+    {
+      "name": "models: cancel a download returns the row to 待下载",
+      "ok": true,
+      "ms": 98
+    },
+    {
+      "name": "prompts: using a template starts a new conversation with a filled draft",
+      "ok": true,
+      "ms": 48
+    },
+    {
+      "name": "prompts: create a custom prompt through the modal",
+      "ok": true,
+      "ms": 115
+    },
+    {
+      "name": "settings: theme switch, confirmation flows and persistence",
+      "ok": true,
+      "ms": 1080
+    },
+    {
+      "name": "onboarding: real probe rows and model choice render",
+      "ok": true,
+      "ms": 532
+    },
+    {
+      "name": "onboarding: download + load simulated model and enter an empty chat",
+      "ok": true,
+      "ms": 3884
+    },
+    {
+      "name": "side panel: context card and seeded page thread render",
+      "ok": true,
+      "ms": 16
+    },
+    {
+      "name": "side panel: quick action sends a prompt and streams an answer",
+      "ok": true,
+      "ms": 1924
+    },
+    {
+      "name": "side panel: new thread and removable context",
+      "ok": true,
+      "ms": 68
+    },
+    {
+      "name": "mobile: chat fits the viewport; sidebar drawer navigates to models",
+      "ok": true,
+      "ms": 433
+    },
+    {
+      "name": "mobile: onboarding fits the viewport",
+      "ok": true,
+      "ms": 19
+    },
+    {
+      "name": "keyboard: N creates a new conversation; theme toggle works",
+      "ok": true,
+      "ms": 90
+    }
+  ]
+}
