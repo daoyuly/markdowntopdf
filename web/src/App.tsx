@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Sidebar from './components/Sidebar'
 import SiteFooterLinks from './components/SiteFooterLinks'
@@ -47,10 +47,14 @@ function App() {
   const [showLoginModal, setShowLoginModal] = useState(false)
   const [showRegisterModal, setShowRegisterModal] = useState(false)
 
+  const lastTrackedLocation = useRef<string | null>(null)
   useEffect(() => {
+    const currentLocation = `${location.pathname}${location.search}`
+    if (lastTrackedLocation.current === currentLocation) return
+    lastTrackedLocation.current = currentLocation
     if (location.pathname !== '/stats') {
       trackStatEvent('page_view', location.pathname)
-      trackBaiduPageview(`${location.pathname}${location.search}`)
+      trackBaiduPageview(currentLocation)
     }
   }, [location.pathname, location.search])
 

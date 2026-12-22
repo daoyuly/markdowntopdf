@@ -74,8 +74,6 @@ type BaiduAnalyticsQueue = {
   push: (command: unknown[]) => void
 }
 
-let lastBaiduPath: string | null = null
-
 /**
  * Baidu Analytics is an SPA, so route changes must be reported manually.
  * The inline loader turns off auto pageviews and only loads on the production
@@ -84,7 +82,6 @@ let lastBaiduPath: string | null = null
 export const trackBaiduPageview = (path: string): void => {
   if (typeof window === 'undefined' || isDoNotTrackEnabled()) return
   const hmt = (window as Window & { _hmt?: BaiduAnalyticsQueue })._hmt
-  if (!hmt || typeof hmt.push !== 'function' || path === lastBaiduPath) return
-  lastBaiduPath = path
+  if (!hmt || typeof hmt.push !== 'function') return
   hmt.push(['_trackPageview', path])
 }
