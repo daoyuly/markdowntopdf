@@ -192,8 +192,7 @@ try {
 
   await evaluate(`localStorage.setItem('i18nextLng', 'en')`)
   await send('Page.reload', { ignoreCache: true })
-  await waitFor(() => evaluate(`Boolean(document.querySelector('.cm-content'))`), 'home editor rendered after language switch')
-  await waitFor(() => evaluate(`document.title === ${JSON.stringify(en.meta.title)}`), 'English metadata applied after language switch')
+  await waitFor(() => evaluate(`Boolean(document.querySelector('.cm-content')) && document.title === ${JSON.stringify(en.meta.title)} && document.querySelector('h1')?.textContent.trim() === ${JSON.stringify(en.meta.title)}`), 'English metadata and editor h1 applied after language switch')
   runtime = await readRuntimeSeo()
   assert(runtime.title === en.meta.title, 'English runtime title matches locale metadata')
   assert(runtime.description === en.meta.description, 'English runtime description matches locale metadata')
