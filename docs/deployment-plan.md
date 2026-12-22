@@ -470,3 +470,13 @@ WantedBy=multi-user.target
 - 双击用 `onDoubleClickCapture`（Markmap 在 foreignObject 上 stopPropagation）；弹窗支持 Enter/取消/Escape/空输入禁用；28 语言思维导图文案从 5 增至 15（总键数 231）。
 - 同时修复前版 `<svg viewBox="0 0 800 600">` 导致 `fit()` 按 client rect 算缩放但固定 viewBox 再缩放的错位：改为数值 `width="800" height="600"`，仍避免快速切换销毁时 D3 `SVGLength NotSupportedError`。`MindMapView` 懒加载 chunk 376.72KB（gzip 149.11KB）。
 - 验证：`mindmapEditing.test.ts` 通过；`mindmap-edit-check.mjs` 33 断言、`mindmap-check.mjs` 27 断言本地与线上通过；editor-experience、responsive（28 语言/窄屏）、offline 回归通过；locale parity 231 键；0 console error。线上测试产生 2 条 page_view 已清理（保留既有事件 #178–#182）。
+
+
+### 功能：编辑器粘贴图片（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T060156Z`，`REVISION` 为 commit `20f9bb6`。
+- 在编辑模式下监听 CodeMirror 的 `paste` 事件：通过 `getClipboardImageFiles()` 读取 `clipboardData.files`（回退 `items`），识别 `image/*` 或常见图片扩展名；若剪贴板同时带非空 `text/plain` 则交还普通文本粘贴。截屏/复制图片没有纯文本，会被识别为图片。
+- 图片通过 `FileReader.readAsDataURL` 转 data URL；在光标处（有选区则替换选区）插入 `![alt][mdp-paste-…]`，并把 `[mdp-paste-…]: data:image/...` 追加到文档末尾（与画图引用定义一致），一次可粘贴多张；插入后光标放到图片块后。预览、导出与刷新后仍有效。
+- 单文件上限 2MB（base64 仍受 localStorage 容量约束）；超过时底部错误提示，不修改文档；读失败同样提示。alt 使用文件名去扩展名，空则用工具栏 Image 的本地化文案。新增 2 个翻译键，28 个 locale 保持一致。
+- 验证：新增 `pasteImage.test.ts`（alt 转义、剪贴板文件提取、单/多图插入、选区到文末替换、引用定义与光标位置）；本地与线上无头 Chrome 验证合成 ClipboardEvent 与真实 Ctrl/Cmd+V 粘贴、选区替换、多图、只文本粘贴不受影响、超 2MB 提示、预览渲染插入的 data 图片；`tsc --noEmit`、`npm run build`、全部单测与既有编辑体验检查通过。
+- 已知：不支持在预览模式直接粘贴（需在编辑模式使用）；未实现拖拽图片文件；图片内嵌 base64 会使文档快速占用 localStorage 配额。
