@@ -365,3 +365,12 @@ WantedBy=multi-user.target
 - 安全：sanitize 只为 img src 增加 data 协议，`transformImageUri` 仅放行 `data:image/png;base64` 的严格形状；其他 URL 保持默认过滤。
 - 构建：新增 DrawingModal 懒加载 chunk 1.14MB（gzip 360KB）与 CSS 145KB（gzip 23KB），入口 JS 仍约 149KB。固定 `@types/d3-dispatch@3.0.6` 兼容 TS 4.9。
 - 验证：`web/scripts/drawing-integration-check.mjs` 19 个断言本地与线上均通过（0 console error）；覆盖懒加载、中文工具栏、空画布提示、鼠标拖拽矩形、引用插图、预览解码、PDF 图像、刷新持久化、场景恢复。`editor-experience-check`、`mdp-md-format-test`、smoke、selection、默认示例、信息页、SEO、i18n 回归与全部单元测试通过。线上冷启动首次 PDF 等待超过 30s，放宽到 120s 后通过。
+
+
+### Bug修复：工具栏连续点击不再嵌套 Markdown 语法（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T033003Z`，`REVISION` 为 commit `e5a1229`。
+- 原因：旧实现把光标/选区停在刚刚插入的语法的里面（如 `**|**`、`[|](url)`），没有选区时连续点其他工具栏按钮会把新语法包在旧语法里，最终得到类似 `[> 1. - \`***### ## # ***\`](url)` 的嵌套垃圾。
+- 行内格式（粗体、斜体、行内代码、链接、图片、代码块）：无选区时插入占位文字并选中它（`**text**`、`[text](url)`、`![alt](url)` 等），输入会直接替换占位文字；若紧接着再点另一个行内按钮且选区仍是刚才的占位文字，则整段替换为新的格式（后点的生效），不会叠加；选区跨过块级格式后会映射 pending 占位区间。
+- 块级格式（标题 1–3、引用、无序/有序列表）：改为按所选行修改行首前缀；同级标题/列表再次点击可关闭，切换标题级别或列表类型不会叠语法；英文/中文 `1.` 列表重新编号；行变更只改前缀/后缀，保持选区映射合法。
+- 验证：新增 `markdownLineTools.test.ts`（标题切换、引用/列表切换、多行有序列表）；10 个测试文件通过；`editor-experience-check.mjs` 全部通过；本地与线上无头 Chrome 复现原按钮序列，结果从嵌套垃圾变为 `### - > [text](url)`（后点的行内格式覆盖、无 `### ##` 或 `> 1.` 嵌进链接文字），并确认插入占位文字/替换、标题切换、列表切换、多行列表等 15 个断言。
