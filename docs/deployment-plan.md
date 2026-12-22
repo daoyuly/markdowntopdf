@@ -521,3 +521,10 @@ WantedBy=multi-user.target
 - 主题以 `.slides-canvas.slides-theme-<id>` 的 CSS 变量驱动背景/渐变、标题/正文/弱化文字、强调色、边框、表头、代码背景等，并对 MarkdownDocument 的 Tailwind 颜色类做覆盖；Paper 切换为宋体/衬线字体；代码块在所有主题保留浅色表面 + GitHub 高亮，暗色主题 Mermaid 加浅色底板。
 - 选择立即生效并写入 `localStorage` 的 `mdp_slides_theme_v1`，下次进入演示/刷新后沿用；非法值或存储不可用回退 Classic。菜单含 3 色色样、选中态（menuitemradio / aria-checked），Esc 先关菜单（不会退出演示），点击外部关闭，选中项自动聚焦。
 - 新增 `slideThemes.ts` / `slideThemes.test.ts`；28 语言新增 6 个主题文案键（共 253 键）；全部 19 个单测文件、tsc、build 通过；本地与线上无头 Chrome 验证主题菜单五项、选中态、Esc 优先级、五套主题即时生效、离开/刷新保持、Midnight 背景/标题色、Paper 衬线字体、深色主题代码块与行内代码对比度。
+
+### 功能：页脚「问题反馈-盗愚斎」链接（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T064251Z`，`REVISION` 为 commit `69f3bb3`。
+- 在共享页脚（`SiteFooterLinks`，首页编辑器、帮助、协议、隐私、登录/注册页通用）末尾新增外链「问题反馈-盗愚斎」，链接为 `https://daoyuly.cn/2026/…(2026-12-21)-…/`（与需求原文一致；URL 已验证返回 200）。使用 `target="_blank"` 与 `rel="noopener noreferrer"`。
+- 28 个 locale 的 `footer.feedback` 文案按需求原文固定为同一个名称，locale 键数 254；README 功能列表同步说明。
+- 新增 `web/scripts/footer-feedback-check.mjs` 16 断言：首页链接文字/href/target/rel、只出现一次、既有链接保留；`/help`、`/terms`、`/privacy`、`/login`、`/register` 共享页脚；390px 宽度无横向溢出；0 console error。本地干净构建与线上通过；responsive 28 语言回归通过；测试设置 DNT，未新增 site_events（基线 #189）。
