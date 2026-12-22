@@ -7,11 +7,47 @@ import type { ExcalidrawImperativeAPI, ExcalidrawInitialDataState } from '@excal
 
 interface DrawingModalProps {
   documentId: string
-  onInsert: (drawing: { dataUrl: string; alt: string }) => void
+  drawingId: string
+  editing?: boolean
+  onInsert: (drawing: { dataUrl: string; alt: string }) => boolean
   onClose: () => void
 }
 
 const sceneStorageKey = (documentId: string) => `mdp_drawing_scene_v1:${documentId}`
+const drawingSceneStorageKey = (documentId: string, drawingId: string) =>
+  `${sceneStorageKey(documentId)}:${drawingId}`
+
+type DrawingSceneOrigin = 'image' | 'document' | 'empty'
+
+const readScene = (key: string): ExcalidrawInitialDataState | null => {
+  try {
+    const raw = localStorage.getItem(key)
+    if (!raw) return null
+    const parsed = JSON.parse(raw) as ExcalidrawInitialDataState
+    if (!parsed || !Array.isArray(parsed.elements)) return null
+    return parsed
+  } catch {
+    return null
+  }
+}
+
+/**
+ * New drawings start from the document's most recent scene. Editing an image
+ * prefers its own bound scene and only falls back to the document scene for
+ * images inserted before per-image scenes existed.
+ */
+const loadInitialDrawingScene = (
+  documentId: string,
+  drawingId: string,
+  editing: boolean
+): { scene: ExcalidrawInitialDataState | null; origin: DrawingSceneOrigin } => {
+  if (editing) {
+    const own = readScene(drawingSceneStorageKey(documentId, drawingId))
+    if (own) return { scene: own, origin: 'image' }
+  }
+  const latest = readScene(sceneStorageKey(documentId))
+  return { scene: latest, origin: latest ? 'document' : 'empty' }
+}
 
 // Excalidraw ships its own UI translations. Map the site locales it knows to
 // its region-qualified codes; everything else falls back to English.
@@ -41,18 +77,6 @@ const EXCALIDRAW_LANGUAGES: Record<string, string> = {
   kk: 'kk-KZ',
 }
 
-const loadScene = (documentId: string): ExcalidrawInitialDataState | null => {
-  try {
-    const raw = localStorage.getItem(sceneStorageKey(documentId))
-    if (!raw) return null
-    const parsed = JSON.parse(raw) as ExcalidrawInitialDataState
-    if (!parsed || !Array.isArray(parsed.elements)) return null
-    return parsed
-  } catch {
-    return null
-  }
-}
-
 const blobToDataUrl = (blob: Blob) =>
   new Promise<string>((resolve, reject) => {
     const reader = new FileReader()
@@ -67,23 +91,28 @@ const blobToDataUrl = (blob: Blob) =>
  * kept per document in localStorage, and "Insert" adds the exported drawing
  * as a PNG data URL in Markdown (works in preview, PDF export and on reload).
  */
-export default function DrawingModal({ documentId, onInsert, onClose }: DrawingModalProps) {
+export default function DrawingModal({ documentId, drawingId, editing = false, onInsert, onClose }: DrawingModalProps) {
   const { t, i18n } = useTranslation()
-  const [initialData] = useState<ExcalidrawInitialDataState | null>(() => loadScene(documentId))
+  const [initialScene] = useState(() => loadInitialDrawingScene(documentId, drawingId, editing))
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const apiRef = useRef<ExcalidrawImperativeAPI | null>(null)
-  const latestSceneRef = useRef<ExcalidrawInitialDataState | null>(initialData)
+  const latestSceneRef = useRef<ExcalidrawInitialDataState | null>(initialScene.scene)
+  const bindSceneRef = useRef(editing)
   const saveTimerRef = useRef<number | null>(null)
 
   const persistScene = useCallback(() => {
     if (!latestSceneRef.current) return
     try {
-      localStorage.setItem(sceneStorageKey(documentId), JSON.stringify(latestSceneRef.current))
+      const serialized = JSON.stringify(latestSceneRef.current)
+      localStorage.setItem(sceneStorageKey(documentId), serialized)
+      if (bindSceneRef.current) {
+        localStorage.setItem(drawingSceneStorageKey(documentId, drawingId), serialized)
+      }
     } catch {
       // Drawing still works in memory; exporting is a separate action.
     }
-  }, [documentId])
+  }, [documentId, drawingId])
 
   const handleChange: NonNullable<ComponentProps<typeof Excalidraw>['onChange']> = useCallback(
     (elements, appState, files) => {
@@ -128,7 +157,12 @@ export default function DrawingModal({ documentId, onInsert, onClose }: DrawingM
         exportPadding: 16,
       })
       const dataUrl = await blobToDataUrl(blob)
-      onInsert({ dataUrl, alt: t('drawing.title') })
+      const accepted = onInsert({ dataUrl, alt: t('drawing.title') })
+      if (!accepted) {
+        setError(t('drawing.writeFailed'))
+        return
+      }
+      bindSceneRef.current = true
       persistScene()
     } catch (exportError) {
       console.error('Failed to export drawing', exportError)
@@ -143,12 +177,17 @@ export default function DrawingModal({ documentId, onInsert, onClose }: DrawingM
       className="fixed inset-0 z-[100] flex flex-col bg-white"
       role="dialog"
       aria-modal="true"
-      aria-label={t('drawing.title')}
+      aria-label={editing ? t('drawing.editFromDocument') : t('drawing.title')}
       data-testid="drawing-modal"
+      data-drawing-id={drawingId}
     >
       <header className="flex flex-wrap items-center gap-2 border-b border-gray-200 px-4 py-2 shadow-sm">
-        <h2 className="text-base font-semibold text-gray-900">{t('drawing.title')}</h2>
-        <p className="min-w-0 flex-1 text-xs text-gray-500">{t('drawing.hint')}</p>
+        <h2 className="text-base font-semibold text-gray-900">
+          {editing ? t('drawing.editFromDocument') : t('drawing.title')}
+        </h2>
+        <p className="min-w-0 flex-1 text-xs text-gray-500">
+          {editing ? t('drawing.editingHint') : t('drawing.hint')}
+        </p>
         <button
           type="button"
           onClick={onClose}
@@ -162,7 +201,13 @@ export default function DrawingModal({ documentId, onInsert, onClose }: DrawingM
           disabled={busy}
           className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-500 disabled:cursor-wait disabled:opacity-60"
         >
-          {busy ? `${t('drawing.insert')}…` : t('drawing.insert')}
+          {editing
+            ? busy
+              ? `${t('drawing.update')}…`
+              : t('drawing.update')
+            : busy
+              ? `${t('drawing.insert')}…`
+              : t('drawing.insert')}
         </button>
       </header>
       {error && (
@@ -170,10 +215,19 @@ export default function DrawingModal({ documentId, onInsert, onClose }: DrawingM
           {error}
         </div>
       )}
+      {editing && initialScene.origin !== 'image' && (
+        <div
+          role="status"
+          data-testid="drawing-scene-fallback"
+          className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-800"
+        >
+          {initialScene.origin === 'document' ? t('drawing.legacyScene') : t('drawing.noScene')}
+        </div>
+      )}
       <div className="relative min-h-0 flex-1">
         <Excalidraw
           langCode={EXCALIDRAW_LANGUAGES[i18n.language] ?? 'en'}
-          initialData={initialData ?? undefined}
+          initialData={initialScene.scene ?? undefined}
           excalidrawAPI={(api) => {
             apiRef.current = api
           }}

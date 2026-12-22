@@ -288,7 +288,13 @@
     "hint": "Зургийг курсорын байрлалд PNG зураг хэлбэрээр оруулна.",
     "insert": "Баримт бичигт оруулах",
     "empty": "Эхлээд зураг дээр зүйл зурна уу.",
-    "exportFailed": "Зургийг экспортлож чадсангүй. Дахин оролдоно уу."
+    "exportFailed": "Зургийг экспортлож чадсангүй. Дахин оролдоно уу.",
+    "editFromDocument": "Edit drawing",
+    "update": "Update image",
+    "editingHint": "Changes will replace the existing image in the document.",
+    "writeFailed": "Could not update the image in the document. Please try again.",
+    "legacyScene": "This image has no saved scene of its own. Loaded the document's most recent drawing scene; saving will update this image.",
+    "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
     "slogan": "Орон нутагт ажиллана. Хиймэл оюун ухаан байхгүй. Энэ бол таны бодох орон зай."

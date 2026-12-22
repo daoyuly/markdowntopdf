@@ -14,7 +14,7 @@
 - Documents are auto-saved locally in the browser. Users can create, switch, rename and delete multiple documents, or upload local `.md` files.
 - Export all Markdown: the sidebar can download every local document as `.md` files in one ZIP (plus `manifest.json` metadata). Export is generated in the browser and never uploads content.
 - Supported syntax includes GitHub Flavored Markdown (tables, task lists, footnotes), syntax-highlighted code blocks, KaTeX math, Mermaid diagrams, heading anchors and sanitized inline HTML.
-- The "Draw" button in the editor opens a built-in Excalidraw board. Drawings are inserted as PNG images and are available to preview and PDF export; each document remembers its latest drawing scene.
+- The "Draw" button in the editor opens a built-in Excalidraw board. Drawings are inserted as PNG images and are available to preview and PDF export; each document remembers its latest drawing scene. Each newly inserted drawing also gets its own scene; click an inserted drawing in preview to reopen it and update the existing PNG in place (without creating another image). Older images without a per-image scene fall back to the document's latest scene with a notice.
 - Optional account login. Signed-in users get a username watermark enabled by default; it can be edited or disabled, and unmodified automatic watermarks are removed on logout.
 - Anonymous site statistics record aggregate page views, unique visitors, PDF exports and new documents. Visitor IDs are random; statistics do not include document content, account information or IP addresses. Do Not Track is respected. The public `/stats` dashboard is temporarily hidden; aggregate collection continues.
 - Interface languages include English, Simplified and Traditional Chinese, Japanese, Spanish, French, Portuguese, German, Italian, Dutch, Polish, Russian, Ukrainian, Korean, Arabic, Hindi, Indonesian, Malay, Turkish, Vietnamese, Thai, Swedish, Czech, Hebrew, Tibetan, Uyghur, Mongolian and Kazakh.
@@ -46,7 +46,7 @@ Yes. Editing, previewing and PDF export are free and do not require an account.
 No. Documents are processed and exported in the browser and saved locally in browser storage. Signing in does not upload local drafts.
 
 ### Which Markdown features are supported?
-GitHub Flavored Markdown tables, task lists and footnotes; syntax-highlighted code blocks; KaTeX inline and display math (including math/latex/katex fences); Mermaid diagrams; heading anchors; and sanitized inline HTML. A built-in Excalidraw drawing board can insert hand-drawn diagrams as PNG images.
+GitHub Flavored Markdown tables, task lists and footnotes; syntax-highlighted code blocks; KaTeX inline and display math (including math/latex/katex fences); Mermaid diagrams; heading anchors; and sanitized inline HTML. A built-in Excalidraw drawing board can insert hand-drawn diagrams as PNG images; in preview, click an inserted drawing to reopen its scene and replace that same image in place.
 
 ### Does it support mind maps?
 Yes. The Mind map tab builds an interactive mind map from the document's headings and lists. It supports zooming, folding branches and downloading SVG. Double-click a node (or select it and use the toolbar) to edit its text, add a child, or delete it and its subtree; headings and list items are written back to the Markdown source with their original marker/indentation. Mermaid mindmap code blocks are supported in preview and PDF too.

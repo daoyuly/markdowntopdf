@@ -288,7 +288,13 @@
     "hint": "El dibujo se insertará como una imagen PNG en el lugar del cursor.",
     "insert": "Insertar en el documento",
     "empty": "Primero dibuje algo en el lienzo.",
-    "exportFailed": "No se ha podido exportar el dibujo. Inténtalo de nuevo."
+    "exportFailed": "No se ha podido exportar el dibujo. Inténtalo de nuevo.",
+    "editFromDocument": "Edit drawing",
+    "update": "Update image",
+    "editingHint": "Changes will replace the existing image in the document.",
+    "writeFailed": "Could not update the image in the document. Please try again.",
+    "legacyScene": "This image has no saved scene of its own. Loaded the document's most recent drawing scene; saving will update this image.",
+    "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
     "slogan": "Se ejecuta localmente. Sin IA. Este es tu espacio para pensar."

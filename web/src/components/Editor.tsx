@@ -8,6 +8,7 @@ import {
 } from '../stores/fontScaleStore'
 import { DEFAULT_DOCUMENT_TITLE } from '../utils/localDocuments'
 import { setActiveEditorView } from '../utils/editorSelection'
+import { replaceDrawingReferenceData } from '../utils/drawingReferences'
 import {
   toggleBullet,
   toggleHeading,
@@ -64,6 +65,14 @@ const selectLineContent = (view: EditorView): boolean => {
   return true
 }
 
+interface DrawingSession {
+  mode: 'new' | 'edit'
+  label: string
+}
+
+const createDrawingLabel = () =>
+  `mdp-drawing-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`
+
 interface PendingToolbarPlaceholder {
   start: number
   end: number
@@ -84,7 +93,7 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
   const [viewMode, setViewMode] = useState<'editor' | 'preview' | 'mindmap'>('editor')
   const isPreview = viewMode === 'preview'
   const [isFullscreen, setIsFullscreen] = useState(false)
-  const [showDrawing, setShowDrawing] = useState(false)
+  const [drawingSession, setDrawingSession] = useState<DrawingSession | null>(null)
   const editorRef = useRef<HTMLDivElement>(null)
   const editorViewRef = useRef<EditorView | null>(null)
   const editorDocIdRef = useRef<string | null>(null)
@@ -690,7 +699,20 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
 
   const insertDrawing = useCallback(
     ({ dataUrl, alt }: { dataUrl: string; alt: string }) => {
-      const label = `mdp-drawing-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`
+      if (!drawingSession) return false
+      const label = drawingSession.label
+      if (drawingSession.mode === 'edit') {
+        const updated = replaceDrawingReferenceData(
+          useEditorStore.getState().content,
+          label,
+          dataUrl
+        )
+        if (updated === null) return false
+        setContent(updated)
+        setDrawingSession(null)
+        return true
+      }
+
       const safeAlt = alt.replace(/([\\\[\]])/g, '\\$1')
       const marker = `![${safeAlt}][${label}]`
       const view = editorViewRef.current
@@ -734,10 +756,15 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
               : '\n\n'
         setContent(`${current}${prefix}${marker}\n\n[${label}]: ${dataUrl}\n`)
       }
-      setShowDrawing(false)
+      setDrawingSession(null)
+      return true
     },
-    [viewMode, setContent]
+    [viewMode, setContent, drawingSession]
   )
+
+  const openDrawingEditor = useCallback((label: string) => {
+    setDrawingSession({ mode: 'edit', label })
+  }, [])
 
   const handleEditorDrop = (e: React.DragEvent) => {
     e.preventDefault()
@@ -811,7 +838,7 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
           </button>
 
           <button
-            onClick={() => setShowDrawing(true)}
+            onClick={() => setDrawingSession({ mode: 'new', label: createDrawingLabel() })}
             className="shrink-0 whitespace-nowrap px-2 py-1.5 rounded text-sm bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors lg:px-3 lg:py-1"
             title={t('drawing.open')}
           >
@@ -870,7 +897,7 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
                 </div>
               }
             >
-              <MarkdownPreview content={content} />
+              <MarkdownPreview content={content} onEditDrawing={openDrawingEditor} />
             </Suspense>
           </div>
         ) : (
@@ -879,7 +906,7 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
         {viewMode === 'editor' && content.trim().length === 0 && <FileUploader />}
       </div>
 
-      {showDrawing && (
+      {drawingSession && (
         <Suspense
           fallback={
             <div
@@ -893,8 +920,10 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
         >
           <DrawingModal
             documentId={activeDocumentId}
+            drawingId={drawingSession.label}
+            editing={drawingSession.mode === 'edit'}
             onInsert={insertDrawing}
-            onClose={() => setShowDrawing(false)}
+            onClose={() => setDrawingSession(null)}
           />
         </Suspense>
       )}

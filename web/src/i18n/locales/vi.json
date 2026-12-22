@@ -288,7 +288,13 @@
     "hint": "Bản vẽ sẽ được chèn dưới dạng hình ảnh PNG tại vị trí con trỏ.",
     "insert": "Chèn vào tài liệu",
     "empty": "Trước tiên, hãy vẽ thứ gì đó trên khung vẽ.",
-    "exportFailed": "Không thể xuất bản vẽ. Vui lòng thử lại."
+    "exportFailed": "Không thể xuất bản vẽ. Vui lòng thử lại.",
+    "editFromDocument": "Edit drawing",
+    "update": "Update image",
+    "editingHint": "Changes will replace the existing image in the document.",
+    "writeFailed": "Could not update the image in the document. Please try again.",
+    "legacyScene": "This image has no saved scene of its own. Loaded the document's most recent drawing scene; saving will update this image.",
+    "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
     "slogan": "Chạy cục bộ. Không có AI. Đây là không gian suy nghĩ của bạn."

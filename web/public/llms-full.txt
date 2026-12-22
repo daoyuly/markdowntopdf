@@ -33,7 +33,7 @@ Users can create, rename, switch and delete local documents from the sidebar. Ch
 - Fenced code blocks with language detection and syntax highlighting.
 - Math: inline $...$; display $$...$$; fenced math, latex and katex blocks. Rendered with KaTeX.
 - Mermaid diagrams in fenced mermaid blocks.
-- Hand-drawn diagrams: the editor's Draw button opens a built-in Excalidraw board and inserts the result as a PNG image (a Markdown reference image whose data URL definition is placed at the end of the document).
+- Hand-drawn diagrams: the editor's Draw button opens a built-in Excalidraw board and inserts the result as a PNG image (a Markdown reference image whose data URL definition is placed at the end of the document). In preview, click an inserted drawing (or its Edit drawing badge) to reopen that image's Excalidraw scene and update the same PNG reference definition in place. Each new drawing gets its own scene in browser storage; legacy images without one fall back to the document's latest scene with a notice.
 - Heading anchors generated automatically; internal links such as [Overview](#overview) work.
 - Sanitized inline HTML such as kbd, sup, sub and details/summary. Scripts, event attributes and javascript: links are removed.
 - Wrapping long lines and code blocks are supported in preview and PDF export.

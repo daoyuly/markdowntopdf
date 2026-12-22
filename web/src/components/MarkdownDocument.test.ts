@@ -12,6 +12,7 @@ i18next.use(initReactI18next).init({
     en: {
       translation: {
         markdown: { empty: 'Empty', diagramError: 'Diagram error' },
+        drawing: { editFromDocument: 'Edit drawing' },
       },
     },
   },
@@ -93,5 +94,36 @@ assert.match(html, /type="checkbox"[^>]*checked=""/, 'task list checkbox is chec
 assert.match(html, /<ul class="list-none/, 'task list uses the no-bullet layout')
 assert.match(html, /src="data:image\/png;base64,/, 'drawing PNG data URL is allowed')
 assert.doesNotMatch(html, /data:image\/svg\+xml/, 'non-PNG data image URLs are blocked')
+
+const drawingContent = [
+  '![画图][mdp-drawing-test]',
+  '',
+  '[mdp-drawing-test]: data:image/png;base64,AAAA',
+].join('\n')
+const drawingHtml = renderToStaticMarkup(
+  createElement(
+    I18nextProvider,
+    { i18n: i18next },
+    createElement(MarkdownDocument, {
+      content: drawingContent,
+      onEditDrawing: () => {},
+    })
+  )
+)
+assert.match(drawingHtml, /data-drawing-label="mdp-drawing-test"/, 'drawing reference labels survive sanitisation')
+assert.match(drawingHtml, /data-drawing-edit="mdp-drawing-test"/, 'a drawing image gets a click-to-edit control in preview')
+assert.match(drawingHtml, /aria-label="Edit drawing: 画图"/, 'the edit control has an accessible name')
+const pdfHtml = renderToStaticMarkup(
+  createElement(
+    I18nextProvider,
+    { i18n: i18next },
+    createElement(MarkdownDocument, {
+      content: drawingContent,
+      mode: 'pdf',
+      onEditDrawing: () => {},
+    })
+  )
+)
+assert.doesNotMatch(pdfHtml, /data-drawing-edit=/, 'PDF output does not contain an edit button')
 
 console.log('MarkdownDocument tests passed')

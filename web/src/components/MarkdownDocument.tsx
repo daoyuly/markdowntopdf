@@ -13,12 +13,15 @@ import type { Components } from 'react-markdown'
 import type { PluggableList } from 'unified'
 import { useTranslation } from 'react-i18next'
 import MermaidDiagram from './MermaidDiagram'
+import { isDrawingLabel } from '../utils/drawingReferences'
 
 export type MarkdownDocumentMode = 'preview' | 'pdf'
 
 interface MarkdownDocumentProps {
   content: string
   mode?: MarkdownDocumentMode
+  /** Called when a preview user clicks an inserted Excalidraw image. */
+  onEditDrawing?: (label: string) => void
 }
 
 type MarkdownAstNode = {
@@ -26,6 +29,8 @@ type MarkdownAstNode = {
   lang?: string | null
   meta?: string | null
   value?: string
+  identifier?: string
+  label?: string
   data?: {
     hName?: string
     hProperties?: Record<string, unknown>
@@ -63,6 +68,26 @@ const remarkMathFenceAliases = () => (tree: unknown) => {
   visit(tree as MarkdownAstNode)
 }
 
+/** Preserve the reference label so preview images can open their drawing. */
+const remarkDrawingReferenceLabels = () => (tree: unknown) => {
+  const visit = (node: MarkdownAstNode) => {
+    if (node.type === 'imageReference') {
+      const label = node.identifier ?? node.label ?? ''
+      if (isDrawingLabel(label)) {
+        node.data = {
+          ...node.data,
+          hProperties: {
+            ...(node.data?.hProperties ?? {}),
+            'data-drawing-label': label,
+          },
+        }
+      }
+    }
+    node.children?.forEach(visit)
+  }
+  visit(tree as MarkdownAstNode)
+}
+
 /**
  * GitHub-like HTML allowlist plus the class names our rendering plugins need.
  * Sanitising runs before KaTeX and highlight.js generate their own HTML.
@@ -73,6 +98,7 @@ const markdownSanitizeSchema = {
   attributes: {
     ...defaultSchema.attributes,
     '*': [...(defaultSchema.attributes?.['*'] ?? []), 'className'],
+    img: [...(defaultSchema.attributes?.img ?? []), 'data-drawing-label', 'dataDrawingLabel'],
   },
   protocols: {
     ...defaultSchema.protocols,
@@ -89,7 +115,7 @@ const transformImageUri = (uri: string | null | undefined): string => {
   return uriTransformer(uri ?? '')
 }
 
-const remarkPlugins: PluggableList = [remarkGfm, remarkMath, remarkMathFenceAliases]
+const remarkPlugins: PluggableList = [remarkGfm, remarkMath, remarkMathFenceAliases, remarkDrawingReferenceLabels]
 const rehypePlugins: PluggableList = [
   rehypeRaw,
   [rehypeSanitize, markdownSanitizeSchema],
@@ -113,7 +139,11 @@ const textFromChildren = (children: ReactNode): string => {
   return ''
 }
 
-const createComponents = (mode: MarkdownDocumentMode): Components => {
+const createComponents = (
+  mode: MarkdownDocumentMode,
+  onEditDrawing?: (label: string) => void,
+  editDrawingLabel?: string
+): Components => {
   const isPdf = mode === 'pdf'
 
   return {
@@ -259,16 +289,47 @@ const createComponents = (mode: MarkdownDocumentMode): Components => {
     em: ({ children }) => <em className="italic text-gray-700">{children}</em>,
     del: ({ children }) => <del className="text-gray-500">{children}</del>,
     hr: () => <hr className="my-6 border-t border-gray-300" />,
-    img: ({ src, alt, node, ...props }) => (
-      <img
-        {...props}
-        src={src}
-        alt={alt ?? ''}
-        className="max-w-full h-auto rounded my-4"
-        loading={isPdf ? 'eager' : 'lazy'}
-        crossOrigin="anonymous"
-      />
-    ),
+    img: ({ src, alt, node, ...props }) => {
+      const labelProps = props as { 'data-drawing-label'?: unknown; dataDrawingLabel?: unknown }
+      const rawLabel = labelProps['data-drawing-label'] ?? labelProps.dataDrawingLabel
+      const drawingLabel =
+        typeof rawLabel === 'string' && isDrawingLabel(rawLabel) ? rawLabel : null
+      const imageClassName = isPdf ? 'max-w-full h-auto rounded my-4' : 'block max-w-full h-auto rounded'
+      const image = (
+        <img
+          {...props}
+          src={src}
+          alt={alt ?? ''}
+          className={imageClassName}
+          loading={isPdf ? 'eager' : 'lazy'}
+          crossOrigin="anonymous"
+        />
+      )
+      if (
+        isPdf ||
+        !onEditDrawing ||
+        !drawingLabel ||
+        typeof src !== 'string' ||
+        !src.startsWith('data:image/png;base64,')
+      ) {
+        return image
+      }
+      return (
+        <button
+          type="button"
+          onClick={() => onEditDrawing(drawingLabel)}
+          aria-label={editDrawingLabel ? `${editDrawingLabel}: ${alt ?? ''}` : undefined}
+          title={editDrawingLabel}
+          data-drawing-edit={drawingLabel}
+          className="group relative my-4 block max-w-full cursor-pointer rounded text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        >
+          {image}
+          <span className="pointer-events-none absolute right-2 top-2 rounded bg-black/70 px-2 py-1 text-xs font-medium text-white shadow-sm">
+            {editDrawingLabel}
+          </span>
+        </button>
+      )
+    },
     table: ({ children }) => (
       <div className="overflow-x-auto mb-4">
         <table className="w-full border-collapse text-sm">{children}</table>
@@ -312,7 +373,7 @@ const createComponents = (mode: MarkdownDocumentMode): Components => {
   }
 }
 
-const MarkdownDocument = ({ content, mode = 'preview' }: MarkdownDocumentProps) => {
+const MarkdownDocument = ({ content, mode = 'preview', onEditDrawing }: MarkdownDocumentProps) => {
   const { t } = useTranslation()
   const empty = !content.trim()
 
@@ -330,7 +391,11 @@ const MarkdownDocument = ({ content, mode = 'preview' }: MarkdownDocumentProps) 
         <ReactMarkdown
           remarkPlugins={remarkPlugins}
           rehypePlugins={rehypePlugins}
-          components={createComponents(mode)}
+          components={createComponents(
+            mode,
+            onEditDrawing,
+            onEditDrawing ? t('drawing.editFromDocument') : undefined
+          )}
           transformImageUri={transformImageUri}
         >
           {content}
