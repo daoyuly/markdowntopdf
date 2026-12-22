@@ -268,5 +268,13 @@
         "body": "Para preguntas o solicitudes de privacidad, abra una incidencia en el repositorio del proyecto:"
       }
     }
+  },
+  "drawing": {
+    "open": "Dibujar",
+    "title": "Dibujar un diagrama",
+    "hint": "El dibujo se insertará como una imagen PNG en el lugar del cursor.",
+    "insert": "Insertar en el documento",
+    "empty": "Primero dibuje algo en el lienzo.",
+    "exportFailed": "No se ha podido exportar el dibujo. Inténtalo de nuevo."
   }
 }

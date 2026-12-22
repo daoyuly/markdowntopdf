@@ -268,5 +268,13 @@
         "body": "Gizlilik soruları veya talepleri için proje deposunda bir konu açın:"
       }
     }
+  },
+  "drawing": {
+    "open": "Çizim yap",
+    "title": "Bir diyagram çizin",
+    "hint": "Çizim, imlecin bulunduğu yere PNG görüntüsü olarak eklenecektir.",
+    "insert": "Belgeye ekle",
+    "empty": "Önce tuvale bir şey çizin.",
+    "exportFailed": "Çizim dışa aktarılamadı. Lütfen tekrar deneyin."
   }
 }

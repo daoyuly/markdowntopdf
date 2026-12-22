@@ -268,5 +268,13 @@
         "body": "V případě dotazů nebo požadavků na ochranu soukromí otevřete problém v úložišti projektu:"
       }
     }
+  },
+  "drawing": {
+    "open": "Kreslit",
+    "title": "Nakreslit diagram",
+    "hint": "Kresba bude vložena jako obrázek ve formátu PNG na místo kurzoru.",
+    "insert": "Vložit do dokumentu",
+    "empty": "Nejprve něco nakreslete na plátno.",
+    "exportFailed": "Kresbu se nepodařilo exportovat. Zkuste to prosím znovu."
   }
 }

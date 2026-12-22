@@ -268,5 +268,13 @@
         "body": "Untuk pertanyaan atau permintaan privasi, buka isu dalam repositori projek:"
       }
     }
+  },
+  "drawing": {
+    "open": "Lukis",
+    "title": "Lukis gambar rajah",
+    "hint": "Lukisan akan dimasukkan sebagai imej PNG pada kursor.",
+    "insert": "Masukkan ke dalam dokumen",
+    "empty": "Lukis sesuatu pada kanvas terlebih dahulu.",
+    "exportFailed": "Tidak dapat mengeksport lukisan. Sila cuba lagi."
   }
 }

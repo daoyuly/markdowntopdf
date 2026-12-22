@@ -268,5 +268,13 @@
         "body": "Per domande o richieste sulla privacy, apri un problema nel repository del progetto:"
       }
     }
+  },
+  "drawing": {
+    "open": "Disegna",
+    "title": "Disegna un diagramma",
+    "hint": "Il disegno verrà inserito come immagine PNG nel punto in cui si trova il cursore.",
+    "insert": "Inserisci nel documento",
+    "empty": "Disegna prima qualcosa sulla tela.",
+    "exportFailed": "Impossibile esportare il disegno. Riprova."
   }
 }

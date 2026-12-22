@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import 'katex/dist/katex.min.css'
 import 'highlight.js/styles/github.css'
-import ReactMarkdown from 'react-markdown'
+import ReactMarkdown, { uriTransformer } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
 import rehypeRaw from 'rehype-raw'
@@ -74,6 +74,19 @@ const markdownSanitizeSchema = {
     ...defaultSchema.attributes,
     '*': [...(defaultSchema.attributes?.['*'] ?? []), 'className'],
   },
+  protocols: {
+    ...defaultSchema.protocols,
+    // Drawings inserted by the Excalidraw modal are self-contained PNG
+    // data URLs; allow only that shape through the renderer below.
+    src: [...(defaultSchema.protocols?.src ?? []), 'data'],
+  },
+}
+
+const DRAWING_DATA_URL = /^data:image\/png;base64,[A-Za-z0-9+/=]+$/
+
+const transformImageUri = (uri: string | null | undefined): string => {
+  if (typeof uri === 'string' && DRAWING_DATA_URL.test(uri)) return uri
+  return uriTransformer(uri ?? '')
 }
 
 const remarkPlugins: PluggableList = [remarkGfm, remarkMath, remarkMathFenceAliases]
@@ -318,6 +331,7 @@ const MarkdownDocument = ({ content, mode = 'preview' }: MarkdownDocumentProps) 
           remarkPlugins={remarkPlugins}
           rehypePlugins={rehypePlugins}
           components={createComponents(mode)}
+          transformImageUri={transformImageUri}
         >
           {content}
         </ReactMarkdown>

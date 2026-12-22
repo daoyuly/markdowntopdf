@@ -268,5 +268,13 @@
         "body": "Voor privacyvragen of -verzoeken kunt u een issue openen in de projectrepository:"
       }
     }
+  },
+  "drawing": {
+    "open": "Tekenen",
+    "title": "Een diagram tekenen",
+    "hint": "De tekening wordt als een PNG-afbeelding op de plaats van de cursor ingevoegd.",
+    "insert": "In document invoegen",
+    "empty": "Teken eerst iets op het canvas.",
+    "exportFailed": "Kon de tekening niet exporteren. Probeer het opnieuw."
   }
 }

@@ -268,5 +268,13 @@
         "body": "Đối với các câu hỏi hoặc yêu cầu về quyền riêng tư, hãy mở một vấn đề trong kho dự án:"
       }
     }
+  },
+  "drawing": {
+    "open": "Vẽ",
+    "title": "Vẽ sơ đồ",
+    "hint": "Bản vẽ sẽ được chèn dưới dạng hình ảnh PNG tại vị trí con trỏ.",
+    "insert": "Chèn vào tài liệu",
+    "empty": "Trước tiên, hãy vẽ thứ gì đó trên khung vẽ.",
+    "exportFailed": "Không thể xuất bản vẽ. Vui lòng thử lại."
   }
 }

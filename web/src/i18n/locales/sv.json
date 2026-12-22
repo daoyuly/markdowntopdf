@@ -268,5 +268,13 @@
         "body": "För sekretessfrågor eller förfrågningar, öppna ett problem i projektförrådet:"
       }
     }
+  },
+  "drawing": {
+    "open": "Rita",
+    "title": "Rita ett diagram",
+    "hint": "Teckningen kommer att infogas som en PNG-bild vid markören.",
+    "insert": "Infoga i dokumentet",
+    "empty": "Rita något på arbetsytan först.",
+    "exportFailed": "Det gick inte att exportera ritningen. Försök igen."
   }
 }

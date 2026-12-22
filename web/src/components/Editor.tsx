@@ -26,10 +26,12 @@ import {
   Heading2, 
   Heading3,
   Minus,
+  PencilRuler,
   Type
 } from 'lucide-react'
 
 const MarkdownPreview = lazy(() => import('./MarkdownPreview'))
+const DrawingModal = lazy(() => import('./DrawingModal'))
 
 // Same as CodeMirror's selectLine command, but without the trailing line
 // break, so the cursor stays on the selected line instead of moving to the
@@ -53,6 +55,7 @@ const Editor = () => {
   const { content, setContent, addDocument, activeDocumentId } = useEditorStore()
   const [isPreview, setIsPreview] = useState(false)
   const [isFullscreen, setIsFullscreen] = useState(false)
+  const [showDrawing, setShowDrawing] = useState(false)
   const editorRef = useRef<HTMLDivElement>(null)
   const editorViewRef = useRef<EditorView | null>(null)
   const editorDocIdRef = useRef<string | null>(null)
@@ -508,6 +511,57 @@ const Editor = () => {
     )
   }
 
+  const insertDrawing = useCallback(
+    ({ dataUrl, alt }: { dataUrl: string; alt: string }) => {
+      const label = `mdp-drawing-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`
+      const safeAlt = alt.replace(/([\\\[\]])/g, '\\$1')
+      const marker = `![${safeAlt}][${label}]`
+      const view = editorViewRef.current
+
+      if (view && !isPreview) {
+        const { from } = view.state.selection.main
+        const doc = view.state.doc
+        const before = doc.sliceString(Math.max(0, from - 1), from)
+        const after = doc.sliceString(from, Math.min(doc.length, from + 1))
+        const prefix = from > 0 && before !== '\n' ? '\n\n' : ''
+        const suffix = after && after !== '\n' ? '\n\n' : '\n'
+        const insertion = `${prefix}${marker}${suffix}`
+        // Put the huge data URL at the end of the document as a Markdown
+        // reference definition, so the prose around the cursor stays readable.
+        const tail = doc.sliceString(Math.max(0, doc.length - 2))
+        const definitionPrefix =
+          doc.length === 0
+            ? '\n'
+            : tail.endsWith('\n\n')
+              ? ''
+              : tail.endsWith('\n')
+                ? '\n'
+                : '\n\n'
+        const definition = `${definitionPrefix}[${label}]: ${dataUrl}\n`
+        view.dispatch({
+          changes: [
+            { from, insert: insertion },
+            { from: doc.length, insert: definition },
+          ],
+          selection: { anchor: from + insertion.length },
+          scrollIntoView: true,
+        })
+        view.focus()
+      } else {
+        const current = useEditorStore.getState().content
+        const prefix =
+          current.length === 0 || current.endsWith('\n\n')
+            ? ''
+            : current.endsWith('\n')
+              ? '\n'
+              : '\n\n'
+        setContent(`${current}${prefix}${marker}\n\n[${label}]: ${dataUrl}\n`)
+      }
+      setShowDrawing(false)
+    },
+    [isPreview, setContent]
+  )
+
   const handleEditorDrop = (e: React.DragEvent) => {
     e.preventDefault()
     e.stopPropagation()
@@ -566,6 +620,15 @@ const Editor = () => {
             {t('editor.preview')}
           </button>
           
+          <button
+            onClick={() => setShowDrawing(true)}
+            className="px-3 py-1 rounded text-sm bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors"
+            title={t('drawing.open')}
+          >
+            <PencilRuler size={14} className="inline mr-1" />
+            {t('drawing.open')}
+          </button>
+
           <div className="flex-1" />
           
           <button
@@ -609,6 +672,26 @@ const Editor = () => {
         )}
         {content.trim().length === 0 && <FileUploader />}
       </div>
+
+      {showDrawing && (
+        <Suspense
+          fallback={
+            <div
+              className="fixed inset-0 z-[100] flex items-center justify-center bg-white"
+              role="status"
+              aria-label={t('drawing.title')}
+            >
+              <div className="h-8 w-8 animate-spin rounded-full border-2 border-blue-500 border-t-transparent" />
+            </div>
+          }
+        >
+          <DrawingModal
+            documentId={activeDocumentId}
+            onInsert={insertDrawing}
+            onClose={() => setShowDrawing(false)}
+          />
+        </Suspense>
+      )}
     </div>
   )
 }

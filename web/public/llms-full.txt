@@ -23,7 +23,8 @@ Source repository: https://github.com/daoyuly/markdowntopdf
 1. Open https://markdowntopdf.cn/ in a modern browser.
 2. Type or paste Markdown into the editor, or upload a local .md, .markdown or .txt file.
 3. Optional: click "Preview" to inspect the rendered document. The preview and PDF use the same Markdown renderer.
-4. Click "Download PDF" and wait for the browser to generate the file.
+4. Optional: click "Draw" to open the built-in Excalidraw board, draw a diagram and click "Insert into document". The drawing becomes a PNG image in the document; per-document drawing scenes are kept in browser storage.
+5. Click "Download PDF" and wait for the browser to generate the file.
 
 Users can create, rename, switch and delete local documents from the sidebar. Changes are auto-saved to browser storage after about 400 ms of inactivity.
 
@@ -33,6 +34,7 @@ Users can create, rename, switch and delete local documents from the sidebar. Ch
 - Fenced code blocks with language detection and syntax highlighting.
 - Math: inline $...$; display $$...$$; fenced math, latex and katex blocks. Rendered with KaTeX.
 - Mermaid diagrams in fenced mermaid blocks.
+- Hand-drawn diagrams: the editor's Draw button opens a built-in Excalidraw board and inserts the result as a PNG image (a Markdown reference image whose data URL definition is placed at the end of the document).
 - Heading anchors generated automatically; internal links such as [Overview](#overview) work.
 - Sanitized inline HTML such as kbd, sup, sub and details/summary. Scripts, event attributes and javascript: links are removed.
 - Wrapping long lines and code blocks are supported in preview and PDF export.

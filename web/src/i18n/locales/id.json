@@ -268,5 +268,13 @@
         "body": "Untuk pertanyaan atau permintaan privasi, buka masalah di repositori proyek:"
       }
     }
+  },
+  "drawing": {
+    "open": "Gambar",
+    "title": "Gambar diagram",
+    "hint": "Gambar akan disisipkan sebagai gambar PNG di kursor.",
+    "insert": "Sisipkan ke dalam dokumen",
+    "empty": "Gambar sesuatu di kanvas terlebih dahulu.",
+    "exportFailed": "Tidak dapat mengekspor gambar. Silakan coba lagi."
   }
 }

@@ -268,5 +268,13 @@
         "body": "W przypadku pytań lub próśb dotyczących prywatności otwórz problem w repozytorium projektu:"
       }
     }
+  },
+  "drawing": {
+    "open": "Rysuj",
+    "title": "Narysuj schemat",
+    "hint": "Rysunek zostanie wstawiony jako obraz PNG w miejscu położenia kursora.",
+    "insert": "Wstaw do dokumentu",
+    "empty": "Najpierw narysuj coś na płótnie.",
+    "exportFailed": "Nie udało się wyeksportować rysunku. Spróbuj ponownie."
   }
 }

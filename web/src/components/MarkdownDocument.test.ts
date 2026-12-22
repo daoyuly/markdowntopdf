@@ -60,6 +60,9 @@ const content = [
   'flowchart LR',
   '  A --> B',
   '```',
+  '',
+  '![drawing](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M/wHwAF/gL+2o4Z7wAAAABJRU5ErkJggg==)',
+  '![svg probe](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxzY3JpcHQ+YWxlcnQoMSk8L3NjcmlwdD48L3N2Zz4=)',
 ].join('\n')
 
 const html = renderToStaticMarkup(
@@ -88,5 +91,7 @@ assert.doesNotMatch(html, /onerror/i, 'event handler attributes are sanitized ou
 assert.match(html, /text-align:center/i, 'table column alignment is preserved')
 assert.match(html, /type="checkbox"[^>]*checked=""/, 'task list checkbox is checked')
 assert.match(html, /<ul class="list-none/, 'task list uses the no-bullet layout')
+assert.match(html, /src="data:image\/png;base64,/, 'drawing PNG data URL is allowed')
+assert.doesNotMatch(html, /data:image\/svg\+xml/, 'non-PNG data image URLs are blocked')
 
 console.log('MarkdownDocument tests passed')

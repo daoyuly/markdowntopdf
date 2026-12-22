@@ -1,6 +1,6 @@
 # Markdown to PDF
 
-> Markdown to PDF is a free, browser-based Markdown editor that previews GitHub-flavored Markdown and exports a PDF directly in the browser. It supports KaTeX math, Mermaid diagrams, syntax highlighting, tables, task lists, footnotes and sanitized inline HTML.
+> Markdown to PDF is a free, browser-based Markdown editor that previews GitHub-flavored Markdown and exports a PDF directly in the browser. It supports KaTeX math, Mermaid diagrams, a built-in Excalidraw drawing board, syntax highlighting, tables, task lists, footnotes and sanitized inline HTML.
 
 - Website: https://markdowntopdf.cn/
 - Source code: https://github.com/daoyuly/markdowntopdf
@@ -13,6 +13,7 @@
 - All editing, previewing and PDF generation happen in the user's browser. Document content is not uploaded for conversion.
 - Documents are auto-saved locally in the browser. Users can create, switch, rename and delete multiple documents, or upload local `.md` files.
 - Supported syntax includes GitHub Flavored Markdown (tables, task lists, footnotes), syntax-highlighted code blocks, KaTeX math, Mermaid diagrams, heading anchors and sanitized inline HTML.
+- The "Draw" button in the editor opens a built-in Excalidraw board. Drawings are inserted as PNG images and are available to preview and PDF export; each document remembers its latest drawing scene.
 - Optional account login. Signed-in users get a username watermark enabled by default; it can be edited or disabled, and unmodified automatic watermarks are removed on logout.
 - Anonymous site statistics record aggregate page views, unique visitors, PDF exports and new documents. Visitor IDs are random; statistics do not include document content, account information or IP addresses. Do Not Track is respected.
 - Interface languages include English, Simplified and Traditional Chinese, Japanese, Spanish, French, Portuguese, German, Italian, Dutch, Polish, Russian, Ukrainian, Korean, Arabic, Hindi, Indonesian, Malay, Turkish, Vietnamese, Thai, Swedish, Czech, Hebrew, Tibetan, Uyghur, Mongolian and Kazakh.
@@ -42,7 +43,7 @@ Yes. Editing, previewing and PDF export are free and do not require an account.
 No. Documents are processed and exported in the browser and saved locally in browser storage. Signing in does not upload local drafts.
 
 ### Which Markdown features are supported?
-GitHub Flavored Markdown tables, task lists and footnotes; syntax-highlighted code blocks; KaTeX inline and display math (including math/latex/katex fences); Mermaid diagrams; heading anchors; and sanitized inline HTML.
+GitHub Flavored Markdown tables, task lists and footnotes; syntax-highlighted code blocks; KaTeX inline and display math (including math/latex/katex fences); Mermaid diagrams; heading anchors; and sanitized inline HTML. A built-in Excalidraw drawing board can insert hand-drawn diagrams as PNG images.
 
 ### Is the exported PDF selectable text?
 The default export uses a text-based PDF pipeline in the browser so text can be selected, copied and searched. If that pipeline is unavailable, the app falls back to an image-based PDF.

@@ -268,5 +268,13 @@
         "body": "Para dúvidas ou solicitações de privacidade, abra um problema no repositório do projeto:"
       }
     }
+  },
+  "drawing": {
+    "open": "Desenhar",
+    "title": "Desenhar um diagrama",
+    "hint": "O desenho será inserido como uma imagem PNG no local do cursor.",
+    "insert": "Inserir no documento",
+    "empty": "Primeiro, desenhe algo na tela.",
+    "exportFailed": "Não foi possível exportar o desenho. Tente novamente."
   }
 }

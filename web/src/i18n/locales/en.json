@@ -268,5 +268,13 @@
         "body": "For privacy questions or requests, open an issue in the project repository:"
       }
     }
+  },
+  "drawing": {
+    "open": "Draw",
+    "title": "Draw a diagram",
+    "hint": "The drawing will be inserted as a PNG image at the cursor.",
+    "insert": "Insert into document",
+    "empty": "Draw something on the canvas first.",
+    "exportFailed": "Could not export the drawing. Please try again."
   }
 }

@@ -11,6 +11,7 @@
 - 🗂️ **多文档管理** - 新建 Markdown 文档，在侧边栏切换、重命名和删除
 - 🌍 **多语言界面** - 支持 28 种语言（含繁體中文、日本語、Español、Français、Português，以及藏语、维吾尔语、蒙古语、哈萨克语等少数民族语言），自动检测浏览器语言并支持 RTL
 - 🧩 **增强 Markdown 渲染** - GFM 表格/任务列表/脚注、代码高亮、KaTeX 公式、Mermaid 图表、内联 HTML、标题锚点
+- 🎨 **内置画图** - 点击编辑器顶部「画图」打开 Excalidraw 画板，手绘流程图/草图后以 PNG 插图插入文档，预览与 PDF 导出都可显示
 - 💧 **文字水印** - 支持对角平铺文字水印设置；登录后默认开启并以用户名为水印文字，可手动修改或关闭
 - 📊 **站点统计** - 匿名统计页面浏览、独立访客、PDF 导出与新建文档，提供 `/stats` 仪表盘
 - 📚 **帮助、协议与隐私** - 页脚提供帮助页面（基本使用、数据本地保存、安全与隐私）、服务协议和隐私政策入口
@@ -35,6 +36,7 @@
 - **Lucide React** - 现代化图标库
 - **React Markdown** - Markdown渲染
 - **dompdf.js（WASM）** - 文字版 PDF 生成（默认）；jsPDF + html2canvas 保留为图片版回退
+- **Excalidraw** - 按需加载的手绘画图板
 
 ## 快速开始
 
@@ -180,6 +182,13 @@ MIT License
 - 点工具栏按钮不会丢失选区与焦点；每个文档保留自己的撤销历史与滚动位置，切换预览再回来也能继续撤销。
 - 工具栏按钮补齐了本地化 `aria-label`，编辑器/预览/全屏切换有 `aria-pressed` 状态。
 - 编辑体验的自动化测试见 [`web/scripts/editor-experience-check.mjs`](web/scripts/editor-experience-check.mjs)，测试设计与验收记录见 [`docs/editor-experience-test-plan.md`](docs/editor-experience-test-plan.md)。
+
+## 画图
+
+- 编辑器顶部提供「画图」按钮，按需加载 Excalidraw 画板（不进入首屏包）。
+- 画完后点击「插入到文档」：当前画布导出为 PNG，并以 Markdown 引用式图片插入光标处；PNG 数据放在文档末尾的引用定义中，正文保持可读。
+- 每个文档记住最近一次画图场景，关闭画板或刷新后重新打开可继续编辑。
+- 画图功能自动化验证见 `web/scripts/drawing-integration-check.mjs`，设计与结果见 `docs/drawing-integration.md`。
 
 ## 质量验证
 

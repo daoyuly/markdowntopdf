@@ -268,5 +268,13 @@
         "body": "Wenn Sie Fragen oder Wünsche zum Datenschutz haben, öffnen Sie ein Problem im Projekt-Repository:"
       }
     }
+  },
+  "drawing": {
+    "open": "Zeichnen",
+    "title": "Ein Diagramm zeichnen",
+    "hint": "Die Zeichnung wird als PNG-Bild an der Cursorposition eingefügt.",
+    "insert": "In das Dokument einfügen",
+    "empty": "Zeichnen Sie zuerst etwas auf der Leinwand.",
+    "exportFailed": "Die Zeichnung konnte nicht exportiert werden. Bitte versuchen Sie es erneut."
   }
 }

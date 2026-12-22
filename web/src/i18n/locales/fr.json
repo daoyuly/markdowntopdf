@@ -268,5 +268,13 @@
         "body": "Pour les questions ou demandes de confidentialité, ouvrez un ticket dans le référentiel du projet :"
       }
     }
+  },
+  "drawing": {
+    "open": "Dessiner",
+    "title": "Dessiner un diagramme",
+    "hint": "Le dessin sera inséré sous forme d'image PNG à l'emplacement du curseur.",
+    "insert": "Insérer dans le document",
+    "empty": "Dessinez d'abord quelque chose sur le canevas.",
+    "exportFailed": "Impossible d'exporter le dessin. Veuillez réessayer."
   }
 }
