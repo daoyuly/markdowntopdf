@@ -227,3 +227,43 @@
   white-space: nowrap;
   border-width: 0;
 }
+
+/*
+ * Text-based PDF export (dompdf.js).
+ * The off-screen document uses the embedded Source Han Sans font and lets
+ * the PDF paginator keep blocks intact instead of slicing them mid-line.
+ */
+[data-pdf-text-export-root] .markdown-document {
+  font-family: "SourceHanSansSC-Regular", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", "Segoe UI", Arial, sans-serif;
+}
+
+[data-pdf-text-export-root] .markdown-document :is(h1, h2, h3, h4, h5, h6) {
+  break-after: avoid-page;
+  page-break-after: avoid;
+}
+
+[data-pdf-text-export-root] .markdown-document :is(pre, table, blockquote, img),
+[data-pdf-text-export-root] .markdown-document :is(.katex-display, .mermaid-diagram) {
+  break-inside: avoid-page;
+  page-break-inside: avoid;
+}
+
+[data-pdf-text-export-root] .markdown-document thead {
+  display: table-header-group;
+}
+
+[data-pdf-text-export-root] .markdown-document tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+[data-pdf-text-export-root] .markdown-document :is(p, li) {
+  orphans: 2;
+  widows: 2;
+}
+
+[data-pdf-text-export-root] .markdown-document .mdp-code-line {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}

@@ -5,6 +5,7 @@ import MarkdownDocument from '../components/MarkdownDocument'
 import { useWatermarkStore } from '../stores/watermarkStore'
 import { computeCanvasSliceStarts } from './pdfPagination'
 import { drawTiledTextWatermarkOnCanvas } from './watermarkDraw'
+import { waitForExportContent } from './pdfReadiness'
 
 const A4_WIDTH_PX = 794 // ~210mm at 96dpi
 const PDF_MARGIN_MM = 12
@@ -13,49 +14,6 @@ const CANVAS_SCALE = 1.5
 const JPEG_QUALITY = 0.82
 /** Search upward for a safe break (~150 CSS px at scale 1.5 → 225 canvas px). */
 const BREAK_SEARCH_RANGE_PX = 225
-
-const waitForNextPaint = () =>
-  new Promise<void>((resolve) => {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => resolve())
-    })
-  })
-
-const waitForImages = async (container: HTMLElement) => {
-  const images = Array.from(container.querySelectorAll('img'))
-  await Promise.all(
-    images.map(
-      (img) =>
-        new Promise<void>((resolve) => {
-          if (img.complete) {
-            resolve()
-            return
-          }
-          img.onload = () => resolve()
-          img.onerror = () => resolve()
-        })
-    )
-  )
-}
-
-/**
- * Mermaid renders asynchronously (its module is loaded on demand). Wait for
- * every diagram in the export container to settle before taking the canvas
- * snapshot, otherwise diagrams would be blank when exporting from edit mode.
- */
-const waitForMermaid = async (container: HTMLElement, timeoutMs = 15000) => {
-  const deadline = Date.now() + timeoutMs
-  while (Date.now() < deadline) {
-    if (!container.querySelector('[data-mermaid-state="loading"]')) return
-    await new Promise((resolve) => setTimeout(resolve, 50))
-  }
-}
-
-const waitForFonts = async () => {
-  if (typeof document !== 'undefined' && document.fonts) {
-    await document.fonts.ready
-  }
-}
 
 const sanitizeFilename = (filename: string) => {
   const cleaned = filename.trim().replace(/[\\/:*?"<>|]+/g, '-') || 'document'
@@ -180,11 +138,7 @@ export const generatePDF = async (
   root.render(<MarkdownDocument content={markdownContent} mode="pdf" />)
 
   try {
-    await waitForNextPaint()
-    await waitForMermaid(host)
-    await waitForImages(host)
-    await waitForFonts()
-    await new Promise((resolve) => setTimeout(resolve, 50))
+    await waitForExportContent(host)
 
     const preferredBreaks = collectBlockBreakOffsets(host, CANVAS_SCALE)
 

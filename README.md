@@ -6,7 +6,7 @@
 
 - 📝 **实时Markdown编辑器** - 支持语法高亮和行号显示，点击或拖动行号可选中整行/多行（Shift 可扩展选区）
 - 👁️ **实时预览** - 支持GitHub风格的Markdown渲染
-- 📄 **PDF导出** - 一键将Markdown转换为PDF文件
+- 📄 **PDF导出** - 一键导出真正的文字版 PDF（可选中、复制、搜索），支持中文、页码、PDF 元数据与标签结构、跨页重复表头与标题防孤立
 - 💾 **本地自动保存** - 编辑内容自动保存在浏览器本地，刷新或重新打开后仍在
 - 🗂️ **多文档管理** - 新建 Markdown 文档，在侧边栏切换、重命名和删除
 - 🌍 **多语言界面** - 支持 28 种语言（含繁體中文、日本語、Español、Français、Português，以及藏语、维吾尔语、蒙古语、哈萨克语等少数民族语言），自动检测浏览器语言并支持 RTL
@@ -34,7 +34,7 @@
 - **React Hook Form** - 表单处理
 - **Lucide React** - 现代化图标库
 - **React Markdown** - Markdown渲染
-- **jsPDF + html2canvas** - PDF生成
+- **dompdf.js（WASM）** - 文字版 PDF 生成（默认）；jsPDF + html2canvas 保留为图片版回退
 
 ## 快速开始
 
@@ -128,7 +128,16 @@ src/
 
 ### PDF生成
 
-使用`jsPDF`和`html2canvas`将Markdown内容转换为PDF：
+默认走纯前端的**文字版 PDF**管线（`dompdf.js`，Web Worker + WASM）：在浏览器中量取已渲染的 DOM，输出可选中、可复制、可搜索的矢量文字，并嵌入中文（Source Han Sans SC）与 KaTeX 字体子集。支持自动分页（标题与后续内容保持同页、跨页表格重复表头、代码块按行断页）、页码、文档元数据、链接与 Tagged PDF；文字水印也会作为真实文字在每页绘制。正文和导出都在浏览器本地完成，不会上传。
+
+实现上：
+
+1. 用统一的 `MarkdownDocument` 组件在离屏容器中渲染 Markdown
+2. 等待图片、Mermaid 图和字体加载完成，并为长代码块补充安全断行点
+3. 调用 dompdf.js 生成 PDF，带上页码、元数据、文档语言、水印等导出选项
+4. 首次导出时按需加载 `web/public/fonts/` 下的中文字体（SIL OFL，许可见同目录）和 KaTeX 字体
+
+如果文字版管线在旧浏览器等环境下失败，会回退到旧版 `jsPDF` + `html2canvas` 图片版：
 
 1. 将Markdown渲染为HTML
 2. 使用html2canvas将HTML转换为图片
