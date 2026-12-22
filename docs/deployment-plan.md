@@ -30,7 +30,7 @@ Nginx（现有进程，新增本项目的 80/443 server 配置）
 | 部分 | 现状 | 部署含义 |
 |---|---|---|
 | 前端 | React 18 + Vite 4 + TypeScript，源码在 `web/` | 构建成 `web/dist` 后只需静态托管 |
-| PDF 转换 | jsPDF + html2canvas，在浏览器内完成 | 不需要服务器端 Chromium、字体或 PDF 库 |
+| PDF 转换 | 默认 dompdf.js（Web Worker + WASM）文字版；jsPDF + html2canvas 图片版回退。全部在浏览器内完成 | 不需要服务器端 Chromium 或 PDF 库；`public/fonts/` 随前端发布 |
 | 后端 | FastAPI + SQLAlchemy + JWT，源码在 `backend/` | 需要 Python 3.8+ 常驻进程；账号和文档接口依赖它 |
 | 数据库 | 默认 SQLite；依赖中有 PostgreSQL 驱动，没有 MySQL 驱动 | 初版建议 SQLite；不直接使用机器上的 MySQL 5.7 |
 | 启动脚本 | `run.sh` 使用 `npm run dev` 和开发模式 Uvicorn | 仅适合开发，不能作为线上启动方式 |
@@ -296,3 +296,17 @@ WantedBy=multi-user.target
 - 发布：`/work/markdowntopdf.cn/releases/20261222T015454Z`，`REVISION` 为 commit `b060b37`（含 `b8324bc`）。
 - 修复既有浏览器本地 `mdp_workspace_v1` 中的旧默认示例不会显示新示例的问题：加载时若某篇文档内容与旧默认示例完全一致，则替换为新示例并写回 localStorage；改过的示例和其他文档不受影响，文档列表与当前文档 ID 保持不变。
 - 验证：生产无头 Chrome 以旧示例种子加载 → 自动更新并持久化；其他自定义文档不变；编辑过的旧示例不被覆盖；所有测试与构建通过。
+
+
+### 功能迭代：可选中文字的真文字 PDF（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T015700Z`，`REVISION` 为 commit `8a46b8d`。
+- 默认导出改为 **dompdf.js**（Web Worker + WASM）生成的矢量文字 PDF：文字可选中、复制、搜索；A4/12mm 边距；页脚 `${currentPage} / ${totalPages}` 页码；写入 PDF 标题等元数据；`tagged: true` 输出 Tagged PDF；`lang` 跟随当前界面语言。
+- 分页：启用 `paginationRules.keepHeadingsWithNext`、`orphans/widows`；范围内 CSS 增加标题 `break-after: avoid`、代码块/表格/引用/图片/公式/Mermaid `break-inside: avoid`，表格跨页重复 `<thead>`。长代码块在导出前按行包成 `span.mdp-code-line`（`pdfDomFixes.ts`），避免 dompdf.js 在页底把一行代码从中间切开。
+- 字体：首次导出按需加载并本地嵌入 Source Han Sans SC（`public/fonts/SourceHanSansSC-Regular.ttf`，OFL）与 KaTeX 的 20 个 TTF 字体子集；`fontConfig` 还注册相同的 700 字重以兜住粗体请求。`web/.gitignore` 放行 `public/fonts/`。
+- 水印：把既有水印设置映射到 dompdf.js 的 `WatermarkConfig`（rgba 颜色、字号、角度、间距、粗体），作为每页真文字水印绘制；设置关闭或文案为空时不传。
+- 回退：文字版管线任一步（字体加载、WASM 等）失败时，`EditorHeader` 捕获并回退到原 `generatePDF` 的 jsPDF + html2canvas 图片版，仍能下载 PDF。
+- 修复一个 dompdf.js 分页陷阱：离屏导出容器使用 `position: fixed` 时第 2 页起内容全部空白，改为 `position: absolute; left: -10000px` 后 10 页长文正常。
+- 验证：`tsc --noEmit`、`npm run build` 通过；新增 `textPdfOptions.test.ts`（`hexToRgba`、水印映射、KaTeX 字体文件名解析），加上既有 7 个测试文件共 8 个测试全部通过；`npx tsx --test ...`。
+- 无头 Chrome（本地 dev、`vite preview`、线上 https://markdowntopdf.cn）加载含中文/表格/代码/KaTeX/Mermaid/脚注/60 节长文的文档，点击「下载 PDF」得到 10 页 167 KB PDF：`pdftotext` 可提取正文与页码，`pdfinfo` 显示 `Tagged: yes`、Title 为文档名，KaTeX 公式与 Mermaid 图可见；长表格（80 行）每页重复表头；60 函数长代码块按行断页、无行内截断；启用水印后水印文字出现在 `pdftotext` 输出且可视化正常。阻断 `/fonts/**` 请求时仍可下载 jsPDF 图片回退版。
+- 已知限制：当前只嵌入 Source Han Sans SC + KaTeX 字体，其他非拉丁文字（阿拉伯语、泰语、印地语等）暂按回退字体处理；未提供自定义纸张、页边距、模板设置。
