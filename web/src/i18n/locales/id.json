@@ -256,7 +256,7 @@
       },
       "use": {
         "title": "Bagaimana kami menggunakan data",
-        "body": "Kami menggunakan data ini untuk mengoperasikan dan mengamankan layanan, mengingat preferensi Anda dan menghasilkan statistik penggunaan agregat. Kami tidak menggunakannya untuk periklanan, pembuatan profil, atau keputusan otomatis."
+        "body": "Kami tidak mengunggah dokumen atau data pengguna Anda yang lain. Saat ini server hanya memproses pendaftaran, masuk, dan autentikasi akun, serta peristiwa penggunaan anonim yang dijelaskan dalam kebijakan ini. Pengeditan dokumen, pratinjau, pembuatan PDF, dan semua operasi data lainnya dilakukan secara lokal di browser Anda. Data akun hanya digunakan untuk autentikasi dan pengelolaan akun, sedangkan statistik anonim hanya untuk memahami penggunaan. Kami tidak menggunakan data ini untuk iklan, pembuatan profil, atau keputusan otomatis."
       },
       "sharing": {
         "title": "Berbagi dan pengungkapan",

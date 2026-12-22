@@ -256,7 +256,7 @@
       },
       "use": {
         "title": "Como usamos os dados",
-        "body": "Usamos esses dados para operar e proteger o serviço, lembrar suas preferências e produzir estatísticas agregadas de uso. Não os utilizamos para publicidade, criação de perfis ou decisões automatizadas."
+        "body": "Não enviamos seus documentos nem outros dados de usuário. Atualmente, o servidor processa apenas cadastro, login e autenticação de conta, além dos eventos de uso anônimos descritos nesta política. A edição de documentos, a pré-visualização, a geração de PDF e todas as outras operações de dados são realizadas localmente no seu navegador. Usamos os dados da conta apenas para autenticação e gerenciamento da conta, e estatísticas anônimas para entender o uso. Não usamos esses dados para publicidade, criação de perfis ou decisões automatizadas."
       },
       "sharing": {
         "title": "Compartilhamento e divulgação",

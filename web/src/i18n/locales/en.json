@@ -256,7 +256,7 @@
       },
       "use": {
         "title": "How we use data",
-        "body": "We use this data to operate and secure the service, remember your preferences and produce aggregate usage statistics. We do not use it for advertising, profiling or automated decisions."
+        "body": "We do not upload your documents or other user data. The server currently handles only registration, sign-in and account authentication, plus the anonymous usage events described in this policy. Document editing, preview, PDF generation and all other data operations take place locally in your browser. Account data is used only for authentication and account management, and anonymous statistics only to understand usage. We do not use this data for advertising, profiling or automated decisions."
       },
       "sharing": {
         "title": "Sharing and disclosure",

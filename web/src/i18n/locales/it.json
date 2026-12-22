@@ -256,7 +256,7 @@
       },
       "use": {
         "title": "Come utilizziamo i dati",
-        "body": "Utilizziamo questi dati per gestire e proteggere il servizio, ricordare le tue preferenze e produrre statistiche di utilizzo aggregate. Non lo utilizziamo per pubblicità, profilazione o decisioni automatizzate."
+        "body": "Non carichiamo i tuoi documenti né altri dati utente. Attualmente il server tratta solo registrazione, accesso e autenticazione dell’account, oltre agli eventi di utilizzo anonimi descritti nella presente informativa. La modifica dei documenti, l’anteprima, la generazione di PDF e tutte le altre operazioni sui dati vengono eseguite localmente nel tuo browser. Usiamo i dati dell’account solo per l’autenticazione e la gestione dell’account, e le statistiche anonime per capire l’utilizzo. Non usiamo questi dati per pubblicità, profilazione o decisioni automatizzate."
       },
       "sharing": {
         "title": "Condivisione e divulgazione",

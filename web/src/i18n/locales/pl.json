@@ -256,7 +256,7 @@
       },
       "use": {
         "title": "Jak wykorzystujemy dane",
-        "body": "Używamy tych danych do obsługi i zabezpieczenia usługi, zapamiętywania Twoich preferencji i tworzenia zbiorczych statystyk użytkowania. Nie wykorzystujemy ich do celów reklamowych, profilowania ani zautomatyzowanych decyzji."
+        "body": "Nie przesyłamy Twoich dokumentów ani innych danych użytkownika. Serwer obecnie obsługuje wyłącznie rejestrację, logowanie i uwierzytelnianie konta oraz opisane w niniejszej polityce anonimowe zdarzenia użytkowania. Edycja dokumentów, podgląd, generowanie PDF i wszystkie inne operacje na danych są wykonywane lokalnie w Twojej przeglądarce. Danych konta używamy wyłącznie do uwierzytelniania i zarządzania kontem, a anonimowych statystyk do zrozumienia użytkowania. Nie wykorzystujemy tych danych do reklamy, profilowania ani zautomatyzowanych decyzji."
       },
       "sharing": {
         "title": "Udostępnianie i ujawnianie",

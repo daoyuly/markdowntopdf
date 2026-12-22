@@ -79,4 +79,23 @@ for (const code of EXPECTED_LOCALES) {
   }
 }
 
+const privacyUseBody = (code: string): string => {
+  const parsed = JSON.parse(
+    readFileSync(join(localeDir, `${code}.json`), 'utf8')
+  ) as { privacy: { sections: { use: { body: string } } } }
+  return parsed.privacy.sections.use.body
+}
+
+const zhPrivacyUse = privacyUseBody('zh')
+assert.ok(zhPrivacyUse.includes('我们不会上传你的文档或其他用户数据'))
+assert.ok(zhPrivacyUse.includes('服务端只处理注册、登录和账号认证'))
+assert.ok(zhPrivacyUse.includes('浏览器本地完成'))
+assert.ok(zhPrivacyUse.includes('匿名使用事件'))
+
+const enPrivacyUse = privacyUseBody('en')
+assert.ok(enPrivacyUse.includes('We do not upload your documents or other user data'))
+assert.ok(enPrivacyUse.includes('registration, sign-in and account authentication'))
+assert.ok(enPrivacyUse.includes('locally in your browser'))
+assert.ok(enPrivacyUse.includes('anonymous usage events'))
+
 console.log(`locale tests passed (${EXPECTED_LOCALES.length} locales, ${keys.length} keys each)`)

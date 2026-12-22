@@ -256,7 +256,7 @@
       },
       "use": {
         "title": "Wie wir Daten verwenden",
-        "body": "Wir verwenden diese Daten, um den Dienst zu betreiben und zu sichern, Ihre Präferenzen zu speichern und aggregierte Nutzungsstatistiken zu erstellen. Wir nutzen sie nicht für Werbung, Profiling oder automatisierte Entscheidungen."
+        "body": "Wir laden Ihre Dokumente oder andere Nutzerdaten nicht hoch. Der Server verarbeitet derzeit nur Registrierung, Anmeldung und Kontoauthentifizierung sowie die in dieser Richtlinie beschriebenen anonymen Nutzungsereignisse. Die Bearbeitung von Dokumenten, die Vorschau, die PDF-Erzeugung und alle anderen Datenvorgänge werden lokal in Ihrem Browser ausgeführt. Kontodaten verwenden wir ausschließlich für Authentifizierung und Kontoverwaltung, anonyme Statistiken nur zum Verständnis der Nutzung. Wir verwenden diese Daten nicht für Werbung, Profiling oder automatisierte Entscheidungen."
       },
       "sharing": {
         "title": "Teilen und Offenlegen",

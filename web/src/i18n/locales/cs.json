@@ -256,7 +256,7 @@
       },
       "use": {
         "title": "Jak data používáme",
-        "body": "Tyto údaje používáme k provozu a zabezpečení služby, zapamatování si vašich preferencí a vytváření souhrnných statistik využití. Nepoužíváme je pro reklamu, profilování nebo automatizovaná rozhodnutí."
+        "body": "Nenašíráme vaše dokumenty ani jiná uživatelská data. Server momentálně zpracovává pouze registraci, přihlášení a ověření účtu a anonymní události používání popsané v těchto zásadách. Úprava dokumentů, náhled, generování PDF a všechny další datové operace probíhají lokálně ve vašem prohlížeči. Data účtu používáme pouze k ověřování a správě účtu a anonymní statistiky k pochopení používání. Tato data nepoužíváme k reklamě, profilování ani automatizovanému rozhodování."
       },
       "sharing": {
         "title": "Sdílení a zveřejňování",

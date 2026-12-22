@@ -256,7 +256,7 @@
       },
       "use": {
         "title": "Hoe wij gegevens gebruiken",
-        "body": "Wij gebruiken deze gegevens om de dienst te exploiteren en te beveiligen, uw voorkeuren te onthouden en geaggregeerde gebruiksstatistieken te produceren. Wij gebruiken het niet voor reclame, profilering of geautomatiseerde beslissingen."
+        "body": "We uploaden je documenten of andere gebruikersgegevens niet. De server verwerkt momenteel alleen registratie, aanmelding en accountauthenticatie, plus de anonieme gebruiksgebeurtenissen die in dit beleid worden beschreven. Documentbewerking, voorvertoning, PDF-generatie en alle andere gegevensbewerkingen worden lokaal in je browser uitgevoerd. We gebruiken accountgegevens alleen voor authenticatie en accountbeheer, en anonieme statistieken om het gebruik te begrijpen. We gebruiken deze gegevens niet voor advertenties, profilering of geautomatiseerde beslissingen."
       },
       "sharing": {
         "title": "Delen en openbaar maken",

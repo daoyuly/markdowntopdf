@@ -10,7 +10,7 @@
 
 ## Key facts
 
-- All editing, previewing and PDF generation happen in the user's browser. Document content is not uploaded for conversion.
+- All editing, previewing and PDF generation happen in the user's browser. The server only handles registration, sign-in and account authentication, plus anonymous usage events; documents, watermark settings and other editing data are not uploaded.
 - Documents are auto-saved locally in the browser. Users can create, switch, rename and delete multiple documents, or upload local `.md` files.
 - Export all Markdown: the sidebar can download every local document as `.md` files in one ZIP (plus `manifest.json` metadata). Export is generated in the browser and never uploads content.
 - Supported syntax includes GitHub Flavored Markdown (tables, task lists, footnotes), syntax-highlighted code blocks, KaTeX math, Mermaid diagrams, heading anchors and sanitized inline HTML.

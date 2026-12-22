@@ -256,7 +256,7 @@
       },
       "use": {
         "title": "Comment nous utilisons les données",
-        "body": "Nous utilisons ces données pour exploiter et sécuriser le service, mémoriser vos préférences et produire des statistiques d'utilisation globales. Nous ne l'utilisons pas à des fins de publicité, de profilage ou de décisions automatisées."
+        "body": "Nous ne mettons pas en ligne vos documents ni d’autres données utilisateur. Actuellement, le serveur traite uniquement l’inscription, la connexion et l’authentification du compte, ainsi que les événements d’utilisation anonymes décrits dans cette politique. L’édition de documents, l’aperçu, la génération de PDF et toutes les autres opérations de données sont effectués localement dans votre navigateur. Nous utilisons les données de compte uniquement pour l’authentification et la gestion du compte, et les statistiques anonymes pour comprendre l’utilisation. Nous n’utilisons pas ces données pour la publicité, le profilage ou des décisions automatisées."
       },
       "sharing": {
         "title": "Partage et divulgation",

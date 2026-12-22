@@ -256,7 +256,7 @@
       },
       "use": {
         "title": "Hur vi använder data",
-        "body": "Vi använder denna data för att driva och säkra tjänsten, komma ihåg dina preferenser och producera aggregerad användningsstatistik. Vi använder det inte för reklam, profilering eller automatiserade beslut."
+        "body": "Vi laddar inte upp dina dokument eller andra användardata. Servern hanterar för närvarande endast registrering, inloggning och autentisering av konton samt de anonyma användningshändelser som beskrivs i denna policy. Redigering av dokument, förhandsvisning, PDF-generering och alla andra dataoperationer utförs lokalt i din webbläsare. Kontodata används endast för autentisering och kontoadministration, och anonym statistik endast för att förstå användningen. Vi använder inte dessa data för annonsering, profilering eller automatiserade beslut."
       },
       "sharing": {
         "title": "Delning och avslöjande",

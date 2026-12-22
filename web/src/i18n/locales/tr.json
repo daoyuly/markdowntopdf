@@ -256,7 +256,7 @@
       },
       "use": {
         "title": "Verileri nasıl kullanıyoruz?",
-        "body": "Bu verileri hizmeti işletmek ve güvence altına almak, tercihlerinizi hatırlamak ve toplu kullanım istatistikleri üretmek için kullanırız. Bunu reklam, profil oluşturma veya otomatik kararlar için kullanmayız."
+        "body": "Belgelerinizi veya diğer kullanıcı verilerinizi yüklemeyiz. Sunucu şu anda yalnızca kaydolma, oturum açma ve hesap kimlik doğrulamasını ve bu politikada açıklanan anonim kullanım olaylarını işler. Belge düzenleme, önizleme, PDF oluşturma ve diğer tüm veri işlemleri tarayıcınızda yerel olarak gerçekleşir. Hesap verileri yalnızca kimlik doğrulama ve hesap yönetimi için, anonim istatistikler ise yalnızca kullanımı anlamak için kullanılır. Bu verileri reklam, profil oluşturma veya otomatik kararlar için kullanmayız."
       },
       "sharing": {
         "title": "Paylaşma ve açıklama",

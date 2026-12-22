@@ -44,7 +44,7 @@ Users can create, rename, switch and delete local documents from the sidebar. Ch
 - Core editing and PDF export work without an account.
 - Signing in enables account-related features. A signed-in user gets a default watermark whose text is their username.
 - Watermark settings can be edited (text, color, opacity, font size, rotation, spacing, bold) or disabled in Watermark settings. Unmodified automatic watermarks are removed on logout.
-- Documents, the document list, watermark settings, interface language and login state are stored in browser localStorage; the editor does not upload local drafts for conversion.
+- Documents, the document list, watermark settings, interface language and login state are stored in browser localStorage; documents and other editing data are not uploaded to the server.
 - Clearing browser data, using private browsing or switching browsers/devices can remove local documents. Users should export PDFs or back up Markdown originals.
 
 ## Mind maps
@@ -83,7 +83,7 @@ Users can create, rename, switch and delete local documents from the sidebar. Ch
 A: Yes. The core editor, preview and PDF export are free and need no account.
 
 **Q: Are my documents uploaded?**
-A: No. Editing and PDF generation happen in your browser; documents are saved locally in browser storage and are not uploaded to the server for conversion.
+A: No. Editing and PDF generation happen in your browser; documents are saved locally in browser storage and are not uploaded to the server. The server only handles registration, sign-in and account authentication, plus anonymous usage events.
 
 **Q: Can I select and copy text in the exported PDF?**
 A: Yes by default. The primary PDF pipeline produces text-based PDFs. A fallback image-based PDF path exists if the primary pipeline is unavailable.
