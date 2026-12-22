@@ -310,3 +310,11 @@ WantedBy=multi-user.target
 - 验证：`tsc --noEmit`、`npm run build` 通过；新增 `textPdfOptions.test.ts`（`hexToRgba`、水印映射、KaTeX 字体文件名解析），加上既有 7 个测试文件共 8 个测试全部通过；`npx tsx --test ...`。
 - 无头 Chrome（本地 dev、`vite preview`、线上 https://markdowntopdf.cn）加载含中文/表格/代码/KaTeX/Mermaid/脚注/60 节长文的文档，点击「下载 PDF」得到 10 页 167 KB PDF：`pdftotext` 可提取正文与页码，`pdfinfo` 显示 `Tagged: yes`、Title 为文档名，KaTeX 公式与 Mermaid 图可见；长表格（80 行）每页重复表头；60 函数长代码块按行断页、无行内截断；启用水印后水印文字出现在 `pdftotext` 输出且可视化正常。阻断 `/fonts/**` 请求时仍可下载 jsPDF 图片回退版。
 - 已知限制：当前只嵌入 Source Han Sans SC + KaTeX 字体，其他非拉丁文字（阿拉伯语、泰语、印地语等）暂按回退字体处理；未提供自定义纸张、页边距、模板设置。
+
+### 功能迭代：SEO 与 GEO（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T020240Z`，`REVISION` 为 commit `4e3f20e`。
+- 技术 SEO：新增 `robots.txt`（排除 `/api/`、登录、注册、统计、wasm 演示；公开页允许）、`sitemap.xml`（首页/help/terms/privacy，含 lastmod）、`og-image.png`（1200×630）；`index.html` 增加绝对 URL 的 Open Graph / Twitter 标签、canonical、robots 指令、WebSite / WebApplication / Organization JSON-LD 与 `<noscript>` 静态摘要。
+- 动态页面元信息：`src/seo/pageSeo.ts` + `usePageSeo.ts` 按路由与语言更新 title / description / canonical / og / twitter / robots；登录、注册、统计和其他非公开路由设为 `noindex, follow`；帮助页注入 BreadcrumbList + HowTo + FAQPage，条款与隐私页注入 WebPage + dateModified。
+- GEO（Generative Engine Optimization）：新增 `llms.txt`、`llms-full.txt`，包含站点事实、页面索引、支持语法、使用步骤、隐私说明和 FAQ，并附该文件在 `robots.txt` 中允许常见 AI 爬虫。
+- 验证：构建、全部单测（含新增 `pageSeo.test.ts`、190 翻译键）、i18n smoke 通过；生产无头 Chrome 验证 5 条路由的 title/description/canonical/robots/JSON-LD、中英文切换；线上 `robots.txt`、`sitemap.xml`、`llms.txt`、`llms-full.txt`、`og-image.png` 均返回 200。
