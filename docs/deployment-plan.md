@@ -381,14 +381,14 @@ WantedBy=multi-user.target
 - `SiteFooterLinks` 在 ICP/帮助等链接上方新增 slogan；简体中文按原文使用「本地运行，不经过 AI，这里是你的思考领地。」，28 种语言均有对应 `footer.slogan` 文案；首页 footer 上下间距略增。
 - 验证：本地 clean worktree 与线上均通过页脚检查——7 个页面均显示 slogan、位于 ICP 之前、28 种语言切换均显示对应文案、英文链接未受影响、375px 移动端无横向溢出、0 console error；`locales.test.ts`（28 种语言 × 197 键）、信息页与编辑体验回归通过。
 
-### 功能：工具栏等比字体缩放（2026-12-22）
+### 功能：工具栏字号缩放（仅编辑器文字，2026-12-22）
 
-- 发布：`/work/markdowntopdf.cn/releases/20261222T033703Z`，`REVISION` 为 commit `aa0afe3`。
-- 编辑器工具栏最右侧新增字号控件：`A−` / 当前百分比 / `A+`，范围 80%–200%、每次 10%；点击百分比恢复 100%，到达上下限时对应按钮禁用。`aria-label`、`role=group`、`aria-live` 覆盖中英文及全部 28 个 locale（新增 4 个翻译键，现为 194 键）。
-- 实现：字号状态在 `fontScaleStore`，持久化到 localStorage `mdp_font_scale`；启动时 `main.tsx` 在渲染前恢复。通过设置 `html` 的百分比 `font-size` 等比缩放所有 rem-based Tailwind 文字（含预览、标题、正文、侧栏等），并保留用户浏览器默认字号基线。CodeMirror 字号由 14px 改为 0.875rem、行号 12px 改为 0.75rem、侧栏 11px 改为 0.6875rem，编辑器文字与行号同步缩放；字号变化后调用 `requestMeasure` 重测。
-- PDF 输出保持固定版式：导出时用 `withNeutralFontScale` 临时把 root font-size 恢复为默认（文字版与截图回退都包括），导出完成或失败后恢复用户字号；线上验证 140% 下导出的 10 页、66 个书签与 100% 时一致，导出后 root font-size 仍为 140%。
-- 验证：新增 `fontScaleStore.test.ts`（默认值、步进、上下限、重置、持久化）与 10 个已有测试文件共 11 个通过；`tsc --noEmit`、`npm run build` 通过；无头 Chrome 以 1440/1024 宽度检查 80%/150%/200% 无横向溢出、无页面滚动；本地与线上验证 100% → 110% → 120% → 130% 重载保持、预览字号同步（20.8px @130%）、选区内容不变、80%/200% 禁用边界。390px 窄屏下 150% 以上仍会受既有固定宽度侧栏影响（非本次新增的布局限制）。
-
+- 首版发布：`/work/markdowntopdf.cn/releases/20261222T033703Z`（`aa0afe3`）曾把字号控制实现为全站 root font-size 缩放；需求澄清后已更正为只缩放编辑区文字。
+- 更正发布：`/work/markdowntopdf.cn/releases/20261222T035206Z`，`REVISION` 为 commit `4439611`。
+- 编辑器工具栏最右侧新增字号控件：`A−` / 当前百分比 / `A+`，范围 80%–200%、每次 10%；点击百分比恢复 100%，到达上下限时对应按钮禁用。`aria-label`、`role=group`、`aria-live` 覆盖全部 28 个 locale（4 个翻译键，现为 194 键）。
+- 实现：`fontScaleStore` 持久化到 localStorage `mdp_font_scale`；启动时 `main.tsx` 在渲染前应用。`applyFontScale` 只在 documentElement 设置 CSS 变量 `--mdp-editor-font-scale`；仅 CodeMirror `.cm-editor` 字号用 `calc(14px * var(...))`、行号用 `calc(12px * var(...))`。其他界面、预览和标题不读取该变量，字号都不变（110% 时预览仍为 16px、h1 仍为 30px）；字号变化后 `requestMeasure` 重测。
+- PDF：不再改动 root font-size，无需导出时临时中和；140% 下导出仍为 10 页、66 个书签，与 100% 时一致。
+- 验证：`fontScaleStore.test.ts` 增加断言（scale 写入编辑器 CSS 变量、`style.fontSize` 不变）；11 个单测文件通过；`tsc --noEmit`、`npm run build` 通过；本地与线上无头 Chrome：100%→110% 时 CM 字号 14→15.4px、root font-size 保持空、body 16px、sidebar 14px/256px、文档标题 18px 不变，预览 16px/h1 30px 不变；110% 重载保持；200% 时编辑器 28px 且按钮禁用，80% 边界同样禁用。
 ### 统计接入：百度统计（2026-12-22）
 
 - 发布：`/work/markdowntopdf.cn/releases/20261222T033919Z`，`REVISION` 为 commit `3c0abcf`（含 `0705832` 百度统计接入、`4b2ac40` SPA 页面浏览修复，以及并行提交的字体缩放 `ee237b3`）。
