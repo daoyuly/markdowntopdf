@@ -173,3 +173,10 @@ MIT License
 - 路由页面、编辑器、Markdown 预览、PDF 导出（文字版/回退版）和非内置语言包均按需加载：`React.lazy`、动态 `import()`。语言包仅内置 English、简体中文、繁體中文，其余 25 种在切换时加载。
 - `vite.config.ts` 生成 manifest，`scripts/prerender-seo.mjs` 为首页注入 Editor chunk 的 `modulepreload`；侧栏 logo 与 favicon 改用 4KB 的 WebP。
 - Nginx 开启 `gzip_comp_level 6`，进一步降低 JS/CSS 传输体积。
+
+## 编辑体验
+
+- 打开/新建/切换文档后自动聚焦编辑器；Tab 缩进、Shift+Tab 反缩进；Cmd/Ctrl+S 立即保存；Cmd/Ctrl+Z / Shift+Cmd/Ctrl+Z 撤销重做；Cmd/Ctrl+F 搜索。
+- 点工具栏按钮不会丢失选区与焦点；每个文档保留自己的撤销历史与滚动位置，切换预览再回来也能继续撤销。
+- 工具栏按钮补齐了本地化 `aria-label`，编辑器/预览/全屏切换有 `aria-pressed` 状态。
+- 编辑体验的自动化测试见 [`web/scripts/editor-experience-check.mjs`](web/scripts/editor-experience-check.mjs)，测试设计与验收记录见 [`docs/editor-experience-test-plan.md`](docs/editor-experience-test-plan.md)。

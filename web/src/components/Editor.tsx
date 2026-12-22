@@ -176,7 +176,9 @@ const Editor = () => {
     
     // 确保编辑器在DOM变化时正确渲染
     EditorView.domEventHandlers({
-      scroll: () => {
+      scroll: (_event, view) => {
+        const docId = editorDocIdRef.current
+        if (docId) editorScrollCacheRef.current.set(docId, view.scrollDOM.scrollTop)
         if (editorViewRef.current) {
           editorViewRef.current.requestMeasure()
         }
@@ -229,7 +231,12 @@ const Editor = () => {
     const docId = editorDocIdRef.current
     if (!view || !docId) return
     editorStateCacheRef.current.set(docId, view.state)
-    editorScrollCacheRef.current.set(docId, view.scrollDOM.scrollTop)
+    // After the editor DOM has been detached (e.g. when switching to preview)
+    // reading scrollTop would give 0. The last scroll event already cached
+    // the real position, so only refresh it while the view is connected.
+    if (view.scrollDOM.isConnected) {
+      editorScrollCacheRef.current.set(docId, view.scrollDOM.scrollTop)
+    }
   }, [])
 
   // 清理编辑器
@@ -275,8 +282,15 @@ const Editor = () => {
     requestAnimationFrame(() => {
       if (editorViewRef.current !== view) return
       view.requestMeasure()
-      if (scrollTop !== undefined) view.scrollDOM.scrollTop = scrollTop
       view.focus()
+      if (scrollTop !== undefined) {
+        // Focusing may scroll the cursor back into view, so restore the
+        // saved scroll position afterwards (and once more after layout).
+        view.scrollDOM.scrollTop = scrollTop
+        requestAnimationFrame(() => {
+          if (editorViewRef.current === view) view.scrollDOM.scrollTop = scrollTop
+        })
+      }
     })
   }, [createExtensions, cleanupEditor])
 
