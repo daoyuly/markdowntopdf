@@ -21,6 +21,16 @@ const EXCLUDED = new Set([
   'fonts/SourceHanSansSC-Regular.ttf',
 ])
 
+// Must match COMMON_FONT_QUERY in src/utils/textPdfGenerator.tsx. A returning
+// visitor can still be controlled by the previous service worker while the new
+// one installs; the query keeps that old cache from serving the previous
+// Common glyph subset after the subset has changed.
+const COMMON_FONT_QUERY = '?v=2'
+const COMMON_FONT_PATHS = new Set([
+  '/fonts/SourceHanSansSC-Regular-Common.ttf',
+  '/fonts/NotoSansSC-Bold-Common.ttf',
+])
+
 // Univer and the sheet editor are large, on-demand tools. They are runtime
 // cached (like any other same-origin asset) the first time the user opens a
 // sheet, but must not inflate the install-time precache for every visitor.
@@ -61,7 +71,8 @@ for (const rel of files) {
     urls.add('/' + rel.slice(0, -'index.html'.length).replace(/\/$/, ''))
     urls.add('/' + rel)
   } else {
-    urls.add('/' + rel)
+    const url = '/' + rel
+    urls.add(COMMON_FONT_PATHS.has(url) ? url + COMMON_FONT_QUERY : url)
   }
 }
 

@@ -2,7 +2,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import type { ExportOptions, FontConfig } from 'dompdf.js'
 import MarkdownDocument from '../components/MarkdownDocument'
 import { useWatermarkStore } from '../stores/watermarkStore'
-import { waitForExportContent } from './pdfReadiness'
+import { waitForExportContent, waitForNextPaint } from './pdfReadiness'
 import { isolateCodeLines } from './pdfDomFixes'
 import {
   addPdfOutline,
@@ -26,6 +26,10 @@ import {
 const A4_WIDTH_PT = 595.28
 const PAGE_MARGIN_PT = 34
 const PAGE_CONTENT_WIDTH_PX = Math.round((A4_WIDTH_PT - PAGE_MARGIN_PT * 2) * (96 / 72))
+// Bump this when the Common glyph set changes so an old installed service
+// worker cannot keep serving the previous subset. Keep in sync with
+// generate-offline.mjs.
+const COMMON_FONT_QUERY = '?v=2'
 
 const fontBytesPromises = new Map<string, Promise<Uint8Array>>()
 
@@ -67,7 +71,7 @@ const loadTextPdfFontConfig = async ({
     {
       path: useFull
         ? '/fonts/SourceHanSansSC-Regular.ttf'
-        : '/fonts/SourceHanSansSC-Regular-Common.ttf',
+        : `/fonts/SourceHanSansSC-Regular-Common.ttf${COMMON_FONT_QUERY}`,
       config: {
         fontFamily: TEXT_PDF_CJK_FONT_FAMILY,
         fontWeight: 400,
@@ -75,7 +79,9 @@ const loadTextPdfFontConfig = async ({
       },
     },
     {
-      path: useFull ? '/fonts/NotoSansSC-Bold.ttf' : '/fonts/NotoSansSC-Bold-Common.ttf',
+      path: useFull
+        ? '/fonts/NotoSansSC-Bold.ttf'
+        : `/fonts/NotoSansSC-Bold-Common.ttf${COMMON_FONT_QUERY}`,
       config: {
         fontFamily: TEXT_PDF_CJK_FONT_FAMILY,
         fontWeight: 700,
@@ -236,17 +242,35 @@ export const generateTextPDF = async (
 
   try {
     const dompdfPromise = loadDompdf()
+    const watermark = buildTextPdfWatermark(useWatermarkStore.getState().getSnapshot())
+    const pickFontOptions = (): TextPdfFontOptions => ({
+      useFull:
+        needsFullFontCoverage(collectCoverageText(host)) ||
+        (watermark ? needsFullFontCoverage(watermark.text) : false),
+      useMono: Boolean(host.querySelector('pre, code, kbd')),
+      katexFiles: collectUsedKatexFontFiles(host),
+    })
+    const fontOptionsKey = (options: TextPdfFontOptions) =>
+      `${options.useFull}|${options.useMono}|${options.katexFiles.join(',')}`
+
+    // Start the font download as soon as the first paint has committed instead
+    // of afterwards: waiting for Mermaid/images/document.fonts can take several
+    // seconds on a cold load, and font downloads are independent.
+    await waitForNextPaint()
+    const earlyFontOptions = pickFontOptions()
+    const earlyFontsPromise = loadTextPdfFontConfig(earlyFontOptions)
+    void earlyFontsPromise.catch(() => {})
     await waitForExportContent(host)
     isolateCodeLines(host)
-    const watermark = buildTextPdfWatermark(useWatermarkStore.getState().getSnapshot())
-    const useFullFonts =
-      needsFullFontCoverage(collectCoverageText(host)) ||
-      (watermark ? needsFullFontCoverage(watermark.text) : false)
-    const katexFiles = collectUsedKatexFontFiles(host)
-    const useMono = Boolean(host.querySelector('pre, code, kbd'))
+    // Mermaid can add text after its module has loaded, so re-check once the
+    // content is fully settled. If the requirement changed, use a new config;
+    // the per-file fetch cache shares anything that was already started.
+    const fontOptions = pickFontOptions()
     const [dompdfModule, fonts] = await Promise.all([
       dompdfPromise,
-      loadTextPdfFontConfig({ useFull: useFullFonts, useMono, katexFiles }),
+      fontOptionsKey(fontOptions) === fontOptionsKey(earlyFontOptions)
+        ? earlyFontsPromise
+        : loadTextPdfFontConfig(fontOptions),
     ])
     const dompdf = dompdfModule.default
 
