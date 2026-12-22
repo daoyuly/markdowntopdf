@@ -165,3 +165,10 @@ MIT License
 - `web/src/seo/pageSeo.ts` / `usePageSeo.ts` 按路由与界面语言更新 title、description、canonical、Open Graph、Twitter Card 与 robots 指令；帮助页输出 HowTo + FAQPage + BreadcrumbList 结构化数据，条款与隐私页输出 WebPage 结构化数据；登录、注册、统计页为 noindex。
 - `web/index.html` 内嵌 WebSite / WebApplication / Organization JSON-LD、`<noscript>` 静态内容与完整分享标签。
 - `npm run build` 在 Vite 构建后执行 `web/scripts/prerender-seo.mjs`，为 `/help`、`/terms`、`/privacy` 生成带正文、页面级 meta 与 JSON-LD 的静态 HTML，不执行 JavaScript 的爬虫也能读取内容。
+
+## 性能
+
+- 首屏入口 JS 由约 2.6MB 降至约 157KB（gzip 约 54KB）；首屏 HTML 内置同步样式与 `boot-screen`，脚本加载前即可显示加载界面，并由 App 挂载后移除。
+- 路由页面、编辑器、Markdown 预览、PDF 导出（文字版/回退版）和非内置语言包均按需加载：`React.lazy`、动态 `import()`。语言包仅内置 English、简体中文、繁體中文，其余 25 种在切换时加载。
+- `vite.config.ts` 生成 manifest，`scripts/prerender-seo.mjs` 为首页注入 Editor chunk 的 `modulepreload`；侧栏 logo 与 favicon 改用 4KB 的 WebP。
+- Nginx 开启 `gzip_comp_level 6`，进一步降低 JS/CSS 传输体积。

@@ -325,3 +325,10 @@ WantedBy=multi-user.target
 - 构建时执行 `web/scripts/prerender-seo.mjs`：用 React SSR 生成 `/help`、`/terms`、`/privacy` 的中文静态 HTML，替换各页 title/description/canonical/OG/Twitter，并写入对应 JSON-LD；不执行 JavaScript 的爬虫也能读取正文。`web/package.json` 的 `build` 已包含该步骤。
 - 预渲染输出为 `dist/<route>/index.html`。Nginx 的 `location /` 改为 `try_files $uri $uri/index.html /index.html;`，使 `/help` 以 200 返回静态 HTML 而不是 301 到 `/help/`，canonical 保持一致；已同步 `/etc/nginx/markdowntopdf.cn.conf` 并 reload。
 - 验证：构建（含 prerender）通过；原始 curl 验证三个 URL 均为 200，HTML 有正确 title、H1、正文与 JSON-LD；生产无头 Chrome 验证预渲染后的 hydration/路由元信息、语言切换与结构化数据全部通过，原有单测/190 翻译键校验继续通过。
+
+### 性能优化：首屏加载（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T025249Z`，`REVISION` 为 commit `18ed5d5`。随后 Nginx 增加 `gzip_comp_level 6`（配置提交待记）。
+- 入口 JS `index-*.js` 从 2.6MB（gzip 约 794KB）降至约 157KB（gzip 约 54KB）。路由页面、编辑器、Markdown 预览、PDF 生成器和 25 个非内置语言包全部按需加载；语言包仅内置 en / zh / zh-TW。
+- 首屏 `index.html` 内置 `boot-screen`（样式内联），主脚本加载前即可绘制；App useEffect 挂载后移除。manifest + `modulepreload` 提前加载 Editor chunk；logo/favicon 由 96KB/45KB PNG/ICO 改用 4KB WebP。
+- 验证：`npm run build`、全部单测通过；`npm run build` 输出中 Editor 等 chunk 分离正常；本地 preview 冷缓存无头 Chrome FCP 24–60ms、编辑器就绪约 100–140ms；生产 FCP 108–120ms、LCP 140ms（测试机网络下载 Editor 约 1.4s，缓存后更快）。i18n、样本预览、信息页、SEO、选区、富 Markdown PDF 导出回归全部通过。
