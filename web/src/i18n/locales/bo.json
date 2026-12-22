@@ -329,5 +329,15 @@
     "cancel": "བོར།",
     "deleteConfirm": "“{{title}}”དང་དེའི་ཕྲུ་གུ་ཡིག་གཟུགས་ཚང་མ་བསྲེག་རྒྱུ་ཡིན་ནམ། འདི་ཡིས་ཡིག་ཆ་ད་ལྟའི་འདི་བསྒྱུར་བཅོས་བྱེད་རྒྱུ་ཡིན།",
     "saveFailed": "བསྒྱུར་བཅོས་བྱས་པ་དེ་ཡང་བསྐྱར་དུ་ཡིག་ཆ་དེའི་ནང་བྲིས་མ་ཐུབ། གྱེར་ཁ་དེ་བསྐྱར་དུ་ཞིབ་དཔྱད་བྱས་ཏེ་བསྐྱར་དུ་འབད་ཚོད་བྱོས།"
+  },
+  "slides": {
+    "title": "Slides",
+    "hint": "Turn this document into slides and start presenting",
+    "empty": "Nothing to present yet. Add some content or headings first.",
+    "previous": "Previous slide",
+    "next": "Next slide",
+    "exit": "Exit presentation",
+    "keyboardHint": "Use ← → to navigate · Esc to exit",
+    "counter": "Slide {{current}} of {{total}}"
   }
 }

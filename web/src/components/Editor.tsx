@@ -48,12 +48,14 @@ import {
   Minus,
   Network,
   PencilRuler,
+  Presentation,
   Type
 } from 'lucide-react'
 
 const MarkdownPreview = lazy(() => import('./MarkdownPreview'))
 const DrawingModal = lazy(() => import('./DrawingModal'))
 const MindMapView = lazy(() => import('./MindMapView'))
+const SlidesView = lazy(() => import('./SlidesView'))
 
 // Same as CodeMirror's selectLine command, but without the trailing line
 // break, so the cursor stays on the selected line instead of moving to the
@@ -97,7 +99,7 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
   const { t } = useTranslation()
   const { content, documentName, setContent, addDocument, activeDocumentId } = useEditorStore()
   const fontScale = useFontScaleStore((state) => state.scale)
-  const [viewMode, setViewMode] = useState<'editor' | 'preview' | 'mindmap'>('editor')
+  const [viewMode, setViewMode] = useState<'editor' | 'preview' | 'mindmap' | 'slides'>('editor')
   const isPreview = viewMode === 'preview'
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [drawingSession, setDrawingSession] = useState<DrawingSession | null>(null)
@@ -904,6 +906,19 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
             {t('editor.preview')}
           </button>
           <button
+            onClick={() => setViewMode('slides')}
+            aria-pressed={viewMode === 'slides'}
+            className={`shrink-0 whitespace-nowrap px-2 py-1.5 rounded text-sm font-medium transition-colors lg:px-3 lg:py-1 ${
+              viewMode === 'slides'
+                ? 'bg-blue-500 text-white shadow-sm'
+                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+            }`}
+            title={t('slides.hint')}
+          >
+            <Presentation size={14} className="inline mr-1" />
+            {t('slides.title')}
+          </button>
+          <button
             onClick={() => setViewMode('mindmap')}
             aria-pressed={viewMode === 'mindmap'}
             className={`shrink-0 whitespace-nowrap px-2 py-1.5 rounded text-sm font-medium transition-colors lg:px-3 lg:py-1 ${
@@ -948,7 +963,25 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
         }}
         onDrop={handleEditorDrop}
       >
-        {viewMode === 'mindmap' ? (
+        {viewMode === 'slides' ? (
+          <Suspense
+            fallback={
+              <div className="flex h-full items-center justify-center">
+                <div
+                  className="h-8 w-8 animate-spin rounded-full border-2 border-blue-500 border-t-transparent"
+                  role="status"
+                  aria-label="Loading"
+                />
+              </div>
+            }
+          >
+            <SlidesView
+              content={content}
+              documentName={documentName}
+              onExit={() => setViewMode('editor')}
+            />
+          </Suspense>
+        ) : viewMode === 'mindmap' ? (
           <div className="h-full">
             <Suspense
               fallback={

@@ -329,5 +329,15 @@
     "cancel": "Annuler",
     "deleteConfirm": "Supprimer « {{title}} » et tous ses nœuds enfants ? Cela modifiera le document actuel.",
     "saveFailed": "Impossible d'enregistrer la modification dans le document. Veuillez vérifier le nœud et réessayer."
+  },
+  "slides": {
+    "title": "Diapositives",
+    "hint": "Transformez ce document en diapositives et commencez la présentation",
+    "empty": "Rien à présenter pour le moment. Ajoutez d’abord du contenu ou des titres.",
+    "previous": "Diapositive précédente",
+    "next": "Diapositive suivante",
+    "exit": "Quitter la présentation",
+    "keyboardHint": "Utilisez ← → pour naviguer · Échap pour quitter",
+    "counter": "Diapositive {{current}} sur {{total}}"
   }
 }

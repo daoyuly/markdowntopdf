@@ -329,5 +329,15 @@
     "cancel": "Abbrechen",
     "deleteConfirm": "„{{title}}“ und alle untergeordneten Knoten löschen? Dadurch wird das aktuelle Dokument geändert.",
     "saveFailed": "Die Änderung konnte nicht wieder in das Dokument geschrieben werden. Bitte überprüfen Sie den Knoten und versuchen Sie es erneut."
+  },
+  "slides": {
+    "title": "Folien",
+    "hint": "Dieses Dokument in Folien umwandeln und die Präsentation starten",
+    "empty": "Noch keine Inhalte zum Präsentieren. Füge zuerst Inhalt oder Überschriften hinzu.",
+    "previous": "Vorherige Folie",
+    "next": "Nächste Folie",
+    "exit": "Präsentation beenden",
+    "keyboardHint": "Mit ← → navigieren · Esc zum Beenden",
+    "counter": "Folie {{current}} von {{total}}"
   }
 }

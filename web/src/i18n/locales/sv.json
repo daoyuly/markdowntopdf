@@ -329,5 +329,15 @@
     "cancel": "Avbryt",
     "deleteConfirm": "Radera \"{{title}}\" och alla dess underordnade noder? Detta kommer att ändra det aktuella dokumentet.",
     "saveFailed": "Det gick inte att skriva tillbaka ändringen till dokumentet. Kontrollera noden och försök igen."
+  },
+  "slides": {
+    "title": "Bilder",
+    "hint": "Gör dokumentet till bilder och börja presentera",
+    "empty": "Inget att presentera ännu. Lägg till innehåll eller rubriker först.",
+    "previous": "Föregående bild",
+    "next": "Nästa bild",
+    "exit": "Avsluta presentationen",
+    "keyboardHint": "Använd ← → för att navigera · Esc för att avsluta",
+    "counter": "Bild {{current}} av {{total}}"
   }
 }

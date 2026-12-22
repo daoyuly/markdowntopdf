@@ -329,5 +329,15 @@
     "cancel": "İptal et",
     "deleteConfirm": "\"{{title}}\" ve tüm alt düğümleri silinsin mi? Bu işlem, geçerli belgeyi değiştirecektir.",
     "saveFailed": "Değişiklik belgeye yazılamadı. Lütfen düğümü kontrol edin ve tekrar deneyin."
+  },
+  "slides": {
+    "title": "Slaytlar",
+    "hint": "Bu belgeyi slaytlara dönüştür ve sunumu başlat",
+    "empty": "Henüz sunulacak bir şey yok. Önce içerik veya başlık ekleyin.",
+    "previous": "Önceki slayt",
+    "next": "Sonraki slayt",
+    "exit": "Sunumdan çık",
+    "keyboardHint": "Gezinmek için ← → · çıkmak için Esc",
+    "counter": "Slayt {{current}} / {{total}}"
   }
 }

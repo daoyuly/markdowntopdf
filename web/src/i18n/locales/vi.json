@@ -329,5 +329,15 @@
     "cancel": "Hủy",
     "deleteConfirm": "Xóa “{{title}}” và tất cả các nút con của nó? Thao tác này sẽ thay đổi tài liệu hiện tại.",
     "saveFailed": "Không thể ghi lại thay đổi vào tài liệu. Vui lòng kiểm tra nút và thử lại."
+  },
+  "slides": {
+    "title": "Trang trình chiếu",
+    "hint": "Chuyển tài liệu này thành trang trình chiếu và bắt đầu thuyết trình",
+    "empty": "Chưa có nội dung để trình bày. Hãy thêm nội dung hoặc tiêu đề trước.",
+    "previous": "Trang trước",
+    "next": "Trang tiếp theo",
+    "exit": "Thoát trình chiếu",
+    "keyboardHint": "Dùng ← → để chuyển trang · Esc để thoát",
+    "counter": "Trang {{current}} / {{total}}"
   }
 }

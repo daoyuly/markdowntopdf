@@ -329,5 +329,15 @@
     "cancel": "Cancelar",
     "deleteConfirm": "¿Eliminar «{{title}}» y todos sus nodos secundarios? Esto cambiará el documento actual.",
     "saveFailed": "No se ha podido volver a escribir el cambio en el documento. Compruebe el nodo e inténtelo de nuevo."
+  },
+  "slides": {
+    "title": "Diapositivas",
+    "hint": "Convierte este documento en diapositivas y empieza a presentar",
+    "empty": "Aún no hay nada que presentar. Añade contenido o títulos primero.",
+    "previous": "Diapositiva anterior",
+    "next": "Diapositiva siguiente",
+    "exit": "Salir de la presentación",
+    "keyboardHint": "Usa ← → para navegar · Esc para salir",
+    "counter": "Diapositiva {{current}} de {{total}}"
   }
 }

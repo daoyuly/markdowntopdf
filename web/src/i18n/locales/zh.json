@@ -329,5 +329,15 @@
     "cancel": "取消",
     "deleteConfirm": "删除节点“{{title}}”及其所有子节点？这会修改当前文档。",
     "saveFailed": "写回文档失败，请检查节点后重试。"
+  },
+  "slides": {
+    "title": "演示",
+    "hint": "把当前文档按标题或分隔线转换为幻灯片并开始演示",
+    "empty": "暂无可演示的内容。请先写些内容或添加标题。",
+    "previous": "上一页",
+    "next": "下一页",
+    "exit": "退出演示",
+    "keyboardHint": "← / → 切换幻灯片 · Esc 退出",
+    "counter": "第 {{current}} / {{total}} 页"
   }
 }

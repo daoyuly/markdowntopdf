@@ -329,5 +329,15 @@
     "cancel": "Annuleren",
     "deleteConfirm": "‘{{title}}’ en alle onderliggende knooppunten verwijderen? Hierdoor wordt het huidige document gewijzigd.",
     "saveFailed": "Kan de wijziging niet terugschrijven naar het document. Controleer het knooppunt en probeer het opnieuw."
+  },
+  "slides": {
+    "title": "Dia's",
+    "hint": "Dit document omzetten naar dia’s en de presentatie starten",
+    "empty": "Nog niets om te presenteren. Voeg eerst inhoud of koppen toe.",
+    "previous": "Vorige dia",
+    "next": "Volgende dia",
+    "exit": "Presentatie sluiten",
+    "keyboardHint": "Gebruik ← → om te navigeren · Esc om te sluiten",
+    "counter": "Dia {{current}} van {{total}}"
   }
 }

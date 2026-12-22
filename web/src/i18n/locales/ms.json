@@ -329,5 +329,15 @@
     "cancel": "Batal",
     "deleteConfirm": "Hapuskan “{{title}}” dan semua nod anakannya? Ini akan mengubah dokumen semasa.",
     "saveFailed": "Tidak dapat menulis semula perubahan ke dalam dokumen. Sila semak nod dan cuba sekali lagi."
+  },
+  "slides": {
+    "title": "Slaid",
+    "hint": "Tukar dokumen ini kepada slaid dan mula membentangkan",
+    "empty": "Belum ada apa-apa untuk dibentangkan. Tambah kandungan atau tajuk dahulu.",
+    "previous": "Slaid sebelumnya",
+    "next": "Slaid seterusnya",
+    "exit": "Keluar daripada pembentangan",
+    "keyboardHint": "Gunakan ← → untuk menavigasi · Esc untuk keluar",
+    "counter": "Slaid {{current}} daripada {{total}}"
   }
 }

@@ -329,5 +329,15 @@
     "cancel": "Batal",
     "deleteConfirm": "Hapus “{{title}}” dan semua node turunannya? Ini akan mengubah dokumen saat ini.",
     "saveFailed": "Tidak dapat menuliskan kembali perubahan ke dokumen. Periksa node dan coba lagi."
+  },
+  "slides": {
+    "title": "Slide",
+    "hint": "Ubah dokumen ini menjadi slide dan mulai presentasi",
+    "empty": "Belum ada yang bisa dipresentasikan. Tambahkan konten atau judul terlebih dahulu.",
+    "previous": "Slide sebelumnya",
+    "next": "Slide berikutnya",
+    "exit": "Keluar dari presentasi",
+    "keyboardHint": "Gunakan ← → untuk navigasi · Esc untuk keluar",
+    "counter": "Slide {{current}} dari {{total}}"
   }
 }

@@ -329,5 +329,15 @@
     "cancel": "Cancelar",
     "deleteConfirm": "Excluir “{{title}}” e todos os seus nós filhos? Isso alterará o documento atual.",
     "saveFailed": "Não foi possível gravar a alteração de volta no documento. Verifique o nó e tente novamente."
+  },
+  "slides": {
+    "title": "Slides",
+    "hint": "Transforme este documento em slides e inicia a apresentação",
+    "empty": "Ainda não há nada para apresentar. Adicione conteúdo ou títulos primeiro.",
+    "previous": "Slide anterior",
+    "next": "Próximo slide",
+    "exit": "Sair da apresentação",
+    "keyboardHint": "Use ← → para navegar · Esc para sair",
+    "counter": "Slide {{current}} de {{total}}"
   }
 }

@@ -329,5 +329,15 @@
     "cancel": "Zrušit",
     "deleteConfirm": "Smazat „{{title}}“ a všechny jeho podřízené uzly? Tím se změní aktuální dokument.",
     "saveFailed": "Změnu se nepodařilo zapsat zpět do dokumentu. Zkontrolujte uzel a zkuste to znovu."
+  },
+  "slides": {
+    "title": "Snímky",
+    "hint": "Převést tento dokument na snímky a spustit prezentaci",
+    "empty": "Zatím není co prezentovat. Nejprve přidejte obsah nebo nadpisy.",
+    "previous": "Předchozí snímek",
+    "next": "Další snímek",
+    "exit": "Ukončit prezentaci",
+    "keyboardHint": "Pohyb ← → · Esc pro ukončení",
+    "counter": "Snímek {{current}} z {{total}}"
   }
 }

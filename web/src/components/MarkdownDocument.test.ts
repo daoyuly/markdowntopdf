@@ -63,6 +63,7 @@ const content = [
   '```',
   '',
   '![drawing](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M/wHwAF/gL+2o4Z7wAAAABJRU5ErkJggg==)',
+  '![photo](data:image/jpeg;base64,AAAA)',
   '![svg probe](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxzY3JpcHQ+YWxlcnQoMSk8L3NjcmlwdD48L3N2Zz4=)',
 ].join('\n')
 
@@ -93,7 +94,8 @@ assert.match(html, /text-align:center/i, 'table column alignment is preserved')
 assert.match(html, /type="checkbox"[^>]*checked=""/, 'task list checkbox is checked')
 assert.match(html, /<ul class="list-none/, 'task list uses the no-bullet layout')
 assert.match(html, /src="data:image\/png;base64,/, 'drawing PNG data URL is allowed')
-assert.doesNotMatch(html, /data:image\/svg\+xml/, 'non-PNG data image URLs are blocked')
+assert.match(html, /src="data:image\/jpeg;base64,AAAA"/, 'pasted JPEG data URLs are allowed')
+assert.doesNotMatch(html, /data:image\/svg\+xml/, 'SVG data image URLs are blocked')
 
 const drawingContent = [
   '![画图][mdp-drawing-test]',

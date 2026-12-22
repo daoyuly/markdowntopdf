@@ -329,5 +329,15 @@
     "cancel": "Cancel",
     "deleteConfirm": "Delete “{{title}}” and all its child nodes? This will change the current document.",
     "saveFailed": "Could not write the change back to the document. Please check the node and try again."
+  },
+  "slides": {
+    "title": "Slides",
+    "hint": "Turn this document into slides and start presenting",
+    "empty": "Nothing to present yet. Add some content or headings first.",
+    "previous": "Previous slide",
+    "next": "Next slide",
+    "exit": "Exit presentation",
+    "keyboardHint": "Use ← → to navigate · Esc to exit",
+    "counter": "Slide {{current}} of {{total}}"
   }
 }

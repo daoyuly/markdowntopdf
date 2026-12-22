@@ -108,10 +108,13 @@ const markdownSanitizeSchema = {
   },
 }
 
-const DRAWING_DATA_URL = /^data:image\/png;base64,[A-Za-z0-9+/=]+$/
+// Pasted and drawn images are embedded as data URLs. Drawings are always
+// PNG; pasted clipboard images may be JPEG, WebP, GIF, etc. Allow the common
+// safe raster formats (SVG stays blocked) so those images render in preview.
+const SAFE_IMAGE_DATA_URL = /^data:image\/(?:png|jpeg|jpg|gif|webp|bmp|avif);base64,[A-Za-z0-9+/=]+$/i
 
 const transformImageUri = (uri: string | null | undefined): string => {
-  if (typeof uri === 'string' && DRAWING_DATA_URL.test(uri)) return uri
+  if (typeof uri === 'string' && SAFE_IMAGE_DATA_URL.test(uri)) return uri
   return uriTransformer(uri ?? '')
 }
 

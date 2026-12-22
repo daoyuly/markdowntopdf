@@ -329,5 +329,15 @@
     "cancel": "Anuluj",
     "deleteConfirm": "Usunąć „{{title}}” i wszystkie jego węzły podrzędne? Spowoduje to zmianę bieżącego dokumentu.",
     "saveFailed": "Nie udało się zapisać zmiany z powrotem w dokumencie. Sprawdź węzeł i spróbuj ponownie."
+  },
+  "slides": {
+    "title": "Slajdy",
+    "hint": "Zamień ten dokument w slajdy i rozpocznij prezentację",
+    "empty": "Nie ma jeszcze czego prezentować. Dodaj najpierw treść lub nagłówki.",
+    "previous": "Poprzedni slajd",
+    "next": "Następny slajd",
+    "exit": "Zakończ prezentację",
+    "keyboardHint": "Użyj ← → do nawigacji · Esc, aby zakończyć",
+    "counter": "Slajd {{current}} z {{total}}"
   }
 }

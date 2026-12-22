@@ -329,5 +329,15 @@
     "cancel": "取消",
     "deleteConfirm": "刪除節點「{{title}}」及其所有子節點？這會修改目前文件。",
     "saveFailed": "寫回文件失敗，請檢查節點後重試。"
+  },
+  "slides": {
+    "title": "演示",
+    "hint": "將目前文件依標題或分隔線轉換為投影片並開始演示",
+    "empty": "尚無可演示的內容。請先撰寫內容或新增標題。",
+    "previous": "上一頁",
+    "next": "下一頁",
+    "exit": "結束演示",
+    "keyboardHint": "← / → 切換投影片 · Esc 結束",
+    "counter": "第 {{current}} / {{total}} 頁"
   }
 }

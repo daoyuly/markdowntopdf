@@ -329,5 +329,15 @@
     "cancel": "Annulla",
     "deleteConfirm": "Eliminare \"{{title}}\" e tutti i suoi nodi secondari? Questa operazione modificherà il documento corrente.",
     "saveFailed": "Impossibile riscrivere la modifica nel documento. Controlla il nodo e riprova."
+  },
+  "slides": {
+    "title": "Slide",
+    "hint": "Trasforma questo documento in slide e inizia la presentazione",
+    "empty": "Ancora nessun contenuto da presentare. Aggiungi prima contenuti o titoli.",
+    "previous": "Slide precedente",
+    "next": "Slide successiva",
+    "exit": "Esci dalla presentazione",
+    "keyboardHint": "Usa ← → per navigare · Esc per uscire",
+    "counter": "Slide {{current}} di {{total}}"
   }
 }

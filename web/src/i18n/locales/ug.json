@@ -329,5 +329,15 @@
     "cancel": "بەدرەپ قىلىش",
     "deleteConfirm": "“{{title}}” ۋە ئۇنىڭ بارلىق تۆۋەن قەدەم تۈگۈنلىرىنى ئۆچۈرەمسىز؟ بۇ ھازىرقى ھۆججەتنى ئۆزگەرتىدۇ.",
     "saveFailed": "ئۆزگەرتىشنى ھۇججەتكە قايتا يېزالمىدى. تۈگۈننى تەكشۈرۈپ، قايتا سىناپ بېقىڭ."
+  },
+  "slides": {
+    "title": "Slides",
+    "hint": "Turn this document into slides and start presenting",
+    "empty": "Nothing to present yet. Add some content or headings first.",
+    "previous": "Previous slide",
+    "next": "Next slide",
+    "exit": "Exit presentation",
+    "keyboardHint": "Use ← → to navigate · Esc to exit",
+    "counter": "Slide {{current}} of {{total}}"
   }
 }

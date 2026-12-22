@@ -1,0 +1,257 @@
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { ChevronLeft, ChevronRight, Maximize2, Minimize2, X } from 'lucide-react'
+import MarkdownDocument from './MarkdownDocument'
+import {
+  extractSlides,
+  withSlideDefinitions,
+  type SlideDeck,
+} from '../utils/slidesExtraction'
+
+interface SlidesViewProps {
+  content: string
+  documentName: string
+  onExit: () => void
+}
+
+interface CanvasSize {
+  width: number
+  height: number
+}
+
+const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
+  const { t } = useTranslation()
+  const deck: SlideDeck = useMemo(() => extractSlides(content), [content])
+  const total = deck.slides.length
+  const [index, setIndex] = useState(0)
+  const [isFullscreen, setIsFullscreen] = useState(false)
+  const [canvasSize, setCanvasSize] = useState<CanvasSize>({ width: 0, height: 0 })
+  const rootRef = useRef<HTMLDivElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
+
+  const currentIndex = total === 0 ? 0 : Math.min(index, total - 1)
+  const slide = total > 0 ? deck.slides[currentIndex] : null
+  const renderedContent = slide ? withSlideDefinitions(slide, deck.definitions) : ''
+
+  const goTo = useCallback(
+    (next: number) => {
+      setIndex(Math.max(0, Math.min(total - 1, next)))
+    },
+    [total]
+  )
+
+  useEffect(() => {
+    rootRef.current?.focus()
+  }, [])
+
+  useEffect(() => {
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previous
+    }
+  }, [])
+
+  useEffect(() => {
+    const handleFullscreen = () => setIsFullscreen(Boolean(document.fullscreenElement))
+    document.addEventListener('fullscreenchange', handleFullscreen)
+    return () => document.removeEventListener('fullscreenchange', handleFullscreen)
+  }, [])
+
+  useEffect(
+    () => () => {
+      if (document.fullscreenElement === rootRef.current) {
+        void document.exitFullscreen().catch(() => {})
+      }
+    },
+    []
+  )
+
+  useLayoutEffect(() => {
+    const stage = stageRef.current
+    if (!stage) return undefined
+    const update = () => {
+      const rect = stage.getBoundingClientRect()
+      const width = Math.max(0, Math.min(rect.width, rect.height * (16 / 9)))
+      setCanvasSize((previous) => {
+        const next = { width: Math.round(width), height: Math.round(width * (9 / 16)) }
+        return previous.width === next.width && previous.height === next.height ? previous : next
+      })
+    }
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(stage)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented) return
+      const target = event.target as HTMLElement | null
+      const interactive = Boolean(
+        target?.closest('button, a, input, textarea, select, [contenteditable="true"]')
+      )
+
+      if (event.key === 'Escape') {
+        if (document.fullscreenElement) return
+        event.preventDefault()
+        onExit()
+        return
+      }
+      if (event.altKey || event.ctrlKey || event.metaKey) return
+
+      let action: 'next' | 'prev' | 'first' | 'last' | null = null
+      switch (event.key) {
+        case 'ArrowRight':
+        case 'ArrowDown':
+        case 'PageDown':
+          action = 'next'
+          break
+        case 'ArrowLeft':
+        case 'ArrowUp':
+        case 'PageUp':
+          action = 'prev'
+          break
+        case 'Home':
+          action = 'first'
+          break
+        case 'End':
+          action = 'last'
+          break
+        case ' ':
+          if (interactive) return
+          action = event.shiftKey ? 'prev' : 'next'
+          break
+        default:
+          return
+      }
+      event.preventDefault()
+      if (action === 'first') goTo(0)
+      else if (action === 'last') goTo(total - 1)
+      else if (action === 'next') goTo(currentIndex + 1)
+      else goTo(currentIndex - 1)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [currentIndex, goTo, onExit, total])
+
+  const toggleFullscreen = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen()
+      else await rootRef.current?.requestFullscreen?.()
+    } catch {
+      // Fullscreen can be denied by the browser; the fixed overlay still works.
+    }
+  }
+
+  const liveLabel = slide
+    ? `${t('slides.counter', { current: currentIndex + 1, total })}${
+        slide.title ? ` — ${slide.title}` : ''
+      }`
+    : t('slides.empty')
+
+  return (
+    <div
+      ref={rootRef}
+      className="slides-view fixed inset-0 z-[80] flex flex-col bg-gray-950 text-white outline-none"
+      role="dialog"
+      aria-modal="true"
+      aria-label={t('slides.title')}
+      tabIndex={-1}
+      data-testid="slides-view"
+    >
+      <div className="flex min-h-0 items-center gap-2 px-3 py-2 text-sm text-gray-300 sm:px-5">
+        <span className="min-w-0 truncate font-medium text-gray-100">
+          {documentName || t('documents.untitled')}
+        </span>
+        <span className="ml-auto shrink-0 tabular-nums" aria-live="polite">
+          {liveLabel}
+        </span>
+        <button
+          type="button"
+          onClick={() => void toggleFullscreen()}
+          className="rounded p-1.5 text-gray-300 hover:bg-white/10 hover:text-white"
+          aria-label={isFullscreen ? t('editor.exitFullscreen') : t('editor.fullscreen')}
+          title={isFullscreen ? t('editor.exitFullscreen') : t('editor.fullscreen')}
+        >
+          {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+        </button>
+        <button
+          type="button"
+          onClick={onExit}
+          className="flex shrink-0 items-center gap-1 rounded px-2 py-1.5 text-gray-300 hover:bg-white/10 hover:text-white"
+          aria-label={t('slides.exit')}
+          title={t('slides.exit')}
+        >
+          <X size={16} />
+          <span className="hidden sm:inline">{t('slides.exit')}</span>
+        </button>
+      </div>
+
+      {total > 0 && (
+        <div className="h-0.5 shrink-0 bg-gray-800">
+          <div
+            className="h-full bg-blue-400 transition-[width] duration-200"
+            style={{ width: `${((currentIndex + 1) / total) * 100}%` }}
+          />
+        </div>
+      )}
+
+      <div ref={stageRef} className="flex min-h-0 flex-1 items-center justify-center p-3 sm:p-5">
+        {slide ? (
+          <section
+            key={slide.id}
+            className="slides-canvas shrink-0 overflow-hidden rounded-lg bg-white text-gray-900 shadow-2xl"
+            style={{
+              width: canvasSize.width > 0 ? canvasSize.width : '100%',
+              height: canvasSize.height > 0 ? canvasSize.height : undefined,
+              aspectRatio: canvasSize.width > 0 ? undefined : '16 / 9',
+            }}
+            aria-label={t('slides.counter', { current: currentIndex + 1, total })}
+          >
+            <div className="slides-canvas-inner h-full w-full overflow-hidden px-[5%] py-[4.5%]">
+              <div className="slides-document h-full overflow-y-auto pr-1">
+                <MarkdownDocument content={renderedContent} />
+              </div>
+            </div>
+          </section>
+        ) : (
+          <p className="text-center text-lg text-gray-300">{t('slides.empty')}</p>
+        )}
+      </div>
+
+      {total > 0 && (
+        <div className="flex shrink-0 items-center justify-center gap-3 px-4 pb-3 text-sm text-gray-400 sm:pb-4">
+          <span className="hidden sm:inline">{t('slides.keyboardHint')}</span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => goTo(currentIndex - 1)}
+              disabled={currentIndex === 0}
+              className="rounded-full p-2 text-gray-200 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
+              aria-label={t('slides.previous')}
+              title={t('slides.previous')}
+            >
+              <ChevronLeft size={20} />
+            </button>
+            <span className="min-w-[3.5rem] text-center tabular-nums" aria-live="polite">
+              {currentIndex + 1} / {total}
+            </span>
+            <button
+              type="button"
+              onClick={() => goTo(currentIndex + 1)}
+              disabled={currentIndex === total - 1}
+              className="rounded-full p-2 text-gray-200 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
+              aria-label={t('slides.next')}
+              title={t('slides.next')}
+            >
+              <ChevronRight size={20} />
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+export default SlidesView
