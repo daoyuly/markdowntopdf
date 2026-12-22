@@ -307,9 +307,19 @@
   },
   "mindmap": {
     "title": "Sơ đồ tư duy",
-    "hint": "Được tạo từ tiêu đề và cấu trúc danh sách của tài liệu. Kéo để di chuyển, cuộn để phóng to, nhấp vào một nút để thu gọn nhánh của nút đó.",
+    "hint": "Được tạo từ các tiêu đề và danh sách của tài liệu. Nhấp vào một nút để chọn nút đó, nhấp đúp để chỉnh sửa; kéo để di chuyển, cuộn để phóng to, nhấp vào vòng tròn để thu gọn một nhánh.",
     "fit": "Vừa với chế độ xem",
     "downloadSvg": "Tải xuống SVG",
-    "error": "Không thể xây dựng sơ đồ tư duy."
+    "error": "Không thể xây dựng sơ đồ tư duy.",
+    "editNode": "Chỉnh sửa nút",
+    "addChild": "Thêm nút con",
+    "deleteNode": "Xóa nút",
+    "dialogHint": "Các thay đổi được ghi trực tiếp trở lại tài liệu Markdown hiện tại.",
+    "nodeContent": "Nội dung nút",
+    "nodeContentPlaceholder": "Nhập nội dung nút (hỗ trợ cú pháp Markdown nội tuyến)",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "deleteConfirm": "Xóa “{{title}}” và tất cả các nút con của nó? Thao tác này sẽ thay đổi tài liệu hiện tại.",
+    "saveFailed": "Không thể ghi lại thay đổi vào tài liệu. Vui lòng kiểm tra nút và thử lại."
   }
 }

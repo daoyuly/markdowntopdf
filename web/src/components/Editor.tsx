@@ -854,7 +854,7 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
                 </div>
               }
             >
-              <MindMapView content={content} documentName={documentName} />
+              <MindMapView content={content} documentName={documentName} onChange={setContent} />
             </Suspense>
           </div>
         ) : isPreview ? (

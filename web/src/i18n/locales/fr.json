@@ -307,9 +307,19 @@
   },
   "mindmap": {
     "title": "Carte heuristique",
-    "hint": "Générée à partir du titre et de la structure de liste du document. Faites glisser pour effectuer un panoramique, faites défiler pour zoomer, cliquez sur un nœud pour replier sa branche.",
+    "hint": "Généré à partir des titres et des listes du document. Cliquez sur un nœud pour le sélectionner, double-cliquez pour le modifier ; faites-le glisser pour le déplacer, faites défiler pour zoomer, cliquez sur le cercle pour réduire une branche.",
     "fit": "Ajuster la vue",
     "downloadSvg": "Télécharger le SVG",
-    "error": "Impossible de créer la carte mentale."
+    "error": "Impossible de créer la carte mentale.",
+    "editNode": "Modifier le nœud",
+    "addChild": "Ajouter un enfant",
+    "deleteNode": "Supprimer le nœud",
+    "dialogHint": "Les modifications sont directement répercutées dans le document Markdown actuel.",
+    "nodeContent": "Contenu du nœud",
+    "nodeContentPlaceholder": "Saisir le contenu du nœud (Markdown en ligne pris en charge)",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "deleteConfirm": "Supprimer « {{title}} » et tous ses nœuds enfants ? Cela modifiera le document actuel.",
+    "saveFailed": "Impossible d'enregistrer la modification dans le document. Veuillez vérifier le nœud et réessayer."
   }
 }

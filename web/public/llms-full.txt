@@ -50,6 +50,8 @@ Users can create, rename, switch and delete local documents from the sidebar. Ch
 
 - Click the "Mind map" tab to render the current document's heading/list structure as an interactive Markmap. Drag to pan, scroll to zoom, click a node to fold, and use "Fit view" or "Download SVG".
 - The mind map is generated locally in the browser; raw HTML is disabled in mind map node content (scripts do not execute).
+- Select a heading/list node then use the toolbar (or double-click a node) to edit its text; add a child or delete the node subtree. Edits preserve heading/list prefixes, list numbering/indentation and inline Markdown and are written directly into the current document (then autosaved).
+- Tables, code blocks, images, Setext headings and the root's deletion are not editable. Child insertion validates the candidate Markdown so every existing visible node is preserved.
 - Mermaid `mindmap` code fences also render in preview and PDF.
 
 ## Export all Markdown

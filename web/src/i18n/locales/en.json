@@ -307,9 +307,19 @@
   },
   "mindmap": {
     "title": "Mind map",
-    "hint": "Generated from the document's heading and list structure. Drag to pan, scroll to zoom, click a node to fold its branch.",
+    "hint": "Generated from the document's headings and lists. Click a node to select it, double-click to edit; drag to pan, scroll to zoom, click the circle to fold a branch.",
     "fit": "Fit view",
     "downloadSvg": "Download SVG",
-    "error": "Could not build the mind map."
+    "error": "Could not build the mind map.",
+    "editNode": "Edit node",
+    "addChild": "Add child",
+    "deleteNode": "Delete node",
+    "dialogHint": "Changes are written directly back to the current Markdown document.",
+    "nodeContent": "Node content",
+    "nodeContentPlaceholder": "Enter node content (inline Markdown supported)",
+    "save": "Save",
+    "cancel": "Cancel",
+    "deleteConfirm": "Delete “{{title}}” and all its child nodes? This will change the current document.",
+    "saveFailed": "Could not write the change back to the document. Please check the node and try again."
   }
 }

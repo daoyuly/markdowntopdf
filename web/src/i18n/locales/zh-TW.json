@@ -307,9 +307,19 @@
   },
   "mindmap": {
     "title": "思維導圖",
-    "hint": "根據文件的標題與清單結構產生；拖曳平移、滾輪縮放、點擊節點折疊分支。",
+    "hint": "根據文件的標題與清單結構產生；點擊節點選取，雙擊編輯；拖曳平移、滾輪縮放，點擊圓點折疊分支。",
     "fit": "調整檢視",
     "downloadSvg": "下載 SVG",
-    "error": "產生思維導圖失敗。"
+    "error": "產生思維導圖失敗。",
+    "editNode": "編輯節點",
+    "addChild": "新增子節點",
+    "deleteNode": "刪除節點",
+    "dialogHint": "修改會直接寫回目前的 Markdown 文件。",
+    "nodeContent": "節點內容",
+    "nodeContentPlaceholder": "輸入節點內容（支援 Markdown 行內語法）",
+    "save": "儲存",
+    "cancel": "取消",
+    "deleteConfirm": "刪除節點「{{title}}」及其所有子節點？這會修改目前文件。",
+    "saveFailed": "寫回文件失敗，請檢查節點後重試。"
   }
 }

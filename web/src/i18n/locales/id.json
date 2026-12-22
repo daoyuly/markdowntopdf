@@ -307,9 +307,19 @@
   },
   "mindmap": {
     "title": "Peta pikiran",
-    "hint": "Dihasilkan dari judul dan struktur daftar dokumen. Seret untuk menggeser, gulir untuk memperbesar, klik simpul untuk melipat cabangnya.",
+    "hint": "Dihasilkan dari judul dan daftar dokumen. Klik simpul untuk memilihnya, klik dua kali untuk mengedit; seret untuk menggeser, gulir untuk memperbesar, klik lingkaran untuk melipat cabang.",
     "fit": "Sesuaikan tampilan",
     "downloadSvg": "Unduh SVG",
-    "error": "Tidak dapat membuat peta pikiran."
+    "error": "Tidak dapat membuat peta pikiran.",
+    "editNode": "Edit node",
+    "addChild": "Tambahkan anak",
+    "deleteNode": "Hapus node",
+    "dialogHint": "Perubahan ditulis langsung kembali ke dokumen Markdown saat ini.",
+    "nodeContent": "Konten node",
+    "nodeContentPlaceholder": "Masukkan konten node (Markdown inline didukung)",
+    "save": "Simpan",
+    "cancel": "Batal",
+    "deleteConfirm": "Hapus “{{title}}” dan semua node turunannya? Ini akan mengubah dokumen saat ini.",
+    "saveFailed": "Tidak dapat menuliskan kembali perubahan ke dokumen. Periksa node dan coba lagi."
   }
 }

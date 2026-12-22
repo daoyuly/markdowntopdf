@@ -307,9 +307,19 @@
   },
   "mindmap": {
     "title": "Mindmap",
-    "hint": "Gegenereerd op basis van de kop- en lijststructuur van het document. Sleep om te pannen, scrol om in/uit te zoomen, klik op een knooppunt om de tak in te klappen.",
+    "hint": "Gegenereerd op basis van de koppen en lijsten van het document. Klik op een knooppunt om het te selecteren, dubbelklik om het te bewerken; sleep om te pannen, scrol om te zoomen, klik op de cirkel om een tak in te klappen.",
     "fit": "Weergave aanpassen",
     "downloadSvg": "SVG downloaden",
-    "error": "Kon de mindmap niet maken."
+    "error": "Kon de mindmap niet maken.",
+    "editNode": "Knooppunt bewerken",
+    "addChild": "Onderliggend item toevoegen",
+    "deleteNode": "Knooppunt verwijderen",
+    "dialogHint": "Wijzigingen worden direct teruggeschreven naar het huidige Markdown-document.",
+    "nodeContent": "Inhoud van knooppunt",
+    "nodeContentPlaceholder": "Voer knooppuntinhoud in (inline Markdown wordt ondersteund)",
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "deleteConfirm": "‘{{title}}’ en alle onderliggende knooppunten verwijderen? Hierdoor wordt het huidige document gewijzigd.",
+    "saveFailed": "Kan de wijziging niet terugschrijven naar het document. Controleer het knooppunt en probeer het opnieuw."
   }
 }

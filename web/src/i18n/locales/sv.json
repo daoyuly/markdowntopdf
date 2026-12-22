@@ -307,9 +307,19 @@
   },
   "mindmap": {
     "title": "Tankekarta",
-    "hint": "Genererad utifrån dokumentets rubrik- och liststruktur. Dra för att panorera, skrolla för att zooma, klicka på en nod för att fälla ihop dess gren.",
+    "hint": "Genererad från dokumentets rubriker och listor. Klicka på en nod för att välja den, dubbelklicka för att redigera; dra för att panorera, skrolla för att zooma, klicka på cirkeln för att fälla ihop en gren.",
     "fit": "Anpassa vy",
     "downloadSvg": "Ladda ner SVG",
-    "error": "Det gick inte att skapa tankekartan."
+    "error": "Det gick inte att skapa tankekartan.",
+    "editNode": "Redigera nod",
+    "addChild": "Lägg till underordnad",
+    "deleteNode": "Radera nod",
+    "dialogHint": "Ändringar skrivs direkt tillbaka till det aktuella Markdown-dokumentet.",
+    "nodeContent": "Nodinnehåll",
+    "nodeContentPlaceholder": "Ange nodinnehåll (inline Markdown stöds)",
+    "save": "Spara",
+    "cancel": "Avbryt",
+    "deleteConfirm": "Radera \"{{title}}\" och alla dess underordnade noder? Detta kommer att ändra det aktuella dokumentet.",
+    "saveFailed": "Det gick inte att skriva tillbaka ändringen till dokumentet. Kontrollera noden och försök igen."
   }
 }

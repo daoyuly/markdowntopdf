@@ -307,9 +307,19 @@
   },
   "mindmap": {
     "title": "Mindmap",
-    "hint": "Generiert aus der Überschrift und der Listenstruktur des Dokuments. Ziehen, um zu schwenken, scrollen, um zu zoomen, auf einen Knoten klicken, um seinen Zweig einzuklappen.",
+    "hint": "Aus den Überschriften und Listen des Dokuments generiert. Klicken Sie auf einen Knoten, um ihn auszuwählen, und doppelklicken Sie, um ihn zu bearbeiten. Ziehen Sie, um zu schwenken, scrollen Sie, um zu zoomen, und klicken Sie auf den Kreis, um einen Zweig einzuklappen.",
     "fit": "Ansicht anpassen",
     "downloadSvg": "SVG herunterladen",
-    "error": "Die Mindmap konnte nicht erstellt werden."
+    "error": "Die Mindmap konnte nicht erstellt werden.",
+    "editNode": "Knoten bearbeiten",
+    "addChild": "Untergeordnetes Element hinzufügen",
+    "deleteNode": "Knoten löschen",
+    "dialogHint": "Änderungen werden direkt in das aktuelle Markdown-Dokument zurückgeschrieben.",
+    "nodeContent": "Knoteninhalt",
+    "nodeContentPlaceholder": "Geben Sie den Knoteninhalt ein (Inline-Markdown wird unterstützt)",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "deleteConfirm": "„{{title}}“ und alle untergeordneten Knoten löschen? Dadurch wird das aktuelle Dokument geändert.",
+    "saveFailed": "Die Änderung konnte nicht wieder in das Dokument geschrieben werden. Bitte überprüfen Sie den Knoten und versuchen Sie es erneut."
   }
 }

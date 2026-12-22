@@ -95,7 +95,7 @@ try {
   await waitFor(() => evaluate(`Boolean(document.querySelector('[data-testid="mindmap-view"]'))`), 'empty mindmap view')
   assert(await evaluate(`document.querySelector('[data-testid="mindmap-view"]').innerText.includes(${JSON.stringify(zh.markdown.empty)})`), 'empty document shows the empty-state message')
   assert(!(await evaluate(`Boolean(document.querySelector('[data-testid="mindmap-svg"]'))`)), 'empty document does not render an empty SVG')
-  assert(await evaluate(`Array.from(document.querySelectorAll('[data-testid="mindmap-view"] button')).filter((b) => b.disabled).length === 2`), 'mindmap export/fit buttons are disabled without content')
+  assert(await evaluate(`Array.from(document.querySelectorAll('[data-testid="mindmap-view"] button')).filter((b) => b.disabled).length === 5`), 'all mindmap node actions and export controls are disabled without content')
   await clickTab(zh.editor.editor)
   await waitFor(() => evaluate(`Boolean(document.querySelector('.cm-content'))`), 'editor after empty mindmap')
   await setDoc('# 新文档\n\n- 一项\n')

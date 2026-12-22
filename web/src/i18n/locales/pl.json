@@ -307,9 +307,19 @@
   },
   "mindmap": {
     "title": "Mapa myśli",
-    "hint": "Wygenerowana na podstawie nagłówka dokumentu i struktury listy. Przeciągnij, aby przesunąć, przewiń, aby powiększyć, kliknij węzeł, aby zwinąć jego gałąź.",
+    "hint": "Wygenerowano na podstawie nagłówków i list dokumentu. Kliknij węzeł, aby go wybrać, kliknij dwukrotnie, aby go edytować; przeciągnij, aby przesunąć widok, przewiń, aby powiększyć, kliknij okrąg, aby zwinąć gałąź.",
     "fit": "Dopasuj widok",
     "downloadSvg": "Pobierz plik SVG",
-    "error": "Nie udało się utworzyć mapy myśli."
+    "error": "Nie udało się utworzyć mapy myśli.",
+    "editNode": "Edytuj węzeł",
+    "addChild": "Dodaj element podrzędny",
+    "deleteNode": "Usuń węzeł",
+    "dialogHint": "Zmiany są zapisywane bezpośrednio z powrotem w bieżącym dokumencie Markdown.",
+    "nodeContent": "Treść węzła",
+    "nodeContentPlaceholder": "Wprowadź treść węzła (obsługiwany jest wbudowany język znaczników Markdown)",
+    "save": "Zapisz",
+    "cancel": "Anuluj",
+    "deleteConfirm": "Usunąć „{{title}}” i wszystkie jego węzły podrzędne? Spowoduje to zmianę bieżącego dokumentu.",
+    "saveFailed": "Nie udało się zapisać zmiany z powrotem w dokumencie. Sprawdź węzeł i spróbuj ponownie."
   }
 }

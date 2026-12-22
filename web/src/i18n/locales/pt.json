@@ -307,9 +307,19 @@
   },
   "mindmap": {
     "title": "Mapa mental",
-    "hint": "Gerado a partir do título e da estrutura de lista do documento. Arraste para mover, role para ampliar, clique em um nó para recolher seu ramo.",
+    "hint": "Gerado a partir dos títulos e listas do documento. Clique em um nó para selecioná-lo, clique duas vezes para editá-lo; arraste para mover, role para ampliar, clique no círculo para recolher um ramo.",
     "fit": "Ajustar visualização",
     "downloadSvg": "Baixar SVG",
-    "error": "Não foi possível criar o mapa mental."
+    "error": "Não foi possível criar o mapa mental.",
+    "editNode": "Editar nó",
+    "addChild": "Adicionar filho",
+    "deleteNode": "Excluir nó",
+    "dialogHint": "As alterações são salvas diretamente no documento Markdown atual.",
+    "nodeContent": "Conteúdo do nó",
+    "nodeContentPlaceholder": "Insira o conteúdo do nó (Markdown embutido compatível)",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "deleteConfirm": "Excluir “{{title}}” e todos os seus nós filhos? Isso alterará o documento atual.",
+    "saveFailed": "Não foi possível gravar a alteração de volta no documento. Verifique o nó e tente novamente."
   }
 }

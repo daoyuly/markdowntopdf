@@ -307,9 +307,19 @@
   },
   "mindmap": {
     "title": "Peta minda",
-    "hint": "Dijana daripada tajuk dan struktur senarai dokumen. Seret untuk mengalihkan, skrol untuk zum, klik nod untuk melipat cabangnya.",
+    "hint": "Dijana daripada tajuk dan senarai dokumen. Klik nod untuk memilihnya, klik dua kali untuk mengedit; seret untuk mengalihkan, tatal untuk zum, klik bulatan untuk melipat cabang.",
     "fit": "Muatkan paparan",
     "downloadSvg": "Muat turun SVG",
-    "error": "Tidak dapat membina peta minda."
+    "error": "Tidak dapat membina peta minda.",
+    "editNode": "Edit nod",
+    "addChild": "Tambah anak",
+    "deleteNode": "Hapuskan nod",
+    "dialogHint": "Perubahan ditulis terus kembali ke dokumen Markdown semasa.",
+    "nodeContent": "Kandungan nod",
+    "nodeContentPlaceholder": "Masukkan kandungan nod (Markdown sebaris disokong)",
+    "save": "Simpan",
+    "cancel": "Batal",
+    "deleteConfirm": "Hapuskan “{{title}}” dan semua nod anakannya? Ini akan mengubah dokumen semasa.",
+    "saveFailed": "Tidak dapat menulis semula perubahan ke dalam dokumen. Sila semak nod dan cuba sekali lagi."
   }
 }

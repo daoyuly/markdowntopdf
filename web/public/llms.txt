@@ -20,7 +20,7 @@
 - Interface languages include English, Simplified and Traditional Chinese, Japanese, Spanish, French, Portuguese, German, Italian, Dutch, Polish, Russian, Ukrainian, Korean, Arabic, Hindi, Indonesian, Malay, Turkish, Vietnamese, Thai, Swedish, Czech, Hebrew, Tibetan, Uyghur, Mongolian and Kazakh.
 - The production site also uses Baidu Analytics to measure traffic. Its script loads only on the production hosts when Do Not Track is not enabled; SPA route changes are reported manually. See the privacy policy for the third-party disclosure.
 - Offline support: after the first online load a service worker precaches the app (editor, preview, drawing, PDF export and fonts). Reloads and client-side routes then work without a network; an offline banner is shown. A web app manifest allows installation.
-- Mind map view: the "Mind map" tab renders the current document's heading/list structure as an interactive Markmap (zoom, fold, fit, download SVG). Mermaid `mindmap` code blocks also render in preview and PDF.
+- Mind map view: the "Mind map" tab renders the current document's heading/list structure as an interactive Markmap (zoom, fold, fit, download SVG). Nodes can be selected, edited, deleted, or given children; changes are written back to the Markdown source. Mermaid `mindmap` code blocks also render in preview and PDF.
 
 ## Main pages
 
@@ -49,7 +49,7 @@ No. Documents are processed and exported in the browser and saved locally in bro
 GitHub Flavored Markdown tables, task lists and footnotes; syntax-highlighted code blocks; KaTeX inline and display math (including math/latex/katex fences); Mermaid diagrams; heading anchors; and sanitized inline HTML. A built-in Excalidraw drawing board can insert hand-drawn diagrams as PNG images.
 
 ### Does it support mind maps?
-Yes. The Mind map tab builds an interactive mind map from the document's headings and lists. It supports zooming, folding branches and downloading SVG. Mermaid mindmap code blocks are supported in preview and PDF too.
+Yes. The Mind map tab builds an interactive mind map from the document's headings and lists. It supports zooming, folding branches and downloading SVG. Double-click a node (or select it and use the toolbar) to edit its text, add a child, or delete it and its subtree; headings and list items are written back to the Markdown source with their original marker/indentation. Mermaid mindmap code blocks are supported in preview and PDF too.
 
 ### Can I export all my documents?
 Yes. The sidebar has an "Export all Markdown" button that downloads a ZIP containing one `.md` file per document and a `manifest.json` with titles and timestamps. The latest editor content is included even if autosave has not fired yet.

@@ -307,9 +307,19 @@
   },
   "mindmap": {
     "title": "思维导图",
-    "hint": "根据文档的标题与列表结构生成；拖动平移、滚轮缩放、点击节点折叠分支。",
+    "hint": "根据文档的标题与列表结构生成；点击节点选中，双击编辑；拖动平移、滚轮缩放，点击圆点折叠分支。",
     "fit": "适配视图",
     "downloadSvg": "下载 SVG",
-    "error": "生成思维导图失败。"
+    "error": "生成思维导图失败。",
+    "editNode": "编辑节点",
+    "addChild": "添加子节点",
+    "deleteNode": "删除节点",
+    "dialogHint": "修改会直接写回当前 Markdown 文档。",
+    "nodeContent": "节点内容",
+    "nodeContentPlaceholder": "输入节点内容（支持 Markdown 行内语法）",
+    "save": "保存",
+    "cancel": "取消",
+    "deleteConfirm": "删除节点“{{title}}”及其所有子节点？这会修改当前文档。",
+    "saveFailed": "写回文档失败，请检查节点后重试。"
   }
 }

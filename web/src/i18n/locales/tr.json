@@ -307,9 +307,19 @@
   },
   "mindmap": {
     "title": "Zihin haritası",
-    "hint": "Belgenin başlığı ve liste yapısından oluşturulmuştur. Kaydırmak için sürükleyin, yakınlaştırmak için kaydırın, dalını katlamak için bir düğüme tıklayın.",
+    "hint": "Belgenin başlıklarından ve listelerinden oluşturulmuştur. Bir düğümü seçmek için üzerine tıklayın, düzenlemek için çift tıklayın; kaydırmak için sürükleyin, yakınlaştırmak için kaydırın, bir dalı katlamak için daireye tıklayın.",
     "fit": "Görünümü sığdır",
     "downloadSvg": "SVG'yi indir",
-    "error": "Zihin haritası oluşturulamadı."
+    "error": "Zihin haritası oluşturulamadı.",
+    "editNode": "Düğümü düzenle",
+    "addChild": "Alt öğe ekle",
+    "deleteNode": "Düğümü sil",
+    "dialogHint": "Değişiklikler doğrudan geçerli Markdown belgesine yazılır.",
+    "nodeContent": "Düğüm içeriği",
+    "nodeContentPlaceholder": "Düğüm içeriğini girin (satır içi Markdown desteklenir)",
+    "save": "Kaydet",
+    "cancel": "İptal et",
+    "deleteConfirm": "\"{{title}}\" ve tüm alt düğümleri silinsin mi? Bu işlem, geçerli belgeyi değiştirecektir.",
+    "saveFailed": "Değişiklik belgeye yazılamadı. Lütfen düğümü kontrol edin ve tekrar deneyin."
   }
 }

@@ -307,9 +307,19 @@
   },
   "mindmap": {
     "title": "Mappa mentale",
-    "hint": "Generata dal titolo e dalla struttura degli elenchi del documento. Trascina per spostare, scorri per ingrandire, clicca su un nodo per comprimere il suo ramo.",
+    "hint": "Generato dai titoli e dagli elenchi del documento. Fai clic su un nodo per selezionarlo, fai doppio clic per modificarlo; trascina per spostare, scorri per ingrandire, fai clic sul cerchio per comprimere un ramo.",
     "fit": "Adatta visualizzazione",
     "downloadSvg": "Scarica SVG",
-    "error": "Impossibile creare la mappa mentale."
+    "error": "Impossibile creare la mappa mentale.",
+    "editNode": "Modifica nodo",
+    "addChild": "Aggiungi elemento secondario",
+    "deleteNode": "Elimina nodo",
+    "dialogHint": "Le modifiche vengono scritte direttamente nel documento Markdown corrente.",
+    "nodeContent": "Contenuto del nodo",
+    "nodeContentPlaceholder": "Inserisci il contenuto del nodo (Markdown in linea supportato)",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "deleteConfirm": "Eliminare \"{{title}}\" e tutti i suoi nodi secondari? Questa operazione modificherà il documento corrente.",
+    "saveFailed": "Impossibile riscrivere la modifica nel documento. Controlla il nodo e riprova."
   }
 }

@@ -307,9 +307,19 @@
   },
   "mindmap": {
     "title": "Myšlenková mapa",
-    "hint": "Vytvořeno z nadpisu dokumentu a struktury seznamu. Přetažením posunete, posouváním přiblížíte, kliknutím na uzel skryjete jeho větev.",
+    "hint": "Vytvořeno z nadpisů a seznamů dokumentu. Kliknutím na uzel jej vyberete, dvojitým kliknutím jej upravíte; přetažením posunete, posouváním kolečkem myši přiblížíte, kliknutím na kruh složíte větev.",
     "fit": "Přizpůsobit zobrazení",
     "downloadSvg": "Stáhnout SVG",
-    "error": "Myšlenkovou mapu se nepodařilo vytvořit."
+    "error": "Myšlenkovou mapu se nepodařilo vytvořit.",
+    "editNode": "Upravit uzel",
+    "addChild": "Přidat podřízený prvek",
+    "deleteNode": "Smazat uzel",
+    "dialogHint": "Změny se zapisují přímo zpět do aktuálního dokumentu Markdown.",
+    "nodeContent": "Obsah uzlu",
+    "nodeContentPlaceholder": "Zadejte obsah uzlu (podporován inline Markdown)",
+    "save": "Uložit",
+    "cancel": "Zrušit",
+    "deleteConfirm": "Smazat „{{title}}“ a všechny jeho podřízené uzly? Tím se změní aktuální dokument.",
+    "saveFailed": "Změnu se nepodařilo zapsat zpět do dokumentu. Zkontrolujte uzel a zkuste to znovu."
   }
 }

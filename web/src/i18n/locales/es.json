@@ -307,9 +307,19 @@
   },
   "mindmap": {
     "title": "Mapa mental",
-    "hint": "Generado a partir del encabezado y la estructura de listas del documento. Arrastre para desplazar, desplácese para acercar o alejar, haga clic en un nodo para contraer su rama.",
+    "hint": "Generado a partir de los encabezados y las listas del documento. Haga clic en un nodo para seleccionarlo, haga doble clic para editarlo; arrastre para desplazarlo, desplácese para acercar o alejar la imagen, haga clic en el círculo para plegar una rama.",
     "fit": "Ajustar vista",
     "downloadSvg": "Descargar SVG",
-    "error": "No se ha podido crear el mapa mental."
+    "error": "No se ha podido crear el mapa mental.",
+    "editNode": "Editar nodo",
+    "addChild": "Añadir secundario",
+    "deleteNode": "Eliminar nodo",
+    "dialogHint": "Los cambios se escriben directamente en el documento Markdown actual.",
+    "nodeContent": "Contenido del nodo",
+    "nodeContentPlaceholder": "Introducir el contenido del nodo (compatible con Markdown en línea)",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "deleteConfirm": "¿Eliminar «{{title}}» y todos sus nodos secundarios? Esto cambiará el documento actual.",
+    "saveFailed": "No se ha podido volver a escribir el cambio en el documento. Compruebe el nodo e inténtelo de nuevo."
   }
 }

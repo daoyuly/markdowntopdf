@@ -1,21 +1,37 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Download, Maximize2 } from 'lucide-react'
+import { Download, Maximize2, Pencil, Plus, Trash2 } from 'lucide-react'
 import { builtInPlugins, Transformer } from 'markmap-lib'
 import { Markmap } from 'markmap-view'
-import type { IPureNode } from 'markmap-common'
+import type { INode, IPureNode } from 'markmap-common'
+import {
+  addMindMapChild,
+  deleteMindMapNode,
+  getHeadingSectionEnds,
+  getMindMapNodeSource,
+  replaceMindMapNodeText,
+  type MindMapChildKind,
+  type MindMapNodeSource,
+} from '../utils/mindmapEditing'
 
 interface MindMapViewProps {
   content: string
   documentName: string
+  onChange: (content: string) => void
 }
 
 type MindMapNode = IPureNode
 
-// Only keep frontmatter stripping from the markmap plugins. Raw HTML is
-// disabled so document content cannot inject markup into the SVG; code/math
-// are deliberately shown as plain text in this outline view.
-const transformer = new Transformer(builtInPlugins.filter((plugin) => plugin.name === 'frontmatter'))
+interface MindMapNodeDialog {
+  mode: 'edit' | 'add'
+  source: MindMapNodeSource
+}
+
+// Keep frontmatter stripping and the source-line metadata needed for editing.
+// Raw HTML stays disabled so document content cannot inject markup into the SVG.
+const transformer = new Transformer(
+  builtInPlugins.filter((plugin) => plugin.name === 'frontmatter' || plugin.name === 'sourceLines')
+)
 transformer.md.set({ html: false })
 
 const escapeHtml = (text: string) =>
@@ -56,11 +72,56 @@ const buildMindMapData = (content: string, documentName: string): MindMapNode | 
   }
 }
 
-const MindMapView = ({ content, documentName }: MindMapViewProps) => {
+
+const normalizedNodeLabel = (content: string) =>
+  content.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim()
+
+const nodeLabelCounts = (root: MindMapNode | null): Map<string, number> => {
+  const counts = new Map<string, number>()
+  if (!root) return counts
+  const visit = (nodes: MindMapNode[]) => {
+    for (const node of nodes) {
+      const label = normalizedNodeLabel(node.content)
+      counts.set(label, (counts.get(label) ?? 0) + 1)
+      visit(node.children)
+    }
+  }
+  visit(flattenNode(root))
+  return counts
+}
+
+const keepsAllNodesAndAddsOne = (before: MindMapNode | null, after: MindMapNode | null) => {
+  if (!before || !after) return false
+  const beforeCounts = nodeLabelCounts(before)
+  const afterCounts = nodeLabelCounts(after)
+  const beforeTotal = Array.from(beforeCounts.values()).reduce((sum, count) => sum + count, 0)
+  const afterTotal = Array.from(afterCounts.values()).reduce((sum, count) => sum + count, 0)
+  if (afterTotal !== beforeTotal + 1) return false
+  for (const [label, count] of beforeCounts) {
+    if ((afterCounts.get(label) ?? 0) < count) return false
+  }
+  return true
+}
+
+interface MarkmapDataNode extends SVGGElement {
+  __data__?: INode
+}
+
+const getNodeFromTarget = (target: EventTarget | null): INode | null => {
+  if (!(target instanceof Element)) return null
+  const group = target.closest('.markmap-node') as MarkmapDataNode | null
+  return group?.__data__ ?? null
+}
+
+const MindMapView = ({ content, documentName, onChange }: MindMapViewProps) => {
   const { t } = useTranslation()
   const svgRef = useRef<SVGSVGElement>(null)
   const mapRef = useRef<Markmap | null>(null)
   const [error, setError] = useState(false)
+  const [selectedNode, setSelectedNode] = useState<INode | null>(null)
+  const [dialog, setDialog] = useState<MindMapNodeDialog | null>(null)
+  const [draft, setDraft] = useState('')
+  const [dialogError, setDialogError] = useState(false)
 
   const data = useMemo(() => {
     try {
@@ -70,10 +131,20 @@ const MindMapView = ({ content, documentName }: MindMapViewProps) => {
     }
   }, [content, documentName])
 
+  const headingSectionEnds = useMemo(() => {
+    try {
+      return getHeadingSectionEnds(transformer.md.parse(content, {}), content.split('\n').length)
+    } catch {
+      return undefined
+    }
+  }, [content])
+
   useEffect(() => {
+    setSelectedNode(null)
     const svg = svgRef.current
     if (!svg || !data) return undefined
     setError(false)
+    setDialog(null)
     try {
       const map = Markmap.create(
         svg,
@@ -98,6 +169,123 @@ const MindMapView = ({ content, documentName }: MindMapViewProps) => {
       return undefined
     }
   }, [data])
+
+  useEffect(() => {
+    if (!dialog) return undefined
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setDialog(null)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [dialog])
+
+  const selectedSource = useMemo(
+    () => (selectedNode ? getMindMapNodeSource(content, selectedNode.payload, headingSectionEnds) : null),
+    [selectedNode, content, headingSectionEnds]
+  )
+
+  const selectedIsRoot = Boolean(
+    selectedNode && mapRef.current?.state.data?.state.id === selectedNode.state.id
+  )
+  const canAddChild = Boolean(
+    selectedSource &&
+      (selectedSource.kind === 'listItem' || (selectedSource.level ?? 0) < 6)
+  )
+
+  const highlight = (node: INode | null) => {
+    const map = mapRef.current
+    if (!map) return
+    try {
+      void map.setHighlight(node).catch(() => {})
+    } catch {
+      // The map can be torn down while a delayed highlight is queued.
+    }
+  }
+
+  const clearSelection = () => {
+    setSelectedNode(null)
+    highlight(null)
+  }
+
+  const handleSvgClick = (event: React.MouseEvent<SVGSVGElement>) => {
+    const node = getNodeFromTarget(event.target)
+    const source = node ? getMindMapNodeSource(content, node.payload, headingSectionEnds) : null
+    if (!node || !source) {
+      clearSelection()
+      return
+    }
+    setSelectedNode(node)
+    highlight(node)
+  }
+
+  const openEditDialog = (node: INode, source: MindMapNodeSource) => {
+    setSelectedNode(node)
+    highlight(node)
+    setDialog({ mode: 'edit', source })
+    setDraft(source.text)
+    setDialogError(false)
+  }
+
+  const handleSvgDoubleClickCapture = (event: React.MouseEvent<SVGSVGElement>) => {
+    const target = event.target instanceof Element ? event.target : null
+    if (target?.closest('circle, a')) return
+    const node = getNodeFromTarget(event.target)
+    if (!node) return
+    const source = getMindMapNodeSource(content, node.payload, headingSectionEnds)
+    if (!source) return
+    event.preventDefault()
+    openEditDialog(node, source)
+  }
+
+  const openSelectedEdit = () => {
+    if (!selectedNode || !selectedSource) return
+    openEditDialog(selectedNode, selectedSource)
+  }
+
+  const openSelectedAdd = () => {
+    if (!selectedSource || !canAddChild) return
+    setDialog({ mode: 'add', source: selectedSource })
+    setDraft('')
+    setDialogError(false)
+  }
+
+  const handleDeleteSelected = () => {
+    if (!selectedNode || !selectedSource || selectedIsRoot) return
+    const label = selectedSource.text.trim() || selectedSource.prefix.trim()
+    if (!window.confirm(t('mindmap.deleteConfirm', { title: label }))) return
+    const next = deleteMindMapNode(content, selectedSource)
+    onChange(next)
+    setSelectedNode(null)
+  }
+
+  const handleDialogSubmit = (event: React.FormEvent) => {
+    event.preventDefault()
+    if (!dialog) return
+    let next: string | null = null
+    if (dialog.mode === 'edit') {
+      next = replaceMindMapNodeText(content, dialog.source, draft)
+    } else {
+      const before = buildMindMapData(content, documentName)
+      const kinds: MindMapChildKind[] =
+        dialog.source.kind === 'listItem' ? ['listItem'] : ['heading', 'listItem']
+      for (const kind of kinds) {
+        const candidate = addMindMapChild(content, dialog.source, draft, kind)
+        if (candidate === null) continue
+        const after = buildMindMapData(candidate, documentName)
+        if (keepsAllNodesAndAddsOne(before, after)) {
+          next = candidate
+          break
+        }
+      }
+    }
+    if (next === null) {
+      setDialogError(true)
+      return
+    }
+    setDialog(null)
+    setSelectedNode(null)
+    if (next !== content) onChange(next)
+  }
 
   const handleFit = () => {
     void mapRef.current?.fit()
@@ -126,17 +314,49 @@ const MindMapView = ({ content, documentName }: MindMapViewProps) => {
 
   const empty = !content.trim()
   const hasError = error || data === undefined
+  const actionClass =
+    'inline-flex items-center gap-1.5 whitespace-nowrap rounded border border-gray-300 px-2.5 py-1 text-xs text-gray-700 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50'
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-white" data-testid="mindmap-view">
       <div className="flex flex-wrap items-center gap-2 border-b border-gray-200 px-4 py-2">
         <p className="min-w-0 flex-1 text-xs leading-5 text-gray-500">{t('mindmap.hint')}</p>
-        <div className="ml-auto flex items-center gap-1.5">
+        <div className="ml-auto flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={openSelectedEdit}
+            disabled={!selectedSource}
+            title={t('mindmap.editNode')}
+            className={actionClass}
+          >
+            <Pencil size={13} aria-hidden="true" />
+            {t('mindmap.editNode')}
+          </button>
+          <button
+            type="button"
+            onClick={openSelectedAdd}
+            disabled={!selectedNode || !canAddChild}
+            title={t('mindmap.addChild')}
+            className={actionClass}
+          >
+            <Plus size={13} aria-hidden="true" />
+            {t('mindmap.addChild')}
+          </button>
+          <button
+            type="button"
+            onClick={handleDeleteSelected}
+            disabled={!selectedSource || selectedIsRoot}
+            title={t('mindmap.deleteNode')}
+            className={actionClass}
+          >
+            <Trash2 size={13} aria-hidden="true" />
+            {t('mindmap.deleteNode')}
+          </button>
           <button
             type="button"
             onClick={handleFit}
             disabled={!data || hasError}
-            className="inline-flex items-center gap-1.5 rounded border border-gray-300 px-2.5 py-1 text-xs text-gray-700 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
+            className={actionClass}
           >
             <Maximize2 size={13} aria-hidden="true" />
             {t('mindmap.fit')}
@@ -145,7 +365,7 @@ const MindMapView = ({ content, documentName }: MindMapViewProps) => {
             type="button"
             onClick={handleDownload}
             disabled={!data || hasError}
-            className="inline-flex items-center gap-1.5 rounded border border-gray-300 px-2.5 py-1 text-xs text-gray-700 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
+            className={actionClass}
           >
             <Download size={13} aria-hidden="true" />
             {t('mindmap.downloadSvg')}
@@ -165,14 +385,77 @@ const MindMapView = ({ content, documentName }: MindMapViewProps) => {
         ) : (
           <svg
             ref={svgRef}
-            viewBox="0 0 800 600"
+            width="800"
+            height="600"
             className="block h-full w-full"
             role="img"
             aria-label={t('mindmap.title')}
             data-testid="mindmap-svg"
+            onClick={handleSvgClick}
+            onDoubleClickCapture={handleSvgDoubleClickCapture}
           />
         )}
       </div>
+
+      {dialog && (
+        <div
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/50 p-4"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setDialog(null)
+          }}
+        >
+          <form
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="mindmap-node-dialog-title"
+            className="w-full max-w-md rounded-lg bg-white p-5 shadow-xl"
+            onSubmit={handleDialogSubmit}
+          >
+            <h2 id="mindmap-node-dialog-title" className="text-lg font-semibold text-gray-900">
+              {dialog.mode === 'edit' ? t('mindmap.editNode') : t('mindmap.addChild')}
+            </h2>
+            <p className="mt-1 text-sm text-gray-500">{t('mindmap.dialogHint')}</p>
+            <label htmlFor="mindmap-node-content" className="mt-4 block text-sm font-medium text-gray-700">
+              {t('mindmap.nodeContent')}
+            </label>
+            <input
+              id="mindmap-node-content"
+              type="text"
+              autoFocus
+              dir="auto"
+              value={draft}
+              placeholder={t('mindmap.nodeContentPlaceholder')}
+              onChange={(event) => {
+                setDraft(event.target.value)
+                setDialogError(false)
+              }}
+              className="input-field mt-1 w-full"
+            />
+            {dialogError && (
+              <p role="alert" className="mt-2 text-sm text-red-600">
+                {t('mindmap.saveFailed')}
+              </p>
+            )}
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setDialog(null)}
+                className="px-3 py-2 rounded-md bg-gray-100 text-sm text-gray-700 hover:bg-gray-200"
+              >
+                {t('mindmap.cancel')}
+              </button>
+              <button
+                type="submit"
+                disabled={!draft.trim()}
+                className="px-3 py-2 rounded-md bg-blue-600 text-sm text-white hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {t('mindmap.save')}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   )
 }
