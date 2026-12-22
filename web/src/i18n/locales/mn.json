@@ -92,7 +92,12 @@
     "deleteAria": "Устгах {{title}}",
     "savedNote": "Баримт бичгүүдийг энэ хөтөч дээр автоматаар хадгалдаг",
     "loginRegister": "Нэвтрэх / Бүртгүүлэх",
-    "welcome": "Тавтай морил, {{name}}"
+    "welcome": "Тавтай морил, {{name}}",
+    "exportAll": "Бүх Markdown-ыг экспортлох",
+    "exportingAll": "ZIP бэлдэж байна…",
+    "exportAllTitle": "Бүх баримтыг ZIP архивт Markdown файл хэлбэрээр татаж аваарай.",
+    "exportDone": "{{count}} баримт бичгийг экспортлов",
+    "exportFailed": "Баримт бичгийг экспортлож чадсангүй. Дахин оролдоно уу."
   },
   "watermark": {
     "settings": "Усны тэмдгийн тохиргоо",

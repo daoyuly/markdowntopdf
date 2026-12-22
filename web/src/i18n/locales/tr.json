@@ -92,7 +92,12 @@
     "deleteAria": "{{title}} sil",
     "savedNote": "Belgeler bu tarayıcıya otomatik olarak kaydedilir",
     "loginRegister": "Giriş yap / Kayıt ol",
-    "welcome": "Hoş geldiniz, {{name}}"
+    "welcome": "Hoş geldiniz, {{name}}",
+    "exportAll": "Tüm Markdown'ları dışa aktar",
+    "exportingAll": "ZIP hazırlanıyor…",
+    "exportAllTitle": "Tüm belgeleri bir ZIP arşivinde Markdown dosyaları olarak indirin.",
+    "exportDone": "{{count}} belge dışa aktarıldı",
+    "exportFailed": "Belgeler dışa aktarılamadı. Lütfen tekrar deneyin."
   },
   "watermark": {
     "settings": "Filigran ayarları",

@@ -92,7 +92,12 @@
     "deleteAria": "Smazat {{title}}",
     "savedNote": "Dokumenty se v tomto prohlížeči ukládají automaticky",
     "loginRegister": "Přihlaste se / Zaregistrujte se",
-    "welcome": "Vítejte, {{name}}"
+    "welcome": "Vítejte, {{name}}",
+    "exportAll": "Exportovat veškerý Markdown",
+    "exportingAll": "Příprava ZIPu…",
+    "exportAllTitle": "Stáhněte si všechny dokumenty jako soubory Markdown v ZIP archivu.",
+    "exportDone": "Exportováno {{count}} dokumentů",
+    "exportFailed": "Dokumenty se nepodařilo exportovat. Zkuste to prosím znovu."
   },
   "watermark": {
     "settings": "Nastavení vodoznaku",

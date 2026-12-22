@@ -92,7 +92,12 @@
     "deleteAria": "ลบ {{title}}",
     "savedNote": "เอกสารจะถูกบันทึกโดยอัตโนมัติในเบราว์เซอร์นี้",
     "loginRegister": "เข้าสู่ระบบ / ลงทะเบียน",
-    "welcome": "ยินดีต้อนรับ {{name}}"
+    "welcome": "ยินดีต้อนรับ {{name}}",
+    "exportAll": "ส่งออก Markdown ทั้งหมด",
+    "exportingAll": "กำลังเตรียมไฟล์ ZIP…",
+    "exportAllTitle": "ดาวน์โหลดเอกสารทั้งหมดเป็นไฟล์ Markdown ในรูปแบบไฟล์ ZIP",
+    "exportDone": "ส่งออกเอกสาร {{count}} รายการแล้ว",
+    "exportFailed": "ไม่สามารถส่งออกเอกสารได้ โปรดลองอีกครั้ง"
   },
   "watermark": {
     "settings": "การตั้งค่าลายน้ำ",

@@ -92,7 +92,12 @@
     "deleteAria": "Ta bort {{title}}",
     "savedNote": "Dokument sparas automatiskt i den här webbläsaren",
     "loginRegister": "Logga in / Registrera dig",
-    "welcome": "Välkommen, {{name}}"
+    "welcome": "Välkommen, {{name}}",
+    "exportAll": "Exportera all Markdown",
+    "exportingAll": "Förbereder ZIP-fil …",
+    "exportAllTitle": "Ladda ner alla dokument som Markdown-filer i ett ZIP-arkiv.",
+    "exportDone": "{{count}} dokument exporterades",
+    "exportFailed": "Det gick inte att exportera dokumenten. Försök igen."
   },
   "watermark": {
     "settings": "Vattenstämpelinställningar",

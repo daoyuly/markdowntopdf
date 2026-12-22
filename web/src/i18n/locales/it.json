@@ -92,7 +92,12 @@
     "deleteAria": "Elimina {{title}}",
     "savedNote": "I documenti vengono salvati automaticamente in questo browser",
     "loginRegister": "Accedi / Registrati",
-    "welcome": "Benvenuto, {{name}}"
+    "welcome": "Benvenuto, {{name}}",
+    "exportAll": "Esporta tutto il Markdown",
+    "exportingAll": "Preparazione del file ZIP in corso…",
+    "exportAllTitle": "Scarica tutti i documenti come file Markdown in un archivio ZIP.",
+    "exportDone": "{{count}} documenti esportati",
+    "exportFailed": "Impossibile esportare i documenti. Riprova."
   },
   "watermark": {
     "settings": "Impostazioni della filigrana",

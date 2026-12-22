@@ -92,7 +92,12 @@
     "deleteAria": "Hapus {{title}}",
     "savedNote": "Dokumen disimpan secara otomatis di browser ini",
     "loginRegister": "Masuk / Daftar",
-    "welcome": "Selamat datang, {{name}}"
+    "welcome": "Selamat datang, {{name}}",
+    "exportAll": "Ekspor semua Markdown",
+    "exportingAll": "Menyiapkan ZIP…",
+    "exportAllTitle": "Unduh semua dokumen sebagai file Markdown dalam arsip ZIP.",
+    "exportDone": "{{count}} dokumen diekspor",
+    "exportFailed": "Tidak dapat mengekspor dokumen. Silakan coba lagi."
   },
   "watermark": {
     "settings": "Pengaturan tanda air",

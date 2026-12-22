@@ -92,7 +92,12 @@
     "deleteAria": "{{title}} を削除",
     "savedNote": "ドキュメントはこのブラウザに自動保存されます",
     "loginRegister": "ログイン / 新規登録",
-    "welcome": "ようこそ、{{name}} さん"
+    "welcome": "ようこそ、{{name}} さん",
+    "exportAll": "すべてのMarkdownをエクスポート",
+    "exportingAll": "ZIPを準備中…",
+    "exportAllTitle": "すべてのドキュメントをMarkdownファイルとしてZIPアーカイブでダウンロードします。",
+    "exportDone": "{{count}}件の文書をエクスポートしました",
+    "exportFailed": "文書をエクスポートできませんでした。もう一度お試しください。"
   },
   "watermark": {
     "settings": "透かしの設定",

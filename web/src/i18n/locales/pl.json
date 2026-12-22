@@ -92,7 +92,12 @@
     "deleteAria": "Usuń {{title}}",
     "savedNote": "Dokumenty są zapisywane automatycznie w tej przeglądarce",
     "loginRegister": "Zaloguj się / Zarejestruj się",
-    "welcome": "Witamy, {{name}}"
+    "welcome": "Witamy, {{name}}",
+    "exportAll": "Eksportuj cały tekst w formacie Markdown",
+    "exportingAll": "Przygotowywanie pliku ZIP…",
+    "exportAllTitle": "Pobierz wszystkie dokumenty jako pliki Markdown w archiwum ZIP.",
+    "exportDone": "Wyeksportowano {{count}} dokumentów",
+    "exportFailed": "Nie udało się wyeksportować dokumentów. Spróbuj ponownie."
   },
   "watermark": {
     "settings": "Ustawienia znaku wodnego",

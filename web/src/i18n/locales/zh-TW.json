@@ -92,7 +92,12 @@
     "deleteAria": "刪除 {{title}}",
     "savedNote": "文件會自動儲存在此瀏覽器中",
     "loginRegister": "登入 / 註冊",
-    "welcome": "歡迎，{{name}}"
+    "welcome": "歡迎，{{name}}",
+    "exportAll": "匯出全部 Markdown",
+    "exportingAll": "正在打包…",
+    "exportAllTitle": "將全部文件打包為 ZIP 下載（每篇一個 .md 文件）",
+    "exportDone": "已匯出 {{count}} 篇文件",
+    "exportFailed": "匯出文件失敗，請重試。"
   },
   "watermark": {
     "settings": "浮水印設定",

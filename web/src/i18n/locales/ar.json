@@ -92,7 +92,12 @@
     "deleteAria": "حذف {{title}}",
     "savedNote": "يتم حفظ المستندات تلقائيًا في هذا المتصفح",
     "loginRegister": "تسجيل الدخول / إنشاء حساب",
-    "welcome": "مرحبًا، {{name}}"
+    "welcome": "مرحبًا، {{name}}",
+    "exportAll": "تصدير كل ملفات Markdown",
+    "exportingAll": "جارٍ تحضير ملف ZIP…",
+    "exportAllTitle": "تنزيل جميع المستندات كملفات Markdown في أرشيف ZIP.",
+    "exportDone": "تم تصدير {{count}} من المستندات",
+    "exportFailed": "تعذّر تصدير المستندات. يُرجى المحاولة مرة أخرى."
   },
   "watermark": {
     "settings": "إعدادات العلامة المائية",

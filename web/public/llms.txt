@@ -12,6 +12,7 @@
 
 - All editing, previewing and PDF generation happen in the user's browser. Document content is not uploaded for conversion.
 - Documents are auto-saved locally in the browser. Users can create, switch, rename and delete multiple documents, or upload local `.md` files.
+- Export all Markdown: the sidebar can download every local document as `.md` files in one ZIP (plus `manifest.json` metadata). Export is generated in the browser and never uploads content.
 - Supported syntax includes GitHub Flavored Markdown (tables, task lists, footnotes), syntax-highlighted code blocks, KaTeX math, Mermaid diagrams, heading anchors and sanitized inline HTML.
 - The "Draw" button in the editor opens a built-in Excalidraw board. Drawings are inserted as PNG images and are available to preview and PDF export; each document remembers its latest drawing scene.
 - Optional account login. Signed-in users get a username watermark enabled by default; it can be edited or disabled, and unmodified automatic watermarks are removed on logout.
@@ -50,6 +51,9 @@ GitHub Flavored Markdown tables, task lists and footnotes; syntax-highlighted co
 
 ### Does it support mind maps?
 Yes. The Mind map tab builds an interactive mind map from the document's headings and lists. It supports zooming, folding branches and downloading SVG. Mermaid mindmap code blocks are supported in preview and PDF too.
+
+### Can I export all my documents?
+Yes. The sidebar has an "Export all Markdown" button that downloads a ZIP containing one `.md` file per document and a `manifest.json` with titles and timestamps. The latest editor content is included even if autosave has not fired yet.
 
 ### Can I use it offline?
 Yes. After one successful online visit the service worker caches the application and its assets; reloads, Markdown preview, drawing, PDF export and client-side routes continue to work without a network. The full-coverage CJK fonts for rare characters are not precached.

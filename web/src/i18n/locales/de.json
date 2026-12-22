@@ -92,7 +92,12 @@
     "deleteAria": "{{title}} löschen",
     "savedNote": "Dokumente werden automatisch in diesem Browser gespeichert",
     "loginRegister": "Anmelden / Registrieren",
-    "welcome": "Willkommen, {{name}}"
+    "welcome": "Willkommen, {{name}}",
+    "exportAll": "Alle Markdown-Dateien exportieren",
+    "exportingAll": "ZIP wird vorbereitet …",
+    "exportAllTitle": "Laden Sie alle Dokumente als Markdown-Dateien in einem ZIP-Archiv herunter.",
+    "exportDone": "{{count}} Dokumente exportiert",
+    "exportFailed": "Die Dokumente konnten nicht exportiert werden. Bitte versuchen Sie es erneut."
   },
   "watermark": {
     "settings": "Wasserzeicheneinstellungen",

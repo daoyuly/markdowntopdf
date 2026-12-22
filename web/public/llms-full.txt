@@ -53,6 +53,12 @@ Users can create, rename, switch and delete local documents from the sidebar. Ch
 - The mind map is generated locally in the browser; raw HTML is disabled in mind map node content (scripts do not execute).
 - Mermaid `mindmap` code fences also render in preview and PDF.
 
+## Export all Markdown
+
+- The sidebar button "Export all Markdown" downloads a ZIP containing one `.md` file per local document plus `manifest.json` (title, doc id, timestamps, filename, content length).
+- Filenames sanitize invalid characters, use the localized untitled name for blank titles and add ` (2)` suffixes for duplicates. Content is exported as-is, including edits not yet persisted by the 400ms autosave debounce.
+- The ZIP is generated locally with a lazily loaded fflate chunk; no Markdown content is uploaded.
+
 ## Offline use
 
 - After the first online visit, a service worker precaches the app shell, JS/CSS chunks, KaTeX fonts and common CJK PDF fonts. The app and client-side routes work offline; an offline banner is shown.

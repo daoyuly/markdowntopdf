@@ -92,7 +92,12 @@
     "deleteAria": "{{title}} 삭제",
     "savedNote": "문서는 이 브라우저에 자동으로 저장됩니다.",
     "loginRegister": "로그인 / 회원가입",
-    "welcome": "환영합니다, {{name}}"
+    "welcome": "환영합니다, {{name}}",
+    "exportAll": "모든 마크다운 내보내기",
+    "exportingAll": "ZIP 준비 중…",
+    "exportAllTitle": "모든 문서를 ZIP 아카이브의 마크다운 파일로 다운로드합니다.",
+    "exportDone": "{{count}}개의 문서 내보내기 완료",
+    "exportFailed": "문서를 내보낼 수 없습니다. 다시 시도해 주세요."
   },
   "watermark": {
     "settings": "워터마크 설정",

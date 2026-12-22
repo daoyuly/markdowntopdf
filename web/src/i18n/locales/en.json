@@ -92,7 +92,12 @@
     "deleteAria": "Delete {{title}}",
     "savedNote": "Documents are saved automatically in this browser",
     "loginRegister": "Log in / Sign up",
-    "welcome": "Welcome, {{name}}"
+    "welcome": "Welcome, {{name}}",
+    "exportAll": "Export all Markdown",
+    "exportingAll": "Preparing ZIP…",
+    "exportAllTitle": "Download all documents as Markdown files in a ZIP archive.",
+    "exportDone": "Exported {{count}} documents",
+    "exportFailed": "Could not export the documents. Please try again."
   },
   "watermark": {
     "settings": "Watermark settings",

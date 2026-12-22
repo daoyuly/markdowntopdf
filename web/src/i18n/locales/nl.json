@@ -92,7 +92,12 @@
     "deleteAria": "Verwijder {{title}}",
     "savedNote": "Documenten worden automatisch in deze browser opgeslagen",
     "loginRegister": "Inloggen / Registreren",
-    "welcome": "Welkom, {{name}}"
+    "welcome": "Welkom, {{name}}",
+    "exportAll": "Alle Markdown exporteren",
+    "exportingAll": "ZIP voorbereiden…",
+    "exportAllTitle": "Download alle documenten als Markdown-bestanden in een ZIP-archief.",
+    "exportDone": "{{count}} documenten geëxporteerd",
+    "exportFailed": "Kan de documenten niet exporteren. Probeer het opnieuw."
   },
   "watermark": {
     "settings": "Watermerk instellingen",

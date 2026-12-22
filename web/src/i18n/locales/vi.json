@@ -92,7 +92,12 @@
     "deleteAria": "Xóa {{title}}",
     "savedNote": "Tài liệu được lưu tự động trong trình duyệt này",
     "loginRegister": "Đăng nhập/Đăng ký",
-    "welcome": "Chào mừng, {{name}}"
+    "welcome": "Chào mừng, {{name}}",
+    "exportAll": "Xuất tất cả tệp Markdown",
+    "exportingAll": "Đang chuẩn bị tệp ZIP…",
+    "exportAllTitle": "Tải xuống tất cả các tài liệu dưới dạng tệp Markdown trong một tệp lưu trữ ZIP.",
+    "exportDone": "Đã xuất {{count}} tài liệu",
+    "exportFailed": "Không thể xuất các tài liệu. Vui lòng thử lại."
   },
   "watermark": {
     "settings": "Cài đặt hình mờ",

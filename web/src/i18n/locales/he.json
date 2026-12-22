@@ -92,7 +92,12 @@
     "deleteAria": "מחק {{title}}",
     "savedNote": "מסמכים נשמרים אוטומטית בדפדפן זה",
     "loginRegister": "התחבר / הירשם",
-    "welcome": "ברוך הבא, {{name}}"
+    "welcome": "ברוך הבא, {{name}}",
+    "exportAll": "ייצוא כל קובצי ה-Markdown",
+    "exportingAll": "מכין קובץ ZIP…",
+    "exportAllTitle": "הורדת כל המסמכים כקובצי Markdown בארכיון ZIP.",
+    "exportDone": "{{count}} מסמכים יוצאו",
+    "exportFailed": "לא ניתן לייצא את המסמכים. יש לנסות שוב."
   },
   "watermark": {
     "settings": "הגדרות סימן מים",

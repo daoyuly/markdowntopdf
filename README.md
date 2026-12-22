@@ -9,6 +9,7 @@
 - 📄 **PDF导出** - 一键导出真正的文字版 PDF（可选中、复制、搜索），支持中文、页码、PDF 书签/大纲、内部锚点跳转、PDF 元数据与标签结构、跨页重复表头与标题防孤立
 - 💾 **本地自动保存** - 编辑内容自动保存在浏览器本地，刷新或重新打开后仍在
 - 🗂️ **多文档管理** - 新建 Markdown 文档，在侧边栏切换、重命名和删除
+- 📦 **导出全部 Markdown** - 左侧栏一键把全部本地文档打包为 ZIP：每篇一个 `.md` 文件，附 `manifest.json` 元数据（标题、时间、文件名）；内容不上传
 - 📴 **离线可用** - 第一次在线访问后由 Service Worker 缓存完整应用（含预览、画图、PDF 导出与字体），断网刷新仍可使用；支持安装为 PWA
 - 🌍 **多语言界面** - 支持 28 种语言（含繁體中文、日本語、Español、Français、Português，以及藏语、维吾尔语、蒙古语、哈萨克语等少数民族语言），自动检测浏览器语言并支持 RTL
 - 🧩 **增强 Markdown 渲染** - GFM 表格/任务列表/脚注、代码高亮、KaTeX 公式、Mermaid 图表、内联 HTML、标题锚点
@@ -106,6 +107,7 @@ src/
 - 文档列表和当前文档保存在 `localStorage` 的 `mdp_workspace_v1` 键中，不会上传到服务器。
 - 编辑停止约 400ms 后自动保存；切换文档、页面隐藏或关闭时也会立即写入。
 - 上传 `.md` / `.markdown` / `.txt` 文件会新增一篇文档，不会覆盖正在编辑的内容。
+- 侧栏「导出全部 Markdown」可一键下载 ZIP：每篇一个 `.md` 文件与 `manifest.json`；包含刚输入、尚未触发自动保存的最新内容。
 - 浏览器本地存储不足时会显示「自动保存失败」提示，当前编辑内容仍保留在页面中。
 
 ### 多语言
@@ -208,4 +210,5 @@ MIT License
 - 可用性：`web/scripts/availability-check.mjs`（生产 10 入口多轮探测）。
 - 页面适配：`web/scripts/responsive-layout-check.mjs`（700–1440px、28 语言下 header 高度/溢出/可访问性回归），说明见 `docs/responsive-layout.md`。
 - 思维导图：`web/scripts/mindmap-check.mjs`（大纲生成、懒加载、SVG 下载、HTML 安全、空状态与切回编辑），说明见 `docs/mindmap.md`。
+- 导出全部：`web/scripts/export-all-check.mjs`（ZIP 内容、文件名去重/清理、manifest、未自动保存的当前编辑），说明见 `docs/export-all.md`。
 - 可靠性与持久性：`web/scripts/storage-reliability-check.mjs`（刷新/跳转前 flush、配额失败恢复、1MB 文档、损坏数据回退、浏览器重启）；方案与结果见 `docs/reliability-test-plan.md`。

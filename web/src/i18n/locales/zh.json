@@ -92,7 +92,12 @@
     "deleteAria": "删除 {{title}}",
     "savedNote": "文档自动保存在当前浏览器",
     "loginRegister": "登录 / 注册",
-    "welcome": "欢迎，{{name}}"
+    "welcome": "欢迎，{{name}}",
+    "exportAll": "导出全部 Markdown",
+    "exportingAll": "正在打包…",
+    "exportAllTitle": "将全部文档打包为 ZIP 下载（每篇一个 .md 文件）",
+    "exportDone": "已导出 {{count}} 篇文档",
+    "exportFailed": "导出文档失败，请重试。"
   },
   "watermark": {
     "settings": "水印设置",
