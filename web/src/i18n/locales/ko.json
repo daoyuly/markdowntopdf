@@ -290,5 +290,14 @@
   },
   "offline": {
     "notice": "오프라인 상태입니다. 계속 편집할 수 있습니다. 캐시된 기능은 계속 작동합니다."
+  },
+  "deepseek": {
+    "link": "DeepSeek에서 계속하기",
+    "linkTitle": "이 텍스트와 함께 새 탭에서 DeepSeek 열기",
+    "empty": "문서가 비어 있습니다.",
+    "copied": "내용이 길어 클립보드에 복사했습니다. DeepSeek가 열리면 Ctrl/Cmd+V로 붙여넣으세요.",
+    "manualTitle": "텍스트를 직접 복사",
+    "manualHint": "자동 복사에 실패했습니다. 아래 텍스트를 모두 선택해 복사한 뒤 DeepSeek 입력란에 붙여넣으세요.",
+    "blocked": "새 탭을 열 수 없습니다. 이 사이트의 팝업을 허용한 뒤 다시 시도하세요."
   }
 }

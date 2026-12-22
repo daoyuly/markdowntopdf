@@ -290,5 +290,14 @@
   },
   "offline": {
     "notice": "Jesteś w trybie offline. Możesz kontynuować edycję; nadal działają obiekty zapisane w pamięci podręcznej."
+  },
+  "deepseek": {
+    "link": "Kontynuuj w DeepSeek",
+    "linkTitle": "Otwórz DeepSeek w nowej karcie z tym tekstem",
+    "empty": "Ten dokument jest pusty.",
+    "copied": "Treść jest długa — skopiowano ją do schowka. Po otwarciu DeepSeek naciśnij Ctrl/Cmd+V, aby wkleić.",
+    "manualTitle": "Skopiuj tekst ręcznie",
+    "manualHint": "Automatyczne kopiowanie nie powiodło się. Zaznacz cały tekst poniżej, skopiuj go i wklej do DeepSeek.",
+    "blocked": "Nie udało się otworzyć nowej karty. Zezwól na wyskakujące okna dla tej witryny i spróbuj ponownie."
   }
 }

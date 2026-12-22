@@ -290,5 +290,14 @@
   },
   "offline": {
     "notice": "Çevrim dışısınız. Düzenlemeye devam edebilirsiniz; önbelleğe alınan özellikler hâlâ çalışıyor."
+  },
+  "deepseek": {
+    "link": "DeepSeek'te devam et",
+    "linkTitle": "Bu metinle yeni sekmede DeepSeek'i aç",
+    "empty": "Bu belge boş.",
+    "copied": "İçerik uzun — panoya kopyalandı. DeepSeek açıldıktan sonra yapıştırmak için Ctrl/Cmd+V tuşlarına basın.",
+    "manualTitle": "Metni el ile kopyala",
+    "manualHint": "Otomatik kopyalama başarısız oldu. Aşağıdaki metnin tamamını seçip kopyalayın ve DeepSeek'e yapıştırın.",
+    "blocked": "Yeni sekme açılamadı. Bu site için açılır pencerelere izin verip yeniden deneyin."
   }
 }

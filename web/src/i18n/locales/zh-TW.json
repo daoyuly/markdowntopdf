@@ -290,5 +290,14 @@
   },
   "offline": {
     "notice": "目前離線，可以繼續編輯；已快取的功能仍可使用。"
+  },
+  "deepseek": {
+    "link": "用 DeepSeek 繼續討論",
+    "linkTitle": "在新分頁開啟 DeepSeek，並填入這段文字",
+    "empty": "目前文件為空。",
+    "copied": "內容較長，已複製到剪貼簿。開啟 DeepSeek 後按 Ctrl/Cmd+V 貼上即可。",
+    "manualTitle": "請手動複製文字",
+    "manualHint": "自動複製失敗。請全選下方的文字並複製，然後貼上到 DeepSeek 輸入框。",
+    "blocked": "無法開啟新分頁，請允許本站彈出視窗後重試。"
   }
 }

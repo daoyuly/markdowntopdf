@@ -290,5 +290,14 @@
   },
   "offline": {
     "notice": "Vous êtes hors ligne. Vous pouvez continuer à modifier ; les fonctionnalités mises en cache fonctionnent toujours."
+  },
+  "deepseek": {
+    "link": "Continuer dans DeepSeek",
+    "linkTitle": "Ouvrir DeepSeek dans un nouvel onglet avec ce texte",
+    "empty": "Ce document est vide.",
+    "copied": "Le contenu est long — il a été copié dans le presse-papiers. Une fois DeepSeek ouvert, appuyez sur Ctrl/Cmd+V pour le coller.",
+    "manualTitle": "Copier le texte manuellement",
+    "manualHint": "La copie automatique a échoué. Sélectionnez tout le texte ci-dessous, copiez-le, puis collez-le dans DeepSeek.",
+    "blocked": "Impossible d’ouvrir un nouvel onglet. Autorisez les fenêtres pop-up pour ce site, puis réessayez."
   }
 }

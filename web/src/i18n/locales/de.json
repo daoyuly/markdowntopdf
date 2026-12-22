@@ -290,5 +290,14 @@
   },
   "offline": {
     "notice": "Sie sind offline. Sie können weiterhin bearbeiten; zwischengespeicherte Funktionen funktionieren weiterhin."
+  },
+  "deepseek": {
+    "link": "Weiter in DeepSeek",
+    "linkTitle": "DeepSeek in einem neuen Tab mit diesem Text öffnen",
+    "empty": "Dieses Dokument ist leer.",
+    "copied": "Der Inhalt ist lang – er wurde in die Zwischenablage kopiert. Drücken Sie nach dem Öffnen von DeepSeek Ctrl/Cmd+V, um ihn einzufügen.",
+    "manualTitle": "Text manuell kopieren",
+    "manualHint": "Das automatische Kopieren ist fehlgeschlagen. Wählen Sie den gesamten Text unten aus, kopieren Sie ihn und fügen Sie ihn in DeepSeek ein.",
+    "blocked": "Ein neuer Tab konnte nicht geöffnet werden. Erlauben Sie Pop-ups für diese Website und versuchen Sie es erneut."
   }
 }

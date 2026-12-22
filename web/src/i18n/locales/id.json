@@ -290,5 +290,14 @@
   },
   "offline": {
     "notice": "Anda sedang offline. Anda dapat terus mengedit; fitur yang di-cache masih berfungsi."
+  },
+  "deepseek": {
+    "link": "Lanjutkan di DeepSeek",
+    "linkTitle": "Buka DeepSeek di tab baru dengan teks ini",
+    "empty": "Dokumen ini kosong.",
+    "copied": "Kontennya panjang — sudah disalin ke papan klip. Setelah DeepSeek terbuka, tekan Ctrl/Cmd+V untuk menempelkannya.",
+    "manualTitle": "Salin teks secara manual",
+    "manualHint": "Penyalinan otomatis gagal. Pilih semua teks di bawah, salin, lalu tempel di DeepSeek.",
+    "blocked": "Tidak dapat membuka tab baru. Izinkan pop-up untuk situs ini dan coba lagi."
   }
 }

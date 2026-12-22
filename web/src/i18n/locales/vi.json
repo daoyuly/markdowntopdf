@@ -290,5 +290,14 @@
   },
   "offline": {
     "notice": "Bạn đang ngoại tuyến. Bạn có thể tiếp tục chỉnh sửa; các tính năng được lưu trong bộ nhớ đệm vẫn hoạt động."
+  },
+  "deepseek": {
+    "link": "Tiếp tục trong DeepSeek",
+    "linkTitle": "Mở DeepSeek trong tab mới với văn bản này",
+    "empty": "Tài liệu này trống.",
+    "copied": "Nội dung dài — đã được sao chép vào bộ nhớ tạm. Sau khi DeepSeek mở, nhấn Ctrl/Cmd+V để dán.",
+    "manualTitle": "Sao chép văn bản thủ công",
+    "manualHint": "Sao chép tự động thất bại. Hãy chọn toàn bộ văn bản bên dưới, sao chép rồi dán vào DeepSeek.",
+    "blocked": "Không thể mở tab mới. Hãy cho phép cửa sổ bật lên cho trang này và thử lại."
   }
 }

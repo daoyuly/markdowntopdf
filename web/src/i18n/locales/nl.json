@@ -290,5 +290,14 @@
   },
   "offline": {
     "notice": "Je bent offline. Je kunt blijven bewerken; in de cache opgeslagen functies werken nog steeds."
+  },
+  "deepseek": {
+    "link": "Verder in DeepSeek",
+    "linkTitle": "DeepSeek in een nieuw tabblad openen met deze tekst",
+    "empty": "Dit document is leeg.",
+    "copied": "De inhoud is lang en is naar het klembord gekopieerd. Druk na het openen van DeepSeek op Ctrl/Cmd+V om te plakken.",
+    "manualTitle": "Tekst handmatig kopiëren",
+    "manualHint": "Automatisch kopiëren is mislukt. Selecteer alle tekst hieronder, kopieer deze en plak in DeepSeek.",
+    "blocked": "Kan geen nieuw tabblad openen. Sta pop-ups voor deze site toe en probeer het opnieuw."
   }
 }

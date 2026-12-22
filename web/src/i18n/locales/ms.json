@@ -290,5 +290,14 @@
   },
   "offline": {
     "notice": "Anda berada di luar talian. Anda boleh terus mengedit; ciri-ciri yang dicache masih berfungsi."
+  },
+  "deepseek": {
+    "link": "Teruskan dalam DeepSeek",
+    "linkTitle": "Buka DeepSeek dalam tab baharu dengan teks ini",
+    "empty": "Dokumen ini kosong.",
+    "copied": "Kandungan panjang — telah disalin ke papan klip. Selepas DeepSeek dibuka, tekan Ctrl/Cmd+V untuk menampal.",
+    "manualTitle": "Salin teks secara manual",
+    "manualHint": "Salinan automatik gagal. Pilih semua teks di bawah, salin dan tampal ke DeepSeek.",
+    "blocked": "Tidak dapat membuka tab baharu. Benarkan pop-up untuk tapak ini dan cuba lagi."
   }
 }

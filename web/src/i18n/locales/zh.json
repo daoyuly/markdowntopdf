@@ -290,5 +290,14 @@
   },
   "offline": {
     "notice": "当前离线，可以继续编辑；已缓存的功能仍可使用。"
+  },
+  "deepseek": {
+    "link": "用 DeepSeek 继续讨论",
+    "linkTitle": "在新标签页打开 DeepSeek，并填入这段文本",
+    "empty": "当前文档为空。",
+    "copied": "内容较长，已复制到剪贴板。打开 DeepSeek 后按 Ctrl/Cmd+V 粘贴即可。",
+    "manualTitle": "请手动复制文本",
+    "manualHint": "自动复制失败。请全选下面的文本并复制，然后粘贴到 DeepSeek 输入框。",
+    "blocked": "无法打开新标签页，请允许本站弹出窗口后重试。"
   }
 }

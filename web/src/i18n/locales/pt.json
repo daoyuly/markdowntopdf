@@ -290,5 +290,14 @@
   },
   "offline": {
     "notice": "Você está offline. Pode continuar editando; os recursos armazenados em cache ainda funcionam."
+  },
+  "deepseek": {
+    "link": "Continuar no DeepSeek",
+    "linkTitle": "Abrir o DeepSeek em uma nova aba com este texto",
+    "empty": "Este documento está vazio.",
+    "copied": "O conteúdo é longo — foi copiado para a área de transferência. Depois que o DeepSeek abrir, pressione Ctrl/Cmd+V para colar.",
+    "manualTitle": "Copiar o texto manualmente",
+    "manualHint": "A cópia automática falhou. Selecione todo o texto abaixo, copie-o e cole-o no DeepSeek.",
+    "blocked": "Não foi possível abrir uma nova aba. Permita pop-ups para este site e tente novamente."
   }
 }

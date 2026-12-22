@@ -290,5 +290,14 @@
   },
   "offline": {
     "notice": "Du är offline. Du kan fortsätta redigera; cachelagrade funktioner fungerar fortfarande."
+  },
+  "deepseek": {
+    "link": "Fortsätt i DeepSeek",
+    "linkTitle": "Öppna DeepSeek i en ny flik med den här texten",
+    "empty": "Det här dokumentet är tomt.",
+    "copied": "Innehållet är långt – det har kopierats till urklipp. När DeepSeek öppnats trycker du Ctrl/Cmd+V för att klistra in.",
+    "manualTitle": "Kopiera texten manuellt",
+    "manualHint": "Automatisk kopiering misslyckades. Markera all text nedan, kopiera den och klistra in i DeepSeek.",
+    "blocked": "Det gick inte att öppna en ny flik. Tillåt popupfönster för den här webbplatsen och försök igen."
   }
 }

@@ -290,5 +290,14 @@
   },
   "offline": {
     "notice": "Estás desconectado. Puedes seguir editando; las funciones almacenadas en la caché siguen funcionando."
+  },
+  "deepseek": {
+    "link": "Continuar en DeepSeek",
+    "linkTitle": "Abrir DeepSeek en una pestaña nueva con este texto",
+    "empty": "Este documento está vacío.",
+    "copied": "El contenido es largo: se copió al portapapeles. Cuando se abra DeepSeek, pulsa Ctrl/Cmd+V para pegarlo.",
+    "manualTitle": "Copia el texto manualmente",
+    "manualHint": "No se pudo copiar automáticamente. Selecciona todo el texto de abajo, cópialo y pégalo en DeepSeek.",
+    "blocked": "No se pudo abrir una pestaña nueva. Permite las ventanas emergentes para este sitio e inténtalo de nuevo."
   }
 }

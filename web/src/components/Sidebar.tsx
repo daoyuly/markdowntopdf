@@ -1,11 +1,13 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { FilePlus2, FileText, LogIn, LogOut, Trash2 } from 'lucide-react'
+import { ExternalLink, FilePlus2, FileText, LogIn, LogOut, Trash2 } from 'lucide-react'
 import { useAuthStore } from '../stores/authStore'
 import { useEditorStore } from '../stores/editorStore'
 import { getLanguageInfo } from '../i18n/config'
 import { formatDocumentTime, type LocalDocument } from '../utils/localDocuments'
 import { trackStatEvent } from '../services/analytics'
+import { buildDeepSeekUrl, DEEPSEEK_CHAT_URL, DEEPSEEK_MAX_URL_LENGTH, resolveDeepSeekText } from '../utils/deepseekLink'
+import { getActiveEditorSelection } from '../utils/editorSelection'
 import logo from '../assets/logo.webp'
 
 interface SidebarProps {
@@ -18,9 +20,59 @@ const Sidebar = ({ onLoginClick }: SidebarProps) => {
   const { isLoggedIn, user, logout } = useAuthStore()
   const documents = useEditorStore((state) => state.documents)
   const activeDocumentId = useEditorStore((state) => state.activeDocumentId)
+  const content = useEditorStore((state) => state.content)
   const addDocument = useEditorStore((state) => state.addDocument)
   const selectDocument = useEditorStore((state) => state.selectDocument)
   const deleteDocument = useEditorStore((state) => state.deleteDocument)
+  const [deepseekNotice, setDeepseekNotice] = useState<string | null>(null)
+  const [manualCopyText, setManualCopyText] = useState<string | null>(null)
+  const noticeTimerRef = useRef<number | null>(null)
+
+  useEffect(
+    () => () => {
+      if (noticeTimerRef.current !== null) window.clearTimeout(noticeTimerRef.current)
+    },
+    []
+  )
+
+  const showDeepseekNotice = (message: string) => {
+    setDeepseekNotice(message)
+    if (noticeTimerRef.current !== null) window.clearTimeout(noticeTimerRef.current)
+    noticeTimerRef.current = window.setTimeout(() => setDeepseekNotice(null), 9000)
+  }
+
+  const openDeepSeekTab = (url: string): boolean => {
+    const opened = window.open(url, '_blank')
+    if (opened) {
+      opened.opener = null
+      return true
+    }
+    showDeepseekNotice(t('deepseek.blocked'))
+    return false
+  }
+
+  const handleDeepSeekLink = async () => {
+    const text = resolveDeepSeekText(getActiveEditorSelection(), content)
+    if (!text.trim()) {
+      showDeepseekNotice(t('deepseek.empty'))
+      return
+    }
+
+    const url = buildDeepSeekUrl(text)
+    if (url.length <= DEEPSEEK_MAX_URL_LENGTH) {
+      openDeepSeekTab(url)
+      return
+    }
+
+    // Too long for a URL: copy the text and open a blank new chat instead.
+    if (!openDeepSeekTab(DEEPSEEK_CHAT_URL)) return
+    try {
+      await navigator.clipboard.writeText(text)
+      showDeepseekNotice(t('deepseek.copied'))
+    } catch {
+      setManualCopyText(text)
+    }
+  }
 
   const sortedDocuments = useMemo(
     () => [...documents].sort((a, b) => b.updatedAt - a.updatedAt),
@@ -113,6 +165,20 @@ const Sidebar = ({ onLoginClick }: SidebarProps) => {
       </div>
 
       <div className="border-t border-gray-700 p-3">
+        <button
+          type="button"
+          onClick={() => void handleDeepSeekLink()}
+          className="w-full flex items-center justify-center gap-2 px-3 py-2 mb-2 rounded-md border border-gray-600 text-sm text-gray-200 hover:bg-gray-600 transition-colors"
+          title={t('deepseek.linkTitle')}
+        >
+          <ExternalLink size={14} aria-hidden="true" />
+          {t('deepseek.link')}
+        </button>
+        {deepseekNotice && (
+          <p role="status" className="mb-2 text-[11px] leading-snug text-gray-300">
+            {deepseekNotice}
+          </p>
+        )}
         <p className="text-[11px] text-gray-500 pb-2">{t('documents.savedNote')}</p>
         {!isLoggedIn ? (
           <button
@@ -139,6 +205,44 @@ const Sidebar = ({ onLoginClick }: SidebarProps) => {
           </div>
         )}
       </div>
+
+      {manualCopyText !== null && (
+        <div
+          className="modal-overlay"
+          role="presentation"
+          onClick={() => setManualCopyText(null)}
+        >
+          <div
+            className="modal-content max-w-lg w-full p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="deepseek-manual-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <h2 id="deepseek-manual-title" className="text-lg font-semibold text-gray-900">
+              {t('deepseek.manualTitle')}
+            </h2>
+            <p className="mt-2 text-sm text-gray-600">{t('deepseek.manualHint')}</p>
+            <textarea
+              readOnly
+              value={manualCopyText}
+              autoFocus
+              onFocus={(event) => event.currentTarget.select()}
+              className="input-field mt-4 h-48 w-full resize-none font-mono text-xs"
+              aria-label={t('deepseek.manualTitle')}
+            />
+            <div className="mt-4 flex justify-end">
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => setManualCopyText(null)}
+              >
+                {t('common.close')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </aside>
   )
 }

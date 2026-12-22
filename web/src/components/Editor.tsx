@@ -7,6 +7,7 @@ import {
   useFontScaleStore,
 } from '../stores/fontScaleStore'
 import { DEFAULT_DOCUMENT_TITLE } from '../utils/localDocuments'
+import { setActiveEditorView } from '../utils/editorSelection'
 import {
   toggleBullet,
   toggleHeading,
@@ -270,6 +271,7 @@ const Editor = () => {
       editorViewRef.current.destroy()
       editorViewRef.current = null
     }
+    setActiveEditorView(null)
     editorDocIdRef.current = null
   }, [saveEditorState])
 
@@ -299,6 +301,7 @@ const Editor = () => {
     })
 
     editorViewRef.current = view
+    setActiveEditorView(view)
     editorDocIdRef.current = docId
     pendingToolbarPlaceholderRef.current = null
     const scrollTop = editorScrollCacheRef.current.get(docId)

@@ -290,5 +290,14 @@
   },
   "offline": {
     "notice": "Jste offline. Můžete pokračovat v úpravách; uložené prvky stále fungují."
+  },
+  "deepseek": {
+    "link": "Pokračovat v DeepSeek",
+    "linkTitle": "Otevřít DeepSeek na nové kartě s tímto textem",
+    "empty": "Tento dokument je prázdný.",
+    "copied": "Obsah je dlouhý – byl zkopírován do schránky. Po otevření DeepSeek stiskněte Ctrl/Cmd+V pro vložení.",
+    "manualTitle": "Zkopírujte text ručně",
+    "manualHint": "Automatické kopírování selhalo. Vyberte všechen text níže, zkopírujte jej a vložte do DeepSeek.",
+    "blocked": "Nelze otevřít novou kartu. Povolte pro tento web vyskakovací okna a zkuste to znovu."
   }
 }

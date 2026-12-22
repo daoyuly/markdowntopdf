@@ -290,5 +290,14 @@
   },
   "offline": {
     "notice": "You are offline. You can keep editing; cached features still work."
+  },
+  "deepseek": {
+    "link": "Continue in DeepSeek",
+    "linkTitle": "Open DeepSeek in a new tab with this text",
+    "empty": "This document is empty.",
+    "copied": "Content is long — copied to the clipboard. After DeepSeek opens, press Ctrl/Cmd+V to paste it.",
+    "manualTitle": "Copy the text manually",
+    "manualHint": "Automatic copy failed. Select all the text below and copy it, then paste it into DeepSeek.",
+    "blocked": "Could not open a new tab. Allow pop-ups for this site and try again."
   }
 }
