@@ -26,6 +26,7 @@
     "katex": "^0.16.11",
     "lucide-react": "^0.263.1",
     "mermaid": "^10.9.1",
+    "pdf-lib": "^1.17.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-hook-form": "^7.62.0",

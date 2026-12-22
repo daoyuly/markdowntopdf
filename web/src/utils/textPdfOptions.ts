@@ -3,6 +3,9 @@ import type { WatermarkSettings } from '../stores/watermarkStore'
 /** CSS family name registered for the embedded Chinese text font. */
 export const TEXT_PDF_CJK_FONT_FAMILY = 'SourceHanSansSC-Regular'
 
+/** CSS family name registered for code blocks. */
+export const TEXT_PDF_MONO_FONT_FAMILY = 'JetBrains Mono'
+
 export interface TextPdfWatermarkOptions {
   text: string
   color: string

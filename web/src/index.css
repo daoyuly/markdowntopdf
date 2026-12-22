@@ -267,3 +267,7 @@
   break-inside: avoid;
   page-break-inside: avoid;
 }
+
+[data-pdf-text-export-root] .markdown-document :is(pre, code, kbd) {
+  font-family: "JetBrains Mono", "SourceHanSansSC-Regular", ui-monospace, monospace;
+}

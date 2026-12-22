@@ -5,10 +5,16 @@ import { useWatermarkStore } from '../stores/watermarkStore'
 import { waitForExportContent } from './pdfReadiness'
 import { isolateCodeLines } from './pdfDomFixes'
 import {
+  addPdfOutline,
+  collectPdfInternalLinks,
+  collectPdfOutlineEntries,
+} from './pdfOutline'
+import {
   buildTextPdfWatermark,
   KATEX_FONT_FILES,
   parseKatexFontFile,
   TEXT_PDF_CJK_FONT_FAMILY,
+  TEXT_PDF_MONO_FONT_FAMILY,
 } from './textPdfOptions'
 
 /**
@@ -34,10 +40,14 @@ const fetchFontBytes = async (path: string): Promise<Uint8Array> => {
 const loadTextPdfFontConfig = (): Promise<FontConfig[]> => {
   if (!fontConfigPromise) {
     fontConfigPromise = (async () => {
-      const [cjkBytes, ...katexBytes] = await Promise.all([
-        fetchFontBytes('/fonts/SourceHanSansSC-Regular.ttf'),
-        ...KATEX_FONT_FILES.map((file) => fetchFontBytes(`/fonts/katex/${file}`)),
-      ])
+      const [cjkBytes, cjkBoldBytes, monoBytes, monoBoldBytes, ...katexBytes] =
+        await Promise.all([
+          fetchFontBytes('/fonts/SourceHanSansSC-Regular.ttf'),
+          fetchFontBytes('/fonts/NotoSansSC-Bold.ttf'),
+          fetchFontBytes('/fonts/JetBrainsMono-Regular.ttf'),
+          fetchFontBytes('/fonts/JetBrainsMono-Bold.ttf'),
+          ...KATEX_FONT_FILES.map((file) => fetchFontBytes(`/fonts/katex/${file}`)),
+        ])
 
       const config: FontConfig[] = [
         {
@@ -48,7 +58,19 @@ const loadTextPdfFontConfig = (): Promise<FontConfig[]> => {
         },
         {
           fontFamily: TEXT_PDF_CJK_FONT_FAMILY,
-          fontBytes: cjkBytes,
+          fontBytes: cjkBoldBytes,
+          fontWeight: 700,
+          fontStyle: 'normal',
+        },
+        {
+          fontFamily: TEXT_PDF_MONO_FONT_FAMILY,
+          fontBytes: monoBytes,
+          fontWeight: 400,
+          fontStyle: 'normal',
+        },
+        {
+          fontFamily: TEXT_PDF_MONO_FONT_FAMILY,
+          fontBytes: monoBoldBytes,
           fontWeight: 700,
           fontStyle: 'normal',
         },
@@ -134,10 +156,11 @@ export const generateTextPDF = async (
   try {
     await waitForExportContent(host)
     isolateCodeLines(host)
-    const [{ default: dompdf }, fonts] = await Promise.all([
+    const [dompdfModule, fonts] = await Promise.all([
       loadDompdf(),
       loadTextPdfFontConfig(),
     ])
+    const dompdf = dompdfModule.default
     const watermark = buildTextPdfWatermark(useWatermarkStore.getState().getSnapshot())
 
     const options: ExportOptions = {
@@ -173,8 +196,23 @@ export const generateTextPDF = async (
       ...(watermark ? { watermark } : {}),
     }
 
+    let pageBreaks: number[] = []
+    try {
+      pageBreaks = dompdfModule.computePageBreaks(host, options)
+    } catch (error) {
+      console.warn('PDF outline: page-break calculation failed', error)
+    }
+
     const blob = await dompdf(host, options)
-    downloadBlob(blob, `${sanitizeFilename(filename)}.pdf`)
+    let result = blob
+    try {
+      const entries = collectPdfOutlineEntries(host, pageBreaks)
+      const internalLinks = collectPdfInternalLinks(host, pageBreaks)
+      result = await addPdfOutline(blob, entries, internalLinks)
+    } catch (error) {
+      console.warn('PDF outline: could not add bookmarks', error)
+    }
+    downloadBlob(result, `${sanitizeFilename(filename)}.pdf`)
   } finally {
     root.unmount()
     host.remove()
