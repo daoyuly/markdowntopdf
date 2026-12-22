@@ -27,6 +27,7 @@
 - `new Transformer(builtInPlugins.filter(...frontmatter))` + `transformer.md.set({ html: false })`：只使用 Markmap 的标题/列表转换与 frontmatter 去除，**禁用 Markdown 原始 HTML**，避免向 SVG 节点注入脚本或事件属性。
 - Markmap 的列表容器是 content 为空、children 为条目的节点；渲染前递归压平这些空容器，只留下真实标签的树。
 - 使用 `autoFit: true` 且限制节点宽度，画布缩放时自动适配；外层使用 `min-h-0` 防止在 flex 布局中无限增高。
+- `<svg>` 初始 `viewBox="0 0 800 600"`：避免 Markmap 的 ResizeObserver 回调在快速切换视图销毁图表后读取无尺寸的 SVG，触发 D3 `SVGLength` 的 `NotSupportedError`（已在快速切换测试中复现并修复）。
 - 下载时克隆 SVG、补 `xmlns` 与宽高，通过 Blob URL 触发下载；不改动原视图。
 - 包体：`MindMapView` 懒加载 chunk 370.25 kB（gzip 146.73 kB），首页不会下载。
 
@@ -42,7 +43,7 @@ node scripts/mindmap-check.mjs http://127.0.0.1:4178
 # 可选：CHROME_PATH / CDP_PORT（默认 9268）
 ```
 
-26 个断言通过：
+27 个断言通过：
 
 1. 点击「思维导图」后标签为激活状态；`MindMapView` chunk 首次点击才加载。
 2. 9 个 Markdown 标题/列表节点全部出现在 SVG 中（产品规划 → 需求/设计/开发 → 用户调研、竞品分析、原型设计、前端、后端）。
@@ -50,7 +51,7 @@ node scripts/mindmap-check.mjs http://127.0.0.1:4178
 4. 含 `<img onerror>`、`<script>` 的 Markdown 不执行脚本、不把 img 注入 SVG，而安全文字节点仍照常显示。
 5. 空文档显示 `markdown.empty` 空状态、不渲染空 SVG，适配/下载按钮禁用。
 6. 从导图切回编辑器后修改内容，再开关导图能看到新节点；切回编辑器文档内容与撤销/滚动缓存一致。
-7. 全程 0 console error。
+7. 连续 10 次快速切换「编辑器 ↔ 思维导图」（夹带适配操作与不同延迟）不产生异常；全程 0 console error。
 
 同时确认现有 Mermaid 渲染器可以直接渲染 ` ```mermaid mindmap ` 语法（预览中生成 mindmap SVG）；因此用户也可以在正文里写 Mermaid 思维导图代码块并随 PDF 导出。新标签是「当前文档大纲 → 交互式思维导图」的独立视图。
 

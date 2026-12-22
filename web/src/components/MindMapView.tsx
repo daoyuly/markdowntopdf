@@ -165,6 +165,7 @@ const MindMapView = ({ content, documentName }: MindMapViewProps) => {
         ) : (
           <svg
             ref={svgRef}
+            viewBox="0 0 800 600"
             className="block h-full w-full"
             role="img"
             aria-label={t('mindmap.title')}

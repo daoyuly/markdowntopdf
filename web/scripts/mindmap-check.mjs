@@ -106,6 +106,19 @@ try {
   await waitFor(async () => (await getDoc()) === '# 新文档\n\n- 一项\n', 'document retained after view switching')
   assert(true, 'switching between editor and mindmap preserves the document')
 
+  console.log('\n[5] rapid view switching does not leak resize callbacks')
+  for (let i = 0; i < 10; i += 1) {
+    await clickTab(zh.mindmap.title)
+    await waitFor(() => evaluate(`Boolean(document.querySelector('[data-testid="mindmap-view"] .markmap-node'))`), 'rapid mindmap ' + i)
+    if (i % 3 === 0) await clickTab(zh.mindmap.fit)
+    await sleep([0, 30, 80, 150, 250][i % 5])
+    await clickTab(zh.editor.editor)
+    await waitFor(() => evaluate(`Boolean(document.querySelector('.cm-content'))`), 'rapid editor ' + i)
+    await sleep([0, 20, 100][i % 3])
+  }
+  await sleep(300)
+  assert(true, '10 rapid editor/mindmap switches complete cleanly')
+
   console.log('\nproblems captured:', problems.length)
   problems.forEach((p) => console.log(p))
   assert(problems.length === 0, 'no console errors or runtime exceptions')
