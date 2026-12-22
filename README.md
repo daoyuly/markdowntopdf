@@ -193,6 +193,7 @@ MIT License
 - `vite.config.ts` 生成 manifest，`scripts/prerender-seo.mjs` 为首页注入 Editor chunk 的 `modulepreload`（兼容 Vite 的 hashed dynamic-entry manifest 结构）；侧栏 logo 与 favicon 改用 4KB 的 WebP。
 - Preview / 演示 / 思维导图 / 画图四个重型视图仍按需懒加载；指针悬停或键盘聚焦对应按钮时预取 chunk，不改变视图，也不影响首屏请求数。
 - Nginx 开启 `gzip_comp_level 6`，进一步降低 JS/CSS 传输体积。
+- PDF 导出的常用字库补齐《通用规范汉字表》一级字表并覆盖 ASCII/假名（4,182 字），默认示例不再误触发 15.27MB 的完整 CJK 字库；KaTeX 与等宽字体只在文档实际使用其字形时加载，首帧后即并行启动字体下载。详见 [`docs/pdf-performance.md`](docs/pdf-performance.md)。
 
 ## 编辑体验
 
@@ -267,6 +268,7 @@ MIT License
 - 水印预览覆盖：`web/scripts/watermark-overlay-check.mjs`（10 断言：长文首屏、整篇覆盖高度、滚动到底后水印仍可见、0 console error），说明见 `docs/watermark-overlay.md`。
 - 默认语言：`web/scripts/language-default-check.mjs`（未手动选择时跟随系统语言、自动检测不缓存、手动选择后持久化），说明见 `web/src/i18n/README.md`。
 - 性能：`web/scripts/performance-check.mjs`（Editor modulepreload、四个重型视图懒加载、hover/focus 预取），方案与基准见 `docs/performance.md`。
+- PDF 导出性能：`web/scripts/pdf-performance-check.mjs`（16 断言：默认示例不触发完整字库、只加载实际使用的 KaTeX face、无公式/无代码时不加载对应字体、生僻字仍回退完整字体），方案与基准见 `docs/pdf-performance.md`。
 - 富文本粘贴：`web/scripts/rich-paste-check.mjs`（27 断言，HTML→Markdown、Google Docs/Excel/Word 兼容、安全清洗、选区替换、图片优先级），说明见 `docs/rich-paste.md`。
 - GFM 表格兼容：`web/scripts/table-compat-check.mjs`（9 断言，说明文字与表头粘连、无外框 `|`、源偏移/表格编辑器入口），另有 `gfmTables.test.ts` 与 `MarkdownDocument.test.ts` 断言；说明见 `docs/table-compat.md`。
 - SEO：`web/scripts/seo-check.mjs`（168 项断言：静态/运行时 metadata、JSON-LD、hreflang、双语指南、sitemap/robots/llms），方案见 `docs/seo.md`。

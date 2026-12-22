@@ -626,3 +626,13 @@ WantedBy=multi-user.target
 - 修改：`Markmap.create` 的 `initialExpandLevel` 从 `3` 改为 `2`。按 Markmap 0.18.13 的实际深度（根节点 depth=1），现在根节点展开，二级节点默认折叠；三级及更深子节点隐藏，点击二级节点的折叠圆点后逐级展开。
 - 回归：更新 `mindmap-fold-check.mjs` 16 断言（二级折叠、根/二级可见、逐级展开三级/四级/五级、其他二级分支、重新进入恢复默认）、`mindmap-check.mjs` 30 断言（先验证默认折叠再展开验证 9 节点）、`mindmap-edit-check.mjs` 36 断言（编辑后通过 `revealNode` 展开新出现的折叠分支）；`tsc --noEmit`、`npm run build` 通过（390 URL / 21.1 MB，SW `9c2bf2f76128`）。详阅 `docs/mindmap.md`。
 - 线上验证：三套思维导图检查 16 / 30 / 36 断言全部通过，0 console error；`current/REVISION` 与 HEAD 一致，`/health` 200，service active、`NRestarts=0`。测试均设置 DNT，site_events 前后均为 MAX(id)=227、COUNT=227，无新增。
+
+### 性能：PDF 导出不再误载完整中文字库与未使用 KaTeX 字体（2026-12-22）
+
+- 首次发布：`20261222T134509Z`，commit `70ae61e093d4ea352b5c674746709c3026f84dcf`；立即补发：`20261222T135056Z`，commit `4037e00f738580d6fc559ea58a9a7c3ce8e7fac8`（最终 `current`）。
+- 根因：Common 字集只有 3,872 字，缺《通用规范汉字表》一级字表 119 字以及 ASCII `!`、`^`；默认示例的「浏」等触发 `needsFullFontCoverage`，一次加载 15.27MB 完整常规+粗体字库。同时每次都加载全部 20 个 KaTeX 字体并交给 dompdf，默认示例实际只用 3 个、公式只用 2 个。
+- 修改：fontTools 重建两个 Common 子集到 4,182 字（补齐一级字表；`SourceHanSansSC-Regular-Common.ttf` 2,109,416 B、`NotoSansSC-Bold-Common.ttf` 1,434,276 B），`pdfFontCoverage.ts` 从 cmap 重新生成。按 `.katex-html` computed style 只加载实际使用的 KaTeX face；无 `pre/code/kbd` 不加载 JetBrains Mono；Font Bytes 按路径缓存；字体与 `dompdf` import 并行，首帧后即开始字体下载并在 Mermaid 完成后复核。Common 字体 URL 加 `?v=2`，`generate-offline.mjs` 同步带 query，避免旧 Service Worker 在安装期返回旧字库。
+- 基准：生产、独立 profile、页面加载后立即导出，默认示例 77.8s → 28.3–29.1s（仍受首次字库下载和 SW 后台预缓存竞争）；等 `navigator.serviceWorker.ready` 后 66.7s → 0.511s；再次导出 0.357s。PDF 体积：默认示例 148,550 → 85,374 B，公式 98,501 → 23,831 B，长文 110,810 → 36,713 B。详见 `docs/pdf-performance.md`。
+- 测试：新增 `web/scripts/pdf-performance-check.mjs` 16 断言（默认示例不请求完整字体、KaTeX ≤5 实际 3 个、公式 2 个 face、纯文本 0 个 KaTeX/mono、生僻字仍回退完整字体），本地与线上通过；`textPdfOptions.test.ts` 补充覆盖断言；`tsc --noEmit`、`npm run build` 通过（390 URL / 21.2 MB，SW `00bebee0d0e8`）；`offline-check.mjs` 本地通过。
+- 线上验证：发布时 `current/REVISION` 与代码 HEAD 一致，`/health` 200，service active、`NRestarts=0`；`pdf-performance-check.mjs https://markdowntopdf.cn` 16 断言通过，0 console error；测试注入 DNT，site_events 前后均为 MAX(id)=231、COUNT=231，无新增。
+- 边界：首次新会话仍需下载压缩后约 2.1–2.4MB 的 Common 字库（本次最慢网络实测约 28 秒）；生僻字仍走 15.27MB 完整字体（线上实测约 69 秒），未在本次改为动态子集或多级字库。
