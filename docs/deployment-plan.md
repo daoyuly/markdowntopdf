@@ -597,3 +597,11 @@ WantedBy=multi-user.target
 - 修复：移除固定尺寸内层，外层 `absolute inset-0` 覆盖完整预览内容；`useLayoutEffect` + `ResizeObserver` 读取实际 `clientWidth/clientHeight`，按整篇内容高度重新计算平铺锚点。内容、窗口宽度或图片高度变化时自动重算；启用/预览开关条件、`pointer-events-none` 和既有导出水印不变。新增 `data-watermark-overlay` 供自动化验证定位。
 - 验证：新增 `web/scripts/watermark-overlay-check.mjs` 10 断言（真实 Chrome）：60 节长文首屏可见、覆盖层与整篇高度一致、锚点越过旧的 1400px 固定区、滚到底部后水印仍可见、0 console error；`watermarkLayout.test.ts`、`watermarkStore.test.ts`、`editor-experience-check.mjs` 通过；`tsc --noEmit`、`npm run build` 通过（390 URL / 21.0 MB，SW `0605642c117a`）。详阅 `docs/watermark-overlay.md`。
 - 线上验证：`watermark-overlay-check.mjs` 10 断言通过，0 console error；`current/REVISION` 与 HEAD 一致，`/health` 200，service active、`NRestarts=0`。测试注入 DNT，site_events 前后均为 MAX(id)=220、COUNT=220，无新增。
+
+### 功能：演示中一级标题成为居中放大的独立封面页（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T121759Z`，`REVISION` 为 commit `0bc6c8be77b55728929155963af6ddff224289fb`。
+- 现象：H1 与紧随其后的正文混在同一页，没有作为单独的封面展示，字号也只有固定 3rem、左对齐。
+- 实现：自动按标题分页时，`splitH1Chunks` 将每个 `#` 拆为只含标题的独立页，正文按原顺序顺延到下一页；`Slide` 新增 `layout: 'cover' | 'content'`，封面带 `data-slide-layout="cover"`。CSS 将幻灯片 H1 调整为 `clamp(3rem, 5vw, 4.5rem)`、居中；封面在画布内水平垂直居中。显式分隔线模式不额外拆分 H1。源 Markdown 和预览/PDF 不改。
+- 验证：`slidesExtraction.test.ts` 更新/新增 H1 封面、多个 H1、仅标题、正文顺延断言；新增 `web/scripts/slides-title-check.mjs` 17 断言（真实 Chrome：封面只含 H1、字体变大、水平垂直居中、正文移到下一页、后续 H2 仍为普通页、0 console error）；`slides-list-check.mjs` 9 断言、`slideThemes.test.ts`、`tsc --noEmit`、`npm run build` 通过（390 URL / 21.0 MB，SW `3a77a052b190`）。详阅 `docs/slides.md`。
+- 线上验证：`slides-title-check.mjs` 17 断言与 `slides-list-check.mjs` 9 断言通过，0 console error；`current/REVISION` 与 HEAD 一致，`/health` 200，service active、`NRestarts=0`。测试 bootstrap 设置 DNT；抓包确认无 `/api/stats/events` 请求。部署窗口内 site_events 从 220 增至 222，是同一访客在 12:19:40/43 UTC 的两次非测试 page_view（测试没有 visitor id），未清理。
