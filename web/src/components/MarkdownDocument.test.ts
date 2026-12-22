@@ -153,4 +153,19 @@ assert.match(
   'preview table edit action uses the original source offset'
 )
 
+const startedListContent = ['5. Five', '6. Six', '7. Seven'].join('\n')
+const startedListHtml = renderToStaticMarkup(
+  createElement(
+    I18nextProvider,
+    { i18n: i18next },
+    createElement(MarkdownDocument, { content: startedListContent })
+  )
+)
+assert.match(
+  startedListHtml,
+  /<ol start="5" class="list-decimal/,
+  'an ordered list keeps its explicit starting number'
+)
+assert.match(startedListHtml, /<li[^>]*>Five<\/li>/, 'the list content is unchanged')
+
 console.log('MarkdownDocument tests passed')

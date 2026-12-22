@@ -273,8 +273,10 @@ const createComponents = (
         {children}
       </ul>
     ),
-    ol: ({ children }) => (
-      <ol className="list-decimal pl-6 mb-4 space-y-1">{children}</ol>
+    ol: ({ children, start }) => (
+      <ol start={start} className="list-decimal pl-6 mb-4 space-y-1">
+        {children}
+      </ol>
     ),
     li: ({ children, className }) => (
       <li className={`text-gray-700 break-words ${className ?? ''}`}>{children}</li>

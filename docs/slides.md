@@ -97,6 +97,12 @@ interface Slide {
 - 主题按钮 `aria-haspopup` / `aria-expanded` 与菜单 `role=menu`、选项 `role=menuitemradio`、`aria-checked`；菜单打开时 Esc 只关闭菜单，再按一次才退出演示；点击菜单外部关闭；选中项自动聚焦。
 - 验证：`web/src/utils/slideThemes.test.ts`（5 个唯一主题、默认值、本地存储读写的合法/非法/异常分支）；无头 Chrome 检查主题菜单五项、选中态、Esc 优先级、五套主题即时生效、离开/刷新后保持、午夜主题背景与标题色、纸感主题衬线字体、深色主题代码块/行内代码对比度；`locales.test.ts` 同步 28 语言的 6 个新主题文案键。
 
+## 有序列表起始序号
+
+- Markdown 的 `5. 第五项`、`6. 第六项` 会解析为带 `start="5"` 的 `<ol>`。`MarkdownDocument` 的自定义 `ol` 组件原先只接收 `children`，丢弃了 `start`，因此预览、PDF 和演示都会从 1 开始编号。
+- 现在 `ol` 透传 `start`，浏览器按 HTML 列表语义从该数字自增显示。演示中拆分到不同页的有序列表（如第二页从 `10.` 开始）也各自保持正确起点。
+- 验证：`MarkdownDocument.test.ts` 断言 `<ol start="5">` 与列表文本保留；新增 `web/scripts/slides-list-check.mjs` 9 断言（真实 Chrome）：两页演示分别从 5 和 10 开始、十进制样式、列表项文字、翻页、预览一致、0 console error。
+
 ## 验证
 
 - `web/src/utils/slidesExtraction.test.ts`：空文档、主导标题层级、单条 `---` 不抢占标题分页、多条 `---`、`<!-- slide -->`、代码块隔离、引用定义剥离/按页回填、超长章节拆页、无标题块分组、代码块空行不被压缩。
