@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { useTranslation } from 'react-i18next'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Sidebar from './components/Sidebar'
 import Editor from './components/Editor'
@@ -16,20 +15,13 @@ import PrivacyPage from './pages/PrivacyPage'
 import { trackStatEvent } from './services/analytics'
 import { useAuthStore } from './stores/authStore'
 import { useWatermarkStore } from './stores/watermarkStore'
+import { usePageSeo } from './seo/usePageSeo'
 
 function App() {
-  const { t, i18n } = useTranslation()
   const location = useLocation()
+  usePageSeo()
   const [showLoginModal, setShowLoginModal] = useState(false)
   const [showRegisterModal, setShowRegisterModal] = useState(false)
-
-  useEffect(() => {
-    document.title = t('meta.title')
-    const description = document.querySelector('meta[name="description"]')
-    if (description) {
-      description.setAttribute('content', t('meta.description'))
-    }
-  }, [t, i18n.resolvedLanguage])
 
   useEffect(() => {
     if (location.pathname !== '/stats') {

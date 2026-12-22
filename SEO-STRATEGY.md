@@ -246,3 +246,10 @@
 2. 内容策略更新
 3. 用户体验优化
 4. 转化率优化 
+## ✅ 已上线 SEO / GEO 基建（2026-12-22）
+
+- 技术 SEO：`web/public/robots.txt`、`web/public/sitemap.xml`、动态 canonical / robots / title / description / OG / Twitter 标签，登录、注册、统计页 noindex。
+- 结构化数据：首页 WebSite + WebApplication + Organization；`/help` 输出 BreadcrumbList + HowTo + FAQPage；`/terms`、`/privacy` 输出面包屑 + WebPage。
+- 社交分享：新增 1200×630 `web/public/og-image.png`，Open Graph/Twitter 使用绝对 URL。
+- GEO（Generative Engine Optimization）：新增 `llms.txt` 与 `llms-full.txt`，汇总产品事实、页面链接、支持语法、使用步骤、隐私说明与 FAQ，便于 AI 搜索/问答引擎引用；robots.txt 明确允许常见 AI 爬虫。
+- 静态兜底：`index.html` 增加 `<noscript>` 页面摘要和核心链接。

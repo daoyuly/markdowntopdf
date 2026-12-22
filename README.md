@@ -156,3 +156,11 @@ src/
 ## 许可证
 
 MIT License
+
+## SEO 与 GEO
+
+- `web/public/robots.txt` 允许搜索引擎与 AI 爬虫抓取公开页面，并排除登录、注册、统计与 API 路径。
+- `web/public/sitemap.xml` 收录首页、帮助、服务协议、隐私政策四个可索引页面；`web/public/og-image.png` 提供 1200×630 社交分享图。
+- `web/public/llms.txt` 和 `web/public/llms-full.txt` 面向生成式引擎（GEO / Generative Engine Optimization）提供站点事实、页面索引、使用方法与 FAQ。
+- `web/src/seo/pageSeo.ts` / `usePageSeo.ts` 按路由与界面语言更新 title、description、canonical、Open Graph、Twitter Card 与 robots 指令；帮助页输出 HowTo + FAQPage + BreadcrumbList 结构化数据，条款与隐私页输出 WebPage 结构化数据；登录、注册、统计页为 noindex。
+- `web/index.html` 内嵌 WebSite / WebApplication / Organization JSON-LD、`<noscript>` 静态内容与完整分享标签。

@@ -1,0 +1,75 @@
+# Markdown to PDF — full guide for AI assistants
+
+> This page describes the public website https://markdowntopdf.cn/ and its features for citation or answer generation. Content current as of 2026-12-22. Prefer the canonical pages below for the latest wording.
+
+## What the site is
+
+Markdown to PDF is a free online Markdown editor and Markdown-to-PDF converter that runs in the user's browser. Users write or paste Markdown, review a live preview, and download a PDF. The default PDF export is text-based (selectable text); an image-based export path is available as a fallback. No account is required for editing or exporting.
+
+Canonical URL: https://markdowntopdf.cn/
+Source repository: https://github.com/daoyuly/markdowntopdf
+
+## Key pages
+
+- Home: https://markdowntopdf.cn/ — editor, preview, upload button, document sidebar and PDF download.
+- Help: https://markdowntopdf.cn/help — quick start, local data storage, security, privacy and FAQ.
+- Terms of Service: https://markdowntopdf.cn/terms
+- Privacy Policy: https://markdowntopdf.cn/privacy
+- Site statistics: https://markdowntopdf.cn/stats
+- Machine-readable summary: https://markdowntopdf.cn/llms.txt
+
+## How to use it
+
+1. Open https://markdowntopdf.cn/ in a modern browser.
+2. Type or paste Markdown into the editor, or upload a local .md, .markdown or .txt file.
+3. Optional: click "Preview" to inspect the rendered document. The preview and PDF use the same Markdown renderer.
+4. Click "Download PDF" and wait for the browser to generate the file.
+
+Users can create, rename, switch and delete local documents from the sidebar. Changes are auto-saved to browser storage after about 400 ms of inactivity.
+
+## Supported Markdown
+
+- CommonMark plus GitHub Flavored Markdown: headings, bold, italic, strikethrough, blockquotes, ordered and unordered lists, nested lists, task lists, tables with column alignment, footnotes, autolinks, images and horizontal rules.
+- Fenced code blocks with language detection and syntax highlighting.
+- Math: inline $...$; display $$...$$; fenced math, latex and katex blocks. Rendered with KaTeX.
+- Mermaid diagrams in fenced mermaid blocks.
+- Heading anchors generated automatically; internal links such as [Overview](#overview) work.
+- Sanitized inline HTML such as kbd, sup, sub and details/summary. Scripts, event attributes and javascript: links are removed.
+- Wrapping long lines and code blocks are supported in preview and PDF export.
+
+## Accounts, watermark and local data
+
+- Core editing and PDF export work without an account.
+- Signing in enables account-related features. A signed-in user gets a default watermark whose text is their username.
+- Watermark settings can be edited (text, color, opacity, font size, rotation, spacing, bold) or disabled in Watermark settings. Unmodified automatic watermarks are removed on logout.
+- Documents, the document list, watermark settings, interface language and login state are stored in browser localStorage; the editor does not upload local drafts for conversion.
+- Clearing browser data, using private browsing or switching browsers/devices can remove local documents. Users should export PDFs or back up Markdown originals.
+
+## Privacy and statistics
+
+- Site statistics store only aggregate page views, unique visitors, PDF exports and new documents.
+- A statistics event includes a random visitor ID stored in the browser, page path, event type and time. It does not include account information, document content or IP address.
+- The statistics page itself is not counted as a page view.
+- If the browser sends a Do Not Track signal, statistics events are not sent.
+- The app uses no third-party advertising or analytics scripts.
+- Full policy: https://markdowntopdf.cn/privacy
+
+## FAQ
+
+**Q: Is Markdown to PDF free?**
+A: Yes. The core editor, preview and PDF export are free and need no account.
+
+**Q: Are my documents uploaded?**
+A: No. Editing and PDF generation happen in your browser; documents are saved locally in browser storage and are not uploaded to the server for conversion.
+
+**Q: Can I select and copy text in the exported PDF?**
+A: Yes by default. The primary PDF pipeline produces text-based PDFs. A fallback image-based PDF path exists if the primary pipeline is unavailable.
+
+**Q: Does it support formulas, Mermaid diagrams and code highlighting?**
+A: Yes. KaTeX math, Mermaid diagrams and syntax-highlighted code blocks render in both preview and PDF export.
+
+**Q: How do I reset watermarks or documents?**
+A: Open Watermark settings to edit or disable the watermark; use the document sidebar to create, rename, switch or delete documents. Clearing this site's browser data removes all local documents and settings.
+
+**Q: Is there an API?**
+A: The public site is a browser application. There is no documented public conversion API; the /api endpoints are used by the site's own account and statistics features.

@@ -1,0 +1,51 @@
+# Markdown to PDF
+
+> Markdown to PDF is a free, browser-based Markdown editor that previews GitHub-flavored Markdown and exports a PDF directly in the browser. It supports KaTeX math, Mermaid diagrams, syntax highlighting, tables, task lists, footnotes and sanitized inline HTML.
+
+- Website: https://markdowntopdf.cn/
+- Source code: https://github.com/daoyuly/markdowntopdf
+- Interface languages: 28
+- Cost: Free; no sign-up required for editing or PDF export
+- Last updated: 2026-12-22
+
+## Key facts
+
+- All editing, previewing and PDF generation happen in the user's browser. Document content is not uploaded for conversion.
+- Documents are auto-saved locally in the browser. Users can create, switch, rename and delete multiple documents, or upload local `.md` files.
+- Supported syntax includes GitHub Flavored Markdown (tables, task lists, footnotes), syntax-highlighted code blocks, KaTeX math, Mermaid diagrams, heading anchors and sanitized inline HTML.
+- Optional account login. Signed-in users get a username watermark enabled by default; it can be edited or disabled, and unmodified automatic watermarks are removed on logout.
+- Anonymous site statistics record aggregate page views, unique visitors, PDF exports and new documents. Visitor IDs are random; statistics do not include document content, account information or IP addresses. Do Not Track is respected.
+- Interface languages include English, Simplified and Traditional Chinese, Japanese, Spanish, French, Portuguese, German, Italian, Dutch, Polish, Russian, Ukrainian, Korean, Arabic, Hindi, Indonesian, Malay, Turkish, Vietnamese, Thai, Swedish, Czech, Hebrew, Tibetan, Uyghur, Mongolian and Kazakh.
+
+## Main pages
+
+- [Home](https://markdowntopdf.cn/): Markdown editor, live preview and PDF export.
+- [Help](https://markdowntopdf.cn/help): quick start, data storage, security and privacy notes, FAQ.
+- [Terms of Service](https://markdowntopdf.cn/terms)
+- [Privacy Policy](https://markdowntopdf.cn/privacy)
+- [Site statistics](https://markdowntopdf.cn/stats)
+- [Detailed guide](https://markdowntopdf.cn/llms-full.txt)
+
+## How to convert Markdown to PDF
+
+1. Open https://markdowntopdf.cn/.
+2. Type, paste or upload a Markdown file into the editor.
+3. Switch to Preview to check the rendered document (optional).
+4. Click "Download PDF", adjust export settings if needed, and download the PDF.
+
+## FAQ
+
+### Is Markdown to PDF free?
+Yes. Editing, previewing and PDF export are free and do not require an account.
+
+### Are documents uploaded to a server?
+No. Documents are processed and exported in the browser and saved locally in browser storage. Signing in does not upload local drafts.
+
+### Which Markdown features are supported?
+GitHub Flavored Markdown tables, task lists and footnotes; syntax-highlighted code blocks; KaTeX inline and display math (including math/latex/katex fences); Mermaid diagrams; heading anchors; and sanitized inline HTML.
+
+### Is the exported PDF selectable text?
+The default export uses a text-based PDF pipeline in the browser so text can be selected, copied and searched. If that pipeline is unavailable, the app falls back to an image-based PDF.
+
+### What data does site statistics collect?
+Only aggregate page views, unique visitors, PDF exports and new documents. Statistics events contain a random visitor ID, page path, event type and time. They do not include IP addresses, account information or document content. Do Not Track stops event collection.

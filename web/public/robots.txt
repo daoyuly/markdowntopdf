@@ -1,0 +1,28 @@
+# Public pages of markdowntopdf.cn. Search engines and AI answer engines are welcome.
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /stats
+Disallow: /login
+Disallow: /register
+Disallow: /wasm-demo
+
+# Generative answer-engine and AI crawlers are explicitly allowed.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+Disallow: /api/
+Disallow: /stats
+Disallow: /login
+Disallow: /register
+Disallow: /wasm-demo
+
+Sitemap: https://markdowntopdf.cn/sitemap.xml
