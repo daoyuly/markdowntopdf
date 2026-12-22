@@ -282,3 +282,11 @@ WantedBy=multi-user.target
 - 抽取 `SiteFooterLinks`：首页、登录页、注册页、站点统计页和新增信息页的页脚统一展示「京ICP备16032693号-8 · 站点统计 · 帮助 · 服务协议」。
 - 新增 51 个翻译键并覆盖全部 28 个 locale（现为 168 键）；新增 `HelpPage`、`TermsPage` 与 `InfoPageLayout`。
 - 验证：构建通过；locale 一致性 28 × 168 通过；本地与生产无头 Chrome 验证首页/登录/注册/统计页页脚链接、/help 与 /terms 内容与互链、中英文切换、390px 移动端无横向溢出；i18n 与自动保存回归通过，无 console error。
+
+### 功能迭代：隐私政策与语法示例更新（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T015216Z`，`REVISION` 为 commit `93973ec`（含 `7b627de` 隐私政策与 `93973ec` 语法示例）。
+- 新增 `/privacy` 隐私政策页（9 个章节）：浏览器本地数据、账号信息、匿名统计、数据使用、共享披露、保存与删除、用户权利、政策更新与联系方式；页脚统一加入「隐私政策」链接。
+- 新增 22 个 privacy 翻译键，覆盖全部 28 个 locale（现为 190 键）。
+- 更新默认 Markdown 示例：补充标题锚点、表格列对齐、KaTeX 行内/块级公式、`math`/`latex`/`katex` 围栏公式、Mermaid、脚注、`details/summary`、`kbd`/`sup` 内联 HTML 示例；修复原先 ```math 围栏未转成公式的问题（加入 `math` 别名）。
+- 验证：干净 worktree 构建通过；全部单测（含新增 math fence 断言）、locale 28 × 190、i18n smoke、自动保存与富 Markdown 回归通过；本地与生产无头 Chrome 验证帮助/协议/隐私政策和页脚链接、示例预览渲染（KaTeX 3 处、Mermaid SVG、脚注、标题锚点、表格对齐）及移动端无横向溢出。
