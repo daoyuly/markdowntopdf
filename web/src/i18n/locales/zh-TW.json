@@ -80,7 +80,9 @@
       "fontSizeDecrease": "縮小字級",
       "fontSizeIncrease": "放大字級",
       "fontSizeReset": "重設字級"
-    }
+    },
+    "pasteImageTooLarge": "貼上的圖片過大（最大 2 MB）。",
+    "pasteImageFailed": "無法讀取貼上的圖片。"
   },
   "documents": {
     "subtitle": "本機 Markdown 編輯器",

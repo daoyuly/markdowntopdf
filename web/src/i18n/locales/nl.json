@@ -80,7 +80,9 @@
       "fontSizeDecrease": "Lettergrootte verkleinen",
       "fontSizeIncrease": "Lettergrootte vergroten",
       "fontSizeReset": "Lettergrootte herstellen"
-    }
+    },
+    "pasteImageTooLarge": "De geplakte afbeelding is te groot (max. 2 MB).",
+    "pasteImageFailed": "De geplakte afbeelding kon niet worden gelezen."
   },
   "documents": {
     "subtitle": "Lokale Markdown-editor",

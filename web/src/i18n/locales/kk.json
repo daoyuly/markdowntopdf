@@ -80,7 +80,9 @@
       "fontSizeDecrease": "Қаріпті кішірейту",
       "fontSizeIncrease": "Қаріпті үлкейту",
       "fontSizeReset": "Қаріп өлшемін қалпына келтіру"
-    }
+    },
+    "pasteImageTooLarge": "Қойылған сурет тым үлкен (ең көбі 2 МБ).",
+    "pasteImageFailed": "Қойылған суретті оқу мүмкін болмады."
   },
   "documents": {
     "subtitle": "Жергілікті Markdown редактор",

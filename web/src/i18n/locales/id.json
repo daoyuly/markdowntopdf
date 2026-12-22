@@ -80,7 +80,9 @@
       "fontSizeDecrease": "Perkecil ukuran font",
       "fontSizeIncrease": "Perbesar ukuran font",
       "fontSizeReset": "Atur ulang ukuran font"
-    }
+    },
+    "pasteImageTooLarge": "Gambar yang ditempel terlalu besar (maks. 2 MB).",
+    "pasteImageFailed": "Tidak dapat membaca gambar yang ditempel."
   },
   "documents": {
     "subtitle": "Editor Markdown lokal",

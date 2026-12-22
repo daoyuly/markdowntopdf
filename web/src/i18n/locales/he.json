@@ -80,7 +80,9 @@
       "fontSizeDecrease": "הקטן גופן",
       "fontSizeIncrease": "הגדל גופן",
       "fontSizeReset": "איפוס גודל גופן"
-    }
+    },
+    "pasteImageTooLarge": "התמונה שהודבקה גדולה מדי (מקסימום 2 MB).",
+    "pasteImageFailed": "לא ניתן לקרוא את התמונה שהודבקה."
   },
   "documents": {
     "subtitle": "עורך Markdown מקומי",

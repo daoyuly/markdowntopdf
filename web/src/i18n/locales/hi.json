@@ -80,7 +80,9 @@
       "fontSizeDecrease": "फ़ॉन्ट आकार घटाएँ",
       "fontSizeIncrease": "फ़ॉन्ट आकार बढ़ाएँ",
       "fontSizeReset": "फ़ॉन्ट आकार रीसेट करें"
-    }
+    },
+    "pasteImageTooLarge": "चिपकाई गई छवि बहुत बड़ी है (अधिकतम 2 MB)।",
+    "pasteImageFailed": "चिपकाई गई छवि पढ़ी नहीं जा सकी।"
   },
   "documents": {
     "subtitle": "स्थानीय Markdown संपादक",

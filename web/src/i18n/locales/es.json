@@ -80,7 +80,9 @@
       "fontSizeDecrease": "Reducir tamaño de fuente",
       "fontSizeIncrease": "Aumentar tamaño de fuente",
       "fontSizeReset": "Restablecer tamaño de fuente"
-    }
+    },
+    "pasteImageTooLarge": "La imagen pegada es demasiado grande (máx. 2 MB).",
+    "pasteImageFailed": "No se pudo leer la imagen pegada."
   },
   "documents": {
     "subtitle": "Editor local de Markdown",

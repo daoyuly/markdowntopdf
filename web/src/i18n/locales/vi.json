@@ -80,7 +80,9 @@
       "fontSizeDecrease": "Giảm cỡ chữ",
       "fontSizeIncrease": "Tăng cỡ chữ",
       "fontSizeReset": "Đặt lại cỡ chữ"
-    }
+    },
+    "pasteImageTooLarge": "Ảnh dán vào quá lớn (tối đa 2 MB).",
+    "pasteImageFailed": "Không thể đọc ảnh đã dán."
   },
   "documents": {
     "subtitle": "Biên tập viên địa phương Markdown",

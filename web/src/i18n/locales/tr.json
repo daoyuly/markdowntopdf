@@ -80,7 +80,9 @@
       "fontSizeDecrease": "Yazı tipi boyutunu küçült",
       "fontSizeIncrease": "Yazı tipi boyutunu büyüt",
       "fontSizeReset": "Yazı tipi boyutunu sıfırla"
-    }
+    },
+    "pasteImageTooLarge": "Yapıştırılan resim çok büyük (en fazla 2 MB).",
+    "pasteImageFailed": "Yapıştırılan resim okunamadı."
   },
   "documents": {
     "subtitle": "Yerel Markdown düzenleyici",

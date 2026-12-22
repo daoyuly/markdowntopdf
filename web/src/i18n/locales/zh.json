@@ -80,7 +80,9 @@
       "fontSizeDecrease": "减小字号",
       "fontSizeIncrease": "增大字号",
       "fontSizeReset": "重置字号"
-    }
+    },
+    "pasteImageTooLarge": "粘贴的图片过大（最大 2 MB）。",
+    "pasteImageFailed": "无法读取粘贴的图片。"
   },
   "documents": {
     "subtitle": "本地 Markdown 编辑器",

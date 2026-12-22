@@ -80,7 +80,9 @@
       "fontSizeDecrease": "文字を小さく",
       "fontSizeIncrease": "文字を大きく",
       "fontSizeReset": "文字サイズをリセット"
-    }
+    },
+    "pasteImageTooLarge": "貼り付けた画像が大きすぎます（最大 2 MB）。",
+    "pasteImageFailed": "貼り付けた画像を読み込めませんでした。"
   },
   "documents": {
     "subtitle": "ローカル Markdown エディター",

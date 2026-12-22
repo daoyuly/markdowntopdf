@@ -80,7 +80,9 @@
       "fontSizeDecrease": "Schrift verkleinern",
       "fontSizeIncrease": "Schrift vergrößern",
       "fontSizeReset": "Schriftgröße zurücksetzen"
-    }
+    },
+    "pasteImageTooLarge": "Das eingefügte Bild ist zu groß (max. 2 MB).",
+    "pasteImageFailed": "Das eingefügte Bild konnte nicht gelesen werden."
   },
   "documents": {
     "subtitle": "Lokaler Markdown-Editor",

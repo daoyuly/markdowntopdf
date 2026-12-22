@@ -80,7 +80,9 @@
       "fontSizeDecrease": "Decrease font size",
       "fontSizeIncrease": "Increase font size",
       "fontSizeReset": "Reset font size"
-    }
+    },
+    "pasteImageTooLarge": "Pasted image is too large (max 2 MB).",
+    "pasteImageFailed": "Could not read the pasted image."
   },
   "documents": {
     "subtitle": "يەرلىك Markdown تەھرىرلىگۈچى",

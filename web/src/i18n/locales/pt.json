@@ -80,7 +80,9 @@
       "fontSizeDecrease": "Diminuir o tamanho da fonte",
       "fontSizeIncrease": "Aumentar o tamanho da fonte",
       "fontSizeReset": "Redefinir o tamanho da fonte"
-    }
+    },
+    "pasteImageTooLarge": "A imagem colada é muito grande (máx. 2 MB).",
+    "pasteImageFailed": "Não foi possível ler a imagem colada."
   },
   "documents": {
     "subtitle": "Editor de Markdown local",

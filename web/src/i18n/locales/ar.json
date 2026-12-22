@@ -80,7 +80,9 @@
       "fontSizeDecrease": "تصغير حجم الخط",
       "fontSizeIncrease": "تكبير حجم الخط",
       "fontSizeReset": "إعادة تعيين حجم الخط"
-    }
+    },
+    "pasteImageTooLarge": "الصورة الملصقة كبيرة جدًا (بحد أقصى 2 ميغابايت).",
+    "pasteImageFailed": "تعذرت قراءة الصورة الملصقة."
   },
   "documents": {
     "subtitle": "محرر Markdown المحلي",

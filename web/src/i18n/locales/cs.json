@@ -80,7 +80,9 @@
       "fontSizeDecrease": "Zmenšit písmo",
       "fontSizeIncrease": "Zvětšit písmo",
       "fontSizeReset": "Obnovit velikost písma"
-    }
+    },
+    "pasteImageTooLarge": "Vložený obrázek je příliš velký (max. 2 MB).",
+    "pasteImageFailed": "Vložený obrázek se nepodařilo načíst."
   },
   "documents": {
     "subtitle": "Místní editor Markdown",

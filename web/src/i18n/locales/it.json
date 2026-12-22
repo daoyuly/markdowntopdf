@@ -80,7 +80,9 @@
       "fontSizeDecrease": "Riduci dimensione del testo",
       "fontSizeIncrease": "Aumenta dimensione del testo",
       "fontSizeReset": "Reimposta dimensione del testo"
-    }
+    },
+    "pasteImageTooLarge": "L'immagine incollata è troppo grande (max 2 MB).",
+    "pasteImageFailed": "Impossibile leggere l'immagine incollata."
   },
   "documents": {
     "subtitle": "Editor Markdown locale",

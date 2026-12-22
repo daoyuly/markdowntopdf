@@ -80,7 +80,9 @@
       "fontSizeDecrease": "글자 크기 줄이기",
       "fontSizeIncrease": "글자 크기 늘리기",
       "fontSizeReset": "글자 크기 초기화"
-    }
+    },
+    "pasteImageTooLarge": "붙여넣은 이미지가 너무 큽니다(최대 2MB).",
+    "pasteImageFailed": "붙여넣은 이미지를 읽을 수 없습니다."
   },
   "documents": {
     "subtitle": "로컬 Markdown 편집기",

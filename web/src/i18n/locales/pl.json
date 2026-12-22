@@ -80,7 +80,9 @@
       "fontSizeDecrease": "Zmniejsz czcionkę",
       "fontSizeIncrease": "Powiększ czcionkę",
       "fontSizeReset": "Przywróć rozmiar czcionki"
-    }
+    },
+    "pasteImageTooLarge": "Wklejony obraz jest zbyt duży (maks. 2 MB).",
+    "pasteImageFailed": "Nie można odczytać wklejonego obrazu."
   },
   "documents": {
     "subtitle": "Lokalny edytor Markdown",

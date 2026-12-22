@@ -80,7 +80,9 @@
       "fontSizeDecrease": "ลดขนาดตัวอักษร",
       "fontSizeIncrease": "เพิ่มขนาดตัวอักษร",
       "fontSizeReset": "รีเซ็ตขนาดตัวอักษร"
-    }
+    },
+    "pasteImageTooLarge": "ภาพที่วางมีขนาดใหญ่เกินไป (สูงสุด 2 MB)",
+    "pasteImageFailed": "ไม่สามารถอ่านภาพที่วางได้"
   },
   "documents": {
     "subtitle": "บรรณาธิการ Markdown ท้องถิ่น",

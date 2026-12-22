@@ -80,7 +80,9 @@
       "fontSizeDecrease": "Kecilkan saiz fon",
       "fontSizeIncrease": "Besarkan saiz fon",
       "fontSizeReset": "Tetapkan semula saiz fon"
-    }
+    },
+    "pasteImageTooLarge": "Imej yang ditampal terlalu besar (maks. 2 MB).",
+    "pasteImageFailed": "Tidak dapat membaca imej yang ditampal."
   },
   "documents": {
     "subtitle": "Editor Markdown tempatan",

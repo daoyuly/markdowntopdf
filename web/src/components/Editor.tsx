@@ -8,6 +8,13 @@ import {
 } from '../stores/fontScaleStore'
 import { DEFAULT_DOCUMENT_TITLE } from '../utils/localDocuments'
 import { setActiveEditorView } from '../utils/editorSelection'
+import {
+  buildImageReferenceInsertion,
+  createPastedImageLabel,
+  getClipboardImageFiles,
+  MAX_PASTED_IMAGE_BYTES,
+  readImageFileAsDataUrl,
+} from '../utils/pasteImage'
 import { replaceDrawingReferenceData } from '../utils/drawingReferences'
 import {
   toggleBullet,
@@ -94,12 +101,28 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
   const isPreview = viewMode === 'preview'
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [drawingSession, setDrawingSession] = useState<DrawingSession | null>(null)
+  const [pasteNotice, setPasteNotice] = useState<string | null>(null)
+  const pasteNoticeTimerRef = useRef<number | null>(null)
+  const pastedImageHandlerRef = useRef<((view: EditorView, files: File[]) => void) | null>(null)
   const editorRef = useRef<HTMLDivElement>(null)
   const editorViewRef = useRef<EditorView | null>(null)
   const editorDocIdRef = useRef<string | null>(null)
   const editorStateCacheRef = useRef(new Map<string, EditorState>())
   const editorScrollCacheRef = useRef(new Map<string, number>())
   const pendingToolbarPlaceholderRef = useRef<PendingToolbarPlaceholder | null>(null)
+
+  useEffect(
+    () => () => {
+      if (pasteNoticeTimerRef.current !== null) window.clearTimeout(pasteNoticeTimerRef.current)
+    },
+    []
+  )
+
+  const showPastedImageNotice = (message: string) => {
+    setPasteNotice(message)
+    if (pasteNoticeTimerRef.current !== null) window.clearTimeout(pasteNoticeTimerRef.current)
+    pasteNoticeTimerRef.current = window.setTimeout(() => setPasteNotice(null), 7000)
+  }
 
   // 创建CodeMirror扩展配置
   const createExtensions = useCallback(() => {
@@ -218,6 +241,22 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
     
     // 确保编辑器在DOM变化时正确渲染
     EditorView.domEventHandlers({
+      paste: (event, view) => {
+        const clipboard = (event as ClipboardEvent).clipboardData
+        if (!clipboard) return false
+        const imageFiles = getClipboardImageFiles(clipboard)
+        if (imageFiles.length === 0) return false
+        // Mixed clipboard content (e.g. copying an Excel range) should keep
+        // the normal text paste. A screenshot/copy-image has no plain text.
+        try {
+          if (clipboard.getData('text/plain').trim().length > 0) return false
+        } catch {
+          // Some browsers restrict getData; proceed with the image.
+        }
+        event.preventDefault()
+        pastedImageHandlerRef.current?.(view, imageFiles)
+        return true
+      },
       scroll: (_event, view) => {
         const docId = editorDocIdRef.current
         if (docId) editorScrollCacheRef.current.set(docId, view.scrollDOM.scrollTop)
@@ -766,6 +805,47 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
     setDrawingSession({ mode: 'edit', label })
   }, [])
 
+  const handlePastedImages = async (view: EditorView, files: File[]) => {
+    if (files.some((file) => file.size > MAX_PASTED_IMAGE_BYTES)) {
+      showPastedImageNotice(t('editor.pasteImageTooLarge'))
+      return
+    }
+    try {
+      const images = await Promise.all(
+        files.map(async (file) => {
+          const dataUrl = await readImageFileAsDataUrl(file)
+          const name = file.name.replace(/\.[^.]+$/, '').trim()
+          return {
+            label: createPastedImageLabel(),
+            alt: name || t('editor.toolbar.image'),
+            dataUrl,
+          }
+        })
+      )
+      if (!view.dom.isConnected) return
+      const selection = view.state.selection.main
+      const { changes, cursor } = buildImageReferenceInsertion(
+        view.state.doc.toString(),
+        selection.from,
+        selection.to,
+        images
+      )
+      view.dispatch({
+        changes,
+        selection: { anchor: cursor },
+        scrollIntoView: true,
+      })
+      view.focus()
+    } catch (error) {
+      console.error('Pasting image failed:', error)
+      showPastedImageNotice(t('editor.pasteImageFailed'))
+    }
+  }
+
+  pastedImageHandlerRef.current = (view, files) => {
+    void handlePastedImages(view, files)
+  }
+
   const handleEditorDrop = (e: React.DragEvent) => {
     e.preventDefault()
     e.stopPropagation()
@@ -905,6 +985,15 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
         )}
         {viewMode === 'editor' && content.trim().length === 0 && <FileUploader />}
       </div>
+
+      {pasteNotice && (
+        <div
+          role="alert"
+          className="fixed bottom-4 right-4 z-[70] max-w-sm rounded-md bg-gray-800 px-3 py-2 text-sm text-white shadow-lg"
+        >
+          {pasteNotice}
+        </div>
+      )}
 
       {drawingSession && (
         <Suspense

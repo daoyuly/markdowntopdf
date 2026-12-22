@@ -80,7 +80,9 @@
       "fontSizeDecrease": "Фонтыг багасгах",
       "fontSizeIncrease": "Фонтыг томсгох",
       "fontSizeReset": "Фонтын хэмжээг сэргээх"
-    }
+    },
+    "pasteImageTooLarge": "Булгасан зураг хэт том байна (дээд тал нь 2 MB).",
+    "pasteImageFailed": "Булгасан зургийг уншиж чадсангүй."
   },
   "documents": {
     "subtitle": "Орон нутгийн Markdown редактор",

@@ -80,7 +80,9 @@
       "fontSizeDecrease": "Minska textstorleken",
       "fontSizeIncrease": "Öka textstorleken",
       "fontSizeReset": "Återställ textstorleken"
-    }
+    },
+    "pasteImageTooLarge": "Den inklistrade bilden är för stor (max 2 MB).",
+    "pasteImageFailed": "Det gick inte att läsa den inklistrade bilden."
   },
   "documents": {
     "subtitle": "Lokal Markdown redaktör",

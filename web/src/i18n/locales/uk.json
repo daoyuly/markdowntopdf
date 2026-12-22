@@ -80,7 +80,9 @@
       "fontSizeDecrease": "Зменшити шрифт",
       "fontSizeIncrease": "Збільшити шрифт",
       "fontSizeReset": "Скинути розмір шрифту"
-    }
+    },
+    "pasteImageTooLarge": "Вставлене зображення завелике (макс. 2 МБ).",
+    "pasteImageFailed": "Не вдалося прочитати вставлене зображення."
   },
   "documents": {
     "subtitle": "Місцевий редактор Markdown",

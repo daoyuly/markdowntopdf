@@ -80,7 +80,9 @@
       "fontSizeDecrease": "Réduire la taille du texte",
       "fontSizeIncrease": "Augmenter la taille du texte",
       "fontSizeReset": "Réinitialiser la taille du texte"
-    }
+    },
+    "pasteImageTooLarge": "L’image collée est trop volumineuse (2 Mo max).",
+    "pasteImageFailed": "Impossible de lire l’image collée."
   },
   "documents": {
     "subtitle": "Éditeur Markdown local",
