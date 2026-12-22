@@ -15,7 +15,11 @@ import { useTranslation } from 'react-i18next'
 import MermaidDiagram from './MermaidDiagram'
 import SheetEmbed from './SheetEmbed'
 import { isDrawingLabel } from '../utils/drawingReferences'
-import { findGfmTables, type GfmTable } from '../utils/gfmTables'
+import {
+  findGfmTables,
+  normalizeGfmTableLeadIns,
+  type GfmTable,
+} from '../utils/gfmTables'
 import { parseSheetBlockMeta } from '../utils/sheetBlocks'
 
 export type MarkdownDocumentMode = 'preview' | 'pdf'
@@ -480,9 +484,10 @@ const MarkdownDocument = ({
 }: MarkdownDocumentProps) => {
   const { t } = useTranslation()
   const empty = !content.trim()
+  const parseableContent = useMemo(() => normalizeGfmTableLeadIns(content), [content])
   const gfmTables = useMemo(
-    () => (onEditTable ? findGfmTables(content) : []),
-    [content, onEditTable]
+    () => (onEditTable ? findGfmTables(parseableContent) : []),
+    [parseableContent, onEditTable]
   )
 
   return (
@@ -509,7 +514,7 @@ const MarkdownDocument = ({
           })}
           transformImageUri={transformImageUri}
         >
-          {content}
+          {parseableContent}
         </ReactMarkdown>
       )}
     </div>

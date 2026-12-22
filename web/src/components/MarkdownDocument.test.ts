@@ -128,4 +128,29 @@ const pdfHtml = renderToStaticMarkup(
 )
 assert.doesNotMatch(pdfHtml, /data-drawing-edit=/, 'PDF output does not contain an edit button')
 
+const gluedLeadContent = [
+  '兼容这种表格 | 异常 | 真正丢的东西 | 通常靠哪些机制接住 |',
+  '| --- | --- | --- |',
+  '| 搜索过程中服务器重启 | 已完成的搜索结果 | 任务表、断点恢复、执行日志 |',
+].join('\n')
+const gluedLeadHtml = renderToStaticMarkup(
+  createElement(
+    I18nextProvider,
+    { i18n: i18next },
+    createElement(MarkdownDocument, {
+      content: gluedLeadContent,
+      onEditTable: () => {},
+    })
+  )
+)
+assert.match(gluedLeadHtml, /<p[^>]*>兼容这种表格<\/p>/, 'header lead-in becomes its own paragraph')
+assert.match(gluedLeadHtml, /<table[^>]*>/, 'the glued GFM table still renders as a table')
+assert.match(gluedLeadHtml, /搜索过程中服务器重启/)
+assert.match(gluedLeadHtml, /任务表、断点恢复、执行日志/)
+assert.match(
+  gluedLeadHtml,
+  new RegExp(`data-edit-gfm-table="${gluedLeadContent.indexOf('| 异常')}"`),
+  'preview table edit action uses the original source offset'
+)
+
 console.log('MarkdownDocument tests passed')

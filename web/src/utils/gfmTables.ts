@@ -161,12 +161,126 @@ const normalizeAlignments = (
   return next
 }
 
+const GFM_DELIMITER_CELL = /^:?-+:?$/
+
+/**
+ * Find the first pipe that separates table cells. Escaped pipes and pipes in
+ * inline code spans are content, matching the GFM table parser.
+ */
+const findFirstGfmSeparator = (line: string): number => {
+  for (let index = 0; index < line.length; index += 1) {
+    const ch = line[index]
+    if (ch === '\\') {
+      index += 1
+      continue
+    }
+    if (ch === '`') {
+      let run = 1
+      while (line[index + run] === '`') run += 1
+      const marker = '`'.repeat(run)
+      const close = line.indexOf(marker, index + run)
+      if (close !== -1) {
+        index = close + run - 1
+        continue
+      }
+      index += run - 1
+      continue
+    }
+    if (ch === '|') return index
+  }
+  return -1
+}
+
+const withoutTrailingCr = (line: string): string =>
+  line.endsWith('\r') ? line.slice(0, -1) : line
+
+const isGfmDelimiterRow = (line: string): boolean => {
+  if (!line.includes('|')) return false
+  const cells = splitGfmRow(line)
+  return cells.length > 0 && cells.every((cell) => GFM_DELIMITER_CELL.test(cell))
+}
+
+/**
+ * GFM rejects a table when its delimiter row has fewer cells than the header.
+ * A common copy/paste shape glues the sentence that introduces the table to
+ * the header, e.g.:
+ *
+ *   方案说明 | 异常 | 丢失的数据 | 恢复机制
+ *   | --- | --- | --- |
+ *   | 重启 | 结果 | 任务表 |
+ *
+ * The first non-pipe cell is the introducing sentence, not a table column.
+ * Split it onto its own line by replacing the last whitespace before the
+ * header's first pipe with a newline. The replacement is exactly one-for-one
+ * characters, so every source offset (and the GFM table editing flow) stays
+ * valid without changing the Markdown the user owns. Only this unambiguous
+ * extra-leading-cell shape is changed; valid tables and code fences are left
+ * byte-for-byte untouched.
+ */
+export const normalizeGfmTableLeadIns = (markdown: string): string => {
+  if (!markdown.includes('|')) return markdown
+  const lines = markdown.split('\n')
+  if (lines.length < 2) return markdown
+
+  const fenced = new Array<boolean>(lines.length).fill(false)
+  let fence: { char: string; length: number } | null = null
+  for (let index = 0; index < lines.length; index += 1) {
+    const text = withoutTrailingCr(lines[index])
+    const match = /^( {0,3})(`{3,}|~{3,})(.*)$/.exec(text)
+    if (fence) {
+      fenced[index] = true
+      if (
+        match &&
+        match[2][0] === fence.char &&
+        match[2].length >= fence.length &&
+        match[3].trim() === ''
+      ) {
+        fence = null
+      }
+      continue
+    }
+    if (match && !(match[2][0] === '`' && match[3].includes('`'))) {
+      fenced[index] = true
+      fence = { char: match[2][0], length: match[2].length }
+    }
+  }
+
+  for (let index = 1; index < lines.length; index += 1) {
+    if (fenced[index] || fenced[index - 1]) continue
+    const delimiterText = withoutTrailingCr(lines[index])
+    if (!isGfmDelimiterRow(delimiterText)) continue
+    const headerText = withoutTrailingCr(lines[index - 1])
+    if (!headerText.trim() || /^ {0,3}(?:>|#{1,6}(?:\s|$)|(?:[-+*]|\d+[.)])\s)/.test(headerText)) {
+      continue
+    }
+    if (/^(?: {4}|\t)/.test(headerText) || /^(?: {4}|\t)/.test(delimiterText)) continue
+    if (headerText.trimStart().startsWith('|')) continue
+
+    const delimiterCells = splitGfmRow(delimiterText)
+    const headerCells = splitGfmRow(headerText)
+    if (headerCells.length !== delimiterCells.length + 1 || !headerCells[0].trim()) {
+      continue
+    }
+
+    const boundary = findFirstGfmSeparator(headerText)
+    if (boundary <= 0 || !/[ \t]/.test(headerText[boundary - 1])) continue
+    lines[index - 1] =
+      headerText.slice(0, boundary - 1) +
+      '\n' +
+      headerText.slice(boundary) +
+      (lines[index - 1].endsWith('\r') ? '\r' : '')
+  }
+
+  return lines.join('\n')
+}
+
 /** Locate GFM tables outside fenced code blocks using the same parser as the preview. */
 export const findGfmTables = (markdown: string): GfmTable[] => {
-  if (!markdown.includes('|')) return []
+  const parseable = normalizeGfmTableLeadIns(markdown)
+  if (!parseable.includes('|')) return []
   let tree: Root
   try {
-    tree = unified().use(remarkParse).use(remarkGfm).parse(markdown) as Root
+    tree = unified().use(remarkParse).use(remarkGfm).parse(parseable) as Root
   } catch {
     return []
   }
@@ -182,7 +296,7 @@ export const findGfmTables = (markdown: string): GfmTable[] => {
         const rowStart = row.position?.start?.offset
         const rowEnd = row.position?.end?.offset
         if (rowStart === undefined || rowEnd === undefined) continue
-        const rawRow = markdown.slice(rowStart, rowEnd)
+        const rawRow = parseable.slice(rowStart, rowEnd)
         const firstLine = rawRow.split(/\r?\n/, 1)[0] ?? ''
         rawRows.push(splitGfmRow(firstLine))
       }

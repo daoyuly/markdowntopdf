@@ -3,6 +3,7 @@ import {
   buildGfmTable,
   escapeGfmCell,
   findGfmTables,
+  normalizeGfmTableLeadIns,
   replaceGfmTable,
   splitGfmRow,
 } from './gfmTables'
@@ -101,5 +102,52 @@ assert.deepEqual(rebuilt.rows, [
   ['a \\| b', 'multi<br>line'],
 ])
 assert.deepEqual(rebuilt.alignments, ['center', 'none'])
+
+// A sentence glued to the table header is recovered as a separate paragraph.
+const gluedLead = [
+  '兼容这种表格 | 异常 | 真正丢的东西 | 通常靠哪些机制接住 |',
+  '| --- | --- | --- |',
+  '| 搜索过程中服务器重启 | 已完成的搜索结果 | 任务表、断点恢复、执行日志 |',
+].join('\n')
+const normalizedLead = normalizeGfmTableLeadIns(gluedLead)
+assert.equal(normalizedLead, [
+  '兼容这种表格',
+  '| 异常 | 真正丢的东西 | 通常靠哪些机制接住 |',
+  '| --- | --- | --- |',
+  '| 搜索过程中服务器重启 | 已完成的搜索结果 | 任务表、断点恢复、执行日志 |',
+].join('\n'))
+assert.equal(normalizedLead.length, gluedLead.length, 'normalization preserves every source offset')
+assert.equal(normalizeGfmTableLeadIns(normalizedLead), normalizedLead, 'normalization is idempotent')
+
+const gluedTables = findGfmTables(gluedLead)
+assert.equal(gluedTables.length, 1)
+assert.equal(gluedTables[0].start, gluedLead.indexOf('| 异常'))
+assert.deepEqual(gluedTables[0].rows, [
+  ['异常', '真正丢的东西', '通常靠哪些机制接住'],
+  ['搜索过程中服务器重启', '已完成的搜索结果', '任务表、断点恢复、执行日志'],
+])
+assert.deepEqual(gluedTables[0].alignments, ['none', 'none', 'none'])
+
+// Editing one cell keeps the introducing sentence and the recovered table.
+const editedGlued = replaceGfmTable(
+  gluedLead,
+  gluedTables[0],
+  [gluedTables[0].rows[0], ['搜索过程中服务器重启', '已完成的搜索结果', '任务表、断点恢复、执行日志（已验证）']],
+  gluedTables[0].alignments
+)
+assert.ok(editedGlued?.startsWith('兼容这种表格 | 异常 |'))
+assert.equal(findGfmTables(editedGlued!)[0].rows[1][2], '任务表、断点恢复、执行日志（已验证）')
+assert.equal(findGfmTables(editedGlued!)[0].start, gluedTables[0].start)
+assert.equal(replaceGfmTable(gluedLead, gluedTables[0], gluedTables[0].rows, gluedTables[0].alignments), gluedLead)
+
+// Valid table variants and fenced examples stay byte-for-byte unchanged.
+const noLeadPipe = 'A | B\n| --- | --- |\n| 1 | 2 |'
+const alignedLeadPipe = '| A | B |\n| :--- | ---: |\n| 1 | 2 |'
+assert.equal(normalizeGfmTableLeadIns(noLeadPipe), noLeadPipe)
+assert.equal(normalizeGfmTableLeadIns(alignedLeadPipe), alignedLeadPipe)
+const fencedGlued = ['```md', gluedLead, '```', '', gluedLead].join('\n')
+const normalizedFenced = normalizeGfmTableLeadIns(fencedGlued)
+assert.ok(normalizedFenced.startsWith('```md\n' + gluedLead + '\n```'), 'fenced code is untouched')
+assert.equal(findGfmTables(fencedGlued).length, 1, 'only the table outside the fence is recovered')
 
 console.log('gfmTables tests passed')

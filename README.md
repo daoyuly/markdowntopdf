@@ -21,6 +21,7 @@
 - 🧩 **web-lmstudio 文本协同** - 编辑器视图栏的「用 web-lmstudio 协同」会打开 `/web-lmstudio/index.html`；有选区时带选区，否则带全文。web-lmstudio 通过同源 BroadcastChannel 读取上下文，回答可「替换选区 / 替换全文 / 插入到编辑器」，且保留编辑器撤销。也可在模型库连接 LM Studio 本地 OpenAI 兼容服务，让对话真实走本地模型流式生成
 - 📋 **粘贴图片** - 在编辑器中粘贴剪贴板里的截图或图片，会插入 Markdown 图片引用并在文末追加 data URL 定义；支持一次粘贴多张，超过 2 MB 提示。没有纯文本的截图/复制图片优先按图片内嵌
 - 📝 **富文本粘贴** - 从网页、Google Docs、Word、Excel 复制的带格式内容转为 Markdown：标题、粗体/斜体/删除线/下划线、链接、图片、嵌套列表、引用、代码块与 GFM 表格；不安全的脚本、事件属性与 `javascript:` 链接会被剔除；纯文本/Markdown 源码仍原样粘贴
+- 🧾 **GFM 表格容错** - 支持省去表格首尾 `|`；当说明文字与表头挤在同一行（如「兼容这种表格 | 异常 | …」且下一行分隔行少一列）时，自动把说明文字拆成段落并恢复 3 列表格。源 Markdown 不改写，表格编辑、预览、PDF 与幻灯片都生效
 - 🧮 **前端 Web 表格（Univer）** - 预览中的 GFM 表格可点「用表格编辑」，只把值和列对齐写回原 Markdown；可插入完整工作表并在 `/sheets/:id` 独立编辑（公式、样式、多个 sheet），编辑器与独立页共用同一份本地 SheetDoc，同浏览器多标签页实时同步；按需加载 Univer，PDF 仍走静态文字版表格
 - 💧 **文字水印** - 支持对角平铺文字水印设置；登录后默认开启并以用户名为水印文字，可手动修改或关闭
 - 📊 **站点统计** - 匿名统计页面浏览、独立访客、PDF 导出与新建文档，提供 `/stats` 仪表盘；生产环境使用百度统计（遵循 Do Not Track）。当前 `SHOW_SITE_STATS=false`，仪表盘入口暂不公开展示
@@ -261,6 +262,7 @@ MIT License
 - 默认语言：`web/scripts/language-default-check.mjs`（未手动选择时跟随系统语言、自动检测不缓存、手动选择后持久化），说明见 `web/src/i18n/README.md`。
 - 性能：`web/scripts/performance-check.mjs`（Editor modulepreload、四个重型视图懒加载、hover/focus 预取），方案与基准见 `docs/performance.md`。
 - 富文本粘贴：`web/scripts/rich-paste-check.mjs`（27 断言，HTML→Markdown、Google Docs/Excel/Word 兼容、安全清洗、选区替换、图片优先级），说明见 `docs/rich-paste.md`。
+- GFM 表格兼容：`web/scripts/table-compat-check.mjs`（9 断言，说明文字与表头粘连、无外框 `|`、源偏移/表格编辑器入口），另有 `gfmTables.test.ts` 与 `MarkdownDocument.test.ts` 断言；说明见 `docs/table-compat.md`。
 - SEO：`web/scripts/seo-check.mjs`（168 项断言：静态/运行时 metadata、JSON-LD、hreflang、双语指南、sitemap/robots/llms），方案见 `docs/seo.md`。
 - Web 表格：`web/scripts/sheet-integration-check.mjs`（18 断言：独立表创建/编辑/公式/自动保存、编辑器插入引用块、刷新恢复、跨标签页同步、GFM 表格写回/对齐保留/撤销），说明见 `docs/web-sheet.md`。
 - 可靠性与持久性：`web/scripts/storage-reliability-check.mjs`（刷新/跳转前 flush、配额失败恢复、1MB 文档、损坏数据回退、浏览器重启）；方案与结果见 `docs/reliability-test-plan.md`。
