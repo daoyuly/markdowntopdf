@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useMemo, type ReactNode } from 'react'
 import 'katex/dist/katex.min.css'
 import 'highlight.js/styles/github.css'
 import ReactMarkdown, { uriTransformer } from 'react-markdown'
@@ -13,7 +13,10 @@ import type { Components } from 'react-markdown'
 import type { PluggableList } from 'unified'
 import { useTranslation } from 'react-i18next'
 import MermaidDiagram from './MermaidDiagram'
+import SheetEmbed from './SheetEmbed'
 import { isDrawingLabel } from '../utils/drawingReferences'
+import { findGfmTables, type GfmTable } from '../utils/gfmTables'
+import { parseSheetBlockMeta } from '../utils/sheetBlocks'
 
 export type MarkdownDocumentMode = 'preview' | 'pdf'
 
@@ -22,6 +25,10 @@ interface MarkdownDocumentProps {
   mode?: MarkdownDocumentMode
   /** Called when a preview user clicks an inserted Excalidraw image. */
   onEditDrawing?: (label: string) => void
+  /** Called when a preview user chooses to edit a GFM table with the sheet editor. */
+  onEditTable?: (table: GfmTable) => void
+  /** Called when a preview user opens an embedded standalone sheet. */
+  onOpenSheet?: (sheetId: string) => void
 }
 
 type MarkdownAstNode = {
@@ -88,6 +95,27 @@ const remarkDrawingReferenceLabels = () => (tree: unknown) => {
   visit(tree as MarkdownAstNode)
 }
 
+/** Mark `sheet` fences so the renderer can replace them with a sheet card. */
+const remarkSheetBlocks = () => (tree: unknown) => {
+  const visit = (node: MarkdownAstNode) => {
+    if (node.type === 'code' && node.lang?.toLowerCase() === 'sheet') {
+      const meta = parseSheetBlockMeta(node.meta ?? '')
+      if (meta) {
+        node.data = {
+          ...node.data,
+          hProperties: {
+            ...(node.data?.hProperties ?? {}),
+            'data-sheet-id': meta.id,
+            ...(meta.range ? { 'data-sheet-range': meta.range } : {}),
+          },
+        }
+      }
+    }
+    node.children?.forEach(visit)
+  }
+  visit(tree as MarkdownAstNode)
+}
+
 /**
  * GitHub-like HTML allowlist plus the class names our rendering plugins need.
  * Sanitising runs before KaTeX and highlight.js generate their own HTML.
@@ -99,6 +127,15 @@ const markdownSanitizeSchema = {
     ...defaultSchema.attributes,
     '*': [...(defaultSchema.attributes?.['*'] ?? []), 'className'],
     img: [...(defaultSchema.attributes?.img ?? []), 'data-drawing-label', 'dataDrawingLabel'],
+    code: [
+      ...(defaultSchema.attributes?.code ?? []),
+      // rehype-raw normalises data-* properties to camelCase; keep the kebab
+      // forms too because the sanitize order can change in the future.
+      'data-sheet-id',
+      'data-sheet-range',
+      'dataSheetId',
+      'dataSheetRange',
+    ],
   },
   protocols: {
     ...defaultSchema.protocols,
@@ -118,7 +155,13 @@ const transformImageUri = (uri: string | null | undefined): string => {
   return uriTransformer(uri ?? '')
 }
 
-const remarkPlugins: PluggableList = [remarkGfm, remarkMath, remarkMathFenceAliases, remarkDrawingReferenceLabels]
+const remarkPlugins: PluggableList = [
+  remarkGfm,
+  remarkMath,
+  remarkMathFenceAliases,
+  remarkDrawingReferenceLabels,
+  remarkSheetBlocks,
+]
 const rehypePlugins: PluggableList = [
   rehypeRaw,
   [rehypeSanitize, markdownSanitizeSchema],
@@ -144,10 +187,18 @@ const textFromChildren = (children: ReactNode): string => {
 
 const createComponents = (
   mode: MarkdownDocumentMode,
-  onEditDrawing?: (label: string) => void,
-  editDrawingLabel?: string
+  options: {
+    onEditDrawing?: (label: string) => void
+    editDrawingLabel?: string
+    onEditTable?: (table: GfmTable) => void
+    editTableLabel?: string
+    onOpenSheet?: (sheetId: string) => void
+    gfmTables: GfmTable[]
+  }
 ): Components => {
   const isPdf = mode === 'pdf'
+  const { onEditDrawing, editDrawingLabel, onEditTable, editTableLabel, onOpenSheet, gfmTables } =
+    options
 
   return {
     h1: ({ children, node, level, className, ...props }) => (
@@ -230,6 +281,22 @@ const createComponents = (
         return <MermaidDiagram chart={textFromChildren(children).trim()} />
       }
 
+      const sheetProps = props as Record<string, unknown>
+      const sheetId = sheetProps['data-sheet-id'] ?? sheetProps.dataSheetId
+      if (!inline && language === 'sheet' && typeof sheetId === 'string') {
+        const rawRange = sheetProps['data-sheet-range'] ?? sheetProps.dataSheetRange
+        return (
+          <SheetEmbed
+            sheetId={sheetId}
+            range={typeof rawRange === 'string' ? rawRange : null}
+            fallback={textFromChildren(children)}
+            mode={mode}
+            interactive={!isPdf && Boolean(onOpenSheet)}
+            onOpenSheet={onOpenSheet}
+          />
+        )
+      }
+
       const isInline = inline ?? !className
       if (isInline) {
         return (
@@ -260,6 +327,13 @@ const createComponents = (
           : ''
       if (codeClassName.includes('language-mermaid')) {
         return <div className="mermaid-block my-4">{children}</div>
+      }
+      if (
+        codeClassName.includes('language-sheet') &&
+        firstChild?.type === 'element' &&
+        (firstChild.properties?.['data-sheet-id'] ?? firstChild.properties?.dataSheetId)
+      ) {
+        return <>{children}</>
       }
       return (
         <pre className="bg-gray-100 p-4 rounded-lg overflow-x-auto mb-4 text-sm leading-relaxed">
@@ -333,11 +407,32 @@ const createComponents = (
         </button>
       )
     },
-    table: ({ children }) => (
-      <div className="overflow-x-auto mb-4">
-        <table className="w-full border-collapse text-sm">{children}</table>
-      </div>
-    ),
+    table: ({ children, node }) => {
+      const offset = node?.position?.start?.offset
+      const table =
+        typeof offset === 'number'
+          ? gfmTables.find((candidate) => candidate.start === offset)
+          : undefined
+      return (
+        <div className="mb-4">
+          {!isPdf && table && onEditTable && (
+            <div className="mb-1 flex justify-end">
+              <button
+                type="button"
+                data-edit-gfm-table={table.start}
+                onClick={() => onEditTable(table)}
+                className="rounded border border-gray-300 bg-white px-2 py-1 text-xs font-medium text-gray-700 hover:bg-gray-100"
+              >
+                {editTableLabel}
+              </button>
+            </div>
+          )}
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">{children}</table>
+          </div>
+        </div>
+      )
+    },
     thead: ({ children }) => <thead className="bg-gray-50">{children}</thead>,
     tbody: ({ children }) => <tbody>{children}</tbody>,
     tr: ({ children }) => <tr className="border-b border-gray-200">{children}</tr>,
@@ -376,9 +471,19 @@ const createComponents = (
   }
 }
 
-const MarkdownDocument = ({ content, mode = 'preview', onEditDrawing }: MarkdownDocumentProps) => {
+const MarkdownDocument = ({
+  content,
+  mode = 'preview',
+  onEditDrawing,
+  onEditTable,
+  onOpenSheet,
+}: MarkdownDocumentProps) => {
   const { t } = useTranslation()
   const empty = !content.trim()
+  const gfmTables = useMemo(
+    () => (onEditTable ? findGfmTables(content) : []),
+    [content, onEditTable]
+  )
 
   return (
     <div
@@ -394,11 +499,14 @@ const MarkdownDocument = ({ content, mode = 'preview', onEditDrawing }: Markdown
         <ReactMarkdown
           remarkPlugins={remarkPlugins}
           rehypePlugins={rehypePlugins}
-          components={createComponents(
-            mode,
+          components={createComponents(mode, {
             onEditDrawing,
-            onEditDrawing ? t('drawing.editFromDocument') : undefined
-          )}
+            editDrawingLabel: onEditDrawing ? t('drawing.editFromDocument') : undefined,
+            onEditTable,
+            editTableLabel: t('sheets.editTable'),
+            onOpenSheet,
+            gfmTables,
+          })}
           transformImageUri={transformImageUri}
         >
           {content}

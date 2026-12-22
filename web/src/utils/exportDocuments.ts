@@ -1,4 +1,5 @@
 import type { LocalDocument } from './localDocuments'
+import type { SheetDocument } from './sheetModel'
 
 export interface ExportManifestDocument {
   fileName: string
@@ -14,6 +15,15 @@ export interface DocumentsExportManifest {
   version: 1
   exportedAt: string
   documents: ExportManifestDocument[]
+  sheets?: ExportManifestSheet[]
+}
+
+export interface ExportManifestSheet {
+  fileName: string
+  id: string
+  title: string
+  revision: number
+  updatedAt: number
 }
 
 export interface DocumentsExport {
@@ -70,16 +80,39 @@ export const assignMarkdownFileNames = (
  */
 export const buildDocumentsExport = async (
   documents: LocalDocument[],
-  options: { untitledLabel: string; exportedAt?: Date }
+  options: { untitledLabel: string; exportedAt?: Date; sheets?: SheetDocument[] }
 ): Promise<DocumentsExport> => {
   const { strToU8, zipSync } = await import('fflate')
   const exportedAt = options.exportedAt ?? new Date()
   const fileNames = assignMarkdownFileNames(documents, options.untitledLabel)
   const files: Record<string, Uint8Array> = {}
+  const suppliedSheets = options.sheets ?? []
+  let exportedContents = documents.map((document) => document.content)
+  let exportedSheets: SheetDocument[] = []
 
-  documents.forEach((document, index) => {
-    files[fileNames[index]] = strToU8(document.content)
+  if (suppliedSheets.length > 0) {
+    const { findSheetBlocks, refreshSheetBlockFallbacks } = await import('./sheetBlocks')
+    const previews = Object.fromEntries(
+      suppliedSheets.map((sheet) => [
+        sheet.id,
+        { rows: sheet.preview.rows, alignments: sheet.preview.alignments },
+      ])
+    )
+    exportedContents = exportedContents.map((content) => refreshSheetBlockFallbacks(content, previews))
+    const referencedSheetIds = new Set<string>()
+    for (const content of exportedContents) {
+      for (const block of findSheetBlocks(content)) referencedSheetIds.add(block.id)
+    }
+    exportedSheets = suppliedSheets.filter((sheet) => referencedSheetIds.has(sheet.id))
+  }
+
+  documents.forEach((_document, index) => {
+    files[fileNames[index]] = strToU8(exportedContents[index])
   })
+
+  for (const sheet of exportedSheets) {
+    files[`sheets/${sheet.id}.json`] = strToU8(JSON.stringify(sheet, null, 2))
+  }
 
   const manifest: DocumentsExportManifest = {
     format: 'markdowntopdf-markdown-export',
@@ -89,10 +122,21 @@ export const buildDocumentsExport = async (
       fileName: fileNames[index],
       id: document.id,
       title: document.title,
-      contentLength: document.content.length,
+      contentLength: exportedContents[index].length,
       createdAt: document.createdAt,
       updatedAt: document.updatedAt,
     })),
+    ...(suppliedSheets.length > 0
+      ? {
+          sheets: exportedSheets.map((sheet) => ({
+            fileName: `sheets/${sheet.id}.json`,
+            id: sheet.id,
+            title: sheet.title,
+            revision: sheet.revision,
+            updatedAt: sheet.updatedAt,
+          })),
+        }
+      : {}),
   }
   files['manifest.json'] = strToU8(JSON.stringify(manifest, null, 2))
 

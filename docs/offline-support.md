@@ -5,7 +5,7 @@
 ## 使用方式
 
 1. 在线打开 https://markdowntopdf.cn/ 并等待首屏加载完成。
-2. 页面 `load` 后注册 `/sw.js`，Service Worker 在后台把整套站点资源写入 Cache Storage（首次约 19.8 MB，gzip 约 8 MB）。
+2. 页面 `load` 后注册 `/sw.js`，Service Worker 在后台把整套站点资源写入 Cache Storage（首次约 21.0 MB，388 URL，含 gzip 传输折算约 8 MB）。Univer/工作表编辑器不在安装时预缓存，首次在线打开工作表时才写入运行时缓存。
 3. 断网后刷新页面：应用、编辑器、预览、画图、PDF 导出、帮助页都能从缓存加载；页面底部显示「当前离线，可以继续编辑；已缓存的功能仍可使用。」
 4. 在支持 PWA 的浏览器中，站点还可通过 manifest 安装为独立应用。
 
@@ -29,7 +29,7 @@
 - **同源静态资源**：Cache First（预缓存命中直接返回；未命中时 fetch 并写入运行时缓存）。
 - **不处理**：跨域请求、`/api/*`、`/health`、`/sw.js`、非 GET 请求。
 - **版本**：hash 包含所有预缓存文件内容，修改任意构建产物都会生成新缓存名并清掉旧缓存。
-- **预缓存范围**：所有 HTML、JS（含 Excalidraw、Mermaid、i18n、PDF 生成器）、CSS、图片、KaTeX 字体与 common CJK 字体；**不预缓存**两个完整覆盖 CJK 字体（约 15 MB），它们只有在线用过或遇到罕见字时才会被运行时缓存。
+- **预缓存范围**：所有 HTML、JS（含 Excalidraw、Mermaid、i18n、PDF 生成器）、CSS、图片、KaTeX 字体与 common CJK 字体；**不预缓存**两个完整覆盖 CJK 字体（约 15 MB），它们只有在线用过或遇到罕见字时才会被运行时缓存。**也不预缓存** Univer 及工作表编辑器 chunk（`@univerjs/*`、SheetCanvas、GfmTableEditorModal、SheetEditorPage），由 `generate-offline.mjs` 读取 Vite manifest 排除；首次在线打开工作表时由同一 Service Worker 的运行时 Cache First 缓存。
 - 首次访问的 FCP/LCP 不受影响：注册发生在页面 `load` 之后，下载在后台进行，不阻塞编辑器。
 - 构建命令变为 `tsc && vite build && node scripts/prerender-seo.mjs && node scripts/generate-offline.mjs`。
 
@@ -69,4 +69,5 @@ node scripts/offline-check.mjs http://127.0.0.1:4178
 - 清除站点数据、换浏览器/设备、清除缓存后需要重新在线加载。
 - 两个完整 CJK 字体不在预缓存范围；离线遇到 common 子集之外的生僻字并使用文字版 PDF 时会回退失败（常用字已覆盖）。
 - 登录、建账号、访问本站统计页（需要后端）和百度统计仍需要网络；离线数据不会被上传，后续同步也未实现。
-- 后台预缓存首次约 19 MB，未实现 `saveData` 自动跳过或手动离线包开关。
+- 后台预缓存首次约 21 MB，未实现 `saveData` 自动跳过或手动离线包开关。
+- 没在线打开过任何工作表就断网时，`/sheets` 列表仍可用，但进入 `/sheets/:id` 会提示无法加载工作表编辑器（未缓存的 chunk 由 `LazyLoadBoundary` 捕获）；先在线打开一次该工作表后即可离线继续编辑。详见 [web-sheet.md](./web-sheet.md)。

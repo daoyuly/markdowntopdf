@@ -21,6 +21,23 @@ const EXCLUDED = new Set([
   'fonts/SourceHanSansSC-Regular.ttf',
 ])
 
+// Univer and the sheet editor are large, on-demand tools. They are runtime
+// cached (like any other same-origin asset) the first time the user opens a
+// sheet, but must not inflate the install-time precache for every visitor.
+// Read the Vite manifest so hashed chunk names stay in sync with the build.
+const manifest = JSON.parse(await readFile(path.join(dist, 'manifest.json'), 'utf8'))
+const EXCLUDED_SHEET_PATHS = new Set()
+for (const [key, entry] of Object.entries(manifest)) {
+  if (
+    key.startsWith('node_modules/@univerjs/') ||
+    key.includes('SheetCanvas') ||
+    key === 'src/components/GfmTableEditorModal.tsx' ||
+    key === 'src/pages/SheetEditorPage.tsx'
+  ) {
+    if (typeof entry.file === 'string') EXCLUDED_SHEET_PATHS.add(entry.file)
+  }
+}
+
 const walk = async (dir, prefix = '') => {
   const entries = await readdir(dir, { withFileTypes: true })
   const files = []
@@ -32,7 +49,9 @@ const walk = async (dir, prefix = '') => {
   return files
 }
 
-const files = (await walk(dist)).filter((rel) => !EXCLUDED.has(rel) && !rel.startsWith('sw.')).sort()
+const files = (await walk(dist))
+  .filter((rel) => !EXCLUDED.has(rel) && !rel.startsWith('sw.') && !EXCLUDED_SHEET_PATHS.has(rel))
+  .sort()
 const urls = new Set()
 for (const rel of files) {
   if (rel === 'index.html') {

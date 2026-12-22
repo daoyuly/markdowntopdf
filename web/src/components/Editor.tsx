@@ -62,18 +62,25 @@ import {
   PencilRuler,
   Presentation,
   Sparkles,
+  Table2,
   Type
 } from 'lucide-react'
+import SheetPickerModal from './SheetPickerModal'
+import LazyLoadBoundary from './LazyLoadBoundary'
+import { useSheetStore } from '../stores/sheetStore'
+import type { GfmTable, GfmTableAlignment } from '../utils/gfmTables'
 
 const loadMarkdownPreview = () => import('./MarkdownPreview')
 const loadDrawingModal = () => import('./DrawingModal')
 const loadMindMapView = () => import('./MindMapView')
 const loadSlidesView = () => import('./SlidesView')
+const loadGfmTableEditorModal = () => import('./GfmTableEditorModal')
 
 const MarkdownPreview = lazy(loadMarkdownPreview)
 const DrawingModal = lazy(loadDrawingModal)
 const MindMapView = lazy(loadMindMapView)
 const SlidesView = lazy(loadSlidesView)
+const GfmTableEditorModal = lazy(loadGfmTableEditorModal)
 
 /** Start fetching a lazy view as soon as a pointer/keyboard user shows intent.
  * Errors are handled by the actual lazy view when the user opens it. */
@@ -121,6 +128,14 @@ interface PendingToolbarPlaceholder {
   text: string
 }
 
+interface PendingDocumentChange {
+  from: number
+  to: number
+  insert: string
+}
+
+type GfmEditSession = GfmTable & { source: string }
+
 interface EditorProps {
   sidebarOpen: boolean
   onOpenSidebar: () => void
@@ -138,6 +153,10 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
   const pasteNoticeTimerRef = useRef<number | null>(null)
   const [webLmStudioNotice, setWebLmStudioNotice] = useState<string | null>(null)
   const webLmStudioNoticeTimerRef = useRef<number | null>(null)
+  const [sheetNotice, setSheetNotice] = useState<string | null>(null)
+  const sheetNoticeTimerRef = useRef<number | null>(null)
+  const [sheetPickerOpen, setSheetPickerOpen] = useState(false)
+  const [gfmEditTable, setGfmEditTable] = useState<GfmEditSession | null>(null)
   const pastedImageHandlerRef = useRef<((view: EditorView, files: File[]) => void) | null>(null)
   const pastedHtmlHandlerRef = useRef<((view: EditorView, html: string, plainText: string) => void) | null>(null)
   const editorRef = useRef<HTMLDivElement>(null)
@@ -146,6 +165,8 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
   const editorStateCacheRef = useRef(new Map<string, EditorState>())
   const editorScrollCacheRef = useRef(new Map<string, number>())
   const pendingToolbarPlaceholderRef = useRef<PendingToolbarPlaceholder | null>(null)
+  const pendingDocumentChangeRef = useRef<PendingDocumentChange | null>(null)
+  const skipNextEditorSyncRef = useRef(false)
 
   useEffect(
     () => () => {
@@ -153,6 +174,7 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
       if (webLmStudioNoticeTimerRef.current !== null) {
         window.clearTimeout(webLmStudioNoticeTimerRef.current)
       }
+      if (sheetNoticeTimerRef.current !== null) window.clearTimeout(sheetNoticeTimerRef.current)
     },
     []
   )
@@ -172,6 +194,12 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
       () => setWebLmStudioNotice(null),
       7000
     )
+  }, [])
+
+  const showSheetNotice = useCallback((message: string) => {
+    setSheetNotice(message)
+    if (sheetNoticeTimerRef.current !== null) window.clearTimeout(sheetNoticeTimerRef.current)
+    sheetNoticeTimerRef.current = window.setTimeout(() => setSheetNotice(null), 7000)
   }, [])
 
   const readWebLmStudioHandoff = useCallback((sessionId: string): WebLmStudioHandoff => {
@@ -578,6 +606,20 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
     setActiveEditorView(view)
     editorDocIdRef.current = docId
     pendingToolbarPlaceholderRef.current = null
+    const pendingDocumentChange = pendingDocumentChangeRef.current
+    if (pendingDocumentChange) {
+      pendingDocumentChangeRef.current = null
+      // The pending change is applied to the freshly mounted editor below.
+      // The content-sync effect for this same render still sees the previous
+      // `content` value; without this guard it would immediately replace the
+      // view with that stale value and undo the pending transaction.
+      skipNextEditorSyncRef.current = true
+      view.dispatch({
+        changes: pendingDocumentChange,
+        selection: { anchor: pendingDocumentChange.from + pendingDocumentChange.insert.length },
+        scrollIntoView: true,
+      })
+    }
     const scrollTop = editorScrollCacheRef.current.get(docId)
 
     // 确保编辑器正确渲染，并恢复该文档上次的滚动位置与焦点。
@@ -608,6 +650,10 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
 
   // 更新内容 - 只在编辑器存在且内容不匹配时更新
   useEffect(() => {
+    if (skipNextEditorSyncRef.current) {
+      skipNextEditorSyncRef.current = false
+      return
+    }
     if (editorViewRef.current && viewMode === 'editor' && content !== editorViewRef.current.state.doc.toString()) {
       const transaction = editorViewRef.current.state.update({
         changes: {
@@ -897,6 +943,19 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
 
       <div className="w-px h-8 bg-gray-300 mx-1" />
 
+      <button
+        type="button"
+        onClick={() => setSheetPickerOpen(true)}
+        className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
+        title={t('sheets.insertTitle')}
+        aria-label={t('sheets.insertTitle')}
+        data-open-sheet-picker="true"
+      >
+        <Table2 size={16} />
+      </button>
+
+      <div className="w-px h-8 bg-gray-300 mx-1" />
+
       <div
         className="flex items-center gap-0.5 ml-auto"
         role="group"
@@ -1022,6 +1081,93 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
   const openDrawingEditor = useCallback((label: string) => {
     setDrawingSession({ mode: 'edit', label })
   }, [])
+
+  const openSheetPage = useCallback((sheetId: string) => {
+    const url = `/sheets/${encodeURIComponent(sheetId)}`
+    const opened = window.open(url, '_blank')
+    if (opened) opened.opener = null
+    else window.location.assign(url)
+  }, [])
+
+  const openGfmTableEditor = useCallback((table: GfmTable) => {
+    const current = useEditorStore.getState().content
+    setGfmEditTable({ ...table, source: current.slice(table.start, table.end) })
+  }, [])
+
+  const handleGfmTableSave = useCallback(
+    async (rows: string[][], alignments: GfmTableAlignment[]) => {
+      const session = gfmEditTable
+      if (!session) return
+      setGfmEditTable(null)
+      const current = useEditorStore.getState().content
+      if (current.slice(session.start, session.end) !== session.source) {
+        showSheetNotice(t('sheets.tableChanged'))
+        return
+      }
+      const { replaceGfmTable } = await import('../utils/gfmTables')
+      const next = replaceGfmTable(current, session, rows, alignments)
+      if (next === null) {
+        showSheetNotice(t('sheets.tableChanged'))
+        return
+      }
+      if (next === current) return
+      const replacement = next.slice(
+        session.start,
+        next.length - (current.length - session.end)
+      )
+      const change: PendingDocumentChange = {
+        from: session.start,
+        to: session.end,
+        insert: replacement,
+      }
+      const view = editorViewRef.current
+      if (view && viewMode === 'editor') {
+        view.dispatch({
+          changes: change,
+          selection: { anchor: change.from + change.insert.length },
+          scrollIntoView: true,
+        })
+        view.focus()
+      } else {
+        pendingDocumentChangeRef.current = change
+        setViewMode('editor')
+      }
+    },
+    [gfmEditTable, showSheetNotice, t, viewMode]
+  )
+
+  const handleInsertSheet = useCallback(
+    async (sheetId: string) => {
+      setSheetPickerOpen(false)
+      const doc = useSheetStore.getState().docs[sheetId]
+      if (!doc) return
+      const { createSheetBlock } = await import('../utils/sheetBlocks')
+      const block = createSheetBlock(sheetId, {
+        rows: doc.preview.rows,
+        alignments: doc.preview.alignments,
+      })
+      const view = editorViewRef.current
+      if (view) {
+        const document = view.state.doc.toString()
+        const pos = view.state.selection.main.to
+        const change = createInsertionChange(document, pos, block)
+        view.dispatch({
+          changes: change,
+          selection: { anchor: change.from + change.insert.length },
+          scrollIntoView: true,
+        })
+        view.focus()
+      } else {
+        const current = useEditorStore.getState().content
+        const change = createInsertionChange(current, current.length, block)
+        useEditorStore
+          .getState()
+          .setContent(current.slice(0, change.from) + change.insert + current.slice(change.to))
+      }
+      showSheetNotice(t('sheets.inserted'))
+    },
+    [showSheetNotice, t]
+  )
 
   const handlePastedImages = async (view: EditorView, files: File[]) => {
     if (files.some((file) => file.size > MAX_PASTED_IMAGE_BYTES)) {
@@ -1265,7 +1411,12 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
                 </div>
               }
             >
-              <MarkdownPreview content={content} onEditDrawing={openDrawingEditor} />
+              <MarkdownPreview
+                content={content}
+                onEditDrawing={openDrawingEditor}
+                onEditTable={openGfmTableEditor}
+                onOpenSheet={openSheetPage}
+              />
             </Suspense>
           </div>
         ) : (
@@ -1290,6 +1441,61 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
         >
           {webLmStudioNotice}
         </div>
+      )}
+
+      {sheetNotice && (
+        <div
+          role="status"
+          className="fixed bottom-4 right-4 z-[72] max-w-sm rounded-md bg-gray-800 px-3 py-2 text-sm text-white shadow-lg"
+        >
+          {sheetNotice}
+        </div>
+      )}
+
+      {gfmEditTable && (
+        <LazyLoadBoundary
+          resetKey={`${activeDocumentId}:${gfmEditTable.start}`}
+          fallback={
+            <div
+              role="alert"
+              className="fixed inset-0 z-[110] flex flex-col items-center justify-center gap-3 bg-white p-6 text-center"
+            >
+              <p className="max-w-md text-sm text-gray-700">{t('sheets.loadUnavailable')}</p>
+              <button
+                type="button"
+                onClick={() => setGfmEditTable(null)}
+                className="rounded border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-100"
+              >
+                {t('common.close')}
+              </button>
+            </div>
+          }
+        >
+          <Suspense
+            fallback={
+              <div
+                className="fixed inset-0 z-[110] flex items-center justify-center bg-white"
+                role="status"
+                aria-label={t('sheets.gfmEditTitle')}
+              >
+                <div className="h-8 w-8 animate-spin rounded-full border-2 border-blue-500 border-t-transparent" />
+              </div>
+            }
+          >
+            <GfmTableEditorModal
+              table={gfmEditTable}
+              onCancel={() => setGfmEditTable(null)}
+              onSave={(rows, alignments) => void handleGfmTableSave(rows, alignments)}
+            />
+          </Suspense>
+        </LazyLoadBoundary>
+      )}
+
+      {sheetPickerOpen && (
+        <SheetPickerModal
+          onClose={() => setSheetPickerOpen(false)}
+          onInsert={(sheetId) => void handleInsertSheet(sheetId)}
+        />
       )}
 
       {drawingSession && (

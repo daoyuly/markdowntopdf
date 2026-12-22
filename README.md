@@ -10,7 +10,7 @@
 - 💾 **本地自动保存** - 编辑内容自动保存在浏览器本地，刷新或重新打开后仍在
 - 🗂️ **多文档管理** - 新建 Markdown 文档，在侧边栏切换、重命名和删除
 - 📦 **导出全部 Markdown** - 左侧栏一键把全部本地文档打包为 ZIP：每篇一个 `.md` 文件，附 `manifest.json` 元数据（标题、时间、文件名）；内容不上传
-- 📴 **离线可用** - 第一次在线访问后由 Service Worker 缓存完整应用（含预览、画图、PDF 导出与字体），断网刷新仍可使用；支持安装为 PWA
+- 📴 **离线可用** - 第一次在线访问后由 Service Worker 缓存完整应用（含预览、画图、PDF 导出与字体），断网刷新仍可使用；工作表编辑器在首次在线打开后缓存；支持安装为 PWA
 - 🌍 **多语言界面** - 支持 28 种语言（含繁體中文、日本語、Español、Français、Português，以及藏语、维吾尔语、蒙古语、哈萨克语等少数民族语言），自动检测浏览器语言并支持 RTL
 - 🧩 **增强 Markdown 渲染** - GFM 表格/任务列表/脚注、代码高亮、KaTeX 公式、Mermaid 图表、内联 HTML、标题锚点
 - 🎨 **内置画图** - 点击编辑器顶部「画图」打开 Excalidraw 画板，手绘流程图/草图后以 PNG 插图插入文档，预览与 PDF 导出都可显示；预览中点击已插入的画图可重新打开对应画板并原地更新图片
@@ -21,6 +21,7 @@
 - 🧩 **web-lmstudio 文本协同** - 编辑器视图栏的「用 web-lmstudio 协同」会打开 `/web-lmstudio/index.html`；有选区时带选区，否则带全文。web-lmstudio 通过同源 BroadcastChannel 读取上下文，回答可「替换选区 / 替换全文 / 插入到编辑器」，且保留编辑器撤销。也可在模型库连接 LM Studio 本地 OpenAI 兼容服务，让对话真实走本地模型流式生成
 - 📋 **粘贴图片** - 在编辑器中粘贴剪贴板里的截图或图片，会插入 Markdown 图片引用并在文末追加 data URL 定义；支持一次粘贴多张，超过 2 MB 提示。没有纯文本的截图/复制图片优先按图片内嵌
 - 📝 **富文本粘贴** - 从网页、Google Docs、Word、Excel 复制的带格式内容转为 Markdown：标题、粗体/斜体/删除线/下划线、链接、图片、嵌套列表、引用、代码块与 GFM 表格；不安全的脚本、事件属性与 `javascript:` 链接会被剔除；纯文本/Markdown 源码仍原样粘贴
+- 🧮 **前端 Web 表格（Univer）** - 预览中的 GFM 表格可点「用表格编辑」，只把值和列对齐写回原 Markdown；可插入完整工作表并在 `/sheets/:id` 独立编辑（公式、样式、多个 sheet），编辑器与独立页共用同一份本地 SheetDoc，同浏览器多标签页实时同步；按需加载 Univer，PDF 仍走静态文字版表格
 - 💧 **文字水印** - 支持对角平铺文字水印设置；登录后默认开启并以用户名为水印文字，可手动修改或关闭
 - 📊 **站点统计** - 匿名统计页面浏览、独立访客、PDF 导出与新建文档，提供 `/stats` 仪表盘；生产环境使用百度统计（遵循 Do Not Track）。当前 `SHOW_SITE_STATS=false`，仪表盘入口暂不公开展示
 - 📚 **帮助、协议与隐私** - 页脚提供帮助页面（基本使用、数据本地保存、安全与隐私）、服务协议和隐私政策入口，以及「问题反馈-盗愚斎」专题链接
@@ -215,6 +216,15 @@ MIT License
 - 语言下拉在手机宽度下变为视口内的面板；弹窗超过视口高度时内部滚动；触屏设备的按钮最小高度 44px；首页使用 `100dvh` 并适配软键盘弹出。
 - 适配细节与验证见 [`docs/responsive-layout.md`](docs/responsive-layout.md)。
 
+## 前端 Web 表格（Univer）
+
+- 左侧栏「工作表」进入 `/sheets`：新建、打开、复制引用、删除本地工作表。`/sheets/:id` 是独立 Univer 编辑页，支持公式、数字格式、样式、合并、冻结、列宽和多个 sheet；标题可行内修改，自动保存到 IndexedDB 并显示保存时间。删除仍被文档引用的表时会提示引用数量。
+- 编辑器格式工具栏的表格图标「插入工作表」可在光标处插入 `sheet` fenced block（带 ID 引用和自动生成的 GFM 回退表）；预览显示当前工作表数据与「打开编辑」入口，PDF 走同一份静态预览，不加载 Univer。
+- 预览中的普通 GFM 表格有「用表格编辑」按钮：打开 Univer 表格弹层，保存时只写回**值和列对齐**；未改的行和分隔行保持原样，写入经过 CodeMirror transaction，可撤销。公式只写回显示值（会先确认）；颜色、合并等格式不写回。
+- 同一份 SheetDoc 由编辑器嵌入块与独立页共享；同浏览器标签页通过 BroadcastChannel 刷新，revision 冲突/其他标签页更新会提示 reload，不静默覆盖。`export-all` ZIP 会额外包含被引用的 `sheets/<id>.json` 并刷新正文里的回退表。
+- 不含多人实时协同，不支持 `.xlsx` 导入/导出。Univer chunk 按需加载，并从 Service Worker 首次安装的预缓存中排除；未在线打开过工作表时离线进入 `/sheets/:id` 会显示提示而不是崩溃。
+- 设计、数据模型、实现与验证见 [`docs/web-sheet.md`](docs/web-sheet.md)；选型与后续多人协同的备选方案见 [`docs/web-sheet-collaboration.md`](docs/web-sheet-collaboration.md)。
+
 ## 画图
 
 - 编辑器顶部提供「画图」按钮，按需加载 Excalidraw 画板（不进入首屏包）。
@@ -234,6 +244,7 @@ MIT License
 ## 离线使用
 
 - `web/scripts/generate-offline.mjs` 在构建后生成 `/sw.js`、`/offline-manifest.json`；安装时预缓存全站静态资源，导航支持 SPA 回退，离线状态通过浏览器缓存持续可用。
+- Univer/工作表编辑器（`SheetCanvas` 等）不在安装时预缓存里：首次在线打开工作表时由 Service Worker 运行时缓存；因此「首次离线打开未缓存的 sheet」会有明确的无法加载提示，而不是静默失败。
 - PWA：`web/public/manifest.webmanifest` + 192/512 图标；`main.tsx` 在页面 load 后注册 Service Worker，不阻塞首屏。
 - 设计、缓存边界、测试与结果见 `docs/offline-support.md`；自动化检查为 `web/scripts/offline-check.mjs`。
 
@@ -251,4 +262,5 @@ MIT License
 - 性能：`web/scripts/performance-check.mjs`（Editor modulepreload、四个重型视图懒加载、hover/focus 预取），方案与基准见 `docs/performance.md`。
 - 富文本粘贴：`web/scripts/rich-paste-check.mjs`（27 断言，HTML→Markdown、Google Docs/Excel/Word 兼容、安全清洗、选区替换、图片优先级），说明见 `docs/rich-paste.md`。
 - SEO：`web/scripts/seo-check.mjs`（168 项断言：静态/运行时 metadata、JSON-LD、hreflang、双语指南、sitemap/robots/llms），方案见 `docs/seo.md`。
+- Web 表格：`web/scripts/sheet-integration-check.mjs`（18 断言：独立表创建/编辑/公式/自动保存、编辑器插入引用块、刷新恢复、跨标签页同步、GFM 表格写回/对齐保留/撤销），说明见 `docs/web-sheet.md`。
 - 可靠性与持久性：`web/scripts/storage-reliability-check.mjs`（刷新/跳转前 flush、配额失败恢复、1MB 文档、损坏数据回退、浏览器重启）；方案与结果见 `docs/reliability-test-plan.md`。

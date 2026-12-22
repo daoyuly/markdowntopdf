@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Download, ExternalLink, FilePlus2, FileText, Loader2, LogIn, LogOut, Trash2, X } from 'lucide-react'
+import { Download, ExternalLink, FilePlus2, FileSpreadsheet, FileText, Loader2, LogIn, LogOut, Trash2, X } from 'lucide-react'
 import { useAuthStore } from '../stores/authStore'
 import { useEditorStore } from '../stores/editorStore'
+import { initializeSheetStore, useSheetStore } from '../stores/sheetStore'
 import { getLanguageInfo } from '../i18n/config'
 import { formatDocumentTime, type LocalDocument } from '../utils/localDocuments'
 import { buildDocumentsExport } from '../utils/exportDocuments'
@@ -140,8 +142,10 @@ const Sidebar = ({ onLoginClick, isOpen, onClose }: SidebarProps) => {
     setExportingAll(true)
     setExportNotice(null)
     try {
+      await initializeSheetStore()
       const archive = await buildDocumentsExport(sortedDocuments, {
         untitledLabel: t('documents.untitled'),
+        sheets: Object.values(useSheetStore.getState().docs),
       })
       const url = URL.createObjectURL(new Blob([archive.bytes], { type: 'application/zip' }))
       const link = document.createElement('a')
@@ -226,6 +230,15 @@ const Sidebar = ({ onLoginClick, isOpen, onClose }: SidebarProps) => {
           {exportingAll ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
           {exportingAll ? t('documents.exportingAll') : t('documents.exportAll')}
         </button>
+        <Link
+          to="/sheets"
+          onClick={onClose}
+          className="mt-2 w-full flex items-center justify-center gap-2 px-3 py-2 rounded-md border border-gray-600 text-sm text-gray-200 hover:bg-gray-700 transition-colors"
+          title={t('sheets.subtitle')}
+        >
+          <FileSpreadsheet size={16} />
+          {t('sheets.title')}
+        </Link>
         {exportNotice && (
           <p
             role={exportNotice.error ? 'alert' : 'status'}

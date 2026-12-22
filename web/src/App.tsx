@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, Link, useLocation } from 'react-router-dom'
 import Sidebar from './components/Sidebar'
 import SiteFooter from './components/SiteFooter'
 import OfflineBanner from './components/OfflineBanner'
@@ -11,6 +11,9 @@ import { useAuthStore } from './stores/authStore'
 import { useWatermarkStore } from './stores/watermarkStore'
 import { usePageSeo } from './seo/usePageSeo'
 import { SHOW_SITE_STATS } from './config/features'
+import { initializeSheetStore } from './stores/sheetStore'
+import LazyLoadBoundary from './components/LazyLoadBoundary'
+import { useTranslation } from 'react-i18next'
 
 const Editor = lazy(() => import('./components/Editor'))
 const LoginPage = lazy(() => import('./pages/LoginPage'))
@@ -19,6 +22,8 @@ const StatsPage = lazy(() => import('./pages/StatsPage'))
 const WasmDemo = lazy(() => import('./components/WasmDemo'))
 const LoginModal = lazy(() => import('./components/LoginModal'))
 const RegisterModal = lazy(() => import('./components/RegisterModal'))
+const SheetsPage = lazy(() => import('./pages/SheetsPage'))
+const SheetEditorPage = lazy(() => import('./pages/SheetEditorPage'))
 
 const Spinner = () => (
   <div
@@ -40,9 +45,26 @@ const EditorLoading = () => (
   </div>
 )
 
+const SheetRouteLoadError = () => {
+  const { t } = useTranslation()
+  return (
+    <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-gray-50 p-6 text-center">
+      <p role="alert" className="max-w-md text-sm text-gray-700">
+        {t('sheets.loadUnavailable')}
+      </p>
+      <Link to="/sheets" className="text-sm text-blue-600 underline">
+        {t('sheets.backToList')}
+      </Link>
+    </div>
+  )
+}
+
 function App() {
   const location = useLocation()
   usePageSeo()
+  useEffect(() => {
+    void initializeSheetStore()
+  }, [])
   useEffect(() => {
     document.getElementById('boot-screen')?.remove()
   }, [])
@@ -112,6 +134,15 @@ function App() {
       <Route path="/help" element={<HelpPage />} />
       <Route path="/terms" element={<TermsPage />} />
       <Route path="/privacy" element={<PrivacyPage />} />
+      <Route path="/sheets" element={<SheetsPage />} />
+      <Route
+        path="/sheets/:sheetId"
+        element={
+          <LazyLoadBoundary key={location.pathname} fallback={<SheetRouteLoadError />}>
+            <SheetEditorPage />
+          </LazyLoadBoundary>
+        }
+      />
       <Route path="/" element={
         <div className="app-height flex flex-col bg-gray-100 overflow-hidden">
           {/* <Navigation /> */}
