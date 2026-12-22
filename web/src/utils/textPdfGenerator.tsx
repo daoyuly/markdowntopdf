@@ -15,6 +15,7 @@ import {
   parseKatexFontFile,
   TEXT_PDF_CJK_FONT_FAMILY,
   TEXT_PDF_MONO_FONT_FAMILY,
+  needsFullFontCoverage,
 } from './textPdfOptions'
 
 /**
@@ -26,7 +27,7 @@ const A4_WIDTH_PT = 595.28
 const PAGE_MARGIN_PT = 34
 const PAGE_CONTENT_WIDTH_PX = Math.round((A4_WIDTH_PT - PAGE_MARGIN_PT * 2) * (96 / 72))
 
-let fontConfigPromise: Promise<FontConfig[]> | null = null
+const fontConfigPromises = new Map<boolean, Promise<FontConfig[]>>()
 
 const fetchFontBytes = async (path: string): Promise<Uint8Array> => {
   const response = await fetch(path)
@@ -36,14 +37,27 @@ const fetchFontBytes = async (path: string): Promise<Uint8Array> => {
   return new Uint8Array(await response.arrayBuffer())
 }
 
-/** Load the local CJK + KaTeX fonts once and reuse them for later exports. */
-const loadTextPdfFontConfig = (): Promise<FontConfig[]> => {
-  if (!fontConfigPromise) {
-    fontConfigPromise = (async () => {
+/**
+ * Load the local CJK + KaTeX fonts once and reuse them for later exports.
+ * The Common subset covers the 3,500 most frequent Chinese characters and is
+ * much quicker to fetch; the full fonts are only used for documents that
+ * contain characters outside the subset.
+ */
+const loadTextPdfFontConfig = (useFull: boolean): Promise<FontConfig[]> => {
+  const existing = fontConfigPromises.get(useFull)
+  if (existing) return existing
+
+  const promise = (async () => {
       const [cjkBytes, cjkBoldBytes, monoBytes, monoBoldBytes, ...katexBytes] =
         await Promise.all([
-          fetchFontBytes('/fonts/SourceHanSansSC-Regular.ttf'),
-          fetchFontBytes('/fonts/NotoSansSC-Bold.ttf'),
+          fetchFontBytes(
+            useFull
+              ? '/fonts/SourceHanSansSC-Regular.ttf'
+              : '/fonts/SourceHanSansSC-Regular-Common.ttf'
+          ),
+          fetchFontBytes(
+            useFull ? '/fonts/NotoSansSC-Bold.ttf' : '/fonts/NotoSansSC-Bold-Common.ttf'
+          ),
           fetchFontBytes('/fonts/JetBrainsMono-Regular.ttf'),
           fetchFontBytes('/fonts/JetBrainsMono-Bold.ttf'),
           ...KATEX_FONT_FILES.map((file) => fetchFontBytes(`/fonts/katex/${file}`)),
@@ -86,11 +100,11 @@ const loadTextPdfFontConfig = (): Promise<FontConfig[]> => {
       })
       return config
     })().catch((error) => {
-      fontConfigPromise = null
+      fontConfigPromises.delete(useFull)
       throw error
     })
-  }
-  return fontConfigPromise
+  fontConfigPromises.set(useFull, promise)
+  return promise
 }
 
 let dompdfPromise: Promise<typeof import('dompdf.js')> | null = null
@@ -103,6 +117,25 @@ const loadDompdf = () => {
     })
   }
   return dompdfPromise
+}
+
+/**
+ * Text actually rendered with the CJK text fonts. KaTeX's hidden MathML
+ * annotations contain source operators (^, ∫, ∞ …) rendered with KaTeX fonts,
+ * and must not push the whole document to the big fallback fonts.
+ */
+const collectCoverageText = (container: HTMLElement): string => {
+  const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT)
+  let text = ''
+  let node = walker.nextNode()
+  while (node) {
+    const parent = node.parentElement
+    if (!parent?.closest('.katex')) {
+      text += node.textContent ?? ''
+    }
+    node = walker.nextNode()
+  }
+  return text
 }
 
 const sanitizeFilename = (filename: string) => {
@@ -156,12 +189,13 @@ export const generateTextPDF = async (
   try {
     await waitForExportContent(host)
     isolateCodeLines(host)
-    const [dompdfModule, fonts] = await Promise.all([
-      loadDompdf(),
-      loadTextPdfFontConfig(),
-    ])
+    const dompdfModule = await loadDompdf()
     const dompdf = dompdfModule.default
     const watermark = buildTextPdfWatermark(useWatermarkStore.getState().getSnapshot())
+    const useFullFonts =
+      needsFullFontCoverage(collectCoverageText(host)) ||
+      (watermark ? needsFullFontCoverage(watermark.text) : false)
+    const fonts = await loadTextPdfFontConfig(useFullFonts)
 
     const options: ExportOptions = {
       format: 'a4',

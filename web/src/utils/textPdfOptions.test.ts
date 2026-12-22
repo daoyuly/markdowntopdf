@@ -3,6 +3,7 @@ import {
   buildTextPdfWatermark,
   hexToRgba,
   KATEX_FONT_FILES,
+  needsFullFontCoverage,
   parseKatexFontFile,
   TEXT_PDF_CJK_FONT_FAMILY,
 } from './textPdfOptions'
@@ -58,3 +59,12 @@ for (const file of KATEX_FONT_FILES) {
 }
 
 console.log('text PDF option tests passed')
+
+// Font-tier selection: the small Common subset handles regular Chinese text,
+// while characters that only exist in the complete fonts trigger the fallback.
+assert.equal(needsFullFontCoverage('你好，世界！'), false)
+assert.equal(needsFullFontCoverage('Hello 123'), false)
+assert.equal(needsFullFontCoverage('龘靐'), true)
+assert.equal(needsFullFontCoverage('↩'), false, 'characters in neither font do not trigger the big fonts')
+
+console.log('font coverage tests passed')

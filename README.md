@@ -135,7 +135,7 @@ src/
 1. 用统一的 `MarkdownDocument` 组件在离屏容器中渲染 Markdown
 2. 等待图片、Mermaid 图和字体加载完成，并为长代码块补充安全断行点
 3. 调用 dompdf.js 生成 PDF，带上页码、元数据、文档语言、水印等导出选项
-4. 首次导出时按需加载 `web/public/fonts/` 下的中文字体、JetBrains Mono 代码字体（SIL OFL，许可见同目录）和 KaTeX 字体
+4. 首次导出时按需加载 `web/public/fonts/` 下的中文字体、JetBrains Mono 代码字体（SIL OFL，许可见同目录）和 KaTeX 字体；默认使用覆盖常用 3500 字 + 标点/假名的轻量字体子集，若文档包含子集外的汉字则自动切换到完整字体，避免缺字
 5. 用 pdf-lib 在导出的 PDF 上补写书签大纲；书签的目标页取自 Tagged PDF 结构树中每个标题的真实页码，内部锚点则从 dompdf.js 生成的 URI 注解改写为页内目标
 
 如果文字版管线在旧浏览器等环境下失败，会回退到旧版 `jsPDF` + `html2canvas` 图片版：

@@ -1,4 +1,5 @@
 import type { WatermarkSettings } from '../stores/watermarkStore'
+import { PDF_FONT_COMMON_CHARSET, PDF_FONT_FULL_CHARSET } from './pdfFontCoverage'
 
 /** CSS family name registered for the embedded Chinese text font. */
 export const TEXT_PDF_CJK_FONT_FAMILY = 'SourceHanSansSC-Regular'
@@ -110,3 +111,20 @@ export const KATEX_FONT_FILES = [
   'KaTeX_Size4-Regular.ttf',
   'KaTeX_Typewriter-Regular.ttf',
 ] as const
+
+
+/**
+ * The default CJK font files are 3,500-common-character subsets (about six
+ * times smaller to download). If the document contains any character outside
+ * that subset, use the complete fonts so nothing renders as a missing glyph.
+ */
+export const needsFullFontCoverage = (text: string): boolean => {
+  for (const char of text) {
+    if (/\s/.test(char)) continue
+    if (PDF_FONT_COMMON_CHARSET.has(char)) continue
+    // Only pay for the big fonts when they actually add a glyph. Symbols that
+    // neither font has (e.g. KaTeX's ∫) are handled by their own font stack.
+    if (PDF_FONT_FULL_CHARSET.has(char)) return true
+  }
+  return false
+}
