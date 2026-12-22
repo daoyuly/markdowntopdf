@@ -154,18 +154,24 @@ const loadInitialSnapshot = (): EditorSnapshot => {
     raw = null
   }
 
-  let workspace = parseWorkspace(raw)
-  if (!workspace) return createFreshSnapshot()
+  const parsedWorkspace = parseWorkspace(raw)
+  if (!parsedWorkspace) return createFreshSnapshot()
 
   // Update the old default sample for users who never changed it. Other
   // documents (and edited samples) are left exactly as they are.
-  const upgradedDocuments = workspace.documents.map((doc) =>
+  const upgradedDocuments = parsedWorkspace.documents.map((doc) =>
     doc.content === LEGACY_DEFAULT_CONTENT
       ? { ...doc, content: defaultContent, updatedAt: Date.now() }
       : doc
   )
-  if (upgradedDocuments.some((doc, index) => doc !== workspace.documents[index])) {
-    workspace = { ...workspace, documents: upgradedDocuments }
+  const sampleWasUpgraded = upgradedDocuments.some(
+    (doc, index) => doc !== parsedWorkspace.documents[index]
+  )
+  const workspace = sampleWasUpgraded
+    ? { ...parsedWorkspace, documents: upgradedDocuments }
+    : parsedWorkspace
+
+  if (sampleWasUpgraded) {
     try {
       if (typeof localStorage !== 'undefined') {
         localStorage.setItem(WORKSPACE_STORAGE_KEY, serializeWorkspace(workspace))
