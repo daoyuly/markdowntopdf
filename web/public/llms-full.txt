@@ -53,7 +53,7 @@ Users can create, rename, switch and delete local documents from the sidebar. Ch
 - A statistics event includes a random visitor ID stored in the browser, page path, event type and time. It does not include account information, document content or IP address.
 - The statistics page itself is not counted as a page view.
 - If the browser sends a Do Not Track signal, statistics events are not sent.
-- The app uses no third-party advertising or analytics scripts.
+- The production site (markdowntopdf.cn and www.markdowntopdf.cn) additionally uses Baidu Analytics. Its loader runs only when Do Not Track is not enabled and skips initial automatic pageviews in favour of explicit SPA route reporting; /stats is excluded. Baidu may collect IP address, page URL, referrer, browser/device information and cookie identifiers under its own privacy policy. Document content is never sent to Baidu.
 - Full policy: https://markdowntopdf.cn/privacy
 
 ## FAQ

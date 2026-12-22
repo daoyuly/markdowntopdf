@@ -388,3 +388,10 @@ WantedBy=multi-user.target
 - 实现：字号状态在 `fontScaleStore`，持久化到 localStorage `mdp_font_scale`；启动时 `main.tsx` 在渲染前恢复。通过设置 `html` 的百分比 `font-size` 等比缩放所有 rem-based Tailwind 文字（含预览、标题、正文、侧栏等），并保留用户浏览器默认字号基线。CodeMirror 字号由 14px 改为 0.875rem、行号 12px 改为 0.75rem、侧栏 11px 改为 0.6875rem，编辑器文字与行号同步缩放；字号变化后调用 `requestMeasure` 重测。
 - PDF 输出保持固定版式：导出时用 `withNeutralFontScale` 临时把 root font-size 恢复为默认（文字版与截图回退都包括），导出完成或失败后恢复用户字号；线上验证 140% 下导出的 10 页、66 个书签与 100% 时一致，导出后 root font-size 仍为 140%。
 - 验证：新增 `fontScaleStore.test.ts`（默认值、步进、上下限、重置、持久化）与 10 个已有测试文件共 11 个通过；`tsc --noEmit`、`npm run build` 通过；无头 Chrome 以 1440/1024 宽度检查 80%/150%/200% 无横向溢出、无页面滚动；本地与线上验证 100% → 110% → 120% → 130% 重载保持、预览字号同步（20.8px @130%）、选区内容不变、80%/200% 禁用边界。390px 窄屏下 150% 以上仍会受既有固定宽度侧栏影响（非本次新增的布局限制）。
+
+### 统计接入：百度统计（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T033919Z`，`REVISION` 为 commit `3c0abcf`（含 `0705832` 百度统计接入、`4b2ac40` SPA 页面浏览修复，以及并行提交的字体缩放 `ee237b3`）。
+- 在 `web/index.html` 注入百度统计（`hm.baidu.com/hm.js?d721598ca0c834e898acf6f6c8447267`）：仅 `markdowntopdf.cn` / `www.markdowntopdf.cn` 且无 Do Not Track 时加载；设置 `_setAutoPageview=false`，由 SPA 路由切换通过 `_hmt.push(['_trackPageview', path])` 手动上报，`/stats` 页面排除；回退到被排除页面时仍会正常计数。
+- 隐私政策新增「第三方访问统计」章节（28 种语言），说明百度统计可能采集的数据及 DNT 行为；README 与 LLM 站点说明同步更新。
+- 验证：本地队列断言（初始 `/`、点击 `/help`、`/stats` 排除、back 后再次计数）通过；线上确认 hm.js 加载、初始仅 1 次 hm.gif、`/help` 新增 1 次、`/stats` 不计数、隐私页显示第三方统计说明、DNT 下不发任何百度请求；0 console error。locale 测试（203 键）、信息页、SEO、smoke 回归通过；测试产生的 4 条第一方统计事件已清理。

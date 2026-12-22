@@ -17,6 +17,7 @@
 - Optional account login. Signed-in users get a username watermark enabled by default; it can be edited or disabled, and unmodified automatic watermarks are removed on logout.
 - Anonymous site statistics record aggregate page views, unique visitors, PDF exports and new documents. Visitor IDs are random; statistics do not include document content, account information or IP addresses. Do Not Track is respected.
 - Interface languages include English, Simplified and Traditional Chinese, Japanese, Spanish, French, Portuguese, German, Italian, Dutch, Polish, Russian, Ukrainian, Korean, Arabic, Hindi, Indonesian, Malay, Turkish, Vietnamese, Thai, Swedish, Czech, Hebrew, Tibetan, Uyghur, Mongolian and Kazakh.
+- The production site also uses Baidu Analytics to measure traffic. Its script loads only on the production hosts when Do Not Track is not enabled; SPA route changes are reported manually and /stats is excluded. See the privacy policy for the third-party disclosure.
 
 ## Main pages
 
@@ -49,4 +50,4 @@ GitHub Flavored Markdown tables, task lists and footnotes; syntax-highlighted co
 The default export uses a text-based PDF pipeline in the browser so text can be selected, copied and searched. If that pipeline is unavailable, the app falls back to an image-based PDF.
 
 ### What data does site statistics collect?
-Only aggregate page views, unique visitors, PDF exports and new documents. Statistics events contain a random visitor ID, page path, event type and time. They do not include IP addresses, account information or document content. Do Not Track stops event collection.
+The first-party statistics recorded by the site contain aggregate page views, unique visitors, PDF exports and new documents. Their events contain a random visitor ID, page path, event type and time; they do not include IP addresses, account information or document content. Do Not Track stops event collection. On the production site, Baidu Analytics is also loaded without Do Not Track and may process IP address, page URL, referrer, browser/device information and cookie identifiers under Baidu's own privacy policy. Document content is not sent to Baidu.
