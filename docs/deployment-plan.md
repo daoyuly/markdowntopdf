@@ -318,3 +318,10 @@ WantedBy=multi-user.target
 - 动态页面元信息：`src/seo/pageSeo.ts` + `usePageSeo.ts` 按路由与语言更新 title / description / canonical / og / twitter / robots；登录、注册、统计和其他非公开路由设为 `noindex, follow`；帮助页注入 BreadcrumbList + HowTo + FAQPage，条款与隐私页注入 WebPage + dateModified。
 - GEO（Generative Engine Optimization）：新增 `llms.txt`、`llms-full.txt`，包含站点事实、页面索引、支持语法、使用步骤、隐私说明和 FAQ，并附该文件在 `robots.txt` 中允许常见 AI 爬虫。
 - 验证：构建、全部单测（含新增 `pageSeo.test.ts`、190 翻译键）、i18n smoke 通过；生产无头 Chrome 验证 5 条路由的 title/description/canonical/robots/JSON-LD、中英文切换；线上 `robots.txt`、`sitemap.xml`、`llms.txt`、`llms-full.txt`、`og-image.png` 均返回 200。
+
+### 功能迭代：内容页预渲染（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T020827Z`，`REVISION` 为 commit `be35d7a`；随后 Nginx 规则修正提交为 `5e52cef`。
+- 构建时执行 `web/scripts/prerender-seo.mjs`：用 React SSR 生成 `/help`、`/terms`、`/privacy` 的中文静态 HTML，替换各页 title/description/canonical/OG/Twitter，并写入对应 JSON-LD；不执行 JavaScript 的爬虫也能读取正文。`web/package.json` 的 `build` 已包含该步骤。
+- 预渲染输出为 `dist/<route>/index.html`。Nginx 的 `location /` 改为 `try_files $uri $uri/index.html /index.html;`，使 `/help` 以 200 返回静态 HTML 而不是 301 到 `/help/`，canonical 保持一致；已同步 `/etc/nginx/markdowntopdf.cn.conf` 并 reload。
+- 验证：构建（含 prerender）通过；原始 curl 验证三个 URL 均为 200，HTML 有正确 title、H1、正文与 JSON-LD；生产无头 Chrome 验证预渲染后的 hydration/路由元信息、语言切换与结构化数据全部通过，原有单测/190 翻译键校验继续通过。
