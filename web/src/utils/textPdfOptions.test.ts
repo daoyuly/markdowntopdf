@@ -64,6 +64,7 @@ console.log('text PDF option tests passed')
 // while characters that only exist in the complete fonts trigger the fallback.
 assert.equal(needsFullFontCoverage('你好，世界！'), false)
 assert.equal(needsFullFontCoverage('Hello 123'), false)
+assert.equal(needsFullFontCoverage('浏览器 + ASCII ! ^'), false)
 assert.equal(needsFullFontCoverage('龘靐'), true)
 assert.equal(needsFullFontCoverage('↩'), false, 'characters in neither font do not trigger the big fonts')
 

@@ -27,14 +27,23 @@ const A4_WIDTH_PT = 595.28
 const PAGE_MARGIN_PT = 34
 const PAGE_CONTENT_WIDTH_PX = Math.round((A4_WIDTH_PT - PAGE_MARGIN_PT * 2) * (96 / 72))
 
-const fontConfigPromises = new Map<boolean, Promise<FontConfig[]>>()
+const fontBytesPromises = new Map<string, Promise<Uint8Array>>()
 
-const fetchFontBytes = async (path: string): Promise<Uint8Array> => {
-  const response = await fetch(path)
-  if (!response.ok) {
-    throw new Error(`Could not load PDF font ${path} (${response.status})`)
-  }
-  return new Uint8Array(await response.arrayBuffer())
+const fetchFontBytes = (path: string): Promise<Uint8Array> => {
+  const existing = fontBytesPromises.get(path)
+  if (existing) return existing
+  const promise = (async () => {
+    const response = await fetch(path)
+    if (!response.ok) {
+      throw new Error(`Could not load PDF font ${path} (${response.status})`)
+    }
+    return new Uint8Array(await response.arrayBuffer())
+  })().catch((error) => {
+    fontBytesPromises.delete(path)
+    throw error
+  })
+  fontBytesPromises.set(path, promise)
+  return promise
 }
 
 /**
@@ -43,68 +52,107 @@ const fetchFontBytes = async (path: string): Promise<Uint8Array> => {
  * much quicker to fetch; the full fonts are only used for documents that
  * contain characters outside the subset.
  */
-const loadTextPdfFontConfig = (useFull: boolean): Promise<FontConfig[]> => {
-  const existing = fontConfigPromises.get(useFull)
-  if (existing) return existing
+type TextPdfFontOptions = {
+  useFull: boolean
+  useMono: boolean
+  katexFiles: readonly string[]
+}
 
-  const promise = (async () => {
-      const [cjkBytes, cjkBoldBytes, monoBytes, monoBoldBytes, ...katexBytes] =
-        await Promise.all([
-          fetchFontBytes(
-            useFull
-              ? '/fonts/SourceHanSansSC-Regular.ttf'
-              : '/fonts/SourceHanSansSC-Regular-Common.ttf'
-          ),
-          fetchFontBytes(
-            useFull ? '/fonts/NotoSansSC-Bold.ttf' : '/fonts/NotoSansSC-Bold-Common.ttf'
-          ),
-          fetchFontBytes('/fonts/JetBrainsMono-Regular.ttf'),
-          fetchFontBytes('/fonts/JetBrainsMono-Bold.ttf'),
-          ...KATEX_FONT_FILES.map((file) => fetchFontBytes(`/fonts/katex/${file}`)),
-        ])
+const loadTextPdfFontConfig = async ({
+  useFull,
+  useMono,
+  katexFiles,
+}: TextPdfFontOptions): Promise<FontConfig[]> => {
+  const sources: Array<{ path: string; config: Omit<FontConfig, 'fontBytes'> }> = [
+    {
+      path: useFull
+        ? '/fonts/SourceHanSansSC-Regular.ttf'
+        : '/fonts/SourceHanSansSC-Regular-Common.ttf',
+      config: {
+        fontFamily: TEXT_PDF_CJK_FONT_FAMILY,
+        fontWeight: 400,
+        fontStyle: 'normal',
+      },
+    },
+    {
+      path: useFull ? '/fonts/NotoSansSC-Bold.ttf' : '/fonts/NotoSansSC-Bold-Common.ttf',
+      config: {
+        fontFamily: TEXT_PDF_CJK_FONT_FAMILY,
+        fontWeight: 700,
+        fontStyle: 'normal',
+      },
+    },
+  ]
 
-      const config: FontConfig[] = [
-        {
-          fontFamily: TEXT_PDF_CJK_FONT_FAMILY,
-          fontBytes: cjkBytes,
+  if (useMono) {
+    sources.push(
+      {
+        path: '/fonts/JetBrainsMono-Regular.ttf',
+        config: {
+          fontFamily: TEXT_PDF_MONO_FONT_FAMILY,
           fontWeight: 400,
           fontStyle: 'normal',
         },
-        {
-          fontFamily: TEXT_PDF_CJK_FONT_FAMILY,
-          fontBytes: cjkBoldBytes,
+      },
+      {
+        path: '/fonts/JetBrainsMono-Bold.ttf',
+        config: {
+          fontFamily: TEXT_PDF_MONO_FONT_FAMILY,
           fontWeight: 700,
           fontStyle: 'normal',
         },
-        {
-          fontFamily: TEXT_PDF_MONO_FONT_FAMILY,
-          fontBytes: monoBytes,
-          fontWeight: 400,
-          fontStyle: 'normal',
-        },
-        {
-          fontFamily: TEXT_PDF_MONO_FONT_FAMILY,
-          fontBytes: monoBoldBytes,
-          fontWeight: 700,
-          fontStyle: 'normal',
-        },
-      ]
+      }
+    )
+  }
 
-      KATEX_FONT_FILES.forEach((file, index) => {
-        const face = parseKatexFontFile(file)
-        if (!face) return
-        config.push({
-          ...face,
-          fontBytes: katexBytes[index],
-        })
-      })
-      return config
-    })().catch((error) => {
-      fontConfigPromises.delete(useFull)
-      throw error
+  for (const file of katexFiles) {
+    const face = parseKatexFontFile(file)
+    if (!face) continue
+    sources.push({
+      path: `/fonts/katex/${file}`,
+      config: face,
     })
-  fontConfigPromises.set(useFull, promise)
-  return promise
+  }
+
+  const bytes = await Promise.all(sources.map((source) => fetchFontBytes(source.path)))
+  return sources.map((source, index) => ({
+    ...source.config,
+    fontBytes: bytes[index],
+  }))
+}
+
+const katexFontFileByFace = new Map<string, string>()
+for (const file of KATEX_FONT_FILES) {
+  const face = parseKatexFontFile(file)
+  if (face) {
+    katexFontFileByFace.set(
+      `${face.fontFamily}|${face.fontWeight}|${face.fontStyle}`,
+      file
+    )
+  }
+}
+
+/**
+ * KaTeX only uses a handful of its twenty font faces for a typical document.
+ * Loading just the computed faces avoids hundreds of KB of needless font
+ * downloads (and unused font objects in the generated PDF).
+ */
+const collectUsedKatexFontFiles = (container: HTMLElement): string[] => {
+  if (!container.querySelector('.katex')) return []
+  const used = new Set<string>()
+  const nodes = container.querySelectorAll('.katex-html, .katex-html *')
+  for (const node of Array.from(nodes)) {
+    const style = getComputedStyle(node)
+    const weight = Number.parseInt(style.fontWeight, 10) >= 600 ? 700 : 400
+    const fontStyle = style.fontStyle === 'italic' || style.fontStyle === 'oblique' ? 'italic' : 'normal'
+    for (const part of style.fontFamily.split(',')) {
+      const family = part.trim().replace(/^['"]+|['"]+$/g, '')
+      if (!family.startsWith('KaTeX_')) continue
+      const file = katexFontFileByFace.get(`${family}|${weight}|${fontStyle}`)
+      if (file) used.add(file)
+    }
+  }
+  return KATEX_FONT_FILES.filter((file) => used.has(file))
 }
 
 let dompdfPromise: Promise<typeof import('dompdf.js')> | null = null
@@ -187,15 +235,20 @@ export const generateTextPDF = async (
   root.render(<MarkdownDocument content={markdownContent} mode="pdf" />)
 
   try {
+    const dompdfPromise = loadDompdf()
     await waitForExportContent(host)
     isolateCodeLines(host)
-    const dompdfModule = await loadDompdf()
-    const dompdf = dompdfModule.default
     const watermark = buildTextPdfWatermark(useWatermarkStore.getState().getSnapshot())
     const useFullFonts =
       needsFullFontCoverage(collectCoverageText(host)) ||
       (watermark ? needsFullFontCoverage(watermark.text) : false)
-    const fonts = await loadTextPdfFontConfig(useFullFonts)
+    const katexFiles = collectUsedKatexFontFiles(host)
+    const useMono = Boolean(host.querySelector('pre, code, kbd'))
+    const [dompdfModule, fonts] = await Promise.all([
+      dompdfPromise,
+      loadTextPdfFontConfig({ useFull: useFullFonts, useMono, katexFiles }),
+    ])
+    const dompdf = dompdfModule.default
 
     const options: ExportOptions = {
       format: 'a4',
