@@ -129,7 +129,7 @@
   },
   "meta": {
     "title": "Markdown to PDF Converter – Free Online Tool",
-    "description": "Free online Markdown to PDF converter. Turn your Markdown files into clean PDFs directly in your browser — no sign-up required."
+    "description": "Free online Markdown to PDF converter with KaTeX math, Mermaid diagrams, tables and code highlighting. Export locally in your browser, no sign-up required."
   },
   "stats": {
     "title": "Site statistics",

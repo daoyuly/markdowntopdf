@@ -128,8 +128,8 @@
     "diagramError": "无法渲染此 Mermaid 图表。"
   },
   "meta": {
-    "title": "Markdown转PDF转换器 - 免费在线工具",
-    "description": "免费在线 Markdown 转 PDF 转换器。使用网页工具即时将 Markdown 文件转换为 PDF，无需下载软件，支持 GitHub 风格 Markdown 语法。"
+    "title": "Markdown转PDF - 免费在线 Markdown 转 PDF 工具",
+    "description": "免费在线 Markdown 转 PDF 工具，支持实时预览、KaTeX 公式、Mermaid 图表、代码高亮和表格。浏览器本地导出，无需安装，文档不上传服务器。"
   },
   "stats": {
     "title": "站点统计",

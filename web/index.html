@@ -12,7 +12,7 @@
 
     <!-- SEO Meta Tags -->
     <title>Markdown转PDF - 免费在线 Markdown 转 PDF 工具</title>
-    <meta name="description" content="免费在线 Markdown 转 PDF 工具，支持实时预览、KaTeX 公式、Mermaid 图表、代码高亮与表格。无需安装，直接在浏览器本地导出 PDF，文档不上传服务器。" />
+    <meta name="description" content="免费在线 Markdown 转 PDF 工具，支持实时预览、KaTeX 公式、Mermaid 图表、代码高亮和表格。浏览器本地导出，无需安装，文档不上传服务器。" />
     <meta name="keywords" content="markdown转pdf, markdown转换器, 在线markdown编辑器, markdown预览工具, markdown转pdf在线, 免费markdown转pdf, github markdown转pdf, KaTeX, Mermaid" />
     <meta name="author" content="Markdown to PDF" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -25,12 +25,13 @@
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
 
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Markdown转PDF - 免费在线工具" />
-    <meta property="og:description" content="免费在线 Markdown 转 PDF 工具，支持实时预览、公式、图表与代码高亮；浏览器本地导出，无需安装。" />
+    <meta property="og:title" content="Markdown转PDF - 免费在线 Markdown 转 PDF 工具" />
+    <meta property="og:description" content="免费在线 Markdown 转 PDF 工具，支持实时预览、KaTeX 公式、Mermaid 图表、代码高亮和表格。浏览器本地导出，无需安装，文档不上传服务器。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://markdowntopdf.cn/" />
     <meta property="og:site_name" content="Markdown to PDF" />
     <meta property="og:image" content="https://markdowntopdf.cn/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Markdown to PDF — 免费在线 Markdown 转 PDF 工具" />
@@ -39,63 +40,114 @@
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Markdown转PDF - 免费在线工具" />
-    <meta name="twitter:description" content="免费在线 Markdown 转 PDF 工具，支持实时预览、公式、图表与代码高亮；浏览器本地导出，无需安装。" />
+    <meta name="twitter:title" content="Markdown转PDF - 免费在线 Markdown 转 PDF 工具" />
+    <meta name="twitter:description" content="免费在线 Markdown 转 PDF 工具，支持实时预览、KaTeX 公式、Mermaid 图表、代码高亮和表格。浏览器本地导出，无需安装，文档不上传服务器。" />
     <meta name="twitter:image" content="https://markdowntopdf.cn/og-image.png" />
     <meta name="twitter:image:alt" content="Markdown to PDF — 免费在线 Markdown 转 PDF 工具" />
 
     <!-- Structured Data -->
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebSite",
-          "@id": "https://markdowntopdf.cn/#website",
-          "url": "https://markdowntopdf.cn/",
-          "name": "Markdown to PDF",
-          "alternateName": "Markdown转PDF转换器",
-          "description": "免费在线 Markdown 转 PDF 转换器，支持实时预览、KaTeX 公式、Mermaid 图表、代码高亮与本地导出。",
-          "inLanguage": ["zh-CN", "en"],
-          "publisher": { "@id": "https://markdowntopdf.cn/#organization" }
-        },
-        {
-          "@type": "WebApplication",
-          "@id": "https://markdowntopdf.cn/#webapp",
-          "name": "Markdown转PDF转换器",
-          "alternateName": "Markdown to PDF Converter",
-          "url": "https://markdowntopdf.cn/",
-          "description": "免费在线工具，在浏览器中编辑、预览 Markdown 并导出 PDF。",
-          "applicationCategory": "ProductivityApplication",
-          "operatingSystem": "Any modern web browser",
-          "browserRequirements": "Requires JavaScript",
-          "isAccessibleForFree": true,
-          "inLanguage": ["zh-CN", "en"],
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "CNY"
-          },
-          "featureList": [
-            "Markdown 编辑器与实时预览",
-            "浏览器本地导出 PDF",
-            "KaTeX 数学公式",
-            "Mermaid 图表",
-            "代码语法高亮",
-            "表格、任务列表与脚注",
-            "28 种界面语言",
-            "无需安装或注册"
-          ]
-        },
-        {
-          "@type": "Organization",
-          "@id": "https://markdowntopdf.cn/#organization",
-          "name": "Markdown to PDF",
-          "url": "https://markdowntopdf.cn/",
-          "sameAs": ["https://github.com/daoyuly/markdowntopdf"]
-        }
-      ]
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://markdowntopdf.cn/#website",
+      "url": "https://markdowntopdf.cn/",
+      "name": "Markdown to PDF",
+      "alternateName": "Markdown转PDF转换器",
+      "description": "免费在线 Markdown 转 PDF 转换器，支持实时预览、KaTeX 公式、Mermaid 图表、代码高亮与本地导出。",
+      "inLanguage": [
+        "zh-CN",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://markdowntopdf.cn/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://markdowntopdf.cn/#webpage",
+      "url": "https://markdowntopdf.cn/",
+      "name": "Markdown转PDF - 免费在线 Markdown 转 PDF 工具",
+      "description": "免费在线 Markdown 转 PDF 工具，支持实时预览、KaTeX 公式、Mermaid 图表、代码高亮和表格。浏览器本地导出，无需安装，文档不上传服务器。",
+      "inLanguage": [
+        "zh-CN",
+        "en"
+      ],
+      "isPartOf": {
+        "@id": "https://markdowntopdf.cn/#website"
+      },
+      "about": {
+        "@id": "https://markdowntopdf.cn/#webapp"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://markdowntopdf.cn/og-image.png",
+        "width": 1200,
+        "height": 630
+      },
+      "dateModified": "2026-12-22"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://markdowntopdf.cn/#webapp",
+      "name": "Markdown转PDF转换器",
+      "alternateName": "Markdown to PDF Converter",
+      "url": "https://markdowntopdf.cn/",
+      "description": "免费在线工具，在浏览器中编辑、预览 Markdown 并导出 PDF。",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Any modern web browser",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": [
+        "zh-CN",
+        "en"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CNY"
+      },
+      "featureList": [
+        "Markdown 编辑器与实时预览",
+        "浏览器本地导出 PDF",
+        "KaTeX 数学公式",
+        "Mermaid 图表",
+        "代码语法高亮",
+        "表格、任务列表与脚注",
+        "28 种界面语言",
+        "无需安装或注册"
+      ],
+      "screenshot": {
+        "@type": "ImageObject",
+        "url": "https://markdowntopdf.cn/og-image.png",
+        "width": 1200,
+        "height": 630
+      },
+      "softwareHelp": {
+        "@type": "CreativeWork",
+        "url": "https://markdowntopdf.cn/help"
+      },
+      "dateModified": "2026-12-22"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://markdowntopdf.cn/#organization",
+      "name": "Markdown to PDF",
+      "url": "https://markdowntopdf.cn/",
+      "sameAs": [
+        "https://github.com/daoyuly/markdowntopdf"
+      ],
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://markdowntopdf.cn/icons/icon-512.png",
+        "width": 512,
+        "height": 512
+      }
     }
+  ]
+}
     </script>
     <style>
       #boot-screen { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 14px; background: #f9fafb; color: #4b5563; font-family: system-ui, -apple-system, sans-serif; }
@@ -131,7 +183,7 @@
           <li>切换到「预览」检查渲染结果</li>
           <li>点击「下载 PDF」保存文件</li>
         </ol>
-        <p><a href="/help">使用帮助</a> · <a href="/terms">服务协议</a> · <a href="/privacy">隐私政策</a> · <a href="/llms.txt">LLM guide</a></p>
+        <p><a href="/help">使用帮助</a> · <a href="/terms">服务协议</a> · <a href="/privacy">隐私政策</a> · <a href="/guides/markdown-to-pdf/">Markdown 转 PDF 完整指南</a> · <a href="/llms.txt">LLM guide</a></p>
       </main>
     </noscript>
     <!-- Baidu Analytics: production hosts only; respect Do Not Track. -->

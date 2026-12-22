@@ -177,10 +177,11 @@ MIT License
 ## SEO 与 GEO
 
 - `web/public/robots.txt` 允许搜索引擎与 AI 爬虫抓取公开页面，并排除登录、注册、统计与 API 路径。
-- `web/public/sitemap.xml` 收录首页、帮助、服务协议、隐私政策四个可索引页面；`web/public/og-image.png` 提供 1200×630 社交分享图。
-- `web/public/llms.txt` 和 `web/public/llms-full.txt` 面向生成式引擎（GEO / Generative Engine Optimization）提供站点事实、页面索引、使用方法与 FAQ。
-- `web/src/seo/pageSeo.ts` / `usePageSeo.ts` 按路由与界面语言更新 title、description、canonical、Open Graph、Twitter Card 与 robots 指令；帮助页输出 HowTo + FAQPage + BreadcrumbList 结构化数据，条款与隐私页输出 WebPage 结构化数据；登录、注册、统计页为 noindex。
-- `web/index.html` 内嵌 WebSite / WebApplication / Organization JSON-LD、`<noscript>` 静态内容与完整分享标签。
+- `web/public/sitemap.xml` 收录首页、帮助、服务协议、隐私政策以及中英文指南，带 `xhtml:link` hreflang；`web/public/og-image.png` 提供 1200×630 社交分享图。
+- `web/public/llms.txt` 和 `web/public/llms-full.txt` 面向生成式引擎（GEO / Generative Engine Optimization）提供站点事实、页面索引、使用方法与 FAQ，并收录双语指南。
+- 新增双语检索落地页 `/guides/markdown-to-pdf/` 与 `/en/guides/markdown-to-pdf/`：静态 HTML，涵盖三步转换、支持格式、文字版/图片版 PDF 区别、排错建议和 6 个 FAQ；输出 Article + HowTo + FAQPage + BreadcrumbList JSON-LD 与双向 hreflang，入口见 sitemap 与 `llms.txt`。
+- `web/src/seo/pageSeo.ts` / `usePageSeo.ts` 按路由与界面语言更新 title、description、canonical、`og:locale`、Open Graph、Twitter Card 与 robots 指令；帮助页输出 HowTo + FAQPage + BreadcrumbList 结构化数据，条款与隐私页输出 WebPage 结构化数据；登录、注册、统计页为 noindex。
+- `web/index.html` 内嵌 WebSite / WebPage / WebApplication / Organization JSON-LD（含 screenshot、softwareHelp、logo）、`<noscript>` 静态内容与完整分享标签；首页在运行时提供唯一的隐藏 H1 和 `<main>`。
 - `npm run build` 在 Vite 构建后执行 `web/scripts/prerender-seo.mjs`，为 `/help`、`/terms`、`/privacy` 生成带正文、页面级 meta 与 JSON-LD 的静态 HTML，不执行 JavaScript 的爬虫也能读取内容。
 
 ## 性能
@@ -249,4 +250,5 @@ MIT License
 - 默认语言：`web/scripts/language-default-check.mjs`（未手动选择时跟随系统语言、自动检测不缓存、手动选择后持久化），说明见 `web/src/i18n/README.md`。
 - 性能：`web/scripts/performance-check.mjs`（Editor modulepreload、四个重型视图懒加载、hover/focus 预取），方案与基准见 `docs/performance.md`。
 - 富文本粘贴：`web/scripts/rich-paste-check.mjs`（27 断言，HTML→Markdown、Google Docs/Excel/Word 兼容、安全清洗、选区替换、图片优先级），说明见 `docs/rich-paste.md`。
+- SEO：`web/scripts/seo-check.mjs`（168 项断言：静态/运行时 metadata、JSON-LD、hreflang、双语指南、sitemap/robots/llms），方案见 `docs/seo.md`。
 - 可靠性与持久性：`web/scripts/storage-reliability-check.mjs`（刷新/跳转前 flush、配额失败恢复、1MB 文档、损坏数据回退、浏览器重启）；方案与结果见 `docs/reliability-test-plan.md`。

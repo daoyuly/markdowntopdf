@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
-import { getPageSeo } from './pageSeo'
+import { getLanguageInfo, normalizeLanguageCode } from '../i18n/config'
+import { getOpenGraphLocale, getPageSeo } from './pageSeo'
 
 const PAGE_JSONLD_ID = 'mdp-page-jsonld'
 
@@ -19,12 +20,15 @@ export const usePageSeo = () => {
 
   useEffect(() => {
     const seo = getPageSeo(location.pathname, (key) => String(t(key)))
+    const activeLanguage = normalizeLanguageCode(i18n.resolvedLanguage || i18n.language || 'en')
+    const ogLocale = getOpenGraphLocale(getLanguageInfo(activeLanguage).locale)
     document.title = seo.title
 
     setMetaContent('meta[name="description"]', seo.description)
     setMetaContent('meta[property="og:title"]', seo.title)
     setMetaContent('meta[property="og:description"]', seo.description)
     setMetaContent('meta[property="og:url"]', seo.url)
+    setMetaContent('meta[property="og:locale"]', ogLocale)
     setMetaContent('meta[name="twitter:title"]', seo.title)
     setMetaContent('meta[name="twitter:description"]', seo.description)
     setLinkHref('link[rel="canonical"]', seo.url)

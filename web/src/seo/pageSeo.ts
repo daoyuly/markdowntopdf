@@ -1,6 +1,14 @@
 export const SITE_URL = 'https://markdowntopdf.cn'
 export const SEO_LAST_MODIFIED = '2026-12-22'
 
+/** Open Graph wants language_TERRITORY; Arabic has no region in our locale table. */
+export const getOpenGraphLocale = (locale: string): string => {
+  const value = locale.trim()
+  if (!value) return 'en_US'
+  if (!value.includes('-')) return value === 'ar' ? 'ar_AR' : value
+  return value.replace(/-/g, '_')
+}
+
 export interface PageSeo {
   title: string
   description: string

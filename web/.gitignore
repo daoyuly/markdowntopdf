@@ -15,3 +15,7 @@ public/*
 
 !public/web-lmstudio/
 !public/web-lmstudio/**
+!public/guides/
+!public/guides/**
+!public/en/
+!public/en/**

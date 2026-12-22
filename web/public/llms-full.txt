@@ -13,6 +13,7 @@ Source repository: https://github.com/daoyuly/markdowntopdf
 
 - Home: https://markdowntopdf.cn/ — editor, preview, upload button, document sidebar and PDF download.
 - Help: https://markdowntopdf.cn/help — quick start, local data storage, security, privacy and FAQ.
+- Markdown to PDF guide: https://markdowntopdf.cn/guides/markdown-to-pdf/ — how to keep math, tables, Mermaid diagrams and code blocks in the PDF; troubleshooting FAQ. English: https://markdowntopdf.cn/en/guides/markdown-to-pdf/
 - Terms of Service: https://markdowntopdf.cn/terms
 - Privacy Policy: https://markdowntopdf.cn/privacy
 - Machine-readable summary: https://markdowntopdf.cn/llms.txt

@@ -26,6 +26,7 @@
 
 - [Home](https://markdowntopdf.cn/): Markdown editor, live preview and PDF export.
 - [Help](https://markdowntopdf.cn/help): quick start, data storage, security and privacy notes, FAQ.
+- [Markdown to PDF guide](https://markdowntopdf.cn/guides/markdown-to-pdf/): how to keep math, tables, Mermaid diagrams and code blocks in the PDF; troubleshooting FAQ. English: https://markdowntopdf.cn/en/guides/markdown-to-pdf/
 - [Terms of Service](https://markdowntopdf.cn/terms)
 - [Privacy Policy](https://markdowntopdf.cn/privacy)
 - [Detailed guide](https://markdowntopdf.cn/llms-full.txt)

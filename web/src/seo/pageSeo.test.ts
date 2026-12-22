@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict'
 import en from '../i18n/locales/en.json'
-import { getPageSeo, SITE_URL } from './pageSeo'
+import { getOpenGraphLocale, getPageSeo, SITE_URL } from './pageSeo'
+
+assert.equal(getOpenGraphLocale('zh-CN'), 'zh_CN')
+assert.equal(getOpenGraphLocale('en-US'), 'en_US')
+assert.equal(getOpenGraphLocale('ar'), 'ar_AR')
+assert.equal(getOpenGraphLocale('ar-EG'), 'ar_EG')
+assert.equal(getOpenGraphLocale(''), 'en_US')
 
 const translate = (key: string): string =>
   key.split('.').reduce<unknown>((value, part) => {

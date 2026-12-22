@@ -121,11 +121,11 @@ function App() {
               onClose={() => setSidebarOpen(false)}
               onLoginClick={() => setShowLoginModal(true)}
             />
-            <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
+            <main className="flex-1 flex flex-col min-h-0 overflow-hidden">
               <Suspense fallback={<EditorLoading />}>
                 <Editor sidebarOpen={sidebarOpen} onOpenSidebar={() => setSidebarOpen(true)} />
               </Suspense>
-            </div>
+            </main>
           </div>
           <SiteFooter />
           {showLoginModal && (

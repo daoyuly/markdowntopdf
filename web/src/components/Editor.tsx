@@ -1109,6 +1109,8 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
 
   return (
     <div className={`flex-1 flex flex-col h-full ${isFullscreen ? 'fixed inset-0 z-50 bg-white' : ''}`}>
+      <h1 className="sr-only">{t('meta.title')}</h1>
+
       {/* Header */}
       <EditorHeader sidebarOpen={sidebarOpen} onOpenSidebar={onOpenSidebar} />
 
