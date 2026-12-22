@@ -1,4 +1,4 @@
-import i18n from './index'
+import i18n, { loadLanguageResources } from './index'
 import { LANGUAGE_DEFINITIONS, getLanguageInfo } from './config'
 import type { LanguageCode, LanguageInfo } from './types'
 
@@ -12,6 +12,7 @@ export const getCurrentLanguage = (): LanguageCode =>
  * 切换语言
  */
 export const changeLanguage = async (language: LanguageCode | string): Promise<void> => {
+  await loadLanguageResources(language)
   await i18n.changeLanguage(language)
   localStorage.setItem('i18nextLng', language)
 }

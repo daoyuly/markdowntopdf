@@ -1,14 +1,7 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Sidebar from './components/Sidebar'
-import Editor from './components/Editor'
-import LoginModal from './components/LoginModal'
-import RegisterModal from './components/RegisterModal'
-import LoginPage from './pages/LoginPage'
-import RegisterPage from './pages/RegisterPage'
-import WasmDemo from './components/WasmDemo'
 import SiteFooterLinks from './components/SiteFooterLinks'
-import StatsPage from './pages/StatsPage'
 import HelpPage from './pages/HelpPage'
 import TermsPage from './pages/TermsPage'
 import PrivacyPage from './pages/PrivacyPage'
@@ -17,9 +10,40 @@ import { useAuthStore } from './stores/authStore'
 import { useWatermarkStore } from './stores/watermarkStore'
 import { usePageSeo } from './seo/usePageSeo'
 
+const Editor = lazy(() => import('./components/Editor'))
+const LoginPage = lazy(() => import('./pages/LoginPage'))
+const RegisterPage = lazy(() => import('./pages/RegisterPage'))
+const StatsPage = lazy(() => import('./pages/StatsPage'))
+const WasmDemo = lazy(() => import('./components/WasmDemo'))
+const LoginModal = lazy(() => import('./components/LoginModal'))
+const RegisterModal = lazy(() => import('./components/RegisterModal'))
+
+const Spinner = () => (
+  <div
+    className="h-8 w-8 animate-spin rounded-full border-2 border-blue-500 border-t-transparent"
+    role="status"
+    aria-label="Loading"
+  />
+)
+
+const PageLoading = () => (
+  <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+    <Spinner />
+  </div>
+)
+
+const EditorLoading = () => (
+  <div className="flex-1 bg-white flex items-center justify-center min-h-0">
+    <Spinner />
+  </div>
+)
+
 function App() {
   const location = useLocation()
   usePageSeo()
+  useEffect(() => {
+    document.getElementById('boot-screen')?.remove()
+  }, [])
   const [showLoginModal, setShowLoginModal] = useState(false)
   const [showRegisterModal, setShowRegisterModal] = useState(false)
 
@@ -49,7 +73,8 @@ function App() {
   }
 
   return (
-    <Routes>
+    <Suspense fallback={<PageLoading />}>
+      <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/wasm-demo" element={<WasmDemo />} />
@@ -63,27 +88,34 @@ function App() {
           <div className="flex-1 flex min-h-0">
             <Sidebar onLoginClick={() => setShowLoginModal(true)} />
             <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
-              <Editor />
+              <Suspense fallback={<EditorLoading />}>
+                <Editor />
+              </Suspense>
             </div>
           </div>
           <footer className="bg-white border-t border-gray-200 py-1.5 text-center">
             <SiteFooterLinks />
           </footer>
           {showLoginModal && (
-            <LoginModal 
-              onClose={() => setShowLoginModal(false)} 
-              onSwitchToRegister={handleSwitchToRegister}
-            />
+            <Suspense fallback={null}>
+              <LoginModal 
+                onClose={() => setShowLoginModal(false)} 
+                onSwitchToRegister={handleSwitchToRegister}
+              />
+            </Suspense>
           )}
           {showRegisterModal && (
-            <RegisterModal 
-              onClose={() => setShowRegisterModal(false)} 
-              onSwitchToLogin={handleSwitchToLogin}
-            />
+            <Suspense fallback={null}>
+              <RegisterModal 
+                onClose={() => setShowRegisterModal(false)} 
+                onSwitchToLogin={handleSwitchToLogin}
+              />
+            </Suspense>
           )}
         </div>
       } />
-    </Routes>
+      </Routes>
+    </Suspense>
   )
 }
 

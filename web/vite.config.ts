@@ -45,6 +45,7 @@ export default defineConfig({
     // 构建优化
     chunkSizeWarningLimit: 1000, // 块大小警告限制
     emptyOutDir: true, // 构建前清空输出目录
+    manifest: true, // used by scripts/prerender-seo.mjs for modulepreload
   },
   // 生产环境特定配置
   define: {

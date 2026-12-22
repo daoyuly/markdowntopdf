@@ -1,8 +1,7 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { lazy, Suspense, useState, useEffect, useRef, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useEditorStore } from '../stores/editorStore'
 import { DEFAULT_DOCUMENT_TITLE } from '../utils/localDocuments'
-import MarkdownPreview from './MarkdownPreview'
 import FileUploader from './FileUploader'
 import EditorHeader from './EditorHeader'
 import { EditorView } from '@codemirror/view'
@@ -29,6 +28,8 @@ import {
   Minus,
   Type
 } from 'lucide-react'
+
+const MarkdownPreview = lazy(() => import('./MarkdownPreview'))
 
 // Same as CodeMirror's selectLine command, but without the trailing line
 // break, so the cursor stays on the selected line instead of moving to the
@@ -523,7 +524,19 @@ const Editor = () => {
       >
         {isPreview ? (
           <div className="editor-content h-full overflow-auto">
-            <MarkdownPreview content={content} />
+            <Suspense
+              fallback={
+                <div className="flex h-full items-center justify-center">
+                  <div
+                    className="h-8 w-8 animate-spin rounded-full border-2 border-blue-500 border-t-transparent"
+                    role="status"
+                    aria-label="Loading"
+                  />
+                </div>
+              }
+            >
+              <MarkdownPreview content={content} />
+            </Suspense>
           </div>
         ) : (
           renderEditorContent()

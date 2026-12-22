@@ -28,7 +28,18 @@ await build({
 })
 
 const { PRERENDER_ROUTES, renderRoute, getRouteSeo } = createRequire(import.meta.url)(bundlePath)
-const original = await readFile(path.join(dist, 'index.html'), 'utf8')
+const baseHtml = await readFile(path.join(dist, 'index.html'), 'utf8')
+
+let editorPreload = ''
+try {
+  const manifest = JSON.parse(await readFile(path.join(dist, 'manifest.json'), 'utf8'))
+  const editorChunk = manifest['src/components/Editor.tsx']
+  if (editorChunk?.file) {
+    editorPreload = `<link rel="modulepreload" crossorigin href="/${editorChunk.file}">`
+  }
+} catch {
+  // The manifest is optional for correctness; the editor still lazy-loads.
+}
 
 const escapeHtml = (value) =>
   value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
@@ -55,7 +66,7 @@ console.error = (...args) => {
 for (const route of PRERENDER_ROUTES) {
   const seo = getRouteSeo(route)
   const page = renderRoute(route)
-  let html = original
+  let html = baseHtml
 
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(seo.title)}</title>`)
   html = replaceMeta(html, 'name', 'description', seo.description)
@@ -76,10 +87,19 @@ for (const route of PRERENDER_ROUTES) {
   if (!html.includes(root)) throw new Error('missing #root placeholder')
   html = html.replace(root, `<div id="root">${page}</div>`)
 
+  html = html.replace('</head>', '    <style>#boot-screen{display:none!important}</style>\n  </head>')
+
   const outDir = path.join(dist, route.slice(1))
   await mkdir(outDir, { recursive: true })
   await writeFile(path.join(outDir, 'index.html'), html)
   console.log(`prerendered ${route}`)
+}
+
+if (editorPreload) {
+  await writeFile(
+    path.join(dist, 'index.html'),
+    baseHtml.replace('</head>', `    ${editorPreload}\n  </head>`)
+  )
 }
 
 console.error = originalConsoleError

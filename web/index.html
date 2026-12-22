@@ -2,7 +2,7 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/src/assets/logo.ico" />
+    <link rel="icon" type="image/webp" href="/src/assets/logo.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#2563eb" />
@@ -94,8 +94,22 @@
       ]
     }
     </script>
+    <style>
+      #boot-screen { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 14px; background: #f9fafb; color: #4b5563; font-family: system-ui, -apple-system, sans-serif; }
+      #boot-screen .boot-logo { width: 46px; height: 55px; object-fit: contain; }
+      #boot-screen .boot-spinner { width: 22px; height: 22px; border: 2px solid #bfdbfe; border-top-color: #2563eb; border-radius: 50%; animation: mdp-boot-spin .8s linear infinite; }
+      #boot-screen .boot-copy { font-size: 14px; letter-spacing: .02em; }
+      @keyframes mdp-boot-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { #boot-screen .boot-spinner { animation: none; } }
+    </style>
+    <noscript><style>#boot-screen { display: none !important; }</style></noscript>
   </head>
   <body>
+    <div id="boot-screen" role="status" aria-live="polite">
+      <img class="boot-logo" src="/src/assets/logo.webp" alt="" />
+      <div class="boot-spinner" aria-hidden="true"></div>
+      <div class="boot-copy">Markdown to PDF · 正在加载…</div>
+    </div>
     <div id="root"></div>
     <noscript>
       <main style="font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 48px auto; padding: 0 20px; line-height: 1.7; color: #1f2937">

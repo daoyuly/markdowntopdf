@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, ChevronDown, Globe } from 'lucide-react'
 import { LANGUAGE_DEFINITIONS, getLanguageInfo } from '../i18n/config'
+import { loadLocale } from '../i18n/loadLocale'
 import type { LanguageCode } from '../i18n/types'
 
 const LanguageSwitcher = () => {
@@ -30,9 +31,18 @@ const LanguageSwitcher = () => {
     }
   }, [isOpen])
 
-  const handleLanguageChange = (languageCode: LanguageCode) => {
-    void i18n.changeLanguage(languageCode)
+  const handleLanguageChange = async (languageCode: LanguageCode) => {
     setIsOpen(false)
+    try {
+      if (!i18n.hasResourceBundle(languageCode, 'translation')) {
+        const messages = await loadLocale(languageCode)
+        i18n.addResourceBundle(languageCode, 'translation', messages, true, true)
+      }
+      await i18n.changeLanguage(languageCode)
+      localStorage.setItem('i18nextLng', languageCode)
+    } catch (error) {
+      console.error('Failed to load language resources:', error)
+    }
   }
 
   return (

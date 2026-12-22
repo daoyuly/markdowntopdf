@@ -6,7 +6,7 @@ import { useEditorStore } from '../stores/editorStore'
 import { getLanguageInfo } from '../i18n/config'
 import { formatDocumentTime, type LocalDocument } from '../utils/localDocuments'
 import { trackStatEvent } from '../services/analytics'
-import logo from '../assets/logo_t.png'
+import logo from '../assets/logo.webp'
 
 interface SidebarProps {
   onLoginClick: () => void
