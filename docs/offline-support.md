@@ -61,6 +61,8 @@ node scripts/offline-check.mjs http://127.0.0.1:4178
 9. 恢复网络后离线提示自动消失。
 10. 全程 0 条 console error / 未处理异常。
 
+本轮执行：本地 `vite preview` 与线上（发布 `20261222T035206Z`，`REVISION 4439611`）均跑完这 20 个断言，全部通过（线上 Service Worker 缓存条目 346，含 345 个预缓存 URL + 运行时进入的 `offline-manifest.json`）。
+
 ## 已知边界
 
 - 离线能力需要先成功在线访问一次并等预缓存安装完成；首次访问完成前断网无法打开。

@@ -395,3 +395,11 @@ WantedBy=multi-user.target
 - 在 `web/index.html` 注入百度统计（`hm.baidu.com/hm.js?d721598ca0c834e898acf6f6c8447267`）：仅 `markdowntopdf.cn` / `www.markdowntopdf.cn` 且无 Do Not Track 时加载；设置 `_setAutoPageview=false`，由 SPA 路由切换通过 `_hmt.push(['_trackPageview', path])` 手动上报，`/stats` 页面排除；回退到被排除页面时仍会正常计数。
 - 隐私政策新增「第三方访问统计」章节（28 种语言），说明百度统计可能采集的数据及 DNT 行为；README 与 LLM 站点说明同步更新。
 - 验证：本地队列断言（初始 `/`、点击 `/help`、`/stats` 排除、back 后再次计数）通过；线上确认 hm.js 加载、初始仅 1 次 hm.gif、`/help` 新增 1 次、`/stats` 不计数、隐私页显示第三方统计说明、DNT 下不发任何百度请求；0 console error。locale 测试（203 键）、信息页、SEO、smoke 回归通过；测试产生的 4 条第一方统计事件已清理。
+
+### 功能：离线使用与 PWA（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T035206Z`，`REVISION` 为 commit `4439611`（包含 `0029f02` 离线支持，以及并行的字号作用范围修复）。
+- 新增 `web/scripts/generate-offline.mjs` 在 `vite build`/prerender 后生成 `dist/sw.js` 与 `dist/offline-manifest.json`：预缓存 345 个 URL、19.3MB 静态资源（HTML、JS、CSS、图片、KaTeX 与 common CJK 字体），不预缓存两个 full-coverage CJK 字体（运行时按需缓存）。
+- Service Worker：安装 8 并发 fetch 并 `skipWaiting`；激活清旧缓存并 `clients.claim`；导航网络优先+SPA 回退 `/index.html`，同源静态 Cache First，绕过 API/health/自身；版本为内容 hash。`main.tsx` 在页面 load 后注册，不阻塞首屏。
+- PWA：新增 `manifest.webmanifest`（192/512 图标、Apple touch icon）与页面 manifest link；离线提示条（28 语言）。Nginx 新增 `/sw.js` no-cache 与 `.webmanifest` MIME，备份原配置至 `/var/backups/markdowntopdf/nginx.conf.20261222T115200` 后 reload。
+- 验证：`web/scripts/offline-check.mjs` 20 个断言本地与线上全部通过（Service Worker 控制页面、345 URL 预缓存、断网刷新、KaTeX/Mermaid 离线渲染、离线编辑自动保存、离线 PDF 文本可提取、离线 `/help`、恢复网络提示消失、0 console error），Chrome installability errors 为空；locale（204 键）、信息页、SEO、编辑体验回归通过。测试产生 2 条 page_view 已清理。
