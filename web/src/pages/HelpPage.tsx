@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import InfoPageLayout from '../components/InfoPageLayout'
+import { SHOW_SITE_STATS } from '../config/features'
 
 const QUICK_START_STEPS = ['step1', 'step2', 'step3', 'step4'] as const
 const FAQ_ITEMS = ['1', '2', '3', '4'] as const
@@ -46,12 +47,14 @@ const HelpPage = () => {
             <p>{t('help.security.account')}</p>
             <p>{t('help.security.pdf')}</p>
           </div>
-          <Link
-            to="/stats"
-            className="mt-3 inline-block text-sm font-medium text-blue-600 hover:underline"
-          >
-            {t('stats.link')} →
-          </Link>
+          {SHOW_SITE_STATS && (
+            <Link
+              to="/stats"
+              className="mt-3 inline-block text-sm font-medium text-blue-600 hover:underline"
+            >
+              {t('stats.link')} →
+            </Link>
+          )}
         </section>
 
         <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">

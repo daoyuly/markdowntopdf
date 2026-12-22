@@ -15,7 +15,6 @@ Source repository: https://github.com/daoyuly/markdowntopdf
 - Help: https://markdowntopdf.cn/help — quick start, local data storage, security, privacy and FAQ.
 - Terms of Service: https://markdowntopdf.cn/terms
 - Privacy Policy: https://markdowntopdf.cn/privacy
-- Site statistics: https://markdowntopdf.cn/stats
 - Machine-readable summary: https://markdowntopdf.cn/llms.txt
 
 ## How to use it
@@ -63,16 +62,16 @@ Users can create, rename, switch and delete local documents from the sidebar. Ch
 
 - After the first online visit, a service worker precaches the app shell, JS/CSS chunks, KaTeX fonts and common CJK PDF fonts. The app and client-side routes work offline; an offline banner is shown.
 - Pressing "Download PDF" while offline works with the common fonts (the full rare-character CJK fonts are not precached).
-- User data stays in browser localStorage; API calls, login, site statistics page and Baidu Analytics still need a network.
+- User data stays in browser localStorage; API calls, login and Baidu Analytics still need a network.
 - A web app manifest with 192/512 icons supports installation.
 
 ## Privacy and statistics
 
 - Site statistics store only aggregate page views, unique visitors, PDF exports and new documents.
 - A statistics event includes a random visitor ID stored in the browser, page path, event type and time. It does not include account information, document content or IP address.
-- The statistics page itself is not counted as a page view.
+- The public `/stats` dashboard is temporarily hidden; anonymous aggregate collection continues.
 - If the browser sends a Do Not Track signal, statistics events are not sent.
-- The production site (markdowntopdf.cn and www.markdowntopdf.cn) additionally uses Baidu Analytics. Its loader runs only when Do Not Track is not enabled and skips initial automatic pageviews in favour of explicit SPA route reporting; /stats is excluded. Baidu may collect IP address, page URL, referrer, browser/device information and cookie identifiers under its own privacy policy. Document content is never sent to Baidu.
+- The production site (markdowntopdf.cn and www.markdowntopdf.cn) additionally uses Baidu Analytics. Its loader runs only when Do Not Track is not enabled and skips initial automatic pageviews in favour of explicit SPA route reporting. Baidu may collect IP address, page URL, referrer, browser/device information and cookie identifiers under its own privacy policy. Document content is never sent to Baidu.
 - Full policy: https://markdowntopdf.cn/privacy
 
 ## FAQ

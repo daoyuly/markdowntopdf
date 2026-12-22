@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Sidebar from './components/Sidebar'
 import SiteFooter from './components/SiteFooter'
 import OfflineBanner from './components/OfflineBanner'
@@ -10,6 +10,7 @@ import { trackBaiduPageview, trackStatEvent } from './services/analytics'
 import { useAuthStore } from './stores/authStore'
 import { useWatermarkStore } from './stores/watermarkStore'
 import { usePageSeo } from './seo/usePageSeo'
+import { SHOW_SITE_STATS } from './config/features'
 
 const Editor = lazy(() => import('./components/Editor'))
 const LoginPage = lazy(() => import('./pages/LoginPage'))
@@ -104,7 +105,10 @@ function App() {
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/wasm-demo" element={<WasmDemo />} />
-      <Route path="/stats" element={<StatsPage />} />
+      <Route
+        path="/stats"
+        element={SHOW_SITE_STATS ? <StatsPage /> : <Navigate to="/" replace />}
+      />
       <Route path="/help" element={<HelpPage />} />
       <Route path="/terms" element={<TermsPage />} />
       <Route path="/privacy" element={<PrivacyPage />} />

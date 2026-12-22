@@ -16,9 +16,9 @@
 - Supported syntax includes GitHub Flavored Markdown (tables, task lists, footnotes), syntax-highlighted code blocks, KaTeX math, Mermaid diagrams, heading anchors and sanitized inline HTML.
 - The "Draw" button in the editor opens a built-in Excalidraw board. Drawings are inserted as PNG images and are available to preview and PDF export; each document remembers its latest drawing scene.
 - Optional account login. Signed-in users get a username watermark enabled by default; it can be edited or disabled, and unmodified automatic watermarks are removed on logout.
-- Anonymous site statistics record aggregate page views, unique visitors, PDF exports and new documents. Visitor IDs are random; statistics do not include document content, account information or IP addresses. Do Not Track is respected.
+- Anonymous site statistics record aggregate page views, unique visitors, PDF exports and new documents. Visitor IDs are random; statistics do not include document content, account information or IP addresses. Do Not Track is respected. The public `/stats` dashboard is temporarily hidden; aggregate collection continues.
 - Interface languages include English, Simplified and Traditional Chinese, Japanese, Spanish, French, Portuguese, German, Italian, Dutch, Polish, Russian, Ukrainian, Korean, Arabic, Hindi, Indonesian, Malay, Turkish, Vietnamese, Thai, Swedish, Czech, Hebrew, Tibetan, Uyghur, Mongolian and Kazakh.
-- The production site also uses Baidu Analytics to measure traffic. Its script loads only on the production hosts when Do Not Track is not enabled; SPA route changes are reported manually and /stats is excluded. See the privacy policy for the third-party disclosure.
+- The production site also uses Baidu Analytics to measure traffic. Its script loads only on the production hosts when Do Not Track is not enabled; SPA route changes are reported manually. See the privacy policy for the third-party disclosure.
 - Offline support: after the first online load a service worker precaches the app (editor, preview, drawing, PDF export and fonts). Reloads and client-side routes then work without a network; an offline banner is shown. A web app manifest allows installation.
 - Mind map view: the "Mind map" tab renders the current document's heading/list structure as an interactive Markmap (zoom, fold, fit, download SVG). Mermaid `mindmap` code blocks also render in preview and PDF.
 
@@ -28,7 +28,6 @@
 - [Help](https://markdowntopdf.cn/help): quick start, data storage, security and privacy notes, FAQ.
 - [Terms of Service](https://markdowntopdf.cn/terms)
 - [Privacy Policy](https://markdowntopdf.cn/privacy)
-- [Site statistics](https://markdowntopdf.cn/stats)
 - [Detailed guide](https://markdowntopdf.cn/llms-full.txt)
 
 ## How to convert Markdown to PDF
