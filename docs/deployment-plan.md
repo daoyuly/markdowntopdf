@@ -426,3 +426,12 @@ WantedBy=multi-user.target
 - 修复（`EditorHeader.tsx`、`LanguageSwitcher.tsx`）：顶部行可换行，左侧 `flex-1 basis-[16rem]`；小于 xl 隐藏按钮文字和语言名但保留 aria-label/title；状态文本 nowrap，静态“Markdown to PDF”状态字样仅在 xl 显示；窄视口 p-3。
 - 修复后：1440px header 82px；1100–900px 70px；860–700px 稳定 114px；所有测试宽度保存状态切换时高度不变、无横向溢出；900px 下 28 种语言全部稳定。
 - 验证：`web/scripts/responsive-layout-check.mjs` 37 断言本地与线上通过；编辑体验、i18n、离线检查回归通过。测试产生的 49 条 page_view 已清理。
+
+### 功能：思维导图（2026-12-22）
+
+- 首次发布 `20261222T042854Z`（`REVISION 40fcaf2`），随后修复 `20261222T043155Z`（`REVISION a738c96`）：两者合并后的线上版本包含「思维导图」视图。
+- 编辑器视图栏新增「思维导图」：按标题/列表结构在浏览器内用 Markmap 生成可交互导图；支持缩放、折叠、适配视图、下载 SVG、空状态与错误状态。原有 Mermaid `mindmap` 代码块仍可在预览/PDF 中渲染。
+- 新增依赖 `markmap-lib@0.18.13` / `markmap-view@0.18.13`，`MindMapView` 懒加载 chunk 370KB（gzip 147KB），首屏不下载；28 种语言新增 5 个 `mindmap.*` 文案。
+- 安全：Markmap 的 markdown-it 设 `html:false` 且不启用 checkbox HTML 插件；压平列表空容器节点；测试覆盖 `<script>`/`<img onerror>` 不执行。
+- 稳定性：快速切换视图会触发 Markmap ResizeObserver 在销毁后的 D3 `SVGLength NotSupportedError`；已在 `<svg>` 加初始 `viewBox="0 0 800 600"`，并把 10 次快速切换加入回归。
+- 验证：`web/scripts/mindmap-check.mjs` 27 断言本地与线上通过；编辑体验、Markdown/PDF、i18n、响应式、离线回归通过，0 console error。离线预缓存增至 347 URL / 19.7MB。

@@ -53,6 +53,8 @@ node scripts/mindmap-check.mjs http://127.0.0.1:4178
 6. 从导图切回编辑器后修改内容，再开关导图能看到新节点；切回编辑器文档内容与撤销/滚动缓存一致。
 7. 连续 10 次快速切换「编辑器 ↔ 思维导图」（夹带适配操作与不同延迟）不产生异常；全程 0 console error。
 
+线上验证：发布 `20261222T043155Z`（`REVISION a738c96`）后用同套 27 断言运行通过，0 console error（测试产生的 1 条 page_view 已清理）。首次线上回归时发现快速切换会导致 D3 `SVGLength` 的 `NotSupportedError`，已用初始 `viewBox` 修复后重新验证。
+
 同时确认现有 Mermaid 渲染器可以直接渲染 ` ```mermaid mindmap ` 语法（预览中生成 mindmap SVG）；因此用户也可以在正文里写 Mermaid 思维导图代码块并随 PDF 导出。新标签是「当前文档大纲 → 交互式思维导图」的独立视图。
 
 ## 边界
