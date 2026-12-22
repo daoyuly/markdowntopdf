@@ -95,6 +95,8 @@ npm run build
 node scripts/responsive-layout-check.mjs http://127.0.0.1:4178
 ```
 
+线上验证：发布 `20261222T050203Z`（`REVISION a57590a`）后，同套 141 断言在 `https://markdowntopdf.cn` 通过；测试产生的 86 条统计事件已清理。
+
 ### 已知边界
 
 - 移动端验证使用 Chrome 的设备模拟（`mobile: true`、`pointer: coarse`、390×844 等），未在真机 iOS Safari / Android Chrome 上做过软键盘、手势与性能测试。

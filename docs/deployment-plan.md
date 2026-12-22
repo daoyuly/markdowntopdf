@@ -443,7 +443,8 @@ WantedBy=multi-user.target
 - 触屏与视口：`pointer: coarse` 下顶栏/语言/菜单/工具按钮最小高度 44px；首页 `.app-height` 用 `100dvh`（`100vh` 回退）；viewport 增加 `interactive-widget=resizes-content`；`.modal-content` 限高 `calc(100dvh - 2rem)` 并可滚动；手机下删除文档按钮不再依赖 hover。
 - 验证：`npm run build` 通过；`responsive-layout-check.mjs` 37 → 141 断言，Vite dev 与 build 产物 preview 均通过——320/360/375/390/414/430/640/768/1023 九档宽度 header 稳定、无溢出、可访问名称、触控 ≥44px；≥390px 时 5 个视图按钮无需横滑；390px 下 28 语言无溢出、RTL 抽屉、抽屉/语言菜单交互、5 个内容与登录注册路由无溢出；1024px 恢复静态侧栏；0 console error。
 - 回归：export-all 31、editor-experience 27、mindmap 28、offline 21、drawing 19、storage-reliability 18 断言均通过；14 个单测文件通过。文档见 `docs/responsive-layout.md`，README 新增「手机端」小节。
-- 本轮仅本地验证，尚未部署到线上。
+- 发布：`/work/markdowntopdf.cn/releases/20261222T050203Z`，`REVISION` 为 commit `a57590a`（含移动端适配与前置 export-all 提交）。
+- 线上验证：发布后 `REVISION` 一致、`/health` 返回 200；同套 `responsive-layout-check.mjs` 141 断言在 `https://markdowntopdf.cn` 通过，0 console error。测试产生 85 条 page_view 与 1 条 new_document 已清理（site_events 恢复为 179 条、max id 179）。
 
 ### 功能：导出全部 Markdown 数据（2026-12-22）
 
