@@ -30,6 +30,8 @@ CDP `Network.emulateNetworkConditions`（1.6 Mbps 下行、100ms RTT、缓存禁
 - 修复前（无 Editor preload）：`editorReadyMs` 约 2.12s；修复后约 2.01s，编辑器可交互提前约 0.1s。
 - 代价：首屏会并行下载约 208KB gzip 的 Editor，弱网下应用内容首帧约 0.86s → 1.15s；boot-screen 的 FCP 仍约 0.38–0.42s。若未来以 LCP 为唯一目标，应改为按连接速度决定是否预加载（本轮先恢复原设计并保留实测备注）。
 
+线上验证：最终发布 `20261222T070232Z`（`REVISION 2f61bc1`）上，17 断言 `performance-check.mjs`、editor-experience、mindmap、responsive、offline 回归全部通过，0 console error。测试设置 DNT，未产生测试 site_events。
+
 ## 关联
 
 - `README.md` 性能与质量验证部分同步说明。

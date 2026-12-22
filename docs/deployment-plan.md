@@ -528,3 +528,11 @@ WantedBy=multi-user.target
 - 在共享页脚（`SiteFooterLinks`，首页编辑器、帮助、协议、隐私、登录/注册页通用）末尾新增外链「问题反馈-盗愚斎」，链接为 `https://daoyuly.cn/2026/…(2026-12-21)-…/`（与需求原文一致；URL 已验证返回 200）。使用 `target="_blank"` 与 `rel="noopener noreferrer"`。
 - 28 个 locale 的 `footer.feedback` 文案按需求原文固定为同一个名称，locale 键数 254；README 功能列表同步说明。
 - 新增 `web/scripts/footer-feedback-check.mjs` 16 断言：首页链接文字/href/target/rel、只出现一次、既有链接保留；`/help`、`/terms`、`/privacy`、`/login`、`/register` 共享页脚；390px 宽度无横向溢出；0 console error。本地干净构建与线上通过；responsive 28 语言回归通过；测试设置 DNT，未新增 site_events（基线 #189）。
+
+### 性能优化：恢复 Editor modulepreload 与视图意图预取（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T070232Z`，`REVISION` 为 commit `2f61bc1`。
+- 发现：`scripts/prerender-seo.mjs` 通过 `manifest['src/components/Editor.tsx']` 找入口，但当前 Vite manifest 将动态入口输出为 `_Editor-<hash>.js`，导致 `dist/index.html` 实际没有 Editor 的 `modulepreload`（仅 vendor）。首页只能等主脚本执行后才发现 208KB gzip 的 Editor chunk。
+- 修复：manifest 找不到 source key 时，按 `isDynamicEntry` + `/Editor-<hash>.js/` 文件模式定位；首页恢复 Editor `modulepreload`（信息页不注入）。Editor 的四个 lazy loader 提成具名函数；Preview/Slides/Mindmap/Drawing 按钮在 `onPointerEnter` / `onFocus` 时调用 `import()` 预取，不切换视图，不影响首屏懒加载边界。
+- 验证：新增 `scripts/performance-check.mjs` 17 断言：HTML Editor preload、vendor preload 保留、四视图首屏未加载、缓存禁用下 Editor 请求早于 DCL、真实鼠标 hover preview 预取、键盘 focus 导图预取、不切换视图/重复下载、0 console error。本地干净构建与线上通过；editor-experience、mindmap、responsive、offline 回归通过。
+- 基准（CDP `Network.emulateNetworkConditions`：1.6Mbps、100ms RTT、cache disabled，多次采样）：恢复 preload 后 editorReady 中位约 2.12s→2.01s；代价是首屏并发下载 Editor，应用内容首帧约 0.86s→1.15s、boot FCP 约 0.38–0.42s。若以后以 LCP 为唯一目标，可再做连接感知的 preload 开关。详见 `docs/performance.md`。
