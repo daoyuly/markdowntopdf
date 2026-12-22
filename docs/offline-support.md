@@ -5,7 +5,7 @@
 ## 使用方式
 
 1. 在线打开 https://markdowntopdf.cn/ 并等待首屏加载完成。
-2. 页面 `load` 后注册 `/sw.js`，Service Worker 在后台把整套站点资源写入 Cache Storage（首次约 21.0 MB，388 URL，含 gzip 传输折算约 8 MB）。Univer/工作表编辑器不在安装时预缓存，首次在线打开工作表时才写入运行时缓存。
+2. 页面 `load` 后注册 `/sw.js`，Service Worker 在后台把整套站点资源写入 Cache Storage（首次约 21.0 MB，390 URL，含 gzip 传输折算约 8 MB）。Univer/工作表编辑器不在安装时预缓存，首次在线打开工作表时才写入运行时缓存。
 3. 断网后刷新页面：应用、编辑器、预览、画图、PDF 导出、帮助页都能从缓存加载；页面底部显示「当前离线，可以继续编辑；已缓存的功能仍可使用。」
 4. 在支持 PWA 的浏览器中，站点还可通过 manifest 安装为独立应用。
 

@@ -161,6 +161,13 @@ node scripts/sheet-integration-check.mjs http://127.0.0.1:4173
 
 另用 CDP `Network.setBlockedURLs` 阻止 `SheetEditorPage` chunk 请求，模拟「从未缓存就离线打开」：页面显示「无法加载工作表编辑器…」并提供「全部工作表」返回链接，没有白屏或未捕获异常。
 
+### 线上验证
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T093533Z`，`REVISION` 为 commit `592f494822d593e1d16ec7b16b5930037ff39fdd`。
+- 发布后 `/health` 返回 200，`markdowntopdf.service` active、`NRestarts=0`，`current/REVISION` 与本地 HEAD 一致。
+- 同一套 `sheet-integration-check.mjs` 在 `https://markdowntopdf.cn` 上 **18 断言全部通过**（测试的新标签页也注入了 DNT；测试前后 `/api/stats/summary` 的 views/visitors/pdf_exports/new_documents 均为 107/57/6/105，没有新增统计事件）。
+- 线上 `offline-manifest.json` 为 390 URL / 21.0 MB（SW cache version `f5b5a0f1b08f`）；检查线上 `sw.js` 不包含 `SheetCanvas` 或 `@univerjs` 预缓存条目。
+
 ### 回归
 
 - `npx tsc --noEmit` 通过。
@@ -172,7 +179,7 @@ node scripts/sheet-integration-check.mjs http://127.0.0.1:4173
 
 ### 离线边界
 
-- 现有 Service Worker 安装时预缓存 388 URL / 21.0 MB；`generate-offline.mjs` 读取 Vite manifest，排除了所有 `node_modules/@univerjs/*`、SheetCanvas（含 CSS）、GfmTableEditorModal 和 SheetEditorPage chunk。
+- 现有 Service Worker 安装时预缓存 390 URL / 21.0 MB；`generate-offline.mjs` 读取 Vite manifest，排除了所有 `node_modules/@univerjs/*`、SheetCanvas（含 CSS）、GfmTableEditorModal 和 SheetEditorPage chunk。
 - SheetCanvas 等文件首次在线打开表格时由 Service Worker 的运行时缓存（Cache First）写入。之后再离线打开 `/sheets/:id` 和 GFM 编辑器可用。
 - 首次访问就离线、从未打开过任何 sheet 时，`/sheets` 列表本身仍可见（小页面在预缓存里），但进入 `/sheets/:id` 会触发 chunk load 失败；`LazyLoadBoundary` 显示「无法加载工作表编辑器…」并给「全部工作表」返回链接，不让整个页面白屏。此路径没有单独写进 `sheet-integration-check.mjs`。
 - 如果不想让 SheetCanvas 进入任何缓存，当前方案不满足：它仍会在首次在线打开后进入 SW runtime cache。

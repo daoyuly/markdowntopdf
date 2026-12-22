@@ -561,3 +561,14 @@ WantedBy=multi-user.target
 - 语义/schema：首页 Editor 加唯一 `sr-only` H1；首页编辑列改为 `<main>`；首页 JSON-LD 加 WebPage，WebApplication 加 screenshot/softwareHelp/dateModified，Organization 加 512px logo；中英文 home meta 文案与静态 HTML/OG/Twitter/WebPage 统一（中文 desc 80 字符，英文 155）；`pageSeo.ts` 增加 `getOpenGraphLocale`，运行时语言切换同步 `og:locale`。
 - 测试：新增 `web/scripts/seo-check.mjs` 168 断言（构建后静态 HTML/JSON-LD/canonical/robots/OG/hreflang/正文、sitemap URL 200、robots/llms、运行时 H1/main/中英文 title·description·og:locale·html lang）；新增 OG locale 单测。干净构建通过 pageSeo 单测、seo-check、language-default、editor-experience、responsive、offline；0 console error；Lighthouse SEO 1.0。
 - 线上：`seo-check.mjs https://markdowntopdf.cn` 168 断言通过。首次线上运行发现自动化等待时机问题（`Page.reload` 后旧 `.cm-content` 让 title 先于懒加载 Editor 的 H1 被观察到），修正为等待标题和 H1 同时匹配（commit `9a968f8`）后通过；该提交仅改测试脚本。线上测试设置 DNT，site_events 无新增（基线 #217）。
+
+### 功能：前端 Web 表格（Univer）（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T093533Z`，`REVISION` 为 commit `592f494822d593e1d16ec7b16b5930037ff39fdd`。
+- 确认范围：编辑器内 GFM 表格与独立页共用同一个本地 `SheetDoc`；GFM 表格只写回值和列对齐；不做多人实时协同，不做 `.xlsx` 导入/导出。
+- 独立页 `/sheets`（新建/打开/复制引用/删除）与 `/sheets/:id`（Univer：公式、样式、合并、冻结、多 sheet）使用 IndexedDB `mdp_sheets_v1` 保存快照；`revision` 的检查与写入在同一个 IndexedDB transaction 内完成。同浏览器标签页通过 BroadcastChannel 更新，stale/conflict 时提示 reload。
+- 编辑器格式工具栏新增「插入工作表」选择器，插入 `sheet` fenced block（id 引用 + 自动 GFM 回退表）；预览读取 SheetDoc 的 `preview` 显示，可点「打开编辑」进入独立页；PDF 继续走静态 SheetEmbed，不加载 Univer。
+- 预览中 GFM 表格可「用表格编辑」：懒加载 Univer 弹层，保存时只写回值/列对齐，未改行与分隔行字节不变，CodeMirror transaction 保留撤销；公式只写回显示值并在保存前确认。
+- Univer 核心 preset 按需加载：`SheetCanvas` chunk 6,135.00 kB（gzip 1,525.58 kB）、CSS 128.68 kB；首屏入口静态闭包不含 Univer。`generate-offline.mjs` 按 Vite manifest 排除 `@univerjs/*`、SheetCanvas、GfmTableEditorModal、SheetEditorPage，改为首次在线打开时运行时缓存；首次离线进入 `/sheets/:id` 由 `LazyLoadBoundary` 显示「无法加载工作表编辑器…」而非白屏。发布构建预缓存 390 URL / 21.0 MB（SW version `f5b5a0f1b08f`）。
+- 发布前验证：`npx tsc --noEmit`、`npm run build`、全部相关单测、locale parity 28×313、`sheet-integration-check.mjs` 18 断言、offline-check 21 断言、editor-experience、responsive-layout 均通过。新增文档 `docs/web-sheet.md`、`docs/web-sheet-collaboration.md`。
+- 线上验证：`current/REVISION` 与本地 HEAD 一致；`/health` 200，`markdowntopdf.service` active、`NRestarts=0`；`https://markdowntopdf.cn` 上 `sheet-integration-check.mjs` 18 断言全部通过（测试注入 DNT，site_events 无新增：views/visitors/pdf_exports/new_documents 仍为 107/57/6/105）；线上 `sw.js` 不含 SheetCanvas 或 `@univerjs` 预缓存条目。
