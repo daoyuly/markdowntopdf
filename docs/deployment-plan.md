@@ -497,3 +497,18 @@ WantedBy=multi-user.target
 - 修复：`web/src/i18n/config.ts` 将检测器 `caches` 设为 `[]`。检测顺序仍为 `localStorage → navigator.language → html lang`；未手动选择时每次加载都按当前系统语言；只有用户通过语言切换器（或 `utils.changeLanguage`）主动选择时才写入 `i18nextLng`，清除该键后重新跟随系统。
 - 新增 `web/scripts/language-default-check.mjs` 11 断言：无存储时首次加载为系统语言（ja-JP）、不写 localStorage；未手动选择时切换系统语言并刷新会跟随新语言（fr-FR）且仍不写存储；手动选项（es）写入 `i18nextLng` 并在系统语言变为 de-DE 后保持；移除键后重新跟随系统（de-DE）。
 - 验证：`tsc --noEmit`、`npm run build`、干净 worktree 构建；28 locale parity（239 键）、responsive（含 28 语言/手机/RTL）通过；`language-default-check` 本地干净构建与线上通过，0 console error。文档更新 `README.md` 与 `web/src/i18n/README.md`。
+
+
+### 功能：演示模式（Slides）与结构化内容抽取（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T062058Z`，`REVISION` 为 commit `eb706ff`（功能提交 `f7d0416`，后附移动端 view bar 适配与 README）。
+- 编辑器顶部新增「演示」标签；进入 fixed 全屏 16:9 画布，支持方向键 / PageUp/PageDown / 空格 / Shift+空格 / Home/End 翻页、Esc 退出、底部翻页按钮与浏览器 Fullscreen API；`ResizeObserver` 保持画布 16:9 并随视口缩放；body 滚动锁定与退出恢复。
+- 内容抽取（`slidesExtraction.ts`，纯函数 `extractSlides`）：
+  - 先剥离代码块外的引用定义（画图/粘贴图片的大 base64 不参与分页），按页回填且只回填本页出现 `[label]` 的定义；跨页引用仍可渲染；
+  - 显式分页：`<!-- slide -->`，或多条顶层 `---`/`***`/`___`；有标题时单条 `---` 当作普通水平线（默认文档防误切），无标题时单条也分页；
+  - 标题分页：取出现次数最多的标题层级，所有 `<=` 该层级的标题均是边界（默认文档 11 页：H1 封面 + H2 节页 + 10 个 H3 内容页）；没有重复层级时取最深层级（`# Deck` + `## Section` 得两页）；无标题按顶层块分组；
+  - 长节：正文超过 600 非空白字符则在顶层块边界拆页、重复标题并标记 `continued`；围栏代码块不拆、单块过大保留；
+  - 复用 `MarkdownDocument` 渲染表格/代码/KaTeX/Mermaid/脚注/图片；大块内容兜底可滚动。
+- 同时修复预览图片 data URL 白名单：从仅 PNG 改为 png/jpeg/jpg/gif/webp/bmp/avif（SVG 仍拒绝），使粘贴的 JPEG/WebP 图片在预览与幻灯片中正常显示。
+- 响应式：新增第六个视图按钮后 390px 下会溢出；为 `.editor-view-bar` 增加窄屏紧凑字号/内边距并保持按钮 44px 最小宽（不影响格式工具栏），responsive 回归通过。
+- 验证：新增 `slidesExtraction.test.ts`（空文档、主导层级、单/多分隔线、注释分隔、围栏隔离、引用定义回填、长节拆页、无标题块分组、代码空白保留）；全部 18 个单测文件通过；`tsc --noEmit`、build、editor-experience 与 responsive 回归通过；本地与线上无头 Chrome 通过 23 断言（默认 11 页、键盘/按钮、16:9、body 锁定、Esc 回归、3 页显式分隔与跨页图片定义、空状态、深标题层级回退）。详见 `docs/slides.md`。
