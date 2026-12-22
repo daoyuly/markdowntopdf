@@ -23,7 +23,7 @@
 - 📝 **富文本粘贴** - 从网页、Google Docs、Word、Excel 复制的带格式内容转为 Markdown：标题、粗体/斜体/删除线/下划线、链接、图片、嵌套列表、引用、代码块与 GFM 表格；不安全的脚本、事件属性与 `javascript:` 链接会被剔除；纯文本/Markdown 源码仍原样粘贴
 - 🧾 **GFM 表格容错** - 支持省去表格首尾 `|`；当说明文字与表头挤在同一行（如「兼容这种表格 | 异常 | …」且下一行分隔行少一列）时，自动把说明文字拆成段落并恢复 3 列表格。源 Markdown 不改写，表格编辑、预览、PDF 与幻灯片都生效
 - 🧮 **前端 Web 表格（Univer）** - 预览中的 GFM 表格可点「用表格编辑」，只把值和列对齐写回原 Markdown；可插入完整工作表并在 `/sheets/:id` 独立编辑（公式、样式、多个 sheet），编辑器与独立页共用同一份本地 SheetDoc，同浏览器多标签页实时同步；按需加载 Univer，PDF 仍走静态文字版表格
-- 💧 **文字水印** - 支持对角平铺文字水印设置；登录后默认开启并以用户名为水印文字，可手动修改或关闭
+- 💧 **文字水印** - 支持对角平铺文字水印设置；登录后默认开启并以用户名为水印文字，可手动修改或关闭；预览中的水印铺满整个文档，滚动到下一页屏幕仍然可见
 - 📊 **站点统计** - 匿名统计页面浏览、独立访客、PDF 导出与新建文档，提供 `/stats` 仪表盘；生产环境使用百度统计（遵循 Do Not Track）。当前 `SHOW_SITE_STATS=false`，仪表盘入口暂不公开展示
 - 📚 **帮助、协议与隐私** - 页脚提供帮助页面（基本使用、数据本地保存、安全与隐私）、服务协议和隐私政策入口，以及「问题反馈-盗愚斎」专题链接
 - 🔐 **用户认证** - 完整的登录和注册系统
@@ -261,6 +261,7 @@ MIT License
 - 导出全部：`web/scripts/export-all-check.mjs`（ZIP 内容、文件名去重/清理、manifest、未自动保存的当前编辑），说明见 `docs/export-all.md`。
 - 幻灯片内容抽取：`web/src/utils/slidesExtraction.test.ts`（分隔线/标题层级、围栏代码、引用定义、长节拆页、块分组），说明见 `docs/slides.md`。
 - 演示有序列表起始序号：`web/scripts/slides-list-check.mjs`（9 断言：两页演示的 `5.`/`10.` 起始、十进制样式、翻页、预览一致），说明见 `docs/slides.md`。
+- 水印预览覆盖：`web/scripts/watermark-overlay-check.mjs`（10 断言：长文首屏、整篇覆盖高度、滚动到底后水印仍可见、0 console error），说明见 `docs/watermark-overlay.md`。
 - 默认语言：`web/scripts/language-default-check.mjs`（未手动选择时跟随系统语言、自动检测不缓存、手动选择后持久化），说明见 `web/src/i18n/README.md`。
 - 性能：`web/scripts/performance-check.mjs`（Editor modulepreload、四个重型视图懒加载、hover/focus 预取），方案与基准见 `docs/performance.md`。
 - 富文本粘贴：`web/scripts/rich-paste-check.mjs`（27 断言，HTML→Markdown、Google Docs/Excel/Word 兼容、安全清洗、选区替换、图片优先级），说明见 `docs/rich-paste.md`。

@@ -1,9 +1,8 @@
-import { useMemo } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useWatermarkStore } from '../stores/watermarkStore'
 import { computeTiledAnchors, shouldDrawWatermark } from '../utils/watermarkLayout'
 
-const OVERLAY_WIDTH = 900
-const OVERLAY_HEIGHT = 1400
+const EMPTY_SIZE = { width: 0, height: 0 }
 
 const WatermarkOverlay = () => {
   const enabled = useWatermarkStore((s) => s.enabled)
@@ -16,13 +15,37 @@ const WatermarkOverlay = () => {
   const gapY = useWatermarkStore((s) => s.gapY)
   const color = useWatermarkStore((s) => s.color)
   const bold = useWatermarkStore((s) => s.bold)
+  const active = shouldDrawWatermark(enabled, text) && previewVisible
+  const overlayRef = useRef<HTMLDivElement>(null)
+  const [size, setSize] = useState(EMPTY_SIZE)
+
+  // The overlay fills the full preview document, not one viewport. Measure the
+  // actual content box so its tiled anchors reach every scrolled screen.
+  useLayoutEffect(() => {
+    if (!active) return undefined
+    const node = overlayRef.current
+    if (!node) return undefined
+    const update = () => {
+      const width = node.clientWidth
+      const height = node.clientHeight
+      setSize((previous) =>
+        previous.width === width && previous.height === height
+          ? previous
+          : { width, height }
+      )
+    }
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [active])
 
   const anchors = useMemo(
-    () => computeTiledAnchors(OVERLAY_WIDTH, OVERLAY_HEIGHT, gapX, gapY),
-    [gapX, gapY]
+    () => (active ? computeTiledAnchors(size.width, size.height, gapX, gapY) : []),
+    [active, size.width, size.height, gapX, gapY]
   )
 
-  if (!shouldDrawWatermark(enabled, text) || !previewVisible) {
+  if (!active) {
     return null
   }
 
@@ -30,31 +53,28 @@ const WatermarkOverlay = () => {
 
   return (
     <div
+      ref={overlayRef}
+      data-watermark-overlay
       className="pointer-events-none absolute inset-0 overflow-hidden z-10"
       aria-hidden="true"
     >
-      <div
-        className="absolute top-0 left-1/2 -translate-x-1/2"
-        style={{ width: OVERLAY_WIDTH, height: OVERLAY_HEIGHT }}
-      >
-        {anchors.map((p, i) => (
-          <span
-            key={`${p.x}-${p.y}-${i}`}
-            className="absolute whitespace-nowrap select-none"
-            style={{
-              left: p.x,
-              top: p.y,
-              transform: `translate(-50%, -50%) rotate(${rotate}deg)`,
-              opacity,
-              color,
-              fontSize,
-              fontWeight: bold ? 700 : 400,
-            }}
-          >
-            {label}
-          </span>
-        ))}
-      </div>
+      {anchors.map((p, i) => (
+        <span
+          key={`${p.x}-${p.y}-${i}`}
+          className="absolute whitespace-nowrap select-none"
+          style={{
+            left: p.x,
+            top: p.y,
+            transform: `translate(-50%, -50%) rotate(${rotate}deg)`,
+            opacity,
+            color,
+            fontSize,
+            fontWeight: bold ? 700 : 400,
+          }}
+        >
+          {label}
+        </span>
+      ))}
     </div>
   )
 }
