@@ -43,3 +43,5 @@
 - 0 console error。
 
 同时保留原有 `pageSeo.test.ts`（新增 OG locale 单测）以及 28 语言、编辑体验、响应式、离线等回归。Lighthouse SEO 仍为 100；本轮优化的是 Lighthouse 100 覆盖不到的语义、实体和长尾内容。
+
+线上验证：20261222T083745Z（`REVISION 647cf4f`）上 `seo-check.mjs` 168 断言通过；Lighthouse SEO 100。首次线上运行发现测试等待时机问题（`Page.reload` 后旧 `.cm-content` 让 title 先于懒加载 Editor 的 H1 被观察到），改为等待 title 与 H1 同时匹配（commit `9a968f8`）后通过。测试设置 DNT，无新增 site_events（基线 #217）。

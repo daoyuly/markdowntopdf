@@ -552,3 +552,12 @@ WantedBy=multi-user.target
 - 发布前：`npm run build`（377 URLs / 20.9 MB，SW cache version `aa4cb2c54299`）、`tsc --noEmit`、locale parity 28×263、`verify-ui` 23/23（设计预览模式）、`verify-extension` 7/7、协同 E2E 10/10（开发服务器）、editor-experience-check、responsive-layout-check、offline-check 全部通过。
 - Beta 默认隐藏 WebGPU 模型目录与下载/加载模拟按钮；模型库显示「浏览器内的模型下载，暂未开放」，对话顶部未连接本地服务时显示 BETA 提示，Onboarding 显示 Beta 范围。`?mode=design` / localStorage 设计预览标志保留原设计稿与测试路径。真实可用范围：编辑器文本协同 + LM Studio 本地服务（OpenAI 兼容 SSE）。
 - 线上验收（DNT 开启）：`https://markdowntopdf.cn/` 编辑器出现「用 web-lmstudio 协同」；点击后新标签页为 `https://markdowntopdf.cn/web-lmstudio/index.html?session=…&editor=…#/chat`，`EDITOR CONTEXT` 卡拿到当前选区、创建「协同 · <文档名>」线程、显示 Beta 提示；模型库显示 Beta gate（1 个提示卡、0 个模拟模型行、2 个运行时卡）。子应用 HTML 200、SW 包含 26 处 web-lmstudio URL；HTTPS 页面可 `fetch` 本地 `http://127.0.0.1` OpenAI 服务（mock `/models` 返回 200）。
+
+### SEO 优化：双语指南、结构化数据与运行时一致性（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T083745Z`，`REVISION` 为 commit `647cf4f`。
+- 审计：移动 Lighthouse SEO 100（改前/改后均 100），但覆盖之外仍缺：首页运行时无 H1/main；首页 JSON-LD 缺 WebPage/screenshot/softwareHelp/logo；`og:locale` 不随语言切换；sitemap 只有 4 个 URL，没有长尾检索落地页；静态 HTML 与运行时 meta 文案不一致。
+- 内容：新增静态中英双语指南 `/guides/markdown-to-pdf/` 与 `/en/guides/markdown-to-pdf/`（三步 HowTo、支持格式表、文字版/图片版 PDF 区别、5 条排错建议、6 个可见 FAQ）；双向 hreflang + x-default、可见语言切换、面包屑、返回编辑器/帮助的链接。`sitemap.xml` 加入两页与 `xhtml:link`；`llms.txt` / `llms-full.txt` 收录；首页 noscript 增加中文指南内链；Vite 自动复制，离线预缓存自动包含。
+- 语义/schema：首页 Editor 加唯一 `sr-only` H1；首页编辑列改为 `<main>`；首页 JSON-LD 加 WebPage，WebApplication 加 screenshot/softwareHelp/dateModified，Organization 加 512px logo；中英文 home meta 文案与静态 HTML/OG/Twitter/WebPage 统一（中文 desc 80 字符，英文 155）；`pageSeo.ts` 增加 `getOpenGraphLocale`，运行时语言切换同步 `og:locale`。
+- 测试：新增 `web/scripts/seo-check.mjs` 168 断言（构建后静态 HTML/JSON-LD/canonical/robots/OG/hreflang/正文、sitemap URL 200、robots/llms、运行时 H1/main/中英文 title·description·og:locale·html lang）；新增 OG locale 单测。干净构建通过 pageSeo 单测、seo-check、language-default、editor-experience、responsive、offline；0 console error；Lighthouse SEO 1.0。
+- 线上：`seo-check.mjs https://markdowntopdf.cn` 168 断言通过。首次线上运行发现自动化等待时机问题（`Page.reload` 后旧 `.cm-content` 让 title 先于懒加载 Editor 的 H1 被观察到），修正为等待标题和 H1 同时匹配（commit `9a968f8`）后通过；该提交仅改测试脚本。线上测试设置 DNT，site_events 无新增（基线 #217）。
