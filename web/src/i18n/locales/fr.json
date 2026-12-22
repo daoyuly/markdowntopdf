@@ -276,5 +276,8 @@
     "insert": "Insérer dans le document",
     "empty": "Dessinez d'abord quelque chose sur le canevas.",
     "exportFailed": "Impossible d'exporter le dessin. Veuillez réessayer."
+  },
+  "footer": {
+    "slogan": "Fonctionne localement. Sans IA. C'est votre espace de réflexion."
   }
 }

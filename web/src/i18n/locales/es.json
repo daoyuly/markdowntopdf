@@ -276,5 +276,8 @@
     "insert": "Insertar en el documento",
     "empty": "Primero dibuje algo en el lienzo.",
     "exportFailed": "No se ha podido exportar el dibujo. Inténtalo de nuevo."
+  },
+  "footer": {
+    "slogan": "Se ejecuta localmente. Sin IA. Este es tu espacio para pensar."
   }
 }

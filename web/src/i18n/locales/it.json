@@ -276,5 +276,8 @@
     "insert": "Inserisci nel documento",
     "empty": "Disegna prima qualcosa sulla tela.",
     "exportFailed": "Impossibile esportare il disegno. Riprova."
+  },
+  "footer": {
+    "slogan": "Funziona localmente. Nessuna IA. Questo è il tuo spazio di riflessione."
   }
 }

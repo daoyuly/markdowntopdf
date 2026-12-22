@@ -93,7 +93,7 @@ function App() {
               </Suspense>
             </div>
           </div>
-          <footer className="bg-white border-t border-gray-200 py-1.5 text-center">
+          <footer className="bg-white border-t border-gray-200 py-2 text-center">
             <SiteFooterLinks />
           </footer>
           {showLoginModal && (

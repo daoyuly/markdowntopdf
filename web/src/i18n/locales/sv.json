@@ -276,5 +276,8 @@
     "insert": "Infoga i dokumentet",
     "empty": "Rita något på arbetsytan först.",
     "exportFailed": "Det gick inte att exportera ritningen. Försök igen."
+  },
+  "footer": {
+    "slogan": "Körs lokalt. Ingen AI. Det här är ditt tankerum."
   }
 }

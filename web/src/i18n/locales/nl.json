@@ -276,5 +276,8 @@
     "insert": "In document invoegen",
     "empty": "Teken eerst iets op het canvas.",
     "exportFailed": "Kon de tekening niet exporteren. Probeer het opnieuw."
+  },
+  "footer": {
+    "slogan": "Draait lokaal. Geen AI. Dit is jouw denkruimte."
   }
 }

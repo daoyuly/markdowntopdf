@@ -16,18 +16,21 @@ const SiteFooterLinks = () => {
   const { t } = useTranslation()
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-      <IcpFilingLink />
-      {FOOTER_LINKS.map((link) => (
-        <span key={link.to} className="inline-flex items-center gap-x-2">
-          <span className="text-gray-300" aria-hidden="true">
-            ·
+    <div className="flex flex-col items-center gap-y-1">
+      <p className="max-w-2xl px-2 text-xs leading-5 text-gray-600">{t('footer.slogan')}</p>
+      <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+        <IcpFilingLink />
+        {FOOTER_LINKS.map((link) => (
+          <span key={link.to} className="inline-flex items-center gap-x-2">
+            <span className="text-gray-300" aria-hidden="true">
+              ·
+            </span>
+            <Link to={link.to} className={linkClass}>
+              {t(link.key)}
+            </Link>
           </span>
-          <Link to={link.to} className={linkClass}>
-            {t(link.key)}
-          </Link>
-        </span>
-      ))}
+        ))}
+      </div>
     </div>
   )
 }

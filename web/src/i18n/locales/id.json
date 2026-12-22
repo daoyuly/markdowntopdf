@@ -276,5 +276,8 @@
     "insert": "Sisipkan ke dalam dokumen",
     "empty": "Gambar sesuatu di kanvas terlebih dahulu.",
     "exportFailed": "Tidak dapat mengekspor gambar. Silakan coba lagi."
+  },
+  "footer": {
+    "slogan": "Berjalan secara lokal. Tanpa AI. Ini adalah ruang berpikir Anda."
   }
 }

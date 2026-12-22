@@ -276,5 +276,8 @@
     "insert": "Masukkan ke dalam dokumen",
     "empty": "Lukis sesuatu pada kanvas terlebih dahulu.",
     "exportFailed": "Tidak dapat mengeksport lukisan. Sila cuba lagi."
+  },
+  "footer": {
+    "slogan": "Berjalan secara setempat. Tiada AI. Ini ruang pemikiran anda."
   }
 }

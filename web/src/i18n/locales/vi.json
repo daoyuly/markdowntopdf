@@ -276,5 +276,8 @@
     "insert": "Chèn vào tài liệu",
     "empty": "Trước tiên, hãy vẽ thứ gì đó trên khung vẽ.",
     "exportFailed": "Không thể xuất bản vẽ. Vui lòng thử lại."
+  },
+  "footer": {
+    "slogan": "Chạy cục bộ. Không có AI. Đây là không gian suy nghĩ của bạn."
   }
 }

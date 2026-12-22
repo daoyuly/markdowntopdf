@@ -276,5 +276,8 @@
     "insert": "Insert into document",
     "empty": "Draw something on the canvas first.",
     "exportFailed": "Could not export the drawing. Please try again."
+  },
+  "footer": {
+    "slogan": "Runs locally. No AI. This is your thinking space."
   }
 }

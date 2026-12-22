@@ -276,5 +276,8 @@
     "insert": "Belgeye ekle",
     "empty": "Önce tuvale bir şey çizin.",
     "exportFailed": "Çizim dışa aktarılamadı. Lütfen tekrar deneyin."
+  },
+  "footer": {
+    "slogan": "Yerel olarak çalışır. Yapay zekâ yok. Burası sizin düşünme alanınız."
   }
 }

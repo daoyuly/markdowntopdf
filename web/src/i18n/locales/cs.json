@@ -276,5 +276,8 @@
     "insert": "Vložit do dokumentu",
     "empty": "Nejprve něco nakreslete na plátno.",
     "exportFailed": "Kresbu se nepodařilo exportovat. Zkuste to prosím znovu."
+  },
+  "footer": {
+    "slogan": "Běží lokálně. Bez umělé inteligence. Tohle je váš prostor pro přemýšlení."
   }
 }

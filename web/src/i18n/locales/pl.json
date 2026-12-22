@@ -276,5 +276,8 @@
     "insert": "Wstaw do dokumentu",
     "empty": "Najpierw narysuj coś na płótnie.",
     "exportFailed": "Nie udało się wyeksportować rysunku. Spróbuj ponownie."
+  },
+  "footer": {
+    "slogan": "Działa lokalnie. Bez sztucznej inteligencji. To Twoja przestrzeń do myślenia."
   }
 }
