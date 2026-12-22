@@ -403,3 +403,10 @@ WantedBy=multi-user.target
 - Service Worker：安装 8 并发 fetch 并 `skipWaiting`；激活清旧缓存并 `clients.claim`；导航网络优先+SPA 回退 `/index.html`，同源静态 Cache First，绕过 API/health/自身；版本为内容 hash。`main.tsx` 在页面 load 后注册，不阻塞首屏。
 - PWA：新增 `manifest.webmanifest`（192/512 图标、Apple touch icon）与页面 manifest link；离线提示条（28 语言）。Nginx 新增 `/sw.js` no-cache 与 `.webmanifest` MIME，备份原配置至 `/var/backups/markdowntopdf/nginx.conf.20261222T115200` 后 reload。
 - 验证：`web/scripts/offline-check.mjs` 20 个断言本地与线上全部通过（Service Worker 控制页面、345 URL 预缓存、断网刷新、KaTeX/Mermaid 离线渲染、离线编辑自动保存、离线 PDF 文本可提取、离线 `/help`、恢复网络提示消失、0 console error），Chrome installability errors 为空；locale（204 键）、信息页、SEO、编辑体验回归通过。测试产生 2 条 page_view 已清理。
+
+### 布局：统一页脚并压缩编辑区占用（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T040723Z`，`REVISION` 为 commit `3a14fbb`。
+- 新增 `SiteFooter` 共享页脚容器（白底、顶部细线、统一 `py-1.5`），首页、帮助/条款/隐私、登录、注册、统计页全部改用同一组件；Home/Info/Stats 用 flex 列撑开剩余高度，Login/Register 用 flex 容器把原有表单保持居中，并把页脚固定在底部。
+- `SiteFooterLinks` 改为单行换行排布：slogan、ICP、站点统计、帮助、服务协议、隐私政策在同一行开始；桌面高度从原双行降到 33px，375px 下 77px；均无横向溢出。首页 1440×1000 视口下编辑器容器 840px。
+- 验证：7 个页面的 footer class / 内容 / 高度完全一致，短页页脚在视口底部；移动端 4 页高度一致且无横向滚动；`editor-experience-check`、离线检查本地回归通过，0 console error。线上同套 footer 检查通过（测试产生的 11 条 page_view 已清理）。
