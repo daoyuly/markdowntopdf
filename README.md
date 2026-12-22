@@ -22,7 +22,7 @@
 - 📚 **帮助、协议与隐私** - 页脚提供帮助页面（基本使用、数据本地保存、安全与隐私）、服务协议和隐私政策入口
 - 🔐 **用户认证** - 完整的登录和注册系统
 - 📁 **文件上传** - 支持拖拽上传Markdown文件
-- 📱 **响应式设计** - 适配各种屏幕尺寸
+- 📱 **响应式设计** - 适配各种屏幕尺寸：小于 1024px 时侧栏改为抽屉，视图与格式工具栏单行横向滑动，触屏按钮高度至少 44px
 - 🛣️ **路由系统** - 支持独立页面访问登录和注册
 
 ## [Live](https://markdowntopdf.cn/)
@@ -191,6 +191,13 @@ MIT License
 - 工具栏按钮补齐了本地化 `aria-label`，编辑器/预览/全屏切换有 `aria-pressed` 状态。
 - 编辑体验的自动化测试见 [`web/scripts/editor-experience-check.mjs`](web/scripts/editor-experience-check.mjs)，测试设计与验收记录见 [`docs/editor-experience-test-plan.md`](docs/editor-experience-test-plan.md)。
 
+## 手机端
+
+- 宽度小于 1024px 时左侧文档侧栏收起：点编辑器标题左侧的菜单按钮打开抽屉，可新建、切换、删除文档以及登录、使用 DeepSeek 链接；点遮罩、关闭按钮或按 Esc 收起，焦点会回到菜单按钮。
+- 视图切换栏与格式工具栏在窄屏为单行横向滑动，视图名称不换行；顶栏的图标按钮保留 `aria-label` 与 title 提示。
+- 语言下拉在手机宽度下变为视口内的面板；弹窗超过视口高度时内部滚动；触屏设备的按钮最小高度 44px；首页使用 `100dvh` 并适配软键盘弹出。
+- 适配细节与验证见 [`docs/responsive-layout.md`](docs/responsive-layout.md)。
+
 ## 画图
 
 - 编辑器顶部提供「画图」按钮，按需加载 Excalidraw 画板（不进入首屏包）。
@@ -208,7 +215,7 @@ MIT License
 
 - 编辑体验：`web/scripts/editor-experience-check.mjs`，方案与结果见 `docs/editor-experience-test-plan.md`。
 - 可用性：`web/scripts/availability-check.mjs`（生产 10 入口多轮探测）。
-- 页面适配：`web/scripts/responsive-layout-check.mjs`（700–1440px、28 语言下 header 高度/溢出/可访问性回归），说明见 `docs/responsive-layout.md`。
+- 页面适配：`web/scripts/responsive-layout-check.mjs`（320–1440px、28 语言下 header 高度/溢出/可访问性回归，含手机抽屉、焦点、触控尺寸与 RTL），说明见 `docs/responsive-layout.md`。
 - 思维导图：`web/scripts/mindmap-check.mjs`（大纲生成、懒加载、SVG 下载、HTML 安全、空状态与切回编辑），说明见 `docs/mindmap.md`。
 - 导出全部：`web/scripts/export-all-check.mjs`（ZIP 内容、文件名去重/清理、manifest、未自动保存的当前编辑），说明见 `docs/export-all.md`。
 - 可靠性与持久性：`web/scripts/storage-reliability-check.mjs`（刷新/跳转前 flush、配额失败恢复、1MB 文档、损坏数据回退、浏览器重启）；方案与结果见 `docs/reliability-test-plan.md`。

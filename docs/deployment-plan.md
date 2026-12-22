@@ -436,6 +436,15 @@ WantedBy=multi-user.target
 - 稳定性：快速切换视图会触发 Markmap ResizeObserver 在销毁后的 D3 `SVGLength NotSupportedError`；已在 `<svg>` 加初始 `viewBox="0 0 800 600"`，并把 10 次快速切换加入回归。
 - 验证：`web/scripts/mindmap-check.mjs` 27 断言本地与线上通过；编辑体验、Markdown/PDF、i18n、响应式、离线回归通过，0 console error。离线预缓存增至 347 URL / 19.7MB。
 
+### 页面适配：移动端（<1024px）侧栏抽屉与单行横滑工具栏（2026-12-22）
+
+- 范围：320–1023px 的手机与竖屏平板；≥1024px 保持静态 256px 侧栏。`EditorHeader` 在 `<1024px` 增加菜单按钮，侧栏改为从行首滑出的抽屉（遮罩、关闭按钮、Esc、焦点移入/回到菜单按钮、Tab 循环、`role=dialog` + `aria-modal`）；新建/切换文档与登录后自动收起。RTL 语言下抽屉从右侧滑出。遮罩/抽屉 `z-[60]` 高于全屏编辑（`z-50`），全屏时同样可用。
+- 顶栏：窄屏只显示图标按钮（保留 `aria-label` / title），`<sm` 的语言下拉改为视口内 fixed 面板；视图切换栏与格式工具栏 `<lg` 单行横向滑动（隐藏滚动条、不换行），`lg` 恢复换行；视图按钮窄屏 `px-2 py-1.5`，390px 中文 5 个按钮完整可见。
+- 触屏与视口：`pointer: coarse` 下顶栏/语言/菜单/工具按钮最小高度 44px；首页 `.app-height` 用 `100dvh`（`100vh` 回退）；viewport 增加 `interactive-widget=resizes-content`；`.modal-content` 限高 `calc(100dvh - 2rem)` 并可滚动；手机下删除文档按钮不再依赖 hover。
+- 验证：`npm run build` 通过；`responsive-layout-check.mjs` 37 → 141 断言，Vite dev 与 build 产物 preview 均通过——320/360/375/390/414/430/640/768/1023 九档宽度 header 稳定、无溢出、可访问名称、触控 ≥44px；≥390px 时 5 个视图按钮无需横滑；390px 下 28 语言无溢出、RTL 抽屉、抽屉/语言菜单交互、5 个内容与登录注册路由无溢出；1024px 恢复静态侧栏；0 console error。
+- 回归：editor-experience 27、mindmap 28、offline 21、drawing 19、storage-reliability 18 断言均通过；14 个单测文件通过。文档见 `docs/responsive-layout.md`，README 新增「手机端」小节。
+- 本轮仅本地验证，尚未部署到线上。
+
 ### 功能：导出全部 Markdown 数据（2026-12-22）
 
 - 发布：`/work/markdowntopdf.cn/releases/20261222T044359Z`，`REVISION` 为 commit `f6339a9`。
