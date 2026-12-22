@@ -88,9 +88,9 @@ const EditorHeader = () => {
   }
 
   return (
-    <div className="bg-white border-b border-gray-200 p-4 flex flex-col gap-2">
-      <div className="flex justify-between items-center gap-4">
-        <div className="min-w-0 flex-1">
+    <div className="bg-white border-b border-gray-200 p-3 xl:p-4 flex flex-col gap-2">
+      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+        <div className="min-w-0 flex-1 basis-[16rem]">
           <input
             type="text"
             value={documentName}
@@ -100,11 +100,11 @@ const EditorHeader = () => {
             placeholder={t('documents.untitled')}
           />
           <div className="text-sm text-gray-600 flex items-center gap-2 flex-wrap">
-            <span>Markdown to PDF</span>
+            <span className="hidden xl:inline">Markdown to PDF</span>
             <span
               aria-live="polite"
               title={saveErrorText ?? t('editor.autosave.tooltip')}
-              className={`inline-flex items-center gap-1 text-xs ${
+              className={`inline-flex items-center gap-1 whitespace-nowrap text-xs ${
                 saveStatus === 'error'
                   ? 'text-red-600'
                   : saveStatus === 'saving'
@@ -133,16 +133,17 @@ const EditorHeader = () => {
             </span>
           </div>
         </div>
-        <div className="flex gap-2 flex-shrink-0 items-center">
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
           <LanguageSwitcher />
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
             className="btn-secondary"
             title={t('editor.uploadFileTitle')}
+            aria-label={t('editor.upload')}
           >
             <Upload size={16} />
-            {t('editor.upload')}
+            <span className="hidden xl:inline">{t('editor.upload')}</span>
           </button>
           <button
             type="button"
@@ -151,9 +152,10 @@ const EditorHeader = () => {
               watermarkEnabled ? 'ring-1 ring-blue-400 text-blue-700' : ''
             }`}
             title={t('watermark.settings')}
+            aria-label={t('editor.watermark')}
           >
             <Stamp size={16} />
-            {t('editor.watermark')}
+            <span className="hidden xl:inline">{t('editor.watermark')}</span>
             {watermarkEnabled && (
               <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-blue-500" />
             )}
@@ -163,14 +165,18 @@ const EditorHeader = () => {
             onClick={handleDownload}
             className="btn-primary disabled:opacity-60 disabled:cursor-not-allowed"
             disabled={isExporting}
+            title={isExporting ? t('editor.exporting') : t('editor.downloadPdf')}
+            aria-label={isExporting ? t('editor.exporting') : t('editor.downloadPdf')}
           >
             {isExporting ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
-            {isExporting ? t('editor.exporting') : t('editor.downloadPdf')}
+            <span className="hidden xl:inline">
+              {isExporting ? t('editor.exporting') : t('editor.downloadPdf')}
+            </span>
           </button>
           {!isLoggedIn && (
-            <Link to="/login" className="btn-secondary">
+            <Link to="/login" className="btn-secondary" aria-label={t('auth.login')} title={t('auth.login')}>
               <LogIn size={16} />
-              {t('auth.login')}
+              <span className="hidden xl:inline">{t('auth.login')}</span>
             </Link>
           )}
         </div>

@@ -204,4 +204,5 @@ MIT License
 
 - 编辑体验：`web/scripts/editor-experience-check.mjs`，方案与结果见 `docs/editor-experience-test-plan.md`。
 - 可用性：`web/scripts/availability-check.mjs`（生产 10 入口多轮探测）。
+- 页面适配：`web/scripts/responsive-layout-check.mjs`（700–1440px、28 语言下 header 高度/溢出/可访问性回归），说明见 `docs/responsive-layout.md`。
 - 可靠性与持久性：`web/scripts/storage-reliability-check.mjs`（刷新/跳转前 flush、配额失败恢复、1MB 文档、损坏数据回退、浏览器重启）；方案与结果见 `docs/reliability-test-plan.md`。

@@ -58,7 +58,7 @@ const LanguageSwitcher = () => {
       >
         <Globe size={16} />
         <span>{current.flag}</span>
-        <span className="hidden sm:inline">{current.name}</span>
+        <span className="hidden xl:inline">{current.name}</span>
         <ChevronDown size={14} className={`transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </button>
 
