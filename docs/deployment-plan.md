@@ -418,3 +418,11 @@ WantedBy=multi-user.target
 - 侧边栏底部（保存提示上方）新增按钮链接：把编辑器中选中的文本（`editorSelection` 记录当前 CodeMirror view；无选区则用整个文档）编码成 `https://chat.deepseek.com/?q=...` 并在新标签页打开。该 `q` 参数当前会被 DeepSeek 前端读取并填入新对话输入框（未登录时经 sessionStorage `chat_url_prefill` 暂存、登录后恢复；该参数未官方文档化）。
 - 长度保护：编码后总 URL 超过 6000 字符时（实测原站 7900 返回 200、8200 返回 414），将全文写入剪贴板、打开 `https://chat.deepseek.com/` 首页并显示提示；剪贴板失败则弹出只读 textarea 供手动全选复制。空文档与弹窗被拦截均有提示。默认只预填，不设置 `autosend`。
 - 验证：新增 `deepseekLink.test.ts`（URL 编码、选区优先、长度边界）；12 个单测文件通过，`tsc --noEmit`、`npm run build` 与 `editor-experience-check.mjs` 通过；本地与线上无头 Chrome 验证：无选区发送全文、有选区只发选中文字、空文档提示、长文走剪贴板并打开首页、剪贴板被拒绝时弹出手动复制框；28 个 locale 一致性（211 键）通过。
+
+### 页面适配：窄视口编辑头部抖动修复（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T041622Z`，`REVISION` 为 commit `20ccbc8`（含 DeepSeek 继续链接等并行提交）。
+- 现象：右侧打开 DevTools 后输入，header 在「正在保存…」与「已保存到本地 HH:MM」之间因文案宽度不同在单行/多行间切换，header 高度变化导致编辑器上下抖动。修复前 1100px 为 82↔106px，960px 为 126↔142px，900px 达 158px，800px 出现横向溢出。
+- 修复（`EditorHeader.tsx`、`LanguageSwitcher.tsx`）：顶部行可换行，左侧 `flex-1 basis-[16rem]`；小于 xl 隐藏按钮文字和语言名但保留 aria-label/title；状态文本 nowrap，静态“Markdown to PDF”状态字样仅在 xl 显示；窄视口 p-3。
+- 修复后：1440px header 82px；1100–900px 70px；860–700px 稳定 114px；所有测试宽度保存状态切换时高度不变、无横向溢出；900px 下 28 种语言全部稳定。
+- 验证：`web/scripts/responsive-layout-check.mjs` 37 断言本地与线上通过；编辑体验、i18n、离线检查回归通过。测试产生的 49 条 page_view 已清理。

@@ -39,6 +39,11 @@ try {
 
   const resize = (width, height = 1000) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false })
   const waitEditor = () => waitFor(() => evaluate(`Boolean(document.querySelector('.cm-content'))`), 'editor ready')
+  const reloadEditor = async () => {
+    await evaluate(`window.__mdpResponsiveReload = 1`)
+    await send('Page.reload')
+    await waitFor(() => evaluate(`window.__mdpResponsiveReload === undefined && Boolean(document.querySelector('.cm-content'))`), 'editor after reload')
+  }
   const measureAfterTyping = () => evaluate(`(async () => {
     const input = document.querySelector('input[aria-label]')
     const header = input.closest('div.bg-white')
@@ -68,8 +73,9 @@ try {
   console.log('\n[1] header height stays fixed while auto-save status changes')
   for (const width of [1440, 1280, 1100, 1024, 960, 900, 860, 800, 700]) {
     await resize(width)
+    await evaluate(`window.__mdpResponsiveNav = 1`)
     await send('Page.navigate', { url: appUrl + '/' })
-    await waitEditor()
+    await waitFor(() => evaluate(`window.__mdpResponsiveNav === undefined && Boolean(document.querySelector('.cm-content'))`), 'editor after navigation')
     await sleep(300)
     const m = await measureAfterTyping()
     console.log(' ', width, m.headerHeights, 'editorHeight', m.editorHeight, 'docWidth', m.documentWidth)
@@ -83,8 +89,7 @@ try {
   await resize(900)
   for (const code of [...localeCodes].sort()) {
     await evaluate(`localStorage.setItem('i18nextLng', ${JSON.stringify(code)})`)
-    await send('Page.reload')
-    await waitEditor()
+    await reloadEditor()
     await sleep(150)
     const m = await measureAfterTyping()
     if (m.headerHeights.length !== 1 || m.documentWidth > m.viewportWidth + 1) {
@@ -96,9 +101,9 @@ try {
   console.log('\n[3] compact labels adapt to viewport while keeping accessible names')
   await evaluate(`localStorage.setItem('i18nextLng', 'zh')`)
   await resize(900)
-  await send('Page.reload'); await waitEditor(); await sleep(200)
+  await reloadEditor(); await sleep(200)
   assert(!(await evaluate(`document.body.innerText.includes('下载 PDF')`)), 'long button labels collapse at 900px')
-  await resize(1440); await send('Page.reload'); await waitEditor(); await sleep(200)
+  await resize(1440); await reloadEditor(); await sleep(200)
   assert(await evaluate(`document.body.innerText.includes('下载 PDF')`), 'full button labels return at 1440px')
 
   console.log('\nproblems captured:', problems.length)

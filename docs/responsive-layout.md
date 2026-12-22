@@ -54,6 +54,8 @@ node scripts/responsive-layout-check.mjs http://127.0.0.1:4178
 
 同时回归：编辑体验、28 语言切换、离线检查全部通过。
 
+线上验证：发布 `20261222T041622Z`（`REVISION 20ccbc8`）后，同套 37 断言在 `https://markdowntopdf.cn` 上运行通过；测试产生的 49 条 page_view 已清理。
+
 ## 边界
 
 本次覆盖 DevTools 常见的 700–1440px 桌面视口；更窄的手机宽度仍由固定的 256px 侧栏占位，未做移动端侧栏重排。700px 以下未纳入本测试目标。
