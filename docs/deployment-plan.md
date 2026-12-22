@@ -328,7 +328,7 @@ WantedBy=multi-user.target
 
 ### 性能优化：首屏加载（2026-12-22）
 
-- 发布：`/work/markdowntopdf.cn/releases/20261222T025249Z`，`REVISION` 为 commit `18ed5d5`。随后 Nginx 增加 `gzip_comp_level 6`（配置提交待记）。
+- 发布：`/work/markdowntopdf.cn/releases/20261222T025249Z`，`REVISION` 为 commit `18ed5d5`。随后 Nginx 增加 `gzip_comp_level 6`（commit `9178a46`）。
 - 入口 JS `index-*.js` 从 2.6MB（gzip 约 794KB）降至约 157KB（gzip 约 54KB）。路由页面、编辑器、Markdown 预览、PDF 生成器和 25 个非内置语言包全部按需加载；语言包仅内置 en / zh / zh-TW。
 - 首屏 `index.html` 内置 `boot-screen`（样式内联），主脚本加载前即可绘制；App useEffect 挂载后移除。manifest + `modulepreload` 提前加载 Editor chunk；logo/favicon 由 96KB/45KB PNG/ICO 改用 4KB WebP。
 - 验证：`npm run build`、全部单测通过；`npm run build` 输出中 Editor 等 chunk 分离正常；本地 preview 冷缓存无头 Chrome FCP 24–60ms、编辑器就绪约 100–140ms；生产 FCP 108–120ms、LCP 140ms（测试机网络下载 Editor 约 1.4s，缓存后更快）。i18n、样本预览、信息页、SEO、选区、富 Markdown PDF 导出回归全部通过。
