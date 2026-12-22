@@ -54,7 +54,7 @@ const LanguageSwitcher = () => {
         aria-expanded={isOpen}
         aria-label={t('common.language')}
         title={t('common.language')}
-        className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-colors"
+        className="language-switcher-button flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-colors"
       >
         <Globe size={16} />
         <span>{current.flag}</span>
@@ -66,7 +66,7 @@ const LanguageSwitcher = () => {
         <div
           role="listbox"
           aria-label={t('common.language')}
-          className="absolute right-0 mt-2 w-[22rem] max-w-[calc(100vw-2rem)] max-h-[70vh] overflow-y-auto rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 z-50 p-2"
+          className="fixed inset-x-2 top-16 z-50 max-h-[70vh] overflow-y-auto rounded-md bg-white p-2 shadow-lg ring-1 ring-black ring-opacity-5 sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-[22rem] sm:max-w-[calc(100vw-2rem)]"
         >
           <div className="grid grid-cols-2 gap-1">
             {LANGUAGE_DEFINITIONS.map((language) => {

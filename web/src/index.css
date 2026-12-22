@@ -44,6 +44,15 @@
   
   .modal-content {
     @apply bg-white rounded-lg shadow-xl max-w-md w-full mx-4;
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+  }
+
+  /* Fill the visible viewport on phones (address bar aware). */
+  .app-height {
+    height: 100vh;
+    height: 100dvh;
   }
 
   /* 滚动条样式 */
@@ -153,6 +162,43 @@
 
 .editor-codemirror .cm-editor .cm-cursor {
   border-left: 2px solid #007acc;
+}
+
+/* Keep the formatting toolbar on one swipeable line on narrow screens. */
+.editor-toolbar > * {
+  flex-shrink: 0;
+}
+
+.editor-toolbar button {
+  white-space: nowrap;
+}
+
+@media (max-width: 1023px) {
+  .editor-scroll-x {
+    scrollbar-width: none;
+  }
+
+  .editor-scroll-x::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Comfortable touch targets on phones and tablets. */
+@media (pointer: coarse) {
+  .btn-primary,
+  .btn-secondary,
+  .language-switcher-button,
+  #sidebar-toggle {
+    min-height: 2.75rem;
+  }
+
+  #sidebar-toggle {
+    min-width: 2.75rem;
+  }
+
+  .editor-scroll-x button {
+    min-height: 2.75rem;
+  }
 }
 
 /* 全局滚动条优化 */

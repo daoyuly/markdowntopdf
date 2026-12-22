@@ -106,10 +106,231 @@ try {
   await resize(1440); await reloadEditor(); await sleep(200)
   assert(await evaluate(`document.body.innerText.includes('下载 PDF')`), 'full button labels return at 1440px')
 
+  console.log('\n[4] phone widths: sidebar collapses and the editor stays usable')
+  const setMobile = (width, height = 844) =>
+    send('Emulation.setDeviceMetricsOverride', {
+      width, height, deviceScaleFactor: 2, mobile: true, screenWidth: width, screenHeight: height,
+    })
+  await send('Emulation.setTouchEmulationEnabled', { enabled: true })
+  const navigateEditor = async () => {
+    await evaluate(`window.__mdpResponsiveNav = 1`)
+    await send('Page.navigate', { url: appUrl + '/' })
+    await waitFor(() => evaluate(`window.__mdpResponsiveNav === undefined && Boolean(document.querySelector('.cm-content'))`), 'editor after navigation')
+  }
+  const measureMobile = () => evaluate(`(() => {
+    const header = document.querySelector('input[aria-label]').closest('div.bg-white')
+    const toggle = document.querySelector('#sidebar-toggle')
+    const aside = document.querySelector('aside')
+    const scrollRows = [...document.querySelectorAll('.editor-scroll-x')]
+    const viewBar = scrollRows[0]
+    const visibleHeaderButtons = [...header.querySelectorAll('button')].filter((b) => b.getClientRects().length > 0)
+    return {
+      asideVisibility: getComputedStyle(aside).visibility,
+      toggleVisible: toggle.getBoundingClientRect().width > 0 && getComputedStyle(toggle).display !== 'none',
+      toggleLabel: toggle.getAttribute('aria-label') || '',
+      toggleControls: toggle.getAttribute('aria-controls'),
+      expanded: toggle.getAttribute('aria-expanded'),
+      unnamedHeaderButtons: visibleHeaderButtons.filter((b) => !(b.getAttribute('aria-label') || b.textContent.trim())).length,
+      viewBarHeight: Math.round(viewBar.getBoundingClientRect().height),
+      viewBarButtonsWrapped: [...viewBar.querySelectorAll('button')].filter((b) => getComputedStyle(b).whiteSpace !== 'nowrap').length,
+      coarsePointer: matchMedia('(pointer: coarse)').matches,
+      smallTouchTargets: [...visibleHeaderButtons, ...scrollRows.flatMap((row) => [...row.querySelectorAll('button')])].filter((b) => b.getClientRects().length > 0 && b.getBoundingClientRect().height < 43.5).length,
+      viewBarOverflow: viewBar.scrollWidth - viewBar.clientWidth,
+      toolbarOverflow: scrollRows[1].scrollWidth - scrollRows[1].clientWidth,
+      editorHeight: Math.round(document.querySelector('.editor-container').getBoundingClientRect().height),
+    }
+  })()`)
+
+  for (const width of [320, 360, 375, 390, 414, 430, 640, 768, 1023]) {
+    await setMobile(width)
+    await navigateEditor()
+    await sleep(300)
+    const m = await measureAfterTyping()
+    const s = await measureMobile()
+    console.log(' ', width, m.headerHeights, 'editorHeight', m.editorHeight, JSON.stringify(s))
+    assert(m.headerHeights.length === 1, 'phone header height is stable during typing at ' + width + 'px')
+    assert(m.documentWidth <= m.viewportWidth + 1, 'phone has no horizontal overflow at ' + width + 'px')
+    assert(m.buttonsWithoutName === 0 && s.unnamedHeaderButtons === 0, 'phone header controls keep accessible names at ' + width + 'px')
+    assert(s.asideVisibility === 'hidden' && s.toggleVisible, 'sidebar is off-canvas and its toggle is visible at ' + width + 'px')
+    assert(s.toggleLabel && s.toggleControls === 'documents-sidebar' && s.expanded === 'false', 'mobile menu toggle is described and collapsed at ' + width + 'px')
+    assert(s.viewBarButtonsWrapped === 0 && s.viewBarHeight <= 44, 'view-mode labels stay on one line at ' + width + 'px')
+    assert(s.coarsePointer && s.smallTouchTargets === 0, 'touch controls are at least 44px tall at ' + width + 'px')
+    if (width >= 390) assert(s.viewBarOverflow === 0, 'the five view-mode buttons fit without scrolling at ' + width + 'px')
+    assert(s.editorHeight >= 220, 'editor keeps usable height at ' + width + 'px')
+  }
+
+  console.log('\n[4b] every locale fits at 390px; RTL drawer opens from the inline start')
+  await setMobile(390)
+  for (const code of [...localeCodes].sort()) {
+    await evaluate(`localStorage.setItem('i18nextLng', ${JSON.stringify(code)})`)
+    await reloadEditor()
+    await sleep(80)
+    const s = await evaluate(`(() => {
+      const viewBar = document.querySelector('.editor-scroll-x')
+      return {
+        width: document.documentElement.scrollWidth,
+        viewport: innerWidth,
+        viewBarButtonsWrapped: [...viewBar.querySelectorAll('button')].filter((b) => getComputedStyle(b).whiteSpace !== 'nowrap').length,
+        viewBarHeight: Math.round(viewBar.getBoundingClientRect().height),
+      }
+    })()`)
+    if (s.width > s.viewport + 1 || s.viewBarButtonsWrapped !== 0 || s.viewBarHeight > 44) {
+      throw new Error('mobile layout not stable for ' + code + ': ' + JSON.stringify(s))
+    }
+  }
+  assert(true, 'all ' + localeCodes.length + ' locales fit a 390px viewport without overflow')
+
+  await evaluate(`localStorage.setItem('i18nextLng', 'ar')`)
+  await reloadEditor()
+  await sleep(100)
+  const rtlDrawer = await evaluate(`(async () => {
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+    const aside = document.querySelector('aside')
+    document.querySelector('#sidebar-toggle').click()
+    for (let i = 0; i < 60; i += 1) { if (getComputedStyle(aside).visibility === 'visible') break; await sleep(20) }
+    await sleep(300)
+    const rect = aside.getBoundingClientRect()
+    const result = { dir: document.documentElement.dir, left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width) }
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    await sleep(100)
+    result.closed = getComputedStyle(aside).visibility === 'hidden'
+    return result
+  })()`)
+  assert(rtlDrawer.dir === 'rtl' && rtlDrawer.right === 390 && rtlDrawer.left >= 0 && rtlDrawer.width === 288 && rtlDrawer.closed, 'RTL drawer opens from the right edge and closes')
+
+  await evaluate(`localStorage.setItem('i18nextLng', 'zh')`)
+  await reloadEditor()
+
+  console.log('\n[5] mobile drawer interactions')
+  await setMobile(390)
+  await navigateEditor()
+  await sleep(300)
+  const drawerResult = await evaluate(`(async () => {
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+    const aside = document.querySelector('aside')
+    const toggle = document.querySelector('#sidebar-toggle')
+    const shown = () => getComputedStyle(aside).visibility === 'visible'
+    const waitShown = async (want) => { for (let i = 0; i < 60; i += 1) { if (shown() === want) return true; await sleep(20) } return false }
+    const overlay = () => document.querySelector('div[class*="bg-black"]')
+    const result = {}
+    result.initialHidden = !shown()
+    toggle.click()
+    result.opened = await waitShown(true)
+    await sleep(300)
+    const rect = aside.getBoundingClientRect()
+    result.drawerAtLeft = Math.round(rect.left) === 0
+    result.drawerWidth = Math.round(rect.width)
+    result.expanded = toggle.getAttribute('aria-expanded')
+    result.focusInDrawer = aside.contains(document.activeElement)
+    result.overlayVisible = Boolean(overlay())
+    result.dialogRole = aside.getAttribute('role')
+    result.ariaModal = aside.getAttribute('aria-modal')
+    const focusable = [...aside.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter((el) => el.getClientRects().length > 0)
+    if (focusable.length > 0) {
+      focusable[focusable.length - 1].focus()
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }))
+      result.focusTrapped = document.activeElement === focusable[0]
+    }
+    overlay().click()
+    result.closedByBackdrop = await waitShown(false)
+    result.collapsed = toggle.getAttribute('aria-expanded')
+    result.focusReturned = document.activeElement === toggle
+
+    toggle.click(); await waitShown(true)
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    result.closedByEscape = await waitShown(false)
+
+    toggle.click(); await waitShown(true)
+    const closeButton = aside.querySelector('button[aria-label="关闭"]')
+    result.hasCloseButton = Boolean(closeButton)
+    closeButton.click()
+    result.closedByCloseButton = await waitShown(false)
+
+    toggle.click(); await waitShown(true)
+    const deleteButton = aside.querySelector('button[aria-label^="删除"]')
+    result.deleteVisibleWithoutHover = Boolean(deleteButton) && getComputedStyle(deleteButton).opacity === '1'
+
+    const newButton = [...aside.querySelectorAll('button')].find((b) => b.textContent.includes('新建'))
+    newButton.click()
+    result.closedByNewDocument = await waitShown(false)
+    await sleep(150)
+    result.newDocumentTitle = document.querySelector('input[aria-label]').value
+    result.editorFocusedAfterNewDocument = Boolean(document.activeElement.closest && document.activeElement.closest('.cm-editor'))
+
+    toggle.click(); await waitShown(true)
+    const docButton = [...aside.querySelectorAll('button[title]')].find((b) => !b.getAttribute('aria-label') && b.title === 'Markdown to PDF')
+    result.hasDocumentEntry = Boolean(docButton)
+    docButton.click()
+    result.closedBySelectingDocument = await waitShown(false)
+    await sleep(150)
+    result.selectedDocumentTitle = document.querySelector('input[aria-label]').value
+
+    document.querySelector('button[aria-haspopup="listbox"]').click()
+    await sleep(150)
+    const listbox = document.querySelector('[role="listbox"]')
+    if (listbox) {
+      const lr = listbox.getBoundingClientRect()
+      result.languageMenu = {
+        left: Math.round(lr.left), right: Math.round(lr.right), top: Math.round(lr.top), bottom: Math.round(lr.bottom),
+        viewportWidth: innerWidth, viewportHeight: innerHeight, pageWidth: document.documentElement.scrollWidth,
+      }
+    }
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    await sleep(100)
+    result.languageMenuClosedByEscape = !document.querySelector('[role="listbox"]')
+
+    return result
+  })()`)
+  console.log(' ', JSON.stringify(drawerResult))
+  assert(drawerResult.initialHidden, 'drawer starts closed at 390px')
+  assert(drawerResult.opened && drawerResult.drawerAtLeft && drawerResult.expanded === 'true', 'menu button opens the drawer')
+  assert(drawerResult.drawerWidth <= 332, 'drawer leaves part of the editor visible')
+  assert(drawerResult.focusInDrawer, 'focus moves into the drawer when it opens')
+  assert(drawerResult.overlayVisible, 'drawer has a backdrop')
+  assert(drawerResult.dialogRole === 'dialog' && drawerResult.ariaModal === 'true', 'drawer exposes modal dialog semantics while open')
+  assert(drawerResult.focusTrapped, 'Tab focus stays inside the open drawer')
+  assert(drawerResult.closedByBackdrop && drawerResult.collapsed === 'false' && drawerResult.focusReturned, 'backdrop closes the drawer and returns focus to the toggle')
+  assert(drawerResult.closedByEscape, 'Escape closes the drawer')
+  assert(drawerResult.hasCloseButton && drawerResult.closedByCloseButton, 'drawer has a close button')
+  assert(drawerResult.deleteVisibleWithoutHover, 'delete buttons are visible without hover on phones')
+  assert(drawerResult.closedByNewDocument && drawerResult.newDocumentTitle === '未命名文档' && drawerResult.editorFocusedAfterNewDocument, 'new document closes the drawer and focuses the editor')
+  assert(drawerResult.hasDocumentEntry && drawerResult.closedBySelectingDocument && drawerResult.selectedDocumentTitle === 'Markdown to PDF', 'selecting a document closes the drawer')
+  assert(drawerResult.languageMenu && drawerResult.languageMenu.left >= 0 && drawerResult.languageMenu.right <= drawerResult.languageMenu.viewportWidth && drawerResult.languageMenu.bottom <= drawerResult.languageMenu.viewportHeight && drawerResult.languageMenu.pageWidth <= drawerResult.languageMenu.viewportWidth + 1, 'language menu stays inside the phone viewport')
+  assert(drawerResult.languageMenuClosedByEscape, 'Escape closes the language menu')
+
+  console.log('\n[6] content and auth pages stay within phone width')
+  for (const route of ['/help', '/terms', '/privacy', '/login', '/register']) {
+    await evaluate(`window.__mdpResponsiveNav = 1`)
+    await send('Page.navigate', { url: appUrl + route })
+    await waitFor(() => evaluate(`window.__mdpResponsiveNav === undefined && document.readyState === 'complete' && Boolean(document.querySelector('h1, form'))`), 'loaded ' + route)
+    await sleep(200)
+    const info = await evaluate(`({ width: document.documentElement.scrollWidth, viewport: innerWidth })`)
+    assert(info.width <= info.viewport + 1, route + ' has no horizontal overflow at 390px')
+  }
+
+  console.log('\n[7] sidebar returns to the static desktop layout at 1024px')
+  await send('Emulation.setTouchEmulationEnabled', { enabled: false })
+  await resize(1024)
+  await navigateEditor()
+  await sleep(200)
+  const desktopState = await evaluate(`(() => {
+    const aside = document.querySelector('aside')
+    const toggle = document.querySelector('#sidebar-toggle')
+    return {
+      asideVisibility: getComputedStyle(aside).visibility,
+      asideWidth: Math.round(aside.getBoundingClientRect().width),
+      toggleDisplay: getComputedStyle(toggle).display,
+      overflow: document.documentElement.scrollWidth <= innerWidth + 1,
+    }
+  })()`)
+  assert(desktopState.asideVisibility === 'visible' && desktopState.asideWidth === 256, 'sidebar is static 256px at 1024px')
+  assert(desktopState.toggleDisplay === 'none', 'mobile menu button hides at 1024px')
+  assert(desktopState.overflow, 'no horizontal overflow after returning to desktop layout')
+
   console.log('\nproblems captured:', problems.length)
   problems.forEach((p) => console.log(p))
   assert(problems.length === 0, 'no console errors or runtime exceptions')
-  console.log('\nALL RESPONSIVE HEADER CHECKS PASSED')
+  console.log('\nALL RESPONSIVE CHECKS PASSED')
 } finally {
   try { ws?.close() } catch {}
   chrome.kill('SIGTERM'); await sleep(300)

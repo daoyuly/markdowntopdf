@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Download, ExternalLink, FilePlus2, FileText, Loader2, LogIn, LogOut, Trash2 } from 'lucide-react'
+import { Download, ExternalLink, FilePlus2, FileText, Loader2, LogIn, LogOut, Trash2, X } from 'lucide-react'
 import { useAuthStore } from '../stores/authStore'
 import { useEditorStore } from '../stores/editorStore'
 import { getLanguageInfo } from '../i18n/config'
@@ -13,9 +13,11 @@ import logo from '../assets/logo.webp'
 
 interface SidebarProps {
   onLoginClick: () => void
+  isOpen: boolean
+  onClose: () => void
 }
 
-const Sidebar = ({ onLoginClick }: SidebarProps) => {
+const Sidebar = ({ onLoginClick, isOpen, onClose }: SidebarProps) => {
   const { t, i18n } = useTranslation()
   const locale = getLanguageInfo(i18n.resolvedLanguage ?? i18n.language).locale
   const { isLoggedIn, user, logout } = useAuthStore()
@@ -30,6 +32,9 @@ const Sidebar = ({ onLoginClick }: SidebarProps) => {
   const [exportingAll, setExportingAll] = useState(false)
   const [exportNotice, setExportNotice] = useState<{ text: string; error: boolean } | null>(null)
   const noticeTimerRef = useRef<number | null>(null)
+  const closeButtonRef = useRef<HTMLButtonElement>(null)
+  const asideRef = useRef<HTMLElement>(null)
+  const wasOpenRef = useRef(false)
 
   useEffect(
     () => () => {
@@ -43,6 +48,44 @@ const Sidebar = ({ onLoginClick }: SidebarProps) => {
     if (noticeTimerRef.current !== null) window.clearTimeout(noticeTimerRef.current)
     noticeTimerRef.current = window.setTimeout(() => setDeepseekNotice(null), 9000)
   }
+
+  useEffect(() => {
+    if (isOpen) {
+      wasOpenRef.current = true
+      closeButtonRef.current?.focus()
+      return
+    }
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false
+      document.getElementById('sidebar-toggle')?.focus()
+    }
+  }, [isOpen])
+
+  useEffect(() => {
+    if (!isOpen) return
+    const aside = asideRef.current
+    if (!aside) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab') return
+      const focusable = Array.from(
+        aside.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((element) => element.getClientRects().length > 0)
+      if (focusable.length === 0) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [isOpen])
 
   const openDeepSeekTab = (url: string): boolean => {
     const opened = window.open(url, '_blank')
@@ -121,7 +164,24 @@ const Sidebar = ({ onLoginClick }: SidebarProps) => {
   }
 
   return (
-    <aside className="w-64 bg-gray-800 text-white flex flex-col flex-shrink-0">
+    <>
+    {isOpen && (
+      <div
+        className="fixed inset-0 z-[60] bg-black/50 lg:hidden"
+        aria-hidden="true"
+        onClick={onClose}
+      />
+    )}
+    <aside
+      ref={asideRef}
+      id="documents-sidebar"
+      aria-label={t('documents.localDocuments')}
+      role={isOpen ? 'dialog' : undefined}
+      aria-modal={isOpen ? true : undefined}
+      className={`fixed inset-y-0 start-0 z-[60] flex w-72 max-w-[85vw] flex-shrink-0 flex-col bg-gray-800 text-white shadow-xl transition-transform duration-200 motion-reduce:transition-none lg:static lg:z-auto lg:w-64 lg:max-w-none lg:visible lg:translate-x-0 lg:shadow-none ${
+        isOpen ? 'visible translate-x-0' : 'invisible -translate-x-full rtl:translate-x-full'
+      }`}
+    >
       <div className="p-4 flex items-center gap-2 border-b border-gray-700">
         <div className="w-8 h-8 rounded flex items-center justify-center bg-white flex-shrink-0">
           <img src={logo} alt="logo" className="w-8 h-8" />
@@ -130,6 +190,16 @@ const Sidebar = ({ onLoginClick }: SidebarProps) => {
           <p className="text-sm font-semibold truncate">Markdown to PDF</p>
           <p className="text-xs text-gray-400">{t('documents.subtitle')}</p>
         </div>
+        <button
+          ref={closeButtonRef}
+          type="button"
+          onClick={onClose}
+          aria-label={t('common.close')}
+          title={t('common.close')}
+          className="ml-auto flex-shrink-0 rounded-md p-2 text-gray-300 hover:bg-gray-700 hover:text-white lg:hidden"
+        >
+          <X size={18} />
+        </button>
       </div>
 
       <div className="p-3">
@@ -138,6 +208,7 @@ const Sidebar = ({ onLoginClick }: SidebarProps) => {
           onClick={() => {
             addDocument({ untitledLabel: t('documents.untitled') })
             trackStatEvent('new_document')
+            onClose()
           }}
           className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-md bg-blue-600 hover:bg-blue-500 text-sm font-medium transition-colors"
           title={t('documents.newDocument')}
@@ -183,7 +254,10 @@ const Sidebar = ({ onLoginClick }: SidebarProps) => {
             >
               <button
                 type="button"
-                onClick={() => selectDocument(document.id)}
+                onClick={() => {
+                  selectDocument(document.id)
+                  onClose()
+                }}
                 aria-current={isActive ? 'true' : undefined}
                 className="flex-1 min-w-0 text-left"
                 title={title}
@@ -204,7 +278,7 @@ const Sidebar = ({ onLoginClick }: SidebarProps) => {
                 onClick={() => handleDelete(document)}
                 aria-label={t('documents.deleteAria', { title })}
                 title={t('documents.deleteTitle')}
-                className="opacity-0 group-hover:opacity-100 focus:opacity-100 p-1 rounded text-gray-400 hover:text-red-300 hover:bg-gray-600 transition-opacity"
+                className="p-1.5 rounded text-gray-400 hover:text-red-300 hover:bg-gray-600 transition-opacity focus:opacity-100 lg:p-1 lg:opacity-0 lg:group-hover:opacity-100"
               >
                 <Trash2 size={14} />
               </button>
@@ -232,7 +306,10 @@ const Sidebar = ({ onLoginClick }: SidebarProps) => {
         {!isLoggedIn ? (
           <button
             type="button"
-            onClick={onLoginClick}
+            onClick={() => {
+              onClose()
+              onLoginClick()
+            }}
             className="w-full flex items-center justify-center gap-2 bg-gray-700 text-white px-4 py-2 rounded-md hover:bg-gray-600 transition-colors duration-200 text-sm"
           >
             <LogIn size={14} />
@@ -255,44 +332,45 @@ const Sidebar = ({ onLoginClick }: SidebarProps) => {
         )}
       </div>
 
-      {manualCopyText !== null && (
+    </aside>
+    {manualCopyText !== null && (
+      <div
+        className="modal-overlay z-[70]"
+        role="presentation"
+        onClick={() => setManualCopyText(null)}
+      >
         <div
-          className="modal-overlay"
-          role="presentation"
-          onClick={() => setManualCopyText(null)}
+          className="modal-content max-w-lg w-full p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="deepseek-manual-title"
+          onClick={(event) => event.stopPropagation()}
         >
-          <div
-            className="modal-content max-w-lg w-full p-6"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="deepseek-manual-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <h2 id="deepseek-manual-title" className="text-lg font-semibold text-gray-900">
-              {t('deepseek.manualTitle')}
-            </h2>
-            <p className="mt-2 text-sm text-gray-600">{t('deepseek.manualHint')}</p>
-            <textarea
-              readOnly
-              value={manualCopyText}
-              autoFocus
-              onFocus={(event) => event.currentTarget.select()}
-              className="input-field mt-4 h-48 w-full resize-none font-mono text-xs"
-              aria-label={t('deepseek.manualTitle')}
-            />
-            <div className="mt-4 flex justify-end">
-              <button
-                type="button"
-                className="btn-primary"
-                onClick={() => setManualCopyText(null)}
-              >
-                {t('common.close')}
-              </button>
-            </div>
+          <h2 id="deepseek-manual-title" className="text-lg font-semibold text-gray-900">
+            {t('deepseek.manualTitle')}
+          </h2>
+          <p className="mt-2 text-sm text-gray-600">{t('deepseek.manualHint')}</p>
+          <textarea
+            readOnly
+            value={manualCopyText}
+            autoFocus
+            onFocus={(event) => event.currentTarget.select()}
+            className="input-field mt-4 h-48 w-full resize-none font-mono text-xs"
+            aria-label={t('deepseek.manualTitle')}
+          />
+          <div className="mt-4 flex justify-end">
+            <button
+              type="button"
+              className="btn-primary"
+              onClick={() => setManualCopyText(null)}
+            >
+              {t('common.close')}
+            </button>
           </div>
         </div>
-      )}
-    </aside>
+      </div>
+    )}
+    </>
   )
 }
 

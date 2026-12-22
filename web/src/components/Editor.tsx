@@ -72,7 +72,12 @@ interface PendingToolbarPlaceholder {
   text: string
 }
 
-const Editor = () => {
+interface EditorProps {
+  sidebarOpen: boolean
+  onOpenSidebar: () => void
+}
+
+const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
   const { t } = useTranslation()
   const { content, documentName, setContent, addDocument, activeDocumentId } = useEditorStore()
   const fontScale = useFontScaleStore((state) => state.scale)
@@ -503,7 +508,7 @@ const Editor = () => {
   // 工具栏组件
   const Toolbar = () => (
     <div
-      className="bg-gray-50 border-b border-gray-200 p-2 flex flex-wrap gap-1"
+      className="editor-scroll-x editor-toolbar bg-gray-50 border-b border-gray-200 p-2 flex items-center gap-1 overflow-x-auto lg:flex-wrap"
       onMouseDown={(event) => {
         // Keep the selection/focus in the editor when a toolbar button is
         // pressed; otherwise typing would stop until the user clicks back.
@@ -762,15 +767,15 @@ const Editor = () => {
   return (
     <div className={`flex-1 flex flex-col h-full ${isFullscreen ? 'fixed inset-0 z-50 bg-white' : ''}`}>
       {/* Header */}
-      <EditorHeader />
+      <EditorHeader sidebarOpen={sidebarOpen} onOpenSidebar={onOpenSidebar} />
 
       {/* Editor/Preview Toggle */}
       <div className="bg-white border-b border-gray-200 p-2 flex-shrink-0">
-        <div className="flex gap-2 items-center">
+        <div className="editor-scroll-x flex items-center gap-2 overflow-x-auto lg:flex-wrap">
           <button
             onClick={() => setViewMode('editor')}
             aria-pressed={viewMode === 'editor'}
-            className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
+            className={`shrink-0 whitespace-nowrap px-2 py-1.5 rounded text-sm font-medium transition-colors lg:px-3 lg:py-1 ${
               viewMode === 'editor'
                 ? 'bg-blue-500 text-white shadow-sm'
                 : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
@@ -782,7 +787,7 @@ const Editor = () => {
           <button
             onClick={() => setViewMode('preview')}
             aria-pressed={viewMode === 'preview'}
-            className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
+            className={`shrink-0 whitespace-nowrap px-2 py-1.5 rounded text-sm font-medium transition-colors lg:px-3 lg:py-1 ${
               viewMode === 'preview'
                 ? 'bg-blue-500 text-white shadow-sm'
                 : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
@@ -794,7 +799,7 @@ const Editor = () => {
           <button
             onClick={() => setViewMode('mindmap')}
             aria-pressed={viewMode === 'mindmap'}
-            className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
+            className={`shrink-0 whitespace-nowrap px-2 py-1.5 rounded text-sm font-medium transition-colors lg:px-3 lg:py-1 ${
               viewMode === 'mindmap'
                 ? 'bg-blue-500 text-white shadow-sm'
                 : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
@@ -807,7 +812,7 @@ const Editor = () => {
 
           <button
             onClick={() => setShowDrawing(true)}
-            className="px-3 py-1 rounded text-sm bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors"
+            className="shrink-0 whitespace-nowrap px-2 py-1.5 rounded text-sm bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors lg:px-3 lg:py-1"
             title={t('drawing.open')}
           >
             <PencilRuler size={14} className="inline mr-1" />
@@ -819,7 +824,7 @@ const Editor = () => {
           <button
             onClick={() => setIsFullscreen(!isFullscreen)}
             aria-pressed={isFullscreen}
-            className="px-3 py-1 rounded text-sm bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors"
+            className="shrink-0 whitespace-nowrap px-2 py-1.5 rounded text-sm bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors lg:px-3 lg:py-1"
             title={isFullscreen ? t('editor.exitFullscreen') : t('editor.fullscreen')}
           >
             {isFullscreen ? t('editor.exitFullscreen') : t('editor.fullscreen')}

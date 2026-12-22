@@ -47,6 +47,7 @@ function App() {
   }, [])
   const [showLoginModal, setShowLoginModal] = useState(false)
   const [showRegisterModal, setShowRegisterModal] = useState(false)
+  const [sidebarOpen, setSidebarOpen] = useState(false)
 
   const lastTrackedLocation = useRef<string | null>(null)
   useEffect(() => {
@@ -67,6 +68,24 @@ function App() {
       .getState()
       .syncUserDefault(isLoggedIn && userName ? userName : null)
   }, [isLoggedIn, userName])
+
+  useEffect(() => {
+    if (!sidebarOpen) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSidebarOpen(false)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [sidebarOpen])
+
+  useEffect(() => {
+    const desktopQuery = window.matchMedia('(min-width: 1024px)')
+    const handleBreakpointChange = () => {
+      if (desktopQuery.matches) setSidebarOpen(false)
+    }
+    desktopQuery.addEventListener('change', handleBreakpointChange)
+    return () => desktopQuery.removeEventListener('change', handleBreakpointChange)
+  }, [])
 
   const handleSwitchToRegister = () => {
     setShowLoginModal(false)
@@ -90,13 +109,17 @@ function App() {
       <Route path="/terms" element={<TermsPage />} />
       <Route path="/privacy" element={<PrivacyPage />} />
       <Route path="/" element={
-        <div className="flex h-screen flex-col bg-gray-100 overflow-hidden">
+        <div className="app-height flex flex-col bg-gray-100 overflow-hidden">
           {/* <Navigation /> */}
           <div className="flex-1 flex min-h-0">
-            <Sidebar onLoginClick={() => setShowLoginModal(true)} />
+            <Sidebar
+              isOpen={sidebarOpen}
+              onClose={() => setSidebarOpen(false)}
+              onLoginClick={() => setShowLoginModal(true)}
+            />
             <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
               <Suspense fallback={<EditorLoading />}>
-                <Editor />
+                <Editor sidebarOpen={sidebarOpen} onOpenSidebar={() => setSidebarOpen(true)} />
               </Suspense>
             </div>
           </div>
