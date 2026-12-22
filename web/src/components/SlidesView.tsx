@@ -286,6 +286,7 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
             key={slide.id}
             className={`slides-canvas slides-theme-${theme} shrink-0 overflow-hidden rounded-lg shadow-2xl`}
             data-slide-theme={theme}
+            data-slide-layout={slide.layout}
             style={{
               width: canvasSize.width > 0 ? canvasSize.width : '100%',
               height: canvasSize.height > 0 ? canvasSize.height : undefined,

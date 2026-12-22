@@ -334,10 +334,26 @@
 }
 
 .slides-canvas .markdown-document h1 {
-  font-size: 3rem;
-  line-height: 1.15;
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  line-height: 1.12;
+  text-align: center;
+  text-wrap: balance;
   margin-top: 0;
   margin-bottom: 1rem;
+}
+
+.slides-canvas[data-slide-layout='cover'] .slides-document {
+  display: flex;
+  flex-direction: column;
+}
+
+.slides-canvas[data-slide-layout='cover'] .markdown-document {
+  width: 100%;
+  margin-block: auto;
+}
+
+.slides-canvas[data-slide-layout='cover'] .markdown-document h1 {
+  margin-bottom: 0;
 }
 
 .slides-canvas .markdown-document h2 {

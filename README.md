@@ -15,7 +15,7 @@
 - 🧩 **增强 Markdown 渲染** - GFM 表格/任务列表/脚注、代码高亮、KaTeX 公式、Mermaid 图表、内联 HTML、标题锚点
 - 🎨 **内置画图** - 点击编辑器顶部「画图」打开 Excalidraw 画板，手绘流程图/草图后以 PNG 插图插入文档，预览与 PDF 导出都可显示；预览中点击已插入的画图可重新打开对应画板并原地更新图片
 - 🧠 **思维导图** - 「思维导图」视图可按文档的标题和列表自动生成可交互思维导图，支持缩放、折叠、节点编辑/添加子节点/删除（直接回写 Markdown）与下载 SVG；正文也支持 Mermaid mindmap 代码块
-- 🎞️ **幻灯片演示** - 顶部「演示」进入 16:9 幻灯片视图：按标题层级、显式分隔线（多条 `---` 或 `<!-- slide -->`）抽取页面，过长的标题章节自动拆成续页；支持键盘/按钮翻页、浏览器全屏和 Esc 退出，正文、代码、公式、Mermaid、表格与图片照常渲染；`5.` 等有序列表自定义起始序号在预览、PDF 与演示中均保留；右上角可选经典、午夜、纸感、薄荷、极光 5 套样式模板并记住选择
+- 🎞️ **幻灯片演示** - 顶部「演示」进入 16:9 幻灯片视图：按标题层级、显式分隔线（多条 `---` 或 `<!-- slide -->`）抽取页面，过长的标题章节自动拆成续页；一级标题（`#`）自动成为独立封面页，居中并放大显示，后续正文另起页；支持键盘/按钮翻页、浏览器全屏和 Esc 退出，正文、代码、公式、Mermaid、表格与图片照常渲染；`5.` 等有序列表自定义起始序号在预览、PDF 与演示中均保留；右上角可选经典、午夜、纸感、薄荷、极光 5 套样式模板并记住选择
 - 🔠 **字体缩放** - 编辑器工具栏提供 A− / A+ 与当前比例按钮，只缩放编辑区内的文字（80%–200%），其他界面与预览保持不变；设置保存在本地，导出 PDF 版式不受影响
 - 🧠 **发送到 DeepSeek** - 左侧栏「用 DeepSeek 继续讨论」把编辑器选中的文本（没有选区时为当前文档全文）通过 `chat.deepseek.com/?q=` 带入新对话输入框；编码后 URL 超过 6000 字符时改为复制文本并打开首页，且提供手动复制弹窗
 - 🧩 **web-lmstudio 文本协同** - 编辑器视图栏的「用 web-lmstudio 协同」会打开 `/web-lmstudio/index.html`；有选区时带选区，否则带全文。web-lmstudio 通过同源 BroadcastChannel 读取上下文，回答可「替换选区 / 替换全文 / 插入到编辑器」，且保留编辑器撤销。也可在模型库连接 LM Studio 本地 OpenAI 兼容服务，让对话真实走本地模型流式生成
@@ -239,6 +239,7 @@ MIT License
 - 编辑模式顶部新增「演示」标签，进入覆盖全窗口的 16:9 slides 视图。方向键、PageUp/PageDown、空格、Home/End 翻页；Esc 退出；右上角可进入浏览器全屏。
 - 内容抽取为确定性的本地 Markdown 解析，不调用 AI：先剥离引用定义（不让 base64 图片影响分页），再按主导标题层级分页；没有标题时按块分组；含多条 `---` / `***` / `___` 或 `<!-- slide -->` 时按显式分隔分页。单条 `---` 在有标题的文档中仍视为普通水平线，避免默认文档被误切。
 - 正文超过约 600 个非空白字符的章节会在顶层块边界拆为续页并重复标题；围栏代码块不被拆开。引用定义只回填到实际引用它的页面，跨页图片和脚注仍能解析。
+- 自动按标题分页时，每个一级标题（`#`）会成为只含标题本身的独立封面页：水平垂直居中，字号放大到约 4.5rem；其后的正文保留并顺延到下一页，后续二级标题仍是普通内容页；显式分隔线模式不自动拆分 H1。
 - 有序列表的显式起始序号会透传到 `<ol start>`，例如从 `5.` 开始的内容在演示中显示 5、6、7，而不是重置为 1；预览与 PDF 共用同一渲染修复。
 - 实现：`web/src/utils/slidesExtraction.ts`、`web/src/components/SlidesView.tsx`；设计与规则见 `docs/slides.md`，测试见 `web/src/utils/slidesExtraction.test.ts`。
 - 演示主题：右上角调色板按钮可选 5 套预定义样式（Classic / Midnight / Paper / Mint / Aurora），通过 `.slides-theme-*` 的 CSS 变量覆盖正文、标题、引用、表格与代码等配色；选择保存在浏览器 `mdp_slides_theme_v1`，下次演示沿用。实现见 `web/src/utils/slideThemes.ts` 与 `web/src/index.css`，测试见 `web/src/utils/slideThemes.test.ts`。
@@ -261,6 +262,7 @@ MIT License
 - 导出全部：`web/scripts/export-all-check.mjs`（ZIP 内容、文件名去重/清理、manifest、未自动保存的当前编辑），说明见 `docs/export-all.md`。
 - 幻灯片内容抽取：`web/src/utils/slidesExtraction.test.ts`（分隔线/标题层级、围栏代码、引用定义、长节拆页、块分组），说明见 `docs/slides.md`。
 - 演示有序列表起始序号：`web/scripts/slides-list-check.mjs`（9 断言：两页演示的 `5.`/`10.` 起始、十进制样式、翻页、预览一致），说明见 `docs/slides.md`。
+- 演示一级标题封面：`web/scripts/slides-title-check.mjs`（17 断言：H1 独立页、居中和放大、正文顺延、后续 H2 内容页、0 console error），说明见 `docs/slides.md`。
 - 水印预览覆盖：`web/scripts/watermark-overlay-check.mjs`（10 断言：长文首屏、整篇覆盖高度、滚动到底后水印仍可见、0 console error），说明见 `docs/watermark-overlay.md`。
 - 默认语言：`web/scripts/language-default-check.mjs`（未手动选择时跟随系统语言、自动检测不缓存、手动选择后持久化），说明见 `web/src/i18n/README.md`。
 - 性能：`web/scripts/performance-check.mjs`（Editor modulepreload、四个重型视图懒加载、hover/focus 预取），方案与基准见 `docs/performance.md`。

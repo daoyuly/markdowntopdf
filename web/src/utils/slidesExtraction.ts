@@ -16,6 +16,7 @@
  */
 
 export type SlideDeckSource = 'separators' | 'headings' | 'blocks' | 'empty'
+export type SlideLayout = 'content' | 'cover'
 
 export interface Slide {
   id: string
@@ -27,6 +28,8 @@ export interface Slide {
   level: number | null
   /** True for slides produced by splitting one long heading section. */
   continued: boolean
+  /** A standalone H1 is rendered as a centred cover slide. */
+  layout: SlideLayout
 }
 
 export interface SlideDeck {
@@ -249,6 +252,7 @@ const makeSlidesFromChunks = (chunks: string[]): Slide[] => {
         content: chunk.trim(),
         level,
         continued: false,
+        layout: 'content',
       })
       continue
     }
@@ -262,6 +266,7 @@ const makeSlidesFromChunks = (chunks: string[]): Slide[] => {
         content,
         level,
         continued: index > 0,
+        layout: 'content',
       })
     })
   }
@@ -290,8 +295,34 @@ const splitByBlocks = (body: string): Slide[] => {
     content: group.join('\n\n'),
     level: null,
     continued: false,
+    layout: 'content',
   }))
 }
+
+/** In heading-driven pagination, an H1 is standalone; its following text moves to the next slide. */
+const splitH1Chunks = (chunks: string[]): string[] => {
+  const next: string[] = []
+  for (const chunk of chunks) {
+    const lines = chunk.split('\n')
+    const headingMatch = ATX_HEADING_RE.exec(lines[0] ?? '')
+    if (!headingMatch || headingMatch[1].length !== 1) {
+      next.push(chunk)
+      continue
+    }
+    const rest = lines.slice(1).join('\n').trim()
+    next.push(lines[0].trim())
+    if (rest) next.push(rest)
+  }
+  return next
+}
+
+/** A slide whose complete content is one H1 is a title/cover page. */
+const markCoverSlides = (slides: Slide[]): Slide[] =>
+  slides.map((slide) => ({
+    ...slide,
+    layout:
+      slide.level === 1 && !slide.content.trim().includes('\n') ? 'cover' : 'content',
+  }))
 
 /**
  * Pull one-line reference definitions out of Markdown (while respecting code
@@ -363,7 +394,7 @@ export const extractSlides = (markdown: string): SlideDeck => {
 
   if (useExplicitSeparators && separatorResult.chunks.length >= 2) {
     return {
-      slides: makeSlidesFromChunks(separatorResult.chunks),
+      slides: markCoverSlides(makeSlidesFromChunks(separatorResult.chunks)),
       definitions,
       source: 'separators',
     }
@@ -387,5 +418,9 @@ export const extractSlides = (markdown: string): SlideDeck => {
     if (chunk) chunks.push(chunk)
   }
 
-  return { slides: makeSlidesFromChunks(chunks), definitions, source: 'headings' }
+  return {
+    slides: markCoverSlides(makeSlidesFromChunks(splitH1Chunks(chunks))),
+    definitions,
+    source: 'headings',
+  }
 }

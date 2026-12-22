@@ -17,7 +17,8 @@ import {
 
 {
   // The dominant heading level (h3 here) creates slides; h1 and h2 remain
-  // boundaries because they are at or above that level.
+  // boundaries because they are at or above that level. H1 becomes a
+  // standalone cover and its following prose moves to the next slide.
   const md = [
     '# Deck',
     '',
@@ -39,11 +40,46 @@ import {
   ].join('\n')
   const deck = extractSlides(md)
   assert.equal(deck.source, 'headings')
-  assert.deepEqual(deck.slides.map((slide) => slide.title), ['Deck', 'Part', 'A', 'B', 'C'])
-  assert.deepEqual(deck.slides.map((slide) => slide.level), [1, 2, 3, 3, 3])
-  assert.ok(deck.slides[0].content.startsWith('# Deck'))
-  assert.ok(deck.slides[0].content.includes('intro'))
-  assert.equal(deck.slides[1].content, '## Part')
+  assert.deepEqual(deck.slides.map((slide) => slide.title), ['Deck', '', 'Part', 'A', 'B', 'C'])
+  assert.deepEqual(deck.slides.map((slide) => slide.level), [1, null, 2, 3, 3, 3])
+  assert.deepEqual(deck.slides.map((slide) => slide.layout), [
+    'cover',
+    'content',
+    'content',
+    'content',
+    'content',
+    'content',
+  ])
+  assert.equal(deck.slides[0].content, '# Deck')
+  assert.equal(deck.slides[1].content, 'intro')
+  assert.equal(deck.slides[2].content, '## Part')
+}
+
+{
+  // Every H1 is a standalone cover, even when several are present.
+  const deck = extractSlides('# One\n\nalpha\n\n# Two\n\nbeta')
+  assert.equal(deck.source, 'headings')
+  assert.deepEqual(deck.slides.map((slide) => slide.content), [
+    '# One',
+    'alpha',
+    '# Two',
+    'beta',
+  ])
+  assert.deepEqual(deck.slides.map((slide) => slide.layout), [
+    'cover',
+    'content',
+    'cover',
+    'content',
+  ])
+  assert.deepEqual(deck.slides.map((slide) => slide.title), ['One', '', 'Two', ''])
+}
+
+{
+  // A title with no following prose needs no extra body slide.
+  const deck = extractSlides('# Solo')
+  assert.equal(deck.slides.length, 1)
+  assert.equal(deck.slides[0].layout, 'cover')
+  assert.equal(deck.slides[0].content, '# Solo')
 }
 
 {
