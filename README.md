@@ -180,3 +180,9 @@ MIT License
 - 点工具栏按钮不会丢失选区与焦点；每个文档保留自己的撤销历史与滚动位置，切换预览再回来也能继续撤销。
 - 工具栏按钮补齐了本地化 `aria-label`，编辑器/预览/全屏切换有 `aria-pressed` 状态。
 - 编辑体验的自动化测试见 [`web/scripts/editor-experience-check.mjs`](web/scripts/editor-experience-check.mjs)，测试设计与验收记录见 [`docs/editor-experience-test-plan.md`](docs/editor-experience-test-plan.md)。
+
+## 质量验证
+
+- 编辑体验：`web/scripts/editor-experience-check.mjs`，方案与结果见 `docs/editor-experience-test-plan.md`。
+- 可用性：`web/scripts/availability-check.mjs`（生产 10 入口多轮探测）。
+- 可靠性与持久性：`web/scripts/storage-reliability-check.mjs`（刷新/跳转前 flush、配额失败恢复、1MB 文档、损坏数据回退、浏览器重启）；方案与结果见 `docs/reliability-test-plan.md`。

@@ -339,3 +339,11 @@ WantedBy=multi-user.target
 - 编辑体验：Tab/Shift+Tab 缩进、Cmd/Ctrl+S 立即保存、打开/新建/切换文档自动聚焦、工具栏操作保持选区与焦点、每个文档保留撤销历史与滚动位置（预览切换后也恢复）、工具栏本地化 aria-label 与 aria-pressed。
 - 新增 `web/scripts/editor-experience-check.mjs`：基于 Chrome CDP 的编辑体验自动化，覆盖焦点、输入、撤销/重做、保存、Tab 缩进、Markdown 列表续行、搜索、工具栏、文档切换、预览切换共 27 个断言。测试设计、用例表与手工验收清单见 `docs/editor-experience-test-plan.md`。
 - 验证：本地与生产自动化全部通过、0 console error；i18n、自动保存、行号选区、默认示例、信息页、SEO、`MarkdownDocument` 与全部单元测试回归通过。
+
+### 质量验证：可用性、可靠性与持久性（2026-12-22）
+
+- 验证对象：当前线上 `REVISION` `d1994d5`（release `20261222T030557Z`）。
+- 新增 `web/scripts/availability-check.mjs` 与 `web/scripts/storage-reliability-check.mjs`；方案、场景与结果记录在 `docs/reliability-test-plan.md`。
+- 可用性：`AVAILABILITY_ROUNDS=10` 探测 10 个入口共 100 次请求，100/100 通过；nginx 与 markdowntopdf 服务 active、`NRestarts=0`；SQLite `PRAGMA integrity_check` 为 `ok`，发布备份存在。
+- 存储可靠性/持久性：18 项断言全部通过——400ms 防抖前刷新/跳转的 pagehide flush、配额失败提示与内存内容保留、恢复保存、1MB 文档跨刷新完整、损坏 JSON 安全回退、Chrome 完全重启后数据仍在；0 console error。
+- 已知边界：损坏 localStorage 回退不保留坏数据备份；多标签页无冲突合并；清除站点数据/换设备会丢本地数据；无离线 Service Worker。
