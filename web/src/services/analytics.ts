@@ -69,3 +69,22 @@ export const trackStatEvent = (event: StatEventName, path?: string): void => {
     // best effort only
   }
 }
+
+type BaiduAnalyticsQueue = {
+  push: (command: unknown[]) => void
+}
+
+let lastBaiduPath: string | null = null
+
+/**
+ * Baidu Analytics is an SPA, so route changes must be reported manually.
+ * The inline loader turns off auto pageviews and only loads on the production
+ * hosts without Do Not Track. This helper is a safe no-op everywhere else.
+ */
+export const trackBaiduPageview = (path: string): void => {
+  if (typeof window === 'undefined' || isDoNotTrackEnabled()) return
+  const hmt = (window as Window & { _hmt?: BaiduAnalyticsQueue })._hmt
+  if (!hmt || typeof hmt.push !== 'function' || path === lastBaiduPath) return
+  lastBaiduPath = path
+  hmt.push(['_trackPageview', path])
+}

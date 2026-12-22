@@ -266,6 +266,10 @@
       "contact": {
         "title": "Contato",
         "body": "Para dúvidas ou solicitações de privacidade, abra um problema no repositório do projeto:"
+      },
+      "thirdParty": {
+        "title": "Análises de terceiros",
+        "body": "Além das estatísticas próprias mencionadas acima, usamos o Baidu Analytics para entender o tráfego do site. Quando o markdowntopdf.cn é aberto sem um sinal de Não rastrear, o script do Baidu pode coletar o endereço de IP, o URL da página, o referenciador, as informações do navegador e do dispositivo e os identificadores de cookies de acordo com a própria política de privacidade do Baidu. O conteúdo do seu documento não é enviado para o Baidu."
       }
     }
   },

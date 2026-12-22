@@ -266,6 +266,10 @@
       "contact": {
         "title": "Kontakta",
         "body": "För sekretessfrågor eller förfrågningar, öppna ett problem i projektförrådet:"
+      },
+      "thirdParty": {
+        "title": "Analys från tredje part",
+        "body": "Utöver förstapartsstatistiken ovan använder vi Baidu Analytics för att förstå webbplatstrafiken. När markdowntopdf.cn öppnas utan en Spåra inte-signal kan Baidus skript samla in IP-adress, sidans webbadress, hänvisare, webbläsare och enhetsinformation samt cookie-identifierare enligt Baidus egen integritetspolicy. Innehållet i ditt dokument skickas inte till Baidu."
       }
     }
   },

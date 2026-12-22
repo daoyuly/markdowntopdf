@@ -266,6 +266,10 @@
       "contact": {
         "title": "Temas etmek",
         "body": "Gizlilik soruları veya talepleri için proje deposunda bir konu açın:"
+      },
+      "thirdParty": {
+        "title": "Üçüncü taraf analizleri",
+        "body": "Yukarıdaki birinci taraf istatistiklerine ek olarak, site trafiğini anlamak için Baidu Analytics'i kullanıyoruz. markdowntopdf.cn, İzleme Yapma sinyali olmadan açıldığında Baidu'nun komut dosyası, Baidu'nun kendi gizlilik politikası uyarınca IP adresini, sayfa URL'sini, yönlendireni, tarayıcı ve cihaz bilgilerini ve çerez tanımlayıcılarını toplayabilir. Belge içeriğiniz Baidu'ya gönderilmez."
       }
     }
   },

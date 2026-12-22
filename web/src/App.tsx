@@ -5,7 +5,7 @@ import SiteFooterLinks from './components/SiteFooterLinks'
 import HelpPage from './pages/HelpPage'
 import TermsPage from './pages/TermsPage'
 import PrivacyPage from './pages/PrivacyPage'
-import { trackStatEvent } from './services/analytics'
+import { trackBaiduPageview, trackStatEvent } from './services/analytics'
 import { useAuthStore } from './stores/authStore'
 import { useWatermarkStore } from './stores/watermarkStore'
 import { usePageSeo } from './seo/usePageSeo'
@@ -50,8 +50,9 @@ function App() {
   useEffect(() => {
     if (location.pathname !== '/stats') {
       trackStatEvent('page_view', location.pathname)
+      trackBaiduPageview(`${location.pathname}${location.search}`)
     }
-  }, [location.pathname])
+  }, [location.pathname, location.search])
 
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn)
   const userName = useAuthStore((state) => state.user?.name ?? null)

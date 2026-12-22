@@ -266,6 +266,10 @@
       "contact": {
         "title": "Kontakt",
         "body": "V případě dotazů nebo požadavků na ochranu soukromí otevřete problém v úložišti projektu:"
+      },
+      "thirdParty": {
+        "title": "Analytické nástroje třetích stran",
+        "body": "Kromě výše uvedených statistik první strany používáme k pochopení návštěvnosti stránek službu Baidu Analytics. Když je markdowntopdf.cn otevřen bez signálu Nesledovat, může skript společnosti Baidu shromažďovat IP adresu, adresu URL stránky, odkazující stránku, informace o prohlížeči a zařízení a identifikátory souborů cookie v souladu s vlastními zásadami ochrany osobních údajů společnosti Baidu. Obsah vašeho dokumentu není odesílán společnosti Baidu."
       }
     }
   },

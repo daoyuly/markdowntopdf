@@ -266,6 +266,10 @@
       "contact": {
         "title": "Kontakt",
         "body": "W przypadku pytań lub próśb dotyczących prywatności otwórz problem w repozytorium projektu:"
+      },
+      "thirdParty": {
+        "title": "Analityka stron trzecich",
+        "body": "Oprócz wymienionych powyżej statystyk własnych korzystamy z usługi Baidu Analytics, aby lepiej zrozumieć ruch na stronie. Gdy witryna markdowntopdf.cn jest otwierana bez sygnału „Nie śledź”, skrypt firmy Baidu może gromadzić adres IP, adres URL strony, adres strony odsyłającej, informacje o przeglądarce i urządzeniu oraz identyfikatory plików cookie zgodnie z własną polityką prywatności firmy Baidu. Treść Twojego dokumentu nie jest wysyłana do Baidu."
       }
     }
   },

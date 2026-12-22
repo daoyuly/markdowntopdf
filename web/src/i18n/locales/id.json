@@ -266,6 +266,10 @@
       "contact": {
         "title": "Kontak",
         "body": "Untuk pertanyaan atau permintaan privasi, buka masalah di repositori proyek:"
+      },
+      "thirdParty": {
+        "title": "Analitik pihak ketiga",
+        "body": "Selain statistik pihak pertama di atas, kami menggunakan Baidu Analytics untuk memahami lalu lintas situs. Saat markdowntopdf.cn dibuka tanpa sinyal Jangan Lacak, skrip Baidu dapat mengumpulkan alamat IP, URL halaman, perujuk, informasi peramban dan perangkat, serta pengidentifikasi cookie sesuai dengan kebijakan privasi Baidu sendiri. Konten dokumen Anda tidak dikirim ke Baidu."
       }
     }
   },

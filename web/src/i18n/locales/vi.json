@@ -266,6 +266,10 @@
       "contact": {
         "title": "Liên hệ",
         "body": "Đối với các câu hỏi hoặc yêu cầu về quyền riêng tư, hãy mở một vấn đề trong kho dự án:"
+      },
+      "thirdParty": {
+        "title": "Phân tích của bên thứ ba",
+        "body": "Ngoài các số liệu thống kê của bên thứ nhất ở trên, chúng tôi sử dụng Baidu Analytics để hiểu về lưu lượng truy cập trang web. Khi markdowntopdf.cn được mở mà không có tín hiệu Không theo dõi, tập lệnh của Baidu có thể thu thập địa chỉ IP, URL trang, trang giới thiệu, thông tin trình duyệt và thiết bị, cũng như các mã định danh cookie theo chính sách quyền riêng tư của Baidu. Nội dung tài liệu của bạn không được gửi cho Baidu."
       }
     }
   },

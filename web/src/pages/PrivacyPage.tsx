@@ -6,6 +6,7 @@ const PRIVACY_SECTIONS = [
   'browserData',
   'account',
   'statistics',
+  'thirdParty',
   'use',
   'sharing',
   'retention',

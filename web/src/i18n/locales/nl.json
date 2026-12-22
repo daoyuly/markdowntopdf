@@ -266,6 +266,10 @@
       "contact": {
         "title": "Contact",
         "body": "Voor privacyvragen of -verzoeken kunt u een issue openen in de projectrepository:"
+      },
+      "thirdParty": {
+        "title": "Analytics van derden",
+        "body": "Naast de bovenstaande statistieken van de eerste partij gebruiken we Baidu Analytics om inzicht te krijgen in het siteverkeer. Wanneer markdowntopdf.cn wordt geopend zonder een Do Not Track-signaal, kan het script van Baidu het IP-adres, de pagina-URL, de verwijzer, browser- en apparaatgegevens en cookie-identificatiegegevens verzamelen onder het eigen privacybeleid van Baidu. De inhoud van uw document wordt niet naar Baidu verzonden."
       }
     }
   },
