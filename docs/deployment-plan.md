@@ -461,3 +461,12 @@ WantedBy=multi-user.target
 - 新增 `web/src/config/features.ts` 的 `SHOW_SITE_STATS` 开关（当前 `false`）：页脚不渲染「站点统计」链接，帮助页移除仪表盘入口，访问 `/stats` 用 `<Navigate to="/" replace />` 回到首页。匿名事件采集与 `/api/stats/*` 后端接口保持不变；开关改回 `true` 即恢复入口、链接和仪表盘。
 - `web/public/llms.txt` / `llms-full.txt` 删除 `/stats` 页面入口链接与过期 Baidu 例外措辞；README 的「站点统计」小节注明开关。
 - 验证：`npm run build` 通过，14 个单测文件通过；本地与线上 CDP 检查首页/帮助页无 `/stats` 链接、`/stats` 重定向到 `/` 并显示编辑器、`/api/stats/summary` 仍返回 200。线上检查产生的 3 条 page_view 已清理（site_events 恢复 182 条）。
+
+### 功能：思维导图节点编辑并回写 Markdown（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T053147Z`，`REVISION` 为 commit `210b6ef`。
+- 「思维导图」支持选中高亮（`map.setHighlight`）、双击或按钮「编辑节点」、「添加子节点」、「删除节点」；改写直接回写 Markdown 原文并触发既有自动保存。保留标题 `#` 前缀、ATX 收尾 `#`、列表缩进/编号/任务标记及行内 Markdown；根节点和表格/代码块/图片/Setext 标题等非标题/列表节点只读。
+- `MindMapView` 引入 Markmap `sourceLines` 插件与 `mindmapEditing.ts`：用 `payload.lines` 定位源行；标题 section 边界由 markdown-it heading token map 计算（覆盖 Setext 标题与 fenced code 里的伪标题）；删除标题会删除完整子树。添加子节点尝试标题/列表候选并重新解析验证，只有保留所有既有节点且 +1 的候选才写回，避免 Markmap 的混合标题/列表限制导致节点消失；无候选时显示写回失败。
+- 双击用 `onDoubleClickCapture`（Markmap 在 foreignObject 上 stopPropagation）；弹窗支持 Enter/取消/Escape/空输入禁用；28 语言思维导图文案从 5 增至 15（总键数 231）。
+- 同时修复前版 `<svg viewBox="0 0 800 600">` 导致 `fit()` 按 client rect 算缩放但固定 viewBox 再缩放的错位：改为数值 `width="800" height="600"`，仍避免快速切换销毁时 D3 `SVGLength NotSupportedError`。`MindMapView` 懒加载 chunk 376.72KB（gzip 149.11KB）。
+- 验证：`mindmapEditing.test.ts` 通过；`mindmap-edit-check.mjs` 33 断言、`mindmap-check.mjs` 27 断言本地与线上通过；editor-experience、responsive（28 语言/窄屏）、offline 回归通过；locale parity 231 键；0 console error。线上测试产生 2 条 page_view 已清理（保留既有事件 #178–#182）。

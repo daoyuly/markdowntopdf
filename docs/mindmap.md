@@ -55,11 +55,13 @@ node scripts/mindmap-check.mjs http://127.0.0.1:4178
 2. 9 个 Markdown 标题/列表节点全部出现在 SVG 中（产品规划 → 需求/设计/开发 → 用户调研、竞品分析、原型设计、前端、后端）。
 3. 「适配视图」可点击；「下载 SVG」生成了可解析的 SVG，并包含中心主题和分支文字。
 4. 含 `<img onerror>`、`<script>` 的 Markdown 不执行脚本、不把 img 注入 SVG，而安全文字节点仍照常显示。
-5. 空文档显示 `markdown.empty` 空状态、不渲染空 SVG，适配/下载按钮禁用。
+5. 空文档显示 `markdown.empty` 空状态、不渲染空 SVG，节点动作与适配/下载按钮均禁用。
 6. 从导图切回编辑器后修改内容，再开关导图能看到新节点；切回编辑器文档内容与撤销/滚动缓存一致。
 7. 连续 10 次快速切换「编辑器 ↔ 思维导图」（夹带适配操作与不同延迟）不产生异常；全程 0 console error。
 
 线上验证（编辑功能上线前）：发布 `20261222T043155Z`（`REVISION a738c96`）后用同套 27 断言运行通过，0 console error（测试产生的 1 条 page_view 已清理）。该版本曾用初始 `viewBox` 修复快速切换的 D3 `SVGLength NotSupportedError`；后来的编辑测试发现固定 viewBox 会让 `fit()` 的缩放失真、深层节点移出画布，现已改为数值 `width`/`height`，并通过 33 断言编辑回归中的“初始节点全部在画布内”断言。
+
+线上验证（编辑版）：发布 `20261222T053147Z`（`REVISION 210b6ef`）后，`mindmap-edit-check.mjs` 的 33 个断言与 `mindmap-check.mjs` 的 27 个断言都在线上通过，0 console error（测试产生的 2 条 page_view 已清理）。
 
 同时确认现有 Mermaid 渲染器可以直接渲染 ` ```mermaid mindmap ` 语法（预览中生成 mindmap SVG）；因此用户也可以在正文里写 Mermaid 思维导图代码块并随 PDF 导出。新标签是「当前文档大纲 → 交互式思维导图」的独立视图。
 
