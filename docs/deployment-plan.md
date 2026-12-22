@@ -536,3 +536,12 @@ WantedBy=multi-user.target
 - 修复：manifest 找不到 source key 时，按 `isDynamicEntry` + `/Editor-<hash>.js/` 文件模式定位；首页恢复 Editor `modulepreload`（信息页不注入）。Editor 的四个 lazy loader 提成具名函数；Preview/Slides/Mindmap/Drawing 按钮在 `onPointerEnter` / `onFocus` 时调用 `import()` 预取，不切换视图，不影响首屏懒加载边界。
 - 验证：新增 `scripts/performance-check.mjs` 17 断言：HTML Editor preload、vendor preload 保留、四视图首屏未加载、缓存禁用下 Editor 请求早于 DCL、真实鼠标 hover preview 预取、键盘 focus 导图预取、不切换视图/重复下载、0 console error。本地干净构建与线上通过；editor-experience、mindmap、responsive、offline 回归通过。
 - 基准（CDP `Network.emulateNetworkConditions`：1.6Mbps、100ms RTT、cache disabled，多次采样）：恢复 preload 后 editorReady 中位约 2.12s→2.01s；代价是首屏并发下载 Editor，应用内容首帧约 0.86s→1.15s、boot FCP 约 0.38–0.42s。若以后以 LCP 为唯一目标，可再做连接感知的 preload 开关。详见 `docs/performance.md`。
+
+### 功能：富文本剪贴板转 Markdown（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T072148Z`，`REVISION` 为 commit `03f5671`。
+- 用户反馈复制来的内容格式不兼容：编辑器此前只按 CodeMirror 的 `text/plain` 粘贴，复制自网页、Google Docs、Word、Excel 的标题、列表、链接、表格、强调会丢失。
+- 修复：paste 事件若存在结构化 HTML（或 style / mso-list 内联格式），`preventDefault` 后动态导入 `utils/clipboardHtmlToMarkdown.ts`，用 Turndown 7.2.0 + GFM 插件转 Markdown 并以事务替换当前选区。保留标题、粗斜体、删除线、下划线/上下标、链接、图片、嵌套列表、引用、代码块、GFM 表格、任务列表；清洗 script/style/iframe、`on*`、危险 URL；Google Docs 普通字重 `<b>` 包装、CSS 强调、Word `mso-list`、无表头 Excel 表格均做了归一化。保留原截图/复制图片优先内嵌（data URL）与纯文本/Markdown 原样粘贴路径。
+- 安全：`DOMParser` 惰性解析，清洗后仍经过原 `rehype-sanitize`；预览白名单只为转换出的 `<u>` 放开下划线标签（`<br>` 原本允许）。
+- 测试：新增 `web/scripts/rich-paste-check.mjs` 27 断言（真实 Chrome CDP、合成 ClipboardEvent）、`clipboardPaste.test.ts`；`pasteImage.test.ts`、`MarkdownDocument.test.ts`、editor-experience、responsive、offline 回归通过，0 console error。转换器动态 chunk 17.39KB / gzip 6.17KB，只在首次富文本粘贴时加载，不进入首屏。
+- 线上验证：`rich-paste-check.mjs https://markdowntopdf.cn` 27 断言通过；测试设置 DNT，未见新增 site_events（基线 #208）。文档见 `docs/rich-paste.md`。

@@ -38,3 +38,5 @@
 - 转换 chunk 首屏不加载、首次富文本粘贴才加载；0 console error。
 
 同时新增 `web/src/utils/clipboardPaste.test.ts`；原有 `pasteImage.test.ts`、`MarkdownDocument.test.ts`、editor-experience、responsive 回归通过。
+
+线上验证：20261222T072148Z（`REVISION 03f5671`）上 `rich-paste-check.mjs` 27 断言通过；纯文本、图片粘贴与既有回归无变化。测试设置 DNT，无测试 site_events。
