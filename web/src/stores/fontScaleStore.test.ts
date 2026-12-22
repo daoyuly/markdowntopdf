@@ -2,6 +2,21 @@ import assert from 'node:assert/strict'
 
 const memory = new Map<string, string>()
 
+const editorScaleVars = new Map<string, string>()
+
+Object.defineProperty(globalThis, 'document', {
+  value: {
+    documentElement: {
+      style: {
+        fontSize: '',
+        setProperty: (name: string, value: string) => editorScaleVars.set(name, value),
+      },
+      dataset: {} as Record<string, string>,
+    },
+  },
+  configurable: true,
+})
+
 Object.defineProperty(globalThis, 'localStorage', {
   value: {
     getItem: (key: string) => memory.get(key) ?? null,
@@ -27,6 +42,8 @@ assert.equal(useFontScaleStore.getState().scale, 1, 'default scale is 100%')
 useFontScaleStore.getState().increase()
 assert.equal(useFontScaleStore.getState().scale, 1.1)
 assert.equal(localStorage.getItem(FONT_SCALE_STORAGE_KEY), '1.1')
+assert.equal(editorScaleVars.get('--mdp-editor-font-scale'), '1.1', 'scale is published as an editor-only CSS variable')
+assert.equal(document.documentElement.style.fontSize, '', 'root font-size stays untouched')
 useFontScaleStore.getState().decrease()
 useFontScaleStore.getState().decrease()
 assert.equal(useFontScaleStore.getState().scale, 0.9)

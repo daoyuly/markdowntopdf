@@ -213,7 +213,7 @@ const Editor = () => {
     // 主题样式
     EditorView.theme({
       "&": {
-        fontSize: "0.875rem",
+        fontSize: "calc(14px * var(--mdp-editor-font-scale, 1))",
         fontFamily: "'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace",
         height: "100%",
       },

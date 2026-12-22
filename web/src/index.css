@@ -96,7 +96,7 @@
 /* CodeMirror Editor Styles */
 .editor-codemirror {
   font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
-  font-size: 0.875rem;
+  font-size: calc(14px * var(--mdp-editor-font-scale, 1));
   line-height: 1.5;
   height: 100%;
   display: flex;
@@ -132,7 +132,7 @@
   background-color: #f8f9fa;
   border-right: 1px solid #e9ecef;
   color: #6c757d;
-  font-size: 0.75rem;
+  font-size: calc(12px * var(--mdp-editor-font-scale, 1));
 }
 
 .editor-codemirror .cm-editor .cm-gutterElement {

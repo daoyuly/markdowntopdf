@@ -35,16 +35,17 @@ const persist = (scale: number) => {
 }
 
 /**
- * Apply the UI font scale to the root element. Use a percentage rather than a
- * pixel value so the user's browser default font size remains the baseline.
- * All rem-based Tailwind text (and the editor font) scales with it.
+ * Publish the editor font scale as a CSS custom property. Only the CodeMirror
+ * editor reads it — the rest of the UI and the Markdown preview stay put.
  */
+export const EDITOR_FONT_SCALE_VAR = '--mdp-editor-font-scale'
+
 export const applyFontScale = (scale: number) => {
   if (typeof document === 'undefined') return
   const root = document.documentElement
   const valid = clamp(scale)
-  root.style.fontSize = valid === DEFAULT_FONT_SCALE ? '' : `${Math.round(valid * 100)}%`
-  root.dataset.fontScale = String(valid)
+  root.style.setProperty(EDITOR_FONT_SCALE_VAR, String(valid))
+  root.dataset.editorFontScale = String(valid)
 }
 
 interface FontScaleState {
@@ -76,16 +77,3 @@ export const useFontScaleStore = create<FontScaleState>((set, get) => ({
     set({ scale: next })
   },
 }))
-
-/** Run an operation (like PDF export) with the UI font scale temporarily off. */
-export const withNeutralFontScale = async <T>(task: () => Promise<T>): Promise<T> => {
-  if (typeof document === 'undefined') return task()
-  const root = document.documentElement
-  const previous = root.style.fontSize
-  root.style.fontSize = ''
-  try {
-    return await task()
-  } finally {
-    root.style.fontSize = previous
-  }
-}
