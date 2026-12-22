@@ -332,3 +332,10 @@ WantedBy=multi-user.target
 - 入口 JS `index-*.js` 从 2.6MB（gzip 约 794KB）降至约 157KB（gzip 约 54KB）。路由页面、编辑器、Markdown 预览、PDF 生成器和 25 个非内置语言包全部按需加载；语言包仅内置 en / zh / zh-TW。
 - 首屏 `index.html` 内置 `boot-screen`（样式内联），主脚本加载前即可绘制；App useEffect 挂载后移除。manifest + `modulepreload` 提前加载 Editor chunk；logo/favicon 由 96KB/45KB PNG/ICO 改用 4KB WebP。
 - 验证：`npm run build`、全部单测通过；`npm run build` 输出中 Editor 等 chunk 分离正常；本地 preview 冷缓存无头 Chrome FCP 24–60ms、编辑器就绪约 100–140ms；生产 FCP 108–120ms、LCP 140ms（测试机网络下载 Editor 约 1.4s，缓存后更快）。i18n、样本预览、信息页、SEO、选区、富 Markdown PDF 导出回归全部通过。
+
+### 功能迭代：编辑体验与验证（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T030557Z`，`REVISION` 为 commit `d1994d5`（含 `a8684db` 的 PDF 书签/锚点/排版与 `75692ee` 的编辑状态优化）。
+- 编辑体验：Tab/Shift+Tab 缩进、Cmd/Ctrl+S 立即保存、打开/新建/切换文档自动聚焦、工具栏操作保持选区与焦点、每个文档保留撤销历史与滚动位置（预览切换后也恢复）、工具栏本地化 aria-label 与 aria-pressed。
+- 新增 `web/scripts/editor-experience-check.mjs`：基于 Chrome CDP 的编辑体验自动化，覆盖焦点、输入、撤销/重做、保存、Tab 缩进、Markdown 列表续行、搜索、工具栏、文档切换、预览切换共 27 个断言。测试设计、用例表与手工验收清单见 `docs/editor-experience-test-plan.md`。
+- 验证：本地与生产自动化全部通过、0 console error；i18n、自动保存、行号选区、默认示例、信息页、SEO、`MarkdownDocument` 与全部单元测试回归通过。

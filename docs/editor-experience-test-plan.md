@@ -49,6 +49,8 @@ node scripts/editor-experience-check.mjs http://127.0.0.1:4173
 
 脚本同时监听 `Runtime.exceptionThrown` 与 `console.error`，本轮运行 0 条异常。
 
+本轮执行记录（2026-12-22）：本机 `vite preview` 与线上 `https://markdowntopdf.cn` 均跑完上述断言，全部通过，0 条异常。
+
 ## 3. 回归核对
 
 每次编辑体验改动后重跑：
