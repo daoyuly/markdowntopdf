@@ -299,7 +299,8 @@
     "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
-    "slogan": "Běží lokálně. Bez umělé inteligence. Tohle je váš prostor pro přemýšlení."
+    "slogan": "Běží lokálně. Bez umělé inteligence. Tohle je váš prostor pro přemýšlení.",
+    "feedback": "问题反馈-盗愚斎"
   },
   "offline": {
     "notice": "Jste offline. Můžete pokračovat v úpravách; uložené prvky stále fungují."

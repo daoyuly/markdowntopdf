@@ -299,7 +299,8 @@
     "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
-    "slogan": "Wird lokal ausgeführt. Keine KI. Dies ist Ihr Raum zum Nachdenken."
+    "slogan": "Wird lokal ausgeführt. Keine KI. Dies ist Ihr Raum zum Nachdenken.",
+    "feedback": "问题反馈-盗愚斎"
   },
   "offline": {
     "notice": "Sie sind offline. Sie können weiterhin bearbeiten; zwischengespeicherte Funktionen funktionieren weiterhin."

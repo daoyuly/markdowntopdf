@@ -299,7 +299,8 @@
     "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
-    "slogan": "يەرلىك ئىشلىتىلىدۇ. سۈنئىي ئەقىل يوق. بۇ سىزنىڭ ئويلىنىش بوشلۇقىڭىز."
+    "slogan": "يەرلىك ئىشلىتىلىدۇ. سۈنئىي ئەقىل يوق. بۇ سىزنىڭ ئويلىنىش بوشلۇقىڭىز.",
+    "feedback": "问题反馈-盗愚斎"
   },
   "offline": {
     "notice": "سىز تورغا ئۇلانمىدىڭىز. تەھرىرلەشنى داۋاملاشتۇرالايسىز؛ ساقلانغان خۇسۇسىيەتلەر يەنىلا ئىشلەيدۇ."

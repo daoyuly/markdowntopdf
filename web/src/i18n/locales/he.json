@@ -299,7 +299,8 @@
     "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
-    "slogan": "פועל באופן מקומי. ללא בינה מלאכותית. זהו מרחב החשיבה שלכם."
+    "slogan": "פועל באופן מקומי. ללא בינה מלאכותית. זהו מרחב החשיבה שלכם.",
+    "feedback": "问题反馈-盗愚斎"
   },
   "offline": {
     "notice": "אתם במצב לא מקוון. אפשר להמשיך בעריכה; העצמים השמורים במטמון עדיין פועלים."

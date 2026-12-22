@@ -6,6 +6,9 @@ import { SHOW_SITE_STATS } from '../config/features'
 const linkClass =
   'text-xs text-gray-500 transition-colors hover:text-gray-700 hover:underline'
 
+const FEEDBACK_URL =
+  'https://daoyuly.cn/2026/%E8%8A%A6%E8%8B%87%E4%B9%8B%E6%80%9D(2026-12-21)-%E8%83%BD%E8%AE%A9%E4%BD%A0%E7%8B%AC%E7%AB%8B%E6%80%9D%E8%80%83%E7%9A%84%E9%A2%86%E5%9C%B0/'
+
 const ALL_FOOTER_LINKS = [
   { to: '/stats', key: 'stats.link' },
   { to: '/help', key: 'help.link' },
@@ -37,6 +40,14 @@ const SiteFooterLinks = () => {
           </Link>
         </span>
       ))}
+      <span className="inline-flex items-center gap-x-2">
+        <span className="text-gray-300" aria-hidden="true">
+          ·
+        </span>
+        <a href={FEEDBACK_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          {t('footer.feedback')}
+        </a>
+      </span>
     </div>
   )
 }

@@ -299,7 +299,8 @@
     "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
-    "slogan": "Орон нутагт ажиллана. Хиймэл оюун ухаан байхгүй. Энэ бол таны бодох орон зай."
+    "slogan": "Орон нутагт ажиллана. Хиймэл оюун ухаан байхгүй. Энэ бол таны бодох орон зай.",
+    "feedback": "问题反馈-盗愚斎"
   },
   "offline": {
     "notice": "Та офлайн байна. Та засварлахыг үргэлжлүүлж болно; кэштэй функцууд хэвийн ажиллана."

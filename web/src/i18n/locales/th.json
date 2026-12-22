@@ -299,7 +299,8 @@
     "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
-    "slogan": "ทำงานในเครื่อง ไม่มี AI นี่คือพื้นที่สำหรับคิดของคุณ"
+    "slogan": "ทำงานในเครื่อง ไม่มี AI นี่คือพื้นที่สำหรับคิดของคุณ",
+    "feedback": "问题反馈-盗愚斎"
   },
   "offline": {
     "notice": "คุณออฟไลน์อยู่ คุณแก้ไขต่อได้ ฟีเจอร์ที่แคชไว้ยังคงใช้งานได้"

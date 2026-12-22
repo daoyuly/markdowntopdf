@@ -299,7 +299,8 @@
     "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
-    "slogan": "يعمل محليًا. بدون ذكاء اصطناعي. هذه هي مساحة تفكيرك."
+    "slogan": "يعمل محليًا. بدون ذكاء اصطناعي. هذه هي مساحة تفكيرك.",
+    "feedback": "问题反馈-盗愚斎"
   },
   "offline": {
     "notice": "أنت غير متصل بالإنترنت. يمكنك الاستمرار في التعديل؛ لا تزال الميزات المخزنة مؤقتًا تعمل."

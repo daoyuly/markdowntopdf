@@ -299,7 +299,8 @@
     "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
-    "slogan": "Berjalan secara setempat. Tiada AI. Ini ruang pemikiran anda."
+    "slogan": "Berjalan secara setempat. Tiada AI. Ini ruang pemikiran anda.",
+    "feedback": "问题反馈-盗愚斎"
   },
   "offline": {
     "notice": "Anda berada di luar talian. Anda boleh terus mengedit; ciri-ciri yang dicache masih berfungsi."

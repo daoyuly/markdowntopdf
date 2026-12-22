@@ -299,7 +299,8 @@
     "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
-    "slogan": "Körs lokalt. Ingen AI. Det här är ditt tankerum."
+    "slogan": "Körs lokalt. Ingen AI. Det här är ditt tankerum.",
+    "feedback": "问题反馈-盗愚斎"
   },
   "offline": {
     "notice": "Du är offline. Du kan fortsätta redigera; cachelagrade funktioner fungerar fortfarande."

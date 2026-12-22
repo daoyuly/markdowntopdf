@@ -299,7 +299,8 @@
     "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
-    "slogan": "ローカルで実行されます。AIは使用されません。ここはあなたの思考空間です。"
+    "slogan": "ローカルで実行されます。AIは使用されません。ここはあなたの思考空間です。",
+    "feedback": "问题反馈-盗愚斎"
   },
   "offline": {
     "notice": "オフラインです。編集を続行できます。キャッシュされた機能は引き続き動作します。"

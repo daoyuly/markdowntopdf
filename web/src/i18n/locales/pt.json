@@ -299,7 +299,8 @@
     "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
-    "slogan": "Funciona localmente. Sem IA. Este é o seu espaço de reflexão."
+    "slogan": "Funciona localmente. Sem IA. Este é o seu espaço de reflexão.",
+    "feedback": "问题反馈-盗愚斎"
   },
   "offline": {
     "notice": "Você está offline. Pode continuar editando; os recursos armazenados em cache ainda funcionam."

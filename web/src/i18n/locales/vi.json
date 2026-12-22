@@ -299,7 +299,8 @@
     "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
-    "slogan": "Chạy cục bộ. Không có AI. Đây là không gian suy nghĩ của bạn."
+    "slogan": "Chạy cục bộ. Không có AI. Đây là không gian suy nghĩ của bạn.",
+    "feedback": "问题反馈-盗愚斎"
   },
   "offline": {
     "notice": "Bạn đang ngoại tuyến. Bạn có thể tiếp tục chỉnh sửa; các tính năng được lưu trong bộ nhớ đệm vẫn hoạt động."
