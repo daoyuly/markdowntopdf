@@ -410,3 +410,11 @@ WantedBy=multi-user.target
 - 新增 `SiteFooter` 共享页脚容器（白底、顶部细线、统一 `py-1.5`），首页、帮助/条款/隐私、登录、注册、统计页全部改用同一组件；Home/Info/Stats 用 flex 列撑开剩余高度，Login/Register 用 flex 容器把原有表单保持居中，并把页脚固定在底部。
 - `SiteFooterLinks` 改为单行换行排布：slogan、ICP、站点统计、帮助、服务协议、隐私政策在同一行开始；桌面高度从原双行降到 33px，375px 下 77px；均无横向溢出。首页 1440×1000 视口下编辑器容器 840px。
 - 验证：7 个页面的 footer class / 内容 / 高度完全一致，短页页脚在视口底部；移动端 4 页高度一致且无横向滚动；`editor-experience-check`、离线检查本地回归通过，0 console error。线上同套 footer 检查通过（测试产生的 11 条 page_view 已清理）。
+
+
+### 功能：侧边栏「用 DeepSeek 继续讨论」链接（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T041255Z`，`REVISION` 为 commit `26aa2e4`。
+- 侧边栏底部（保存提示上方）新增按钮链接：把编辑器中选中的文本（`editorSelection` 记录当前 CodeMirror view；无选区则用整个文档）编码成 `https://chat.deepseek.com/?q=...` 并在新标签页打开。该 `q` 参数当前会被 DeepSeek 前端读取并填入新对话输入框（未登录时经 sessionStorage `chat_url_prefill` 暂存、登录后恢复；该参数未官方文档化）。
+- 长度保护：编码后总 URL 超过 6000 字符时（实测原站 7900 返回 200、8200 返回 414），将全文写入剪贴板、打开 `https://chat.deepseek.com/` 首页并显示提示；剪贴板失败则弹出只读 textarea 供手动全选复制。空文档与弹窗被拦截均有提示。默认只预填，不设置 `autosend`。
+- 验证：新增 `deepseekLink.test.ts`（URL 编码、选区优先、长度边界）；12 个单测文件通过，`tsc --noEmit`、`npm run build` 与 `editor-experience-check.mjs` 通过；本地与线上无头 Chrome 验证：无选区发送全文、有选区只发选中文字、空文档提示、长文走剪贴板并打开首页、剪贴板被拒绝时弹出手动复制框；28 个 locale 一致性（211 键）通过。
