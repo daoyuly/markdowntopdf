@@ -290,3 +290,9 @@ WantedBy=multi-user.target
 - 新增 22 个 privacy 翻译键，覆盖全部 28 个 locale（现为 190 键）。
 - 更新默认 Markdown 示例：补充标题锚点、表格列对齐、KaTeX 行内/块级公式、`math`/`latex`/`katex` 围栏公式、Mermaid、脚注、`details/summary`、`kbd`/`sup` 内联 HTML 示例；修复原先 ```math 围栏未转成公式的问题（加入 `math` 别名）。
 - 验证：干净 worktree 构建通过；全部单测（含新增 math fence 断言）、locale 28 × 190、i18n smoke、自动保存与富 Markdown 回归通过；本地与生产无头 Chrome 验证帮助/协议/隐私政策和页脚链接、示例预览渲染（KaTeX 3 处、Mermaid SVG、脚注、标题锚点、表格对齐）及移动端无横向溢出。
+
+### 补丁：旧默认示例自动迁移（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T015454Z`，`REVISION` 为 commit `b060b37`（含 `b8324bc`）。
+- 修复既有浏览器本地 `mdp_workspace_v1` 中的旧默认示例不会显示新示例的问题：加载时若某篇文档内容与旧默认示例完全一致，则替换为新示例并写回 localStorage；改过的示例和其他文档不受影响，文档列表与当前文档 ID 保持不变。
+- 验证：生产无头 Chrome 以旧示例种子加载 → 自动更新并持久化；其他自定义文档不变；编辑过的旧示例不被覆盖；所有测试与构建通过。
