@@ -32,7 +32,7 @@ type MarkdownAstNode = {
   children?: MarkdownAstNode[]
 }
 
-const MATH_FENCE_ALIASES = new Set(['latex', 'katex'])
+const MATH_FENCE_ALIASES = new Set(['math', 'latex', 'katex'])
 
 /**
  * remark-math parses fenced ```math blocks. The reference site also accepts

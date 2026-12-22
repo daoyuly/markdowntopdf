@@ -34,6 +34,10 @@ const content = [
   '\\int_0^1 x^2 dx = \\frac{1}{3}',
   '```',
   '',
+  '```math',
+  '\\sum_{i=1}^n i = \\frac{n(n+1)}{2}',
+  '```',
+  '',
   '```js',
   'const answer = 42',
   '```',
@@ -72,6 +76,7 @@ assert.doesNotMatch(html, /target="_blank"[^>]*href="#overview"/, 'internal anch
 assert.match(html, /class="katex"/, 'inline math rendered with KaTeX')
 assert.match(html, /class="katex-display"/, 'display math rendered with KaTeX')
 assert.match(html, /katex-display[\s\S]*\\(int|frac|sqrt)/, 'latex fence parsed as display math')
+assert.match(html, /katex-display[\s\S]*\\sum/, 'math fence parsed as display math')
 assert.match(html, /class="[^"]*hljs[^"]*"/, 'code block highlighted')
 assert.match(html, /class="[^"]*hljs-keyword[^"]*"/, 'highlight.js token classes emitted')
 assert.match(html, /data-mermaid-state="loading"/, 'mermaid code block is replaced by the diagram component')

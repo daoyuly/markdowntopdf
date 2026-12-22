@@ -42,11 +42,11 @@ const defaultContent = `# Markdown to PDF
 
 ### 文本样式
 
-这是 **粗体**、*斜体*、~~删除线~~ 和 \`行内代码\`。
+支持 **粗体**、*斜体*、~~删除线~~、\`行内代码\`，以及 <kbd>Ctrl</kbd> + <kbd>P</kbd> 和 <sup>上标</sup> 这样的内联 HTML。
 
 > 引用块适合放提示或摘要。
 
-### 列表
+### 列表与任务
 
 - 无序项 A
 - 无序项 B
@@ -58,25 +58,58 @@ const defaultContent = `# Markdown to PDF
 - [x] 已完成任务
 - [ ] 待办任务
 
-### 代码块
+### 链接与标题锚点
 
-\`\`\`ts
-function greet(name: string) {
-  return \`Hello, \${name}!\`
-}
-\`\`\`
+访问 [项目文档](https://github.com) 了解更多，或跳转到 [数学公式](#数学公式)。
 
 ### 表格
 
-| 功能 | 说明 | 状态 |
-|------|------|------|
+| 左对齐 | 居中 | 右对齐 |
+|:-------|:----:|-------:|
 | 编辑器 | CodeMirror Markdown | 可用 |
 | 预览 | GitHub Flavored Markdown | 可用 |
 | PDF 导出 | 浏览器端生成 | 可用 |
 
-### 链接与分割线
+### 代码块
 
-访问 [项目文档](https://github.com) 了解更多。
+\`\`\`ts
+function greet(name: string) {
+  return 'Hello, ' + name + '!'
+}
+\`\`\`
+
+### 数学公式
+
+行内公式：$a^2 + b^2 = c^2$
+
+$$
+\\int_0^1 x^2\\,dx = \\frac{1}{3}
+$$
+
+\`\`\`math
+\\sum_{i=1}^n i = \\frac{n(n+1)}{2}
+\`\`\`
+
+### Mermaid 图表
+
+\`\`\`mermaid
+flowchart LR
+  A[Markdown] --> B[预览]
+  B --> C[PDF]
+\`\`\`
+
+### 脚注
+
+这是一条脚注引用[^1]。
+
+[^1]: 脚注会显示在文档末尾。
+
+### 内联 HTML
+
+<details>
+<summary>点击展开</summary>
+这里的内容来自经过白名单清洗的内联 HTML。
+</details>
 
 ---
 
