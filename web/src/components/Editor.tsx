@@ -880,7 +880,7 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
 
       {/* Editor/Preview Toggle */}
       <div className="bg-white border-b border-gray-200 p-2 flex-shrink-0">
-        <div className="editor-scroll-x flex items-center gap-2 overflow-x-auto lg:flex-wrap">
+        <div className="editor-scroll-x editor-view-bar flex items-center gap-2 overflow-x-auto lg:flex-wrap">
           <button
             onClick={() => setViewMode('editor')}
             aria-pressed={viewMode === 'editor'}

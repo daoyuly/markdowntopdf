@@ -15,6 +15,7 @@
 - 🧩 **增强 Markdown 渲染** - GFM 表格/任务列表/脚注、代码高亮、KaTeX 公式、Mermaid 图表、内联 HTML、标题锚点
 - 🎨 **内置画图** - 点击编辑器顶部「画图」打开 Excalidraw 画板，手绘流程图/草图后以 PNG 插图插入文档，预览与 PDF 导出都可显示；预览中点击已插入的画图可重新打开对应画板并原地更新图片
 - 🧠 **思维导图** - 「思维导图」视图可按文档的标题和列表自动生成可交互思维导图，支持缩放、折叠、节点编辑/添加子节点/删除（直接回写 Markdown）与下载 SVG；正文也支持 Mermaid mindmap 代码块
+- 🎞️ **幻灯片演示** - 顶部「演示」进入 16:9 幻灯片视图：按标题层级、显式分隔线（多条 `---` 或 `<!-- slide -->`）抽取页面，过长的标题章节自动拆成续页；支持键盘/按钮翻页、浏览器全屏和 Esc 退出，正文、代码、公式、Mermaid、表格与图片照常渲染
 - 🔠 **字体缩放** - 编辑器工具栏提供 A− / A+ 与当前比例按钮，只缩放编辑区内的文字（80%–200%），其他界面与预览保持不变；设置保存在本地，导出 PDF 版式不受影响
 - 🧠 **发送到 DeepSeek** - 左侧栏「用 DeepSeek 继续讨论」把编辑器选中的文本（没有选区时为当前文档全文）通过 `chat.deepseek.com/?q=` 带入新对话输入框；编码后 URL 超过 6000 字符时改为复制文本并打开首页，且提供手动复制弹窗
 - 📋 **粘贴图片** - 在编辑器中粘贴剪贴板里的截图或图片，会插入 Markdown 图片引用并在文末追加 data URL 定义；支持一次粘贴多张，超过 2 MB 提示，剪贴板同时有纯文字时仍按普通文本粘贴
@@ -209,6 +210,13 @@ MIT License
 - 升级前没有独立场景的旧图片会回退到文档最近一次场景并显示提示；关闭或保存后会绑定到该图片。
 - 画图功能自动化验证见 `web/scripts/drawing-integration-check.mjs`，点击图片重新编辑的验证见 `web/scripts/drawing-edit-check.mjs`（23 断言）；设计与结果见 `docs/drawing-integration.md`、`docs/drawing-edit.md`。
 
+## 幻灯片演示
+
+- 编辑模式顶部新增「演示」标签，进入覆盖全窗口的 16:9 slides 视图。方向键、PageUp/PageDown、空格、Home/End 翻页；Esc 退出；右上角可进入浏览器全屏。
+- 内容抽取为确定性的本地 Markdown 解析，不调用 AI：先剥离引用定义（不让 base64 图片影响分页），再按主导标题层级分页；没有标题时按块分组；含多条 `---` / `***` / `___` 或 `<!-- slide -->` 时按显式分隔分页。单条 `---` 在有标题的文档中仍视为普通水平线，避免默认文档被误切。
+- 正文超过约 600 个非空白字符的章节会在顶层块边界拆为续页并重复标题；围栏代码块不被拆开。引用定义只回填到实际引用它的页面，跨页图片和脚注仍能解析。
+- 实现：`web/src/utils/slidesExtraction.ts`、`web/src/components/SlidesView.tsx`；设计与规则见 `docs/slides.md`，测试见 `web/src/utils/slidesExtraction.test.ts`。
+
 ## 离线使用
 
 - `web/scripts/generate-offline.mjs` 在构建后生成 `/sw.js`、`/offline-manifest.json`；安装时预缓存全站静态资源，导航支持 SPA 回退，离线状态通过浏览器缓存持续可用。
@@ -223,5 +231,6 @@ MIT License
 - 思维导图：`web/scripts/mindmap-check.mjs`（大纲生成、懒加载、SVG 下载、HTML 安全、空状态与切回编辑），说明见 `docs/mindmap.md`。
 - 思维导图编辑：`web/scripts/mindmap-edit-check.mjs`（选中、双击编辑、添加/删除节点、标题/列表结构回写、取消/Escape 与只读节点），说明见 `docs/mindmap.md`。
 - 导出全部：`web/scripts/export-all-check.mjs`（ZIP 内容、文件名去重/清理、manifest、未自动保存的当前编辑），说明见 `docs/export-all.md`。
+- 幻灯片内容抽取：`web/src/utils/slidesExtraction.test.ts`（分隔线/标题层级、围栏代码、引用定义、长节拆页、块分组），说明见 `docs/slides.md`。
 - 默认语言：`web/scripts/language-default-check.mjs`（未手动选择时跟随系统语言、自动检测不缓存、手动选择后持久化），说明见 `web/src/i18n/README.md`。
 - 可靠性与持久性：`web/scripts/storage-reliability-check.mjs`（刷新/跳转前 flush、配额失败恢复、1MB 文档、损坏数据回退、浏览器重启）；方案与结果见 `docs/reliability-test-plan.md`。
