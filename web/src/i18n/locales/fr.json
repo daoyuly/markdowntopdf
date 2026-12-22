@@ -287,5 +287,8 @@
   },
   "footer": {
     "slogan": "Fonctionne localement. Sans IA. C'est votre espace de réflexion."
+  },
+  "offline": {
+    "notice": "Vous êtes hors ligne. Vous pouvez continuer à modifier ; les fonctionnalités mises en cache fonctionnent toujours."
   }
 }

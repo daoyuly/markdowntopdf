@@ -287,5 +287,8 @@
   },
   "footer": {
     "slogan": "Körs lokalt. Ingen AI. Det här är ditt tankerum."
+  },
+  "offline": {
+    "notice": "Du är offline. Du kan fortsätta redigera; cachelagrade funktioner fungerar fortfarande."
   }
 }

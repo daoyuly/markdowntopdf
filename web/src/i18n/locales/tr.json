@@ -287,5 +287,8 @@
   },
   "footer": {
     "slogan": "Yerel olarak çalışır. Yapay zekâ yok. Burası sizin düşünme alanınız."
+  },
+  "offline": {
+    "notice": "Çevrim dışısınız. Düzenlemeye devam edebilirsiniz; önbelleğe alınan özellikler hâlâ çalışıyor."
   }
 }

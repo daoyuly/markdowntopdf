@@ -287,5 +287,8 @@
   },
   "footer": {
     "slogan": "Chạy cục bộ. Không có AI. Đây là không gian suy nghĩ của bạn."
+  },
+  "offline": {
+    "notice": "Bạn đang ngoại tuyến. Bạn có thể tiếp tục chỉnh sửa; các tính năng được lưu trong bộ nhớ đệm vẫn hoạt động."
   }
 }

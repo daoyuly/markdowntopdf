@@ -18,6 +18,7 @@
 - Anonymous site statistics record aggregate page views, unique visitors, PDF exports and new documents. Visitor IDs are random; statistics do not include document content, account information or IP addresses. Do Not Track is respected.
 - Interface languages include English, Simplified and Traditional Chinese, Japanese, Spanish, French, Portuguese, German, Italian, Dutch, Polish, Russian, Ukrainian, Korean, Arabic, Hindi, Indonesian, Malay, Turkish, Vietnamese, Thai, Swedish, Czech, Hebrew, Tibetan, Uyghur, Mongolian and Kazakh.
 - The production site also uses Baidu Analytics to measure traffic. Its script loads only on the production hosts when Do Not Track is not enabled; SPA route changes are reported manually and /stats is excluded. See the privacy policy for the third-party disclosure.
+- Offline support: after the first online load a service worker precaches the app (editor, preview, drawing, PDF export and fonts). Reloads and client-side routes then work without a network; an offline banner is shown. A web app manifest allows installation.
 
 ## Main pages
 
@@ -45,6 +46,9 @@ No. Documents are processed and exported in the browser and saved locally in bro
 
 ### Which Markdown features are supported?
 GitHub Flavored Markdown tables, task lists and footnotes; syntax-highlighted code blocks; KaTeX inline and display math (including math/latex/katex fences); Mermaid diagrams; heading anchors; and sanitized inline HTML. A built-in Excalidraw drawing board can insert hand-drawn diagrams as PNG images.
+
+### Can I use it offline?
+Yes. After one successful online visit the service worker caches the application and its assets; reloads, Markdown preview, drawing, PDF export and client-side routes continue to work without a network. The full-coverage CJK fonts for rare characters are not precached.
 
 ### Is the exported PDF selectable text?
 The default export uses a text-based PDF pipeline in the browser so text can be selected, copied and searched. If that pipeline is unavailable, the app falls back to an image-based PDF.

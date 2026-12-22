@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Sidebar from './components/Sidebar'
 import SiteFooterLinks from './components/SiteFooterLinks'
+import OfflineBanner from './components/OfflineBanner'
 import HelpPage from './pages/HelpPage'
 import TermsPage from './pages/TermsPage'
 import PrivacyPage from './pages/PrivacyPage'
@@ -78,8 +79,9 @@ function App() {
   }
 
   return (
-    <Suspense fallback={<PageLoading />}>
-      <Routes>
+    <>
+      <Suspense fallback={<PageLoading />}>
+        <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/wasm-demo" element={<WasmDemo />} />
@@ -119,8 +121,10 @@ function App() {
           )}
         </div>
       } />
-      </Routes>
-    </Suspense>
+        </Routes>
+      </Suspense>
+      <OfflineBanner />
+    </>
   )
 }
 

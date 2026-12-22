@@ -287,5 +287,8 @@
   },
   "footer": {
     "slogan": "Runs locally. No AI. This is your thinking space."
+  },
+  "offline": {
+    "notice": "You are offline. You can keep editing; cached features still work."
   }
 }

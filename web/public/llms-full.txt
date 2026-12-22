@@ -47,6 +47,13 @@ Users can create, rename, switch and delete local documents from the sidebar. Ch
 - Documents, the document list, watermark settings, interface language and login state are stored in browser localStorage; the editor does not upload local drafts for conversion.
 - Clearing browser data, using private browsing or switching browsers/devices can remove local documents. Users should export PDFs or back up Markdown originals.
 
+## Offline use
+
+- After the first online visit, a service worker precaches the app shell, JS/CSS chunks, KaTeX fonts and common CJK PDF fonts. The app and client-side routes work offline; an offline banner is shown.
+- Pressing "Download PDF" while offline works with the common fonts (the full rare-character CJK fonts are not precached).
+- User data stays in browser localStorage; API calls, login, site statistics page and Baidu Analytics still need a network.
+- A web app manifest with 192/512 icons supports installation.
+
 ## Privacy and statistics
 
 - Site statistics store only aggregate page views, unique visitors, PDF exports and new documents.

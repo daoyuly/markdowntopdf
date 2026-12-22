@@ -287,5 +287,8 @@
   },
   "footer": {
     "slogan": "Berjalan secara lokal. Tanpa AI. Ini adalah ruang berpikir Anda."
+  },
+  "offline": {
+    "notice": "Anda sedang offline. Anda dapat terus mengedit; fitur yang di-cache masih berfungsi."
   }
 }

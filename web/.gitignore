@@ -8,5 +8,8 @@ public/*
 !public/llms.txt
 !public/llms-full.txt
 !public/og-image.png
+!public/manifest.webmanifest
+!public/icons/
+!public/icons/*
 .env
 

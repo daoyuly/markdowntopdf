@@ -287,5 +287,8 @@
   },
   "footer": {
     "slogan": "Draait lokaal. Geen AI. Dit is jouw denkruimte."
+  },
+  "offline": {
+    "notice": "Je bent offline. Je kunt blijven bewerken; in de cache opgeslagen functies werken nog steeds."
   }
 }

@@ -287,5 +287,8 @@
   },
   "footer": {
     "slogan": "Wird lokal ausgeführt. Keine KI. Dies ist Ihr Raum zum Nachdenken."
+  },
+  "offline": {
+    "notice": "Sie sind offline. Sie können weiterhin bearbeiten; zwischengespeicherte Funktionen funktionieren weiterhin."
   }
 }

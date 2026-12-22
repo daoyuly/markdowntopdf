@@ -1,0 +1,16 @@
+{
+  "name": "Markdown to PDF · Markdown 转 PDF",
+  "short_name": "Markdown to PDF",
+  "description": "免费在线 Markdown 编辑器与 PDF 导出工具，支持离线使用、KaTeX 公式、Mermaid 图表、Excalidraw 画图与本地 PDF 导出。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "lang": "zh-CN",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

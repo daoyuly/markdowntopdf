@@ -287,5 +287,8 @@
   },
   "footer": {
     "slogan": "Berjalan secara setempat. Tiada AI. Ini ruang pemikiran anda."
+  },
+  "offline": {
+    "notice": "Anda berada di luar talian. Anda boleh terus mengedit; ciri-ciri yang dicache masih berfungsi."
   }
 }

@@ -287,5 +287,8 @@
   },
   "footer": {
     "slogan": "Se ejecuta localmente. Sin IA. Este es tu espacio para pensar."
+  },
+  "offline": {
+    "notice": "Estás desconectado. Puedes seguir editando; las funciones almacenadas en la caché siguen funcionando."
   }
 }

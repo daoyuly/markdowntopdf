@@ -287,5 +287,8 @@
   },
   "footer": {
     "slogan": "Działa lokalnie. Bez sztucznej inteligencji. To Twoja przestrzeń do myślenia."
+  },
+  "offline": {
+    "notice": "Jesteś w trybie offline. Możesz kontynuować edycję; nadal działają obiekty zapisane w pamięci podręcznej."
   }
 }

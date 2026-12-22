@@ -287,5 +287,8 @@
   },
   "footer": {
     "slogan": "Běží lokálně. Bez umělé inteligence. Tohle je váš prostor pro přemýšlení."
+  },
+  "offline": {
+    "notice": "Jste offline. Můžete pokračovat v úpravách; uložené prvky stále fungují."
   }
 }
