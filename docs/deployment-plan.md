@@ -605,3 +605,10 @@ WantedBy=multi-user.target
 - 实现：自动按标题分页时，`splitH1Chunks` 将每个 `#` 拆为只含标题的独立页，正文按原顺序顺延到下一页；`Slide` 新增 `layout: 'cover' | 'content'`，封面带 `data-slide-layout="cover"`。CSS 将幻灯片 H1 调整为 `clamp(3rem, 5vw, 4.5rem)`、居中；封面在画布内水平垂直居中。显式分隔线模式不额外拆分 H1。源 Markdown 和预览/PDF 不改。
 - 验证：`slidesExtraction.test.ts` 更新/新增 H1 封面、多个 H1、仅标题、正文顺延断言；新增 `web/scripts/slides-title-check.mjs` 17 断言（真实 Chrome：封面只含 H1、字体变大、水平垂直居中、正文移到下一页、后续 H2 仍为普通页、0 console error）；`slides-list-check.mjs` 9 断言、`slideThemes.test.ts`、`tsc --noEmit`、`npm run build` 通过（390 URL / 21.0 MB，SW `3a77a052b190`）。详阅 `docs/slides.md`。
 - 线上验证：`slides-title-check.mjs` 17 断言与 `slides-list-check.mjs` 9 断言通过，0 console error；`current/REVISION` 与 HEAD 一致，`/health` 200，service active、`NRestarts=0`。测试 bootstrap 设置 DNT；抓包确认无 `/api/stats/events` 请求。部署窗口内 site_events 从 220 增至 222，是同一访客在 12:19:40/43 UTC 的两次非测试 page_view（测试没有 visitor id），未清理。
+
+### 功能：思维导图三级节点默认折叠（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T123222Z`，`REVISION` 为 commit `e7d88dbe6b248ec345b9c0e0df16c4d581ab23d3`。
+- 实现：`MindMapView` 的 `Markmap.create` 选项增加 `initialExpandLevel: 3`。Markmap 0.18.13 的 `state.depth` 实际从 1 开始（根为 1），因此根和二级节点默认展开，三级节点默认带 `fold=1`，其子节点（四级/五级）折叠隐藏并有折叠圆点；点击圆点仍按 Markmap 逻辑逐级展开。重新进入导图或内容更新重建时恢复默认折叠；源 Markdown 不受影响。
+- 测试：新增 `web/scripts/mindmap-fold-check.mjs` 15 断言（真实 Chrome：根/二级不折叠、三级折叠、四级/五级默认隐藏、点击折叠圆点逐级展开、重新进入恢复默认、0 console error）；`mindmap-edit-check.mjs` 增加默认折叠与展开路径验证（36 断言，原有编辑/删除/添加流程仍通过）；`mindmap-check.mjs` 27 断言通过；`tsc --noEmit`、`npm run build` 通过（390 URL / 21.0 MB，SW `d63e3069342f`）。详阅 `docs/mindmap.md`。
+- 线上验证：`mindmap-fold-check.mjs` 15、`mindmap-check.mjs` 27、`mindmap-edit-check.mjs` 36 断言均通过，0 console error；`current/REVISION` 与 HEAD 一致，`/health` 200，service active、`NRestarts=0`。三个脚本都设置 DNT，site_events 前后均为 MAX(id)=223、COUNT=223，无新增。
