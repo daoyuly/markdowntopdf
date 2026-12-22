@@ -572,3 +572,12 @@ WantedBy=multi-user.target
 - Univer 核心 preset 按需加载：`SheetCanvas` chunk 6,135.00 kB（gzip 1,525.58 kB）、CSS 128.68 kB；首屏入口静态闭包不含 Univer。`generate-offline.mjs` 按 Vite manifest 排除 `@univerjs/*`、SheetCanvas、GfmTableEditorModal、SheetEditorPage，改为首次在线打开时运行时缓存；首次离线进入 `/sheets/:id` 由 `LazyLoadBoundary` 显示「无法加载工作表编辑器…」而非白屏。发布构建预缓存 390 URL / 21.0 MB（SW version `f5b5a0f1b08f`）。
 - 发布前验证：`npx tsc --noEmit`、`npm run build`、全部相关单测、locale parity 28×313、`sheet-integration-check.mjs` 18 断言、offline-check 21 断言、editor-experience、responsive-layout 均通过。新增文档 `docs/web-sheet.md`、`docs/web-sheet-collaboration.md`。
 - 线上验证：`current/REVISION` 与本地 HEAD 一致；`/health` 200，`markdowntopdf.service` active、`NRestarts=0`；`https://markdowntopdf.cn` 上 `sheet-integration-check.mjs` 18 断言全部通过（测试注入 DNT，site_events 无新增：views/visitors/pdf_exports/new_documents 仍为 107/57/6/105）；线上 `sw.js` 不含 SheetCanvas 或 `@univerjs` 预缓存条目。
+
+### 兼容：说明文字粘连表头的 GFM 表格（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T100923Z`，`REVISION` 为 commit `5fbe31e8f847557c5aed462e93f74b62f7caca8a`。
+- 用户给出的块为 `兼容这种表格 | 异常 | 真正丢的东西 | 通常靠哪些机制接住 |`，下一行是 3 列分隔行。GFM 因为表头被切成 4 格、分隔行只有 3 格而把整块当普通段落；真正表头是「异常 / 真正丢的东西 / 通常靠哪些机制接住」，`兼容这种表格` 是说明文字。
+- 新增 `normalizeGfmTableLeadIns`：对顶层、非围栏代码块、表头无开头 `|` 且恰好多一个前置单元格的行，在该单元格与表头之间的最后一个空白处换成换行（只换一个字符，字符串长度/源偏移不变）。`MarkdownDocument` 的预览、PDF、幻灯片，以及 `findGfmTables` 使用同一份派生文本；编辑器源 Markdown 不改写，普通 GFM 表格与无外框 `|` 表格保持原样。
+- 验证：`gfmTables.test.ts` 覆盖精确输入、幂等、偏移、编辑写回、无外框和对齐表、围栏代码；`MarkdownDocument.test.ts` 覆盖段落 + 表格、单元格与编辑入口偏移；新增 `web/scripts/table-compat-check.mjs` 9 断言（真实 Chrome：预览、源内容未改写、无外框表格、GFM 表格编辑器打开）；`rich-paste-check` 27 断言、`sheet-integration-check` 18 断言回归通过；`tsc --noEmit` 与 `npm run build` 通过（390 URL / 21.0 MB，SW `9191774528d2`）。详阅 `docs/table-compat.md`。
+- 线上验证：`table-compat-check.mjs` 9 断言通过，0 console error；`current/REVISION` 与 HEAD 一致，`/health` 200，service active、`NRestarts=0`。测试注入 DNT，site_events 前后均为 MAX(id)=219、COUNT=219，无新增。
+- 发布备注：本机 `npm ci` 第一次因 `~/.npm/_cacache` 权限失败，使用可写的 `NPM_CONFIG_CACHE` 重试后成功；不是应用构建错误。
