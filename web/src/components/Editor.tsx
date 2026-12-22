@@ -52,10 +52,21 @@ import {
   Type
 } from 'lucide-react'
 
-const MarkdownPreview = lazy(() => import('./MarkdownPreview'))
-const DrawingModal = lazy(() => import('./DrawingModal'))
-const MindMapView = lazy(() => import('./MindMapView'))
-const SlidesView = lazy(() => import('./SlidesView'))
+const loadMarkdownPreview = () => import('./MarkdownPreview')
+const loadDrawingModal = () => import('./DrawingModal')
+const loadMindMapView = () => import('./MindMapView')
+const loadSlidesView = () => import('./SlidesView')
+
+const MarkdownPreview = lazy(loadMarkdownPreview)
+const DrawingModal = lazy(loadDrawingModal)
+const MindMapView = lazy(loadMindMapView)
+const SlidesView = lazy(loadSlidesView)
+
+/** Start fetching a lazy view as soon as a pointer/keyboard user shows intent.
+ * Errors are handled by the actual lazy view when the user opens it. */
+const prefetchView = (load: () => Promise<unknown>) => {
+  void load().catch(() => {})
+}
 
 // Same as CodeMirror's selectLine command, but without the trailing line
 // break, so the cursor stays on the selected line instead of moving to the
@@ -895,6 +906,8 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
           </button>
           <button
             onClick={() => setViewMode('preview')}
+            onPointerEnter={() => prefetchView(loadMarkdownPreview)}
+            onFocus={() => prefetchView(loadMarkdownPreview)}
             aria-pressed={viewMode === 'preview'}
             className={`shrink-0 whitespace-nowrap px-2 py-1.5 rounded text-sm font-medium transition-colors lg:px-3 lg:py-1 ${
               viewMode === 'preview'
@@ -907,6 +920,8 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
           </button>
           <button
             onClick={() => setViewMode('slides')}
+            onPointerEnter={() => prefetchView(loadSlidesView)}
+            onFocus={() => prefetchView(loadSlidesView)}
             aria-pressed={viewMode === 'slides'}
             className={`shrink-0 whitespace-nowrap px-2 py-1.5 rounded text-sm font-medium transition-colors lg:px-3 lg:py-1 ${
               viewMode === 'slides'
@@ -920,6 +935,8 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
           </button>
           <button
             onClick={() => setViewMode('mindmap')}
+            onPointerEnter={() => prefetchView(loadMindMapView)}
+            onFocus={() => prefetchView(loadMindMapView)}
             aria-pressed={viewMode === 'mindmap'}
             className={`shrink-0 whitespace-nowrap px-2 py-1.5 rounded text-sm font-medium transition-colors lg:px-3 lg:py-1 ${
               viewMode === 'mindmap'
@@ -934,6 +951,8 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
 
           <button
             onClick={() => setDrawingSession({ mode: 'new', label: createDrawingLabel() })}
+            onPointerEnter={() => prefetchView(loadDrawingModal)}
+            onFocus={() => prefetchView(loadDrawingModal)}
             className="shrink-0 whitespace-nowrap px-2 py-1.5 rounded text-sm bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors lg:px-3 lg:py-1"
             title={t('drawing.open')}
           >

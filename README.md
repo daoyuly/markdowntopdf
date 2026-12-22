@@ -183,9 +183,10 @@ MIT License
 
 ## 性能
 
-- 首屏入口 JS 由约 2.6MB 降至约 157KB（gzip 约 54KB）；首屏 HTML 内置同步样式与 `boot-screen`，脚本加载前即可显示加载界面，并由 App 挂载后移除。
+- 首屏入口 JS 由约 2.6MB 降至约 167KB（gzip 约 61KB）；首屏 HTML 内置同步样式与 `boot-screen`，脚本加载前即可显示加载界面，并由 App 挂载后移除。
 - 路由页面、编辑器、Markdown 预览、PDF 导出（文字版/回退版）和非内置语言包均按需加载：`React.lazy`、动态 `import()`。语言包仅内置 English、简体中文、繁體中文，其余 25 种在切换时加载。
-- `vite.config.ts` 生成 manifest，`scripts/prerender-seo.mjs` 为首页注入 Editor chunk 的 `modulepreload`；侧栏 logo 与 favicon 改用 4KB 的 WebP。
+- `vite.config.ts` 生成 manifest，`scripts/prerender-seo.mjs` 为首页注入 Editor chunk 的 `modulepreload`（兼容 Vite 的 hashed dynamic-entry manifest 结构）；侧栏 logo 与 favicon 改用 4KB 的 WebP。
+- Preview / 演示 / 思维导图 / 画图四个重型视图仍按需懒加载；指针悬停或键盘聚焦对应按钮时预取 chunk，不改变视图，也不影响首屏请求数。
 - Nginx 开启 `gzip_comp_level 6`，进一步降低 JS/CSS 传输体积。
 
 ## 编辑体验
@@ -234,4 +235,5 @@ MIT License
 - 导出全部：`web/scripts/export-all-check.mjs`（ZIP 内容、文件名去重/清理、manifest、未自动保存的当前编辑），说明见 `docs/export-all.md`。
 - 幻灯片内容抽取：`web/src/utils/slidesExtraction.test.ts`（分隔线/标题层级、围栏代码、引用定义、长节拆页、块分组），说明见 `docs/slides.md`。
 - 默认语言：`web/scripts/language-default-check.mjs`（未手动选择时跟随系统语言、自动检测不缓存、手动选择后持久化），说明见 `web/src/i18n/README.md`。
+- 性能：`web/scripts/performance-check.mjs`（Editor modulepreload、四个重型视图懒加载、hover/focus 预取），方案与基准见 `docs/performance.md`。
 - 可靠性与持久性：`web/scripts/storage-reliability-check.mjs`（刷新/跳转前 flush、配额失败恢复、1MB 文档、损坏数据回退、浏览器重启）；方案与结果见 `docs/reliability-test-plan.md`。

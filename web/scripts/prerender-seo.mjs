@@ -33,7 +33,14 @@ const baseHtml = await readFile(path.join(dist, 'index.html'), 'utf8')
 let editorPreload = ''
 try {
   const manifest = JSON.parse(await readFile(path.join(dist, 'manifest.json'), 'utf8'))
-  const editorChunk = manifest['src/components/Editor.tsx']
+  // Vite can emit a dynamic entry under a hashed key (for example
+  // "_Editor-abc123.js") instead of its source path. Look up both forms so
+  // the editor chunk is really discovered from the HTML before the app boots.
+  const editorChunk =
+    manifest['src/components/Editor.tsx'] ??
+    Object.values(manifest).find(
+      (entry) => entry.isDynamicEntry && /(?:^|\/)Editor-[^/]+\.js$/.test(entry.file)
+    )
   if (editorChunk?.file) {
     editorPreload = `<link rel="modulepreload" crossorigin href="/${editorChunk.file}">`
   }
