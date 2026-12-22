@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Sidebar from './components/Sidebar'
-import SiteFooterLinks from './components/SiteFooterLinks'
+import SiteFooter from './components/SiteFooter'
 import OfflineBanner from './components/OfflineBanner'
 import HelpPage from './pages/HelpPage'
 import TermsPage from './pages/TermsPage'
@@ -100,9 +100,7 @@ function App() {
               </Suspense>
             </div>
           </div>
-          <footer className="bg-white border-t border-gray-200 py-2 text-center">
-            <SiteFooterLinks />
-          </footer>
+          <SiteFooter />
           {showLoginModal && (
             <Suspense fallback={null}>
               <LoginModal 

@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router-dom'
 import { register as registerService } from '../services/register'
 // 正确导入logo图片
 import logoWebp from '../assets/logo.webp'
-import SiteFooterLinks from '../components/SiteFooterLinks'
+import SiteFooter from '../components/SiteFooter'
 import LanguageSwitcher from '../components/LanguageSwitcher'
 
 interface RegisterFormData {
@@ -65,10 +65,11 @@ const RegisterPage = () => {
   }
 
   return (
-    <div className="relative min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="relative min-h-screen bg-gray-50 flex flex-col">
       <div className="absolute top-4 right-4">
         <LanguageSwitcher />
       </div>
+      <div className="flex flex-1 flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         {/* Logo */}
         <div className="flex justify-center mb-6">
@@ -230,9 +231,8 @@ const RegisterPage = () => {
           </form>
         </div>
       </div>
-      <footer className="mt-8 text-center">
-        <SiteFooterLinks />
-      </footer>
+      </div>
+      <SiteFooter />
     </div>
   )
 }
