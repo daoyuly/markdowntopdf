@@ -589,3 +589,11 @@ WantedBy=multi-user.target
 - 修复：`ol` 显式透传 `start`（`<ol start={start}>`），继续使用 `list-decimal`。预览、PDF 与幻灯片共用该组件，因此全部生效；`slides-list-check.mjs` 还验证了两页演示各自从 5 / 10 开始及翻页。
 - 验证：`MarkdownDocument.test.ts` 新增 `<ol start="5">` 与列表文本断言；`slidesExtraction.test.ts`、`slideThemes.test.ts`、`editor-experience-check.mjs` 回归通过；`tsc --noEmit`、`npm run build` 通过（390 URL / 21.0 MB，SW `bc189b8f7784`）；新增 `web/scripts/slides-list-check.mjs` 本地 9 断言通过，0 console error。详阅 `docs/slides.md`。
 - 线上验证：`slides-list-check.mjs` 9 断言通过，0 console error；`current/REVISION` 与 HEAD 一致，`/health` 200，service active、`NRestarts=0`。测试注入 DNT，site_events 前后均为 MAX(id)=219、COUNT=219，无新增。
+
+### 修复：预览水印只覆盖首屏（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T121156Z`，`REVISION` 为 commit `a51840480ed166627158322a8e93144a49ef001c`。
+- 现象：长文档在预览中向下滚动后，水印只在当前屏幕出现，下一屏没有。根因：`WatermarkOverlay` 的平铺层固定为 `900×1400`，锚点也只按 1400px 生成。
+- 修复：移除固定尺寸内层，外层 `absolute inset-0` 覆盖完整预览内容；`useLayoutEffect` + `ResizeObserver` 读取实际 `clientWidth/clientHeight`，按整篇内容高度重新计算平铺锚点。内容、窗口宽度或图片高度变化时自动重算；启用/预览开关条件、`pointer-events-none` 和既有导出水印不变。新增 `data-watermark-overlay` 供自动化验证定位。
+- 验证：新增 `web/scripts/watermark-overlay-check.mjs` 10 断言（真实 Chrome）：60 节长文首屏可见、覆盖层与整篇高度一致、锚点越过旧的 1400px 固定区、滚到底部后水印仍可见、0 console error；`watermarkLayout.test.ts`、`watermarkStore.test.ts`、`editor-experience-check.mjs` 通过；`tsc --noEmit`、`npm run build` 通过（390 URL / 21.0 MB，SW `0605642c117a`）。详阅 `docs/watermark-overlay.md`。
+- 线上验证：`watermark-overlay-check.mjs` 10 断言通过，0 console error；`current/REVISION` 与 HEAD 一致，`/health` 200，service active、`NRestarts=0`。测试注入 DNT，site_events 前后均为 MAX(id)=220、COUNT=220，无新增。
