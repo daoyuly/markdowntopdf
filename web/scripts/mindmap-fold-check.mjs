@@ -73,50 +73,56 @@ try {
     '另一个正文',
   ].join('\n')
 
-  console.log('\n[1] The third level is folded by default')
+  console.log('\n[1] The second level is folded by default')
   await setDoc(markdown)
   await clickTab(zh.mindmap.title)
   await waitFor(() => evaluate(`Boolean(document.querySelector('[data-testid="mindmap-view"] .markmap-node'))`), 'mindmap rendered')
   const nodes = await nodeTexts()
-  assert(nodes.length === 5, 'only the root, two-level and three-level nodes are visible initially')
-  assert(nodes.includes('根主题') && nodes.includes('二级分支') && nodes.includes('三级分支'), 'the top three levels are visible')
-  assert(nodes.includes('另一个三级分支'), 'all third-level branches are rendered')
-  assert(!nodes.includes('四级条目') && !nodes.includes('五级条目'), 'descendants of a third-level node are hidden by default')
+  assert(nodes.length === 3, 'only the root and second-level nodes are visible initially')
+  assert(nodes.includes('根主题') && nodes.includes('二级分支') && nodes.includes('另一个二级分支'), 'the root and both second-level branches are visible')
+  assert(!nodes.includes('三级分支') && !nodes.includes('四级条目') && !nodes.includes('五级条目'), 'descendants of a second-level node are hidden by default')
   const foldedState = await evaluate(`(() => {
-    const node = Array.from(document.querySelectorAll('[data-testid="mindmap-view"] .markmap-node')).find((candidate) => candidate.textContent.trim() === '三级分支')
-    const parent = Array.from(document.querySelectorAll('[data-testid="mindmap-view"] .markmap-node')).find((candidate) => candidate.textContent.trim() === '二级分支')
+    const node = Array.from(document.querySelectorAll('[data-testid="mindmap-view"] .markmap-node')).find((candidate) => candidate.textContent.trim() === '二级分支')
+    const root = Array.from(document.querySelectorAll('[data-testid="mindmap-view"] .markmap-node')).find((candidate) => candidate.textContent.trim() === '根主题')
     return {
       depth: node?.__data__?.state?.depth,
       folded: node?.__data__?.payload?.fold === 1 && node.classList.contains('markmap-fold'),
-      parentFolded: Boolean(parent?.classList.contains('markmap-fold')),
+      rootFolded: Boolean(root?.classList.contains('markmap-fold')),
     }
   })()`)
-  assert(foldedState.depth === 3, 'the folded branch is at the third level, not the second')
-  assert(foldedState.folded === true, 'the third-level node carries the folded state')
-  assert(foldedState.parentFolded === false, 'the second level stays expanded by default')
+  assert(foldedState.depth === 2, 'the folded branch is at the second level, not the third')
+  assert(foldedState.folded === true, 'the second-level node carries the folded state')
+  assert(foldedState.rootFolded === false, 'the root stays expanded by default')
 
   console.log('\n[2] Clicking the fold circle reveals the next level')
+  await clickFoldCircle('二级分支')
+  await waitFor(() => evaluate(`Array.from(document.querySelectorAll('[data-testid="mindmap-view"] .markmap-node')).some((node) => node.textContent.trim() === '三级分支')`), 'third-level node appears')
+  let expandedNodes = await nodeTexts()
+  assert(expandedNodes.includes('三级分支'), 'expanding a second-level branch reveals its third-level child')
+  assert(!expandedNodes.includes('四级条目'), 'deeper descendants stay folded until their own branch is expanded')
+  assert(await evaluate(`(() => { const node = Array.from(document.querySelectorAll('[data-testid="mindmap-view"] .markmap-node')).find((candidate) => candidate.textContent.trim() === '二级分支'); return !node?.classList.contains('markmap-fold') })()`), 'the clicked branch is no longer folded')
+
   await clickFoldCircle('三级分支')
   await waitFor(() => evaluate(`Array.from(document.querySelectorAll('[data-testid="mindmap-view"] .markmap-node')).some((node) => node.textContent.trim() === '四级条目')`), 'fourth-level node appears')
-  let expandedNodes = await nodeTexts()
-  assert(expandedNodes.includes('四级条目'), 'expanding a third-level branch reveals its fourth-level child')
-  assert(!expandedNodes.includes('五级条目'), 'deeper descendants stay folded until their own branch is expanded')
-  assert(await evaluate(`(() => { const node = Array.from(document.querySelectorAll('[data-testid="mindmap-view"] .markmap-node')).find((candidate) => candidate.textContent.trim() === '三级分支'); return !node?.classList.contains('markmap-fold') })()`), 'the clicked branch is no longer folded')
-
+  expandedNodes = await nodeTexts()
+  assert(expandedNodes.includes('四级条目'), 'the third-level branch expands normally too')
+  assert(!expandedNodes.includes('五级条目'), 'the fifth level stays folded until the fourth-level branch is expanded')
   await clickFoldCircle('四级条目')
   await waitFor(() => evaluate(`Array.from(document.querySelectorAll('[data-testid="mindmap-view"] .markmap-node')).some((node) => node.textContent.trim() === '五级条目')`), 'fifth-level node appears')
+  await clickFoldCircle('另一个二级分支')
+  await waitFor(() => evaluate(`Array.from(document.querySelectorAll('[data-testid="mindmap-view"] .markmap-node')).some((node) => node.textContent.trim() === '另一个三级分支')`), 'other second-level branch expands')
   expandedNodes = await nodeTexts()
   assert(expandedNodes.includes('五级条目'), 'the fourth-level branch expands normally too')
   assert(expandedNodes.length === 7, 'expanding reveals all seven mindmap nodes')
 
-  console.log('\n[3] Re-entering the view restores the default third-level fold')
+  console.log('\n[3] Re-entering the view restores the default second-level fold')
   await clickTab(zh.editor.editor)
   await waitFor(() => evaluate(`Boolean(document.querySelector('.cm-content'))`), 'editor after mindmap')
   await clickTab(zh.mindmap.title)
   await waitFor(() => evaluate(`Boolean(document.querySelector('[data-testid="mindmap-view"] .markmap-node'))`), 'mindmap rebuilt')
   const rebuiltNodes = await nodeTexts()
-  assert(rebuiltNodes.length === 5, 'recreated mindmap returns to the same default fold')
-  assert(!rebuiltNodes.includes('四级条目'), 'deeper nodes are hidden again after re-entering the mindmap')
+  assert(rebuiltNodes.length === 3, 'recreated mindmap returns to the same default fold')
+  assert(!rebuiltNodes.includes('三级分支'), 'deeper nodes are hidden again after re-entering the mindmap')
 
   console.log('\nproblems captured:', problems.length)
   problems.forEach((p) => console.log(p))

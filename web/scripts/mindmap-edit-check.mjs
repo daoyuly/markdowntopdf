@@ -68,6 +68,15 @@ try {
   }
   const nodeTexts = () => evaluate(`Array.from(document.querySelectorAll('[data-testid="mindmap-view"] .markmap-node')).map((n) => n.textContent.trim())`)
   const nodeExists = (text) => evaluate(`Array.from(document.querySelectorAll('[data-testid="mindmap-view"] .markmap-node')).some((n) => n.textContent.trim() === ${JSON.stringify(text)})`)
+  const revealNode = async (text) => {
+    const start = Date.now()
+    while (Date.now() - start < 30000) {
+      await expandFoldedNodes()
+      if (await nodeExists(text)) return
+      await sleep(120)
+    }
+    throw new Error('TIMEOUT: node did not become visible: ' + text)
+  }
   const clickNode = async (text) => {
     const ok = await evaluate(`(() => { const g = Array.from(document.querySelectorAll('[data-testid="mindmap-view"] .markmap-node')).find((n) => n.textContent.trim() === ${JSON.stringify(text)}); if (!g) return false; g.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window })); return true })()`)
     if (!ok) throw new Error('node not found: ' + text)
@@ -98,11 +107,11 @@ try {
   await sleep(500)
   assert(await evaluate(`(() => { const s = document.querySelector('[data-testid="mindmap-svg"]').getBoundingClientRect(); return Array.from(document.querySelectorAll('.markmap-node')).every((n) => { const r = n.getBoundingClientRect(); return r.left >= s.left - 1 && r.right <= s.right + 1 && r.top >= s.top - 1 && r.bottom <= s.bottom + 1; }); })()`), 'auto-fit keeps the entire initial mindmap inside the canvas')
   let nodes = await nodeTexts()
-  assert(nodes.length === 6 && nodes.includes('需求') && nodes.includes('竞品分析'), 'mindmap initially folds deeper branches')
-  assert(!nodes.includes('访谈记录'), 'the fourth-level child is hidden by the default third-level fold')
+  assert(nodes.length === 3 && nodes.includes('需求') && nodes.includes('设计'), 'mindmap initially folds deeper branches')
+  assert(!nodes.includes('用户调研') && !nodes.includes('竞品分析') && !nodes.includes('访谈记录'), 'the second-level fold hides its list children and deeper nodes')
   assert(
-    await evaluate(`(() => { const node = Array.from(document.querySelectorAll('[data-testid="mindmap-view"] .markmap-node')).find((candidate) => candidate.textContent.trim() === '用户调研'); return Boolean(node?.classList.contains('markmap-fold') && node.__data__?.payload?.fold === 1) })()`),
-    'the third-level branch 用户调研 is folded by default'
+    await evaluate(`(() => { const node = Array.from(document.querySelectorAll('[data-testid="mindmap-view"] .markmap-node')).find((candidate) => candidate.textContent.trim() === '需求'); return Boolean(node?.classList.contains('markmap-fold') && node.__data__?.payload?.fold === 1 && node.__data__?.state?.depth === 2) })()`),
+    'the second-level branch 需求 is folded by default'
   )
   await expandFoldedNodes()
   await waitFor(() => nodeExists('访谈记录'), 'expanded branch shows its nested child')
@@ -138,7 +147,7 @@ try {
   assert((await dialogValue()) === '**竞品**分析', 'edit prefill keeps inline Markdown source')
   await setDialogValue('**竞品**对标')
   await saveDialog()
-  await waitFor(() => nodeExists('竞品对标'), 'edited inline node appears')
+  await revealNode('竞品对标')
   await tabAndWaitEditor()
   doc = await getDoc()
   assert(doc.includes('- **竞品**对标') && !doc.includes('**竞品**分析'), 'inline Markdown markup is preserved in writeback')
@@ -153,8 +162,7 @@ try {
   await setDialogValue('新增条目')
   assert((await evaluate(`document.querySelector('[role="dialog"] button[type="submit"]').disabled`)) === false, 'non-empty child text can be saved')
   await saveDialog()
-  await waitFor(() => nodeExists('新增条目'), 'new child appears')
-  await expandFoldedNodes()
+  await revealNode('新增条目')
   nodes = await nodeTexts()
   assert(nodes.length === 8 && nodes.includes('用户调研') && nodes.includes('竞品对标'), 'adding a child keeps every existing mindmap node')
   await tabAndWaitEditor()
@@ -169,7 +177,7 @@ try {
   await waitFor(dialogOpen, 'list edit dialog opens')
   await setDialogValue('用户访谈')
   await saveDialog()
-  await waitFor(() => nodeExists('用户访谈'), 'list item rename appears')
+  await revealNode('用户访谈')
   await tabAndWaitEditor()
   doc = await getDoc()
   assert(doc.includes('- 用户访谈\n  - 访谈记录'), 'list item rename keeps its nested child and marker')
@@ -179,10 +187,7 @@ try {
   await waitFor(dialogOpen, 'add nested child dialog opens')
   await setDialogValue('访谈补充')
   await saveDialog()
-  await waitFor(async () => !(await nodeExists('访谈记录')), 'rebuilt map applies the default fold')
-  await waitFor(() => nodeExists('用户访谈'), 'rebuilt map shows the parent branch')
-  await expandFoldedNodes()
-  await waitFor(() => nodeExists('访谈补充'), 'nested child appears')
+  await revealNode('访谈补充')
   await tabAndWaitEditor()
   doc = await getDoc()
   assert(doc.includes('- 用户访谈\n  - 访谈记录\n  - 访谈补充'), 'nested child gets the correct list indentation')
@@ -193,8 +198,7 @@ try {
   await clickNode('访谈记录')
   await clickText(zh.mindmap.deleteNode)
   await waitFor(async () => !(await nodeExists('访谈记录')), 'deleted leaf disappears')
-  await waitFor(() => nodeExists('用户访谈'), 'parent branch is present after deletion')
-  await expandFoldedNodes()
+  await revealNode('访谈补充')
   assert((await nodeTexts()).includes('访谈补充'), 'deleting a leaf keeps its sibling')
   await tabAndWaitEditor()
   doc = await getDoc()
@@ -203,6 +207,7 @@ try {
   await clickNode('设计')
   await clickText(zh.mindmap.deleteNode)
   await waitFor(async () => !(await nodeExists('设计')), 'deleted heading disappears')
+  await expandFoldedNodes()
   assert(!(await nodeTexts()).includes('原型设计'), 'deleting a heading removes its whole subtree from the mindmap')
   await tabAndWaitEditor()
   doc = await getDoc()
@@ -248,7 +253,7 @@ try {
   await waitFor(dialogOpen, 'heading add dialog opens')
   await setDialogValue('新标题')
   await saveDialog()
-  await waitFor(() => nodeExists('新标题'), 'new heading child appears')
+  await revealNode('新标题')
   await tabAndWaitEditor()
   const headingDoc = await getDoc()
   assert(headingDoc.includes('### 新标题'), 'child of a heading with subheadings is written as a nested heading')

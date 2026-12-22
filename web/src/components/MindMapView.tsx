@@ -153,7 +153,7 @@ const MindMapView = ({ content, documentName, onChange }: MindMapViewProps) => {
           duration: 220,
           fitRatio: 0.9,
           maxWidth: 320,
-          initialExpandLevel: 3,
+          initialExpandLevel: 2,
           spacingHorizontal: 64,
           spacingVertical: 6,
           paddingX: 10,

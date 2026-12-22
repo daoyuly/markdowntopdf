@@ -41,6 +41,20 @@ try {
   const setDoc = async (text) => { await evaluate(`(() => { const v = document.querySelector('.cm-content').cmView.view; v.dispatch({ changes: { from: 0, to: v.state.doc.length, insert: ${JSON.stringify(text)} }, selection: { anchor: 0 } }); })()`); await waitFor(async () => (await getDoc()) === text, 'set doc') }
   const clickTab = async (label) => { const ok = await evaluate(`(() => { const b = Array.from(document.querySelectorAll('button')).find((x) => x.textContent.trim() === ${JSON.stringify(label)}); if (!b) return false; b.click(); return true })()`); if (!ok) throw new Error('tab not found: ' + label) }
   const nodeTexts = () => evaluate(`Array.from(document.querySelectorAll('[data-testid="mindmap-view"] .markmap-node')).map((n) => n.textContent.trim())`)
+  const expandFoldedNodes = async () => {
+    for (let pass = 0; pass < 20; pass += 1) {
+      const clicked = await evaluate(`(() => {
+        const node = Array.from(document.querySelectorAll('[data-testid="mindmap-view"] .markmap-node.markmap-fold')).find((candidate) => candidate.__data__?.children?.length)
+        const circle = node?.querySelector('circle')
+        if (!circle) return false
+        circle.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }))
+        return true
+      })()`)
+      if (!clicked) return
+      await sleep(260)
+    }
+    throw new Error('mindmap did not expand all folded branches')
+  }
 
   await send('Page.enable'); await send('Runtime.enable')
   await send('Page.addScriptToEvaluateOnNewDocument', { source: "try { if (!localStorage.getItem('i18nextLng')) localStorage.setItem('i18nextLng', 'zh'); Object.defineProperty(Navigator.prototype, 'doNotTrack', { configurable: true, get: () => '1' }) } catch (e) {}" })
@@ -54,7 +68,13 @@ try {
   await clickTab(zh.mindmap.title)
   await waitFor(() => evaluate(`Boolean(document.querySelector('[data-testid="mindmap-view"] .markmap-node'))`), 'mindmap rendered')
   assert(await evaluate(`document.querySelector('button[aria-pressed="true"]')?.textContent.trim() === ${JSON.stringify(zh.mindmap.title)}`), 'mindmap tab is active')
-  const nodes = await nodeTexts()
+  let nodes = await nodeTexts()
+  assert(nodes.length === 4 && nodes.includes('产品规划') && nodes.includes('需求'), 'the second-level branches start folded')
+  assert(!nodes.includes('用户调研') && !nodes.includes('前端'), 'the second-level fold hides its child nodes')
+  assert(await evaluate(`(() => { const node = Array.from(document.querySelectorAll('[data-testid="mindmap-view"] .markmap-node')).find((candidate) => candidate.textContent.trim() === '需求'); return Boolean(node?.classList.contains('markmap-fold') && node.__data__?.state?.depth === 2) })()`), 'a second-level node is folded at depth 2')
+  await expandFoldedNodes()
+  await waitFor(async () => (await nodeTexts()).length === 9, 'expanded mindmap shows all nodes')
+  nodes = await nodeTexts()
   for (const label of ['产品规划', '需求', '用户调研', '竞品分析', '设计', '原型设计', '开发', '前端', '后端']) assert(nodes.includes(label), 'node: ' + label)
   assert(nodes.length === 9, 'the mindmap contains all 9 heading/list nodes')
   assert(await evaluate(`Boolean(document.querySelector('[data-testid="mindmap-svg"]')) && document.querySelector('[data-testid="mindmap-svg"]').getBoundingClientRect().width > 300`), 'mindmap SVG is visible')
