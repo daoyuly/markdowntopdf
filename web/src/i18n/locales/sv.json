@@ -75,7 +75,11 @@
       "quote": "Citat",
       "link": "Länk",
       "image": "Bild",
-      "horizontalRule": "Horisontell regel"
+      "horizontalRule": "Horisontell regel",
+      "fontSize": "Textstorlek",
+      "fontSizeDecrease": "Minska textstorleken",
+      "fontSizeIncrease": "Öka textstorleken",
+      "fontSizeReset": "Återställ textstorleken"
     }
   },
   "documents": {

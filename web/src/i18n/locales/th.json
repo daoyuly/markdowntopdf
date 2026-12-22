@@ -75,7 +75,11 @@
       "quote": "อ้างอิง",
       "link": "ลิงค์",
       "image": "ภาพ",
-      "horizontalRule": "เส้นแนวนอน"
+      "horizontalRule": "เส้นแนวนอน",
+      "fontSize": "ขนาดตัวอักษร",
+      "fontSizeDecrease": "ลดขนาดตัวอักษร",
+      "fontSizeIncrease": "เพิ่มขนาดตัวอักษร",
+      "fontSizeReset": "รีเซ็ตขนาดตัวอักษร"
     }
   },
   "documents": {

@@ -75,7 +75,11 @@
       "quote": "ציטוט",
       "link": "קישור",
       "image": "תְמוּנָה",
-      "horizontalRule": "כלל אופקי"
+      "horizontalRule": "כלל אופקי",
+      "fontSize": "גודל גופן",
+      "fontSizeDecrease": "הקטן גופן",
+      "fontSizeIncrease": "הגדל גופן",
+      "fontSizeReset": "איפוס גודל גופן"
     }
   },
   "documents": {

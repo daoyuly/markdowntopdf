@@ -75,7 +75,11 @@
       "quote": "उद्धरण",
       "link": "लिंक",
       "image": "छवि",
-      "horizontalRule": "क्षैतिज रेखा"
+      "horizontalRule": "क्षैतिज रेखा",
+      "fontSize": "फ़ॉन्ट आकार",
+      "fontSizeDecrease": "फ़ॉन्ट आकार घटाएँ",
+      "fontSizeIncrease": "फ़ॉन्ट आकार बढ़ाएँ",
+      "fontSizeReset": "फ़ॉन्ट आकार रीसेट करें"
     }
   },
   "documents": {

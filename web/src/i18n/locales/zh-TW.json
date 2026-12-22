@@ -75,7 +75,11 @@
       "quote": "引用",
       "link": "連結",
       "image": "圖片",
-      "horizontalRule": "水平分隔線"
+      "horizontalRule": "水平分隔線",
+      "fontSize": "字級",
+      "fontSizeDecrease": "縮小字級",
+      "fontSizeIncrease": "放大字級",
+      "fontSizeReset": "重設字級"
     }
   },
   "documents": {

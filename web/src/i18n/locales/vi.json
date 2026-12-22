@@ -75,7 +75,11 @@
       "quote": "Trích dẫn",
       "link": "Liên kết",
       "image": "Hình ảnh",
-      "horizontalRule": "Đường kẻ ngang"
+      "horizontalRule": "Đường kẻ ngang",
+      "fontSize": "Cỡ chữ",
+      "fontSizeDecrease": "Giảm cỡ chữ",
+      "fontSizeIncrease": "Tăng cỡ chữ",
+      "fontSizeReset": "Đặt lại cỡ chữ"
     }
   },
   "documents": {

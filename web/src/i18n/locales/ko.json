@@ -75,7 +75,11 @@
       "quote": "인용",
       "link": "링크",
       "image": "이미지",
-      "horizontalRule": "가로 구분선"
+      "horizontalRule": "가로 구분선",
+      "fontSize": "글자 크기",
+      "fontSizeDecrease": "글자 크기 줄이기",
+      "fontSizeIncrease": "글자 크기 늘리기",
+      "fontSizeReset": "글자 크기 초기화"
     }
   },
   "documents": {

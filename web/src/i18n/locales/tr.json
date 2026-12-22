@@ -75,7 +75,11 @@
       "quote": "Alıntı",
       "link": "Bağlantı",
       "image": "Resim",
-      "horizontalRule": "Yatay kural"
+      "horizontalRule": "Yatay kural",
+      "fontSize": "Yazı tipi boyutu",
+      "fontSizeDecrease": "Yazı tipi boyutunu küçült",
+      "fontSizeIncrease": "Yazı tipi boyutunu büyüt",
+      "fontSizeReset": "Yazı tipi boyutunu sıfırla"
     }
   },
   "documents": {

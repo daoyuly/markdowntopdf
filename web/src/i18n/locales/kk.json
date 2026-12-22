@@ -75,7 +75,11 @@
       "quote": "Дәйексөз",
       "link": "Сілтеме",
       "image": "Кескін",
-      "horizontalRule": "Көлденең ереже"
+      "horizontalRule": "Көлденең ереже",
+      "fontSize": "Қаріп өлшемі",
+      "fontSizeDecrease": "Қаріпті кішірейту",
+      "fontSizeIncrease": "Қаріпті үлкейту",
+      "fontSizeReset": "Қаріп өлшемін қалпына келтіру"
     }
   },
   "documents": {

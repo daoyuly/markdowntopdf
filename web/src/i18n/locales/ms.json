@@ -75,7 +75,11 @@
       "quote": "Petikan",
       "link": "Pautan",
       "image": "Imej",
-      "horizontalRule": "Peraturan mendatar"
+      "horizontalRule": "Peraturan mendatar",
+      "fontSize": "Saiz fon",
+      "fontSizeDecrease": "Kecilkan saiz fon",
+      "fontSizeIncrease": "Besarkan saiz fon",
+      "fontSizeReset": "Tetapkan semula saiz fon"
     }
   },
   "documents": {

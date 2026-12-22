@@ -75,7 +75,11 @@
       "quote": "Ишлэл",
       "link": "Холбоос",
       "image": "Зураг",
-      "horizontalRule": "Хэвтээ дүрэм"
+      "horizontalRule": "Хэвтээ дүрэм",
+      "fontSize": "Фонтын хэмжээ",
+      "fontSizeDecrease": "Фонтыг багасгах",
+      "fontSizeIncrease": "Фонтыг томсгох",
+      "fontSizeReset": "Фонтын хэмжээг сэргээх"
     }
   },
   "documents": {

@@ -94,7 +94,7 @@ const Sidebar = ({ onLoginClick }: SidebarProps) => {
                   />
                   <span className="truncate text-sm">{title}</span>
                 </span>
-                <span className="mt-0.5 block pl-5 text-[11px] text-gray-400">
+                <span className="mt-0.5 block pl-5 text-[0.6875rem] text-gray-400">
                   {formatDocumentTime(document.updatedAt, Date.now(), locale)}
                 </span>
               </button>
@@ -113,7 +113,7 @@ const Sidebar = ({ onLoginClick }: SidebarProps) => {
       </div>
 
       <div className="border-t border-gray-700 p-3">
-        <p className="text-[11px] text-gray-500 pb-2">{t('documents.savedNote')}</p>
+        <p className="text-[0.6875rem] text-gray-500 pb-2">{t('documents.savedNote')}</p>
         {!isLoggedIn ? (
           <button
             type="button"

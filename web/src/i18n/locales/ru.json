@@ -75,7 +75,11 @@
       "quote": "Цитата",
       "link": "Ссылка",
       "image": "Изображение",
-      "horizontalRule": "Горизонтальное правило"
+      "horizontalRule": "Горизонтальное правило",
+      "fontSize": "Размер шрифта",
+      "fontSizeDecrease": "Уменьшить шрифт",
+      "fontSizeIncrease": "Увеличить шрифт",
+      "fontSizeReset": "Сбросить размер шрифта"
     }
   },
   "documents": {

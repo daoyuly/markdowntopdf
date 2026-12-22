@@ -75,7 +75,11 @@
       "quote": "اقتباس",
       "link": "رابط",
       "image": "صورة",
-      "horizontalRule": "خط أفقي"
+      "horizontalRule": "خط أفقي",
+      "fontSize": "حجم الخط",
+      "fontSizeDecrease": "تصغير حجم الخط",
+      "fontSizeIncrease": "تكبير حجم الخط",
+      "fontSizeReset": "إعادة تعيين حجم الخط"
     }
   },
   "documents": {

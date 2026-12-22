@@ -75,7 +75,11 @@
       "quote": "Цитата",
       "link": "Посилання",
       "image": "Зображення",
-      "horizontalRule": "Горизонтальна лінійка"
+      "horizontalRule": "Горизонтальна лінійка",
+      "fontSize": "Розмір шрифту",
+      "fontSizeDecrease": "Зменшити шрифт",
+      "fontSizeIncrease": "Збільшити шрифт",
+      "fontSizeReset": "Скинути розмір шрифту"
     }
   },
   "documents": {

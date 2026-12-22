@@ -1,6 +1,11 @@
 import { lazy, Suspense, useState, useEffect, useRef, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { flushWorkspaceSave, useEditorStore } from '../stores/editorStore'
+import {
+  FONT_SCALE_MAX,
+  FONT_SCALE_MIN,
+  useFontScaleStore,
+} from '../stores/fontScaleStore'
 import { DEFAULT_DOCUMENT_TITLE } from '../utils/localDocuments'
 import {
   toggleBullet,
@@ -67,6 +72,7 @@ interface PendingToolbarPlaceholder {
 const Editor = () => {
   const { t } = useTranslation()
   const { content, setContent, addDocument, activeDocumentId } = useEditorStore()
+  const fontScale = useFontScaleStore((state) => state.scale)
   const [isPreview, setIsPreview] = useState(false)
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [showDrawing, setShowDrawing] = useState(false)
@@ -207,7 +213,7 @@ const Editor = () => {
     // 主题样式
     EditorView.theme({
       "&": {
-        fontSize: "14px",
+        fontSize: "0.875rem",
         fontFamily: "'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace",
         height: "100%",
       },
@@ -336,6 +342,11 @@ const Editor = () => {
       editorViewRef.current.dispatch(transaction)
     }
   }, [content, isPreview])
+
+  // 字号变化后让 CodeMirror 重新测量字体和行高。
+  useEffect(() => {
+    editorViewRef.current?.requestMeasure()
+  }, [fontScale])
 
   // 处理窗口大小变化
   useEffect(() => {
@@ -604,6 +615,45 @@ const Editor = () => {
           aria-label={t('editor.toolbar.horizontalRule')}
         >
           <Minus size={16} />
+        </button>
+      </div>
+
+      <div className="w-px h-8 bg-gray-300 mx-1" />
+
+      <div
+        className="flex items-center gap-0.5 ml-auto"
+        role="group"
+        aria-label={t('editor.toolbar.fontSize')}
+      >
+        <button
+          type="button"
+          onClick={() => useFontScaleStore.getState().decrease()}
+          disabled={fontScale <= FONT_SCALE_MIN + 0.001}
+          className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800 disabled:opacity-40 disabled:cursor-not-allowed font-semibold"
+          title={t('editor.toolbar.fontSizeDecrease')}
+          aria-label={t('editor.toolbar.fontSizeDecrease')}
+        >
+          A−
+        </button>
+        <button
+          type="button"
+          onClick={() => useFontScaleStore.getState().reset()}
+          className="min-w-[3.25rem] px-2 py-2 rounded text-xs text-gray-600 hover:bg-gray-200 tabular-nums"
+          title={t('editor.toolbar.fontSizeReset')}
+          aria-label={t('editor.toolbar.fontSizeReset')}
+          aria-live="polite"
+        >
+          {Math.round(fontScale * 100)}%
+        </button>
+        <button
+          type="button"
+          onClick={() => useFontScaleStore.getState().increase()}
+          disabled={fontScale >= FONT_SCALE_MAX - 0.001}
+          className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800 disabled:opacity-40 disabled:cursor-not-allowed font-semibold"
+          title={t('editor.toolbar.fontSizeIncrease')}
+          aria-label={t('editor.toolbar.fontSizeIncrease')}
+        >
+          A+
         </button>
       </div>
     </div>

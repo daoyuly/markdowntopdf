@@ -75,7 +75,11 @@
       "quote": "Kutipan",
       "link": "Link",
       "image": "Gambar",
-      "horizontalRule": "Aturan horisontal"
+      "horizontalRule": "Aturan horisontal",
+      "fontSize": "Ukuran font",
+      "fontSizeDecrease": "Perkecil ukuran font",
+      "fontSizeIncrease": "Perbesar ukuran font",
+      "fontSizeReset": "Atur ulang ukuran font"
     }
   },
   "documents": {

@@ -75,7 +75,11 @@
       "quote": "Citation",
       "link": "Lien",
       "image": "Image",
-      "horizontalRule": "Ligne horizontale"
+      "horizontalRule": "Ligne horizontale",
+      "fontSize": "Taille du texte",
+      "fontSizeDecrease": "Réduire la taille du texte",
+      "fontSizeIncrease": "Augmenter la taille du texte",
+      "fontSizeReset": "Réinitialiser la taille du texte"
     }
   },
   "documents": {

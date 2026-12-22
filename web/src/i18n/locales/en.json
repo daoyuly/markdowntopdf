@@ -75,7 +75,11 @@
       "quote": "Quote",
       "link": "Link",
       "image": "Image",
-      "horizontalRule": "Horizontal rule"
+      "horizontalRule": "Horizontal rule",
+      "fontSize": "Font size",
+      "fontSizeDecrease": "Decrease font size",
+      "fontSizeIncrease": "Increase font size",
+      "fontSizeReset": "Reset font size"
     }
   },
   "documents": {

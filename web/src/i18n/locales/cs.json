@@ -75,7 +75,11 @@
       "quote": "Citace",
       "link": "Odkaz",
       "image": "Obraz",
-      "horizontalRule": "Horizontální pravidlo"
+      "horizontalRule": "Horizontální pravidlo",
+      "fontSize": "Velikost písma",
+      "fontSizeDecrease": "Zmenšit písmo",
+      "fontSizeIncrease": "Zvětšit písmo",
+      "fontSizeReset": "Obnovit velikost písma"
     }
   },
   "documents": {

@@ -4,6 +4,7 @@ import { AlertCircle, Check, Download, LogIn, Upload, Loader2, Stamp } from 'luc
 import { useAuthStore } from '../stores/authStore'
 import { useEditorStore } from '../stores/editorStore'
 import { useWatermarkStore } from '../stores/watermarkStore'
+import { withNeutralFontScale } from '../stores/fontScaleStore'
 import { formatClockTime } from '../utils/localDocuments'
 import { trackStatEvent } from '../services/analytics'
 import { Link } from 'react-router-dom'
@@ -50,17 +51,21 @@ const EditorHeader = () => {
 
     setIsExporting(true)
     try {
-      try {
-        const { generateTextPDF } = await import('../utils/textPdfGenerator')
-        await generateTextPDF(content, documentName)
-      } catch (textError) {
-        // Keep exporting even if the vector pipeline is unavailable (for
-        // example an old browser without WASM). The screenshot path is the
-        // last-resort fallback; the text path is the default.
-        console.error('Text PDF export failed; falling back to image PDF:', textError)
-        const { generatePDF } = await import('../utils/pdfGenerator')
-        await generatePDF(content, documentName)
-      }
+      // The PDF has its own fixed typography; do not let the reading font
+      // scale change page breaks or heading sizes while exporting.
+      await withNeutralFontScale(async () => {
+        try {
+          const { generateTextPDF } = await import('../utils/textPdfGenerator')
+          await generateTextPDF(content, documentName)
+        } catch (textError) {
+          // Keep exporting even if the vector pipeline is unavailable (for
+          // example an old browser without WASM). The screenshot path is the
+          // last-resort fallback; the text path is the default.
+          console.error('Text PDF export failed; falling back to image PDF:', textError)
+          const { generatePDF } = await import('../utils/pdfGenerator')
+          await generatePDF(content, documentName)
+        }
+      })
       trackStatEvent('pdf_export')
     } catch (err) {
       console.error('PDF generation failed:', err)

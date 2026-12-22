@@ -75,7 +75,11 @@
       "quote": "Citaat",
       "link": "Link",
       "image": "Afbeelding",
-      "horizontalRule": "Horizontale regel"
+      "horizontalRule": "Horizontale regel",
+      "fontSize": "Lettergrootte",
+      "fontSizeDecrease": "Lettergrootte verkleinen",
+      "fontSizeIncrease": "Lettergrootte vergroten",
+      "fontSizeReset": "Lettergrootte herstellen"
     }
   },
   "documents": {

@@ -75,7 +75,11 @@
       "quote": "Cytat",
       "link": "Łącze",
       "image": "Obraz",
-      "horizontalRule": "Reguła pozioma"
+      "horizontalRule": "Reguła pozioma",
+      "fontSize": "Rozmiar czcionki",
+      "fontSizeDecrease": "Zmniejsz czcionkę",
+      "fontSizeIncrease": "Powiększ czcionkę",
+      "fontSizeReset": "Przywróć rozmiar czcionki"
     }
   },
   "documents": {
