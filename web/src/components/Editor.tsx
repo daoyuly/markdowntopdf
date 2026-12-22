@@ -1,13 +1,13 @@
 import { lazy, Suspense, useState, useEffect, useRef, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useEditorStore } from '../stores/editorStore'
+import { flushWorkspaceSave, useEditorStore } from '../stores/editorStore'
 import { DEFAULT_DOCUMENT_TITLE } from '../utils/localDocuments'
 import FileUploader from './FileUploader'
 import EditorHeader from './EditorHeader'
 import { EditorView } from '@codemirror/view'
 import { EditorSelection, EditorState } from '@codemirror/state'
 import { markdown } from '@codemirror/lang-markdown'
-import { defaultKeymap, history, historyKeymap } from '@codemirror/commands'
+import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands'
 import { searchKeymap, highlightSelectionMatches } from '@codemirror/search'
 import { foldGutter, indentOnInput, bracketMatching, foldKeymap } from '@codemirror/language'
 import { lineNumbers, highlightActiveLineGutter, highlightSpecialChars, drawSelection, dropCursor, rectangularSelection, crosshairCursor, highlightActiveLine, keymap as cmKeymap } from '@codemirror/view'
@@ -55,6 +55,9 @@ const Editor = () => {
   const [isFullscreen, setIsFullscreen] = useState(false)
   const editorRef = useRef<HTMLDivElement>(null)
   const editorViewRef = useRef<EditorView | null>(null)
+  const editorDocIdRef = useRef<string | null>(null)
+  const editorStateCacheRef = useRef(new Map<string, EditorState>())
+  const editorScrollCacheRef = useRef(new Map<string, number>())
 
   // 创建CodeMirror扩展配置
   const createExtensions = useCallback(() => {
@@ -152,6 +155,8 @@ const Editor = () => {
     
     // 键盘快捷键
     cmKeymap.of([
+      { key: 'Mod-s', run: () => { flushWorkspaceSave(); return true } },
+      indentWithTab,
       { key: 'Alt-l', mac: 'Ctrl-l', run: selectLineContent },
       ...closeBracketsKeymap,
       ...defaultKeymap,
@@ -219,36 +224,60 @@ const Editor = () => {
     ]
   }, [setContent])
 
+  const saveEditorState = useCallback(() => {
+    const view = editorViewRef.current
+    const docId = editorDocIdRef.current
+    if (!view || !docId) return
+    editorStateCacheRef.current.set(docId, view.state)
+    editorScrollCacheRef.current.set(docId, view.scrollDOM.scrollTop)
+  }, [])
+
   // 清理编辑器
   const cleanupEditor = useCallback(() => {
+    saveEditorState()
     if (editorViewRef.current) {
       editorViewRef.current.destroy()
       editorViewRef.current = null
     }
-  }, [])
+    editorDocIdRef.current = null
+  }, [saveEditorState])
 
-  // 初始化（或重建）编辑器。切换文档时也重建，避免把上一个文档的撤销历史带过来。
+  // 初始化（或重建）编辑器。每个文档保留自己的撤销历史和滚动位置，
+  // 但不会把其他文档的历史或内容带过来。
   const initializeEditor = useCallback(() => {
     if (!editorRef.current) return
 
     // 先清理现有编辑器
     cleanupEditor()
 
-    const state = EditorState.create({
-      // 从最新状态读取，避免切换/导入文档后拿到旧的 content
-      doc: useEditorStore.getState().content,
-      extensions: createExtensions()
-    })
-    
+    const docId = useEditorStore.getState().activeDocumentId
+    const doc = useEditorStore.getState().content
+    const cached = editorStateCacheRef.current.get(docId)
+    const state =
+      cached && cached.doc.toString() === doc
+        ? cached
+        : EditorState.create({
+            // 从最新状态读取，避免切换/导入文档后拿到旧的 content
+            doc,
+            extensions: createExtensions()
+          })
+
     const view = new EditorView({
       state,
       parent: editorRef.current
     })
-    
+
     editorViewRef.current = view
-    
-    // 确保编辑器正确渲染
-    requestAnimationFrame(() => editorViewRef.current?.requestMeasure())
+    editorDocIdRef.current = docId
+    const scrollTop = editorScrollCacheRef.current.get(docId)
+
+    // 确保编辑器正确渲染，并恢复该文档上次的滚动位置与焦点。
+    requestAnimationFrame(() => {
+      if (editorViewRef.current !== view) return
+      view.requestMeasure()
+      if (scrollTop !== undefined) view.scrollDOM.scrollTop = scrollTop
+      view.focus()
+    })
   }, [createExtensions, cleanupEditor])
 
   // 进入编辑模式或切换当前文档时，重建编辑器
@@ -301,6 +330,7 @@ const Editor = () => {
       changes: { from, to, insert: newText },
       selection: { anchor: from + before.length, head: from + before.length + selectedText.length }
     })
+    editorViewRef.current.focus()
   }, [])
 
 
@@ -322,12 +352,20 @@ const Editor = () => {
 
   // 工具栏组件
   const Toolbar = () => (
-    <div className="bg-gray-50 border-b border-gray-200 p-2 flex flex-wrap gap-1">
+    <div
+      className="bg-gray-50 border-b border-gray-200 p-2 flex flex-wrap gap-1"
+      onMouseDown={(event) => {
+        // Keep the selection/focus in the editor when a toolbar button is
+        // pressed; otherwise typing would stop until the user clicks back.
+        if ((event.target as HTMLElement).closest('button')) event.preventDefault()
+      }}
+    >
       <div className="flex items-center gap-1">
         <button
           onClick={toolbarActions.heading1}
           className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
           title={t('editor.toolbar.heading1')}
+          aria-label={t('editor.toolbar.heading1')}
         >
           <Heading1 size={16} />
         </button>
@@ -335,6 +373,7 @@ const Editor = () => {
           onClick={toolbarActions.heading2}
           className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
           title={t('editor.toolbar.heading2')}
+          aria-label={t('editor.toolbar.heading2')}
         >
           <Heading2 size={16} />
         </button>
@@ -342,6 +381,7 @@ const Editor = () => {
           onClick={toolbarActions.heading3}
           className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
           title={t('editor.toolbar.heading3')}
+          aria-label={t('editor.toolbar.heading3')}
         >
           <Heading3 size={16} />
         </button>
@@ -354,6 +394,7 @@ const Editor = () => {
           onClick={toolbarActions.bold}
           className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
           title={t('editor.toolbar.bold')}
+          aria-label={t('editor.toolbar.bold')}
         >
           <Bold size={16} />
         </button>
@@ -361,6 +402,7 @@ const Editor = () => {
           onClick={toolbarActions.italic}
           className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
           title={t('editor.toolbar.italic')}
+          aria-label={t('editor.toolbar.italic')}
         >
           <Italic size={16} />
         </button>
@@ -368,6 +410,7 @@ const Editor = () => {
           onClick={toolbarActions.code}
           className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
           title={t('editor.toolbar.inlineCode')}
+          aria-label={t('editor.toolbar.inlineCode')}
         >
           <Code size={16} />
         </button>
@@ -380,6 +423,7 @@ const Editor = () => {
           onClick={toolbarActions.list}
           className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
           title={t('editor.toolbar.bulletList')}
+          aria-label={t('editor.toolbar.bulletList')}
         >
           <List size={16} />
         </button>
@@ -387,6 +431,7 @@ const Editor = () => {
           onClick={toolbarActions.orderedList}
           className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
           title={t('editor.toolbar.numberedList')}
+          aria-label={t('editor.toolbar.numberedList')}
         >
           <ListOrdered size={16} />
         </button>
@@ -394,6 +439,7 @@ const Editor = () => {
           onClick={toolbarActions.quote}
           className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
           title={t('editor.toolbar.quote')}
+          aria-label={t('editor.toolbar.quote')}
         >
           <Quote size={16} />
         </button>
@@ -406,6 +452,7 @@ const Editor = () => {
           onClick={toolbarActions.link}
           className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
           title={t('editor.toolbar.link')}
+          aria-label={t('editor.toolbar.link')}
         >
           <Link size={16} />
         </button>
@@ -413,6 +460,7 @@ const Editor = () => {
           onClick={toolbarActions.image}
           className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
           title={t('editor.toolbar.image')}
+          aria-label={t('editor.toolbar.image')}
         >
           <Image size={16} />
         </button>
@@ -420,6 +468,7 @@ const Editor = () => {
           onClick={toolbarActions.horizontalRule}
           className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
           title={t('editor.toolbar.horizontalRule')}
+          aria-label={t('editor.toolbar.horizontalRule')}
         >
           <Minus size={16} />
         </button>
@@ -480,6 +529,7 @@ const Editor = () => {
         <div className="flex gap-2 items-center">
           <button
             onClick={() => setIsPreview(false)}
+            aria-pressed={!isPreview}
             className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
               !isPreview 
                 ? 'bg-blue-500 text-white shadow-sm' 
@@ -491,6 +541,7 @@ const Editor = () => {
           </button>
           <button
             onClick={() => setIsPreview(true)}
+            aria-pressed={isPreview}
             className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
               isPreview 
                 ? 'bg-blue-500 text-white shadow-sm' 
@@ -505,6 +556,7 @@ const Editor = () => {
           
           <button
             onClick={() => setIsFullscreen(!isFullscreen)}
+            aria-pressed={isFullscreen}
             className="px-3 py-1 rounded text-sm bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors"
             title={isFullscreen ? t('editor.exitFullscreen') : t('editor.fullscreen')}
           >
