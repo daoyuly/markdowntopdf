@@ -581,3 +581,11 @@ WantedBy=multi-user.target
 - 验证：`gfmTables.test.ts` 覆盖精确输入、幂等、偏移、编辑写回、无外框和对齐表、围栏代码；`MarkdownDocument.test.ts` 覆盖段落 + 表格、单元格与编辑入口偏移；新增 `web/scripts/table-compat-check.mjs` 9 断言（真实 Chrome：预览、源内容未改写、无外框表格、GFM 表格编辑器打开）；`rich-paste-check` 27 断言、`sheet-integration-check` 18 断言回归通过；`tsc --noEmit` 与 `npm run build` 通过（390 URL / 21.0 MB，SW `9191774528d2`）。详阅 `docs/table-compat.md`。
 - 线上验证：`table-compat-check.mjs` 9 断言通过，0 console error；`current/REVISION` 与 HEAD 一致，`/health` 200，service active、`NRestarts=0`。测试注入 DNT，site_events 前后均为 MAX(id)=219、COUNT=219，无新增。
 - 发布备注：本机 `npm ci` 第一次因 `~/.npm/_cacache` 权限失败，使用可写的 `NPM_CONFIG_CACHE` 重试后成功；不是应用构建错误。
+
+### 修复：演示中有序列表的自定义起始序号丢失（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T103025Z`，`REVISION` 为 commit `a5e2e7da5056d75b4ad41a14d25482b14386208c`。
+- 现象：以 `5. 第五项` 开头的 Markdown 有序列表，在「演示」里显示为 `1.`，没有按 5、6、7 自增。根因是 `MarkdownDocument` 自定义的 `ol` 组件只接收 `children`，丢弃了 ReactMarkdown 透传的 `start` 属性；预览与 PDF 也受影响。
+- 修复：`ol` 显式透传 `start`（`<ol start={start}>`），继续使用 `list-decimal`。预览、PDF 与幻灯片共用该组件，因此全部生效；`slides-list-check.mjs` 还验证了两页演示各自从 5 / 10 开始及翻页。
+- 验证：`MarkdownDocument.test.ts` 新增 `<ol start="5">` 与列表文本断言；`slidesExtraction.test.ts`、`slideThemes.test.ts`、`editor-experience-check.mjs` 回归通过；`tsc --noEmit`、`npm run build` 通过（390 URL / 21.0 MB，SW `bc189b8f7784`）；新增 `web/scripts/slides-list-check.mjs` 本地 9 断言通过，0 console error。详阅 `docs/slides.md`。
+- 线上验证：`slides-list-check.mjs` 9 断言通过，0 console error；`current/REVISION` 与 HEAD 一致，`/health` 200，service active、`NRestarts=0`。测试注入 DNT，site_events 前后均为 MAX(id)=219、COUNT=219，无新增。
