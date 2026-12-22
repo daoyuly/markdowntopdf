@@ -2,6 +2,12 @@ import { lazy, Suspense, useState, useEffect, useRef, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { flushWorkspaceSave, useEditorStore } from '../stores/editorStore'
 import { DEFAULT_DOCUMENT_TITLE } from '../utils/localDocuments'
+import {
+  toggleBullet,
+  toggleHeading,
+  toggleOrderedList,
+  toggleQuote,
+} from '../utils/markdownLineTools'
 import FileUploader from './FileUploader'
 import EditorHeader from './EditorHeader'
 import { EditorView } from '@codemirror/view'
@@ -50,6 +56,14 @@ const selectLineContent = (view: EditorView): boolean => {
   return true
 }
 
+interface PendingToolbarPlaceholder {
+  start: number
+  end: number
+  placeholderFrom: number
+  placeholderTo: number
+  text: string
+}
+
 const Editor = () => {
   const { t } = useTranslation()
   const { content, setContent, addDocument, activeDocumentId } = useEditorStore()
@@ -61,6 +75,7 @@ const Editor = () => {
   const editorDocIdRef = useRef<string | null>(null)
   const editorStateCacheRef = useRef(new Map<string, EditorState>())
   const editorScrollCacheRef = useRef(new Map<string, number>())
+  const pendingToolbarPlaceholderRef = useRef<PendingToolbarPlaceholder | null>(null)
 
   // 创建CodeMirror扩展配置
   const createExtensions = useCallback(() => {
@@ -279,6 +294,7 @@ const Editor = () => {
 
     editorViewRef.current = view
     editorDocIdRef.current = docId
+    pendingToolbarPlaceholderRef.current = null
     const scrollTop = editorScrollCacheRef.current.get(docId)
 
     // 确保编辑器正确渲染，并恢复该文档上次的滚动位置与焦点。
@@ -333,38 +349,138 @@ const Editor = () => {
     return () => window.removeEventListener('resize', handleResize)
   }, [])
 
-  // 工具栏功能函数
-  const insertText = useCallback((before: string, after: string = '') => {
-    if (!editorViewRef.current) return
-    
-    const { state, dispatch } = editorViewRef.current
-    const { from, to } = state.selection.main
-    
-    const selectedText = state.doc.sliceString(from, to)
-    const newText = before + selectedText + after
-    
-    dispatch({
-      changes: { from, to, insert: newText },
-      selection: { anchor: from + before.length, head: from + before.length + selectedText.length }
+  // 行内格式：选中文字时包住它；没有选区时插入占位文字并选中它。
+  // 如果紧接着再点另一个行内按钮，而选区还是上一次刚插入的占位文字，
+  // 就直接把上一次的语法整段换成新语法（后点的按钮生效），避免套娃。
+  const wrapSelection = useCallback(
+    (before: string, after: string, placeholder: string = '') => {
+      const view = editorViewRef.current
+      if (!view) return
+      const state = view.state
+      const selection = state.selection.main
+      const pending = placeholder ? pendingToolbarPlaceholderRef.current : null
+      const replacingPlaceholder =
+        pending !== null &&
+        selection.from === pending.placeholderFrom &&
+        selection.to === pending.placeholderTo &&
+        state.doc.sliceString(pending.start, pending.end) === pending.text
+
+      const from = replacingPlaceholder ? pending.start : selection.from
+      const to = replacingPlaceholder ? pending.end : selection.to
+      const selectedText = replacingPlaceholder ? '' : state.doc.sliceString(selection.from, selection.to)
+      const inner = selectedText || placeholder
+      const inserted = before + inner + after
+      const placeholderFrom = from + before.length
+      const placeholderTo = placeholderFrom + inner.length
+
+      view.dispatch({
+        changes: { from, to, insert: inserted },
+        selection: { anchor: placeholderFrom, head: placeholderTo },
+        scrollIntoView: true,
+      })
+
+      pendingToolbarPlaceholderRef.current =
+        !selectedText && placeholder !== ''
+          ? {
+              start: from,
+              end: from + inserted.length,
+              placeholderFrom,
+              placeholderTo,
+              text: inserted,
+            }
+          : null
+
+      view.focus()
+    },
+    []
+  )
+
+  // 块级格式：改所选行的前缀（标题、引用、列表），而不是把语法当文字包起来。
+  const editSelectedLines = useCallback((transform: (lines: string[]) => string[]) => {
+    const view = editorViewRef.current
+    if (!view) return
+    const state = view.state
+    const selection = state.selection.main
+    const start = state.doc.lineAt(selection.from)
+    let end = state.doc.lineAt(selection.to)
+    if (selection.to === end.from && end.number > start.number) {
+      end = state.doc.line(end.number - 1)
+    }
+    const lines: string[] = []
+    for (let number = start.number; number <= end.number; number += 1) {
+      lines.push(state.doc.line(number).text)
+    }
+    const next = transform(lines)
+    if (next.every((line, index) => line === lines[index])) {
+      view.focus()
+      return
+    }
+    // Apply only the changed prefix/suffix of each line (usually just the
+    // marker) instead of replacing the whole block. That keeps CodeMirror's
+    // selection mapping sane after a heading/list/quote toggle.
+    const changes: { from: number; to: number; insert: string }[] = []
+    next.forEach((newText, index) => {
+      const oldText = lines[index]
+      if (newText === oldText) return
+      let prefix = 0
+      while (
+        prefix < oldText.length &&
+        prefix < newText.length &&
+        oldText[prefix] === newText[prefix]
+      ) {
+        prefix += 1
+      }
+      let suffix = 0
+      while (
+        suffix < oldText.length - prefix &&
+        suffix < newText.length - prefix &&
+        oldText[oldText.length - 1 - suffix] === newText[newText.length - 1 - suffix]
+      ) {
+        suffix += 1
+      }
+      const lineFrom = state.doc.line(start.number + index).from
+      changes.push({
+        from: lineFrom + prefix,
+        to: lineFrom + oldText.length - suffix,
+        insert: newText.slice(prefix, newText.length - suffix),
+      })
     })
-    editorViewRef.current.focus()
+    // A pending inline placeholder stays valid across a line-prefix change;
+    // map its ranges so another inline button can still replace it.
+    const changeSet = state.changes(changes)
+    const pending = pendingToolbarPlaceholderRef.current
+    let mappedPending: PendingToolbarPlaceholder | null = null
+    if (pending) {
+      mappedPending = {
+        start: changeSet.mapPos(pending.start, 1),
+        end: changeSet.mapPos(pending.end, -1),
+        placeholderFrom: changeSet.mapPos(pending.placeholderFrom, 1),
+        placeholderTo: changeSet.mapPos(pending.placeholderTo, -1),
+        text: pending.text,
+      }
+    }
+    view.dispatch({ changes, scrollIntoView: true })
+    if (mappedPending) {
+      mappedPending.text = view.state.doc.sliceString(mappedPending.start, mappedPending.end)
+    }
+    pendingToolbarPlaceholderRef.current = mappedPending
+    view.focus()
   }, [])
 
-
   const toolbarActions = {
-    bold: () => insertText('**', '**'),
-    italic: () => insertText('*', '*'),
-    heading1: () => insertText('# '),
-    heading2: () => insertText('## '),
-    heading3: () => insertText('### '),
-    quote: () => insertText('> '),
-    code: () => insertText('`', '`'),
-    codeBlock: () => insertText('```\n', '\n```'),
-    link: () => insertText('[', '](url)'),
-    image: () => insertText('![', '](url)'),
-    list: () => insertText('- '),
-    orderedList: () => insertText('1. '),
-    horizontalRule: () => insertText('\n---\n'),
+    bold: () => wrapSelection('**', '**', 'text'),
+    italic: () => wrapSelection('*', '*', 'text'),
+    heading1: () => editSelectedLines((lines) => lines.map((line) => toggleHeading(line, 1))),
+    heading2: () => editSelectedLines((lines) => lines.map((line) => toggleHeading(line, 2))),
+    heading3: () => editSelectedLines((lines) => lines.map((line) => toggleHeading(line, 3))),
+    quote: () => editSelectedLines((lines) => lines.map(toggleQuote)),
+    code: () => wrapSelection('`', '`', 'code'),
+    codeBlock: () => wrapSelection('```\n', '\n```', 'code'),
+    link: () => wrapSelection('[', '](url)', 'text'),
+    image: () => wrapSelection('![', '](url)', 'alt'),
+    list: () => editSelectedLines((lines) => lines.map(toggleBullet)),
+    orderedList: () => editSelectedLines(toggleOrderedList),
+    horizontalRule: () => wrapSelection('\n---\n', ''),
   }
 
   // 工具栏组件
