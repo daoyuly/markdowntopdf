@@ -489,3 +489,11 @@ WantedBy=multi-user.target
 - `MarkdownDocument` 用 remark 插件给 `imageReference` 传入 drawing label，sanitize 白名单接受 `data-drawing-label`/`dataDrawingLabel`；仅 preview 包裹可点击按钮（PDF 无按钮），按钮带可访问名称与「编辑画图」徽标。`MarkdownPreview` → `Editor` → `DrawingModal` 传递 `drawingSession` 与 `onEditDrawing`；`DrawingModal` 的 `onInsert` 改为返回 boolean，写回失败保持弹窗并显示 `drawing.writeFailed`。
 - 28 语言新增 6 个画图编辑文案；新增 `drawingReferences.test.ts`、`MarkdownDocument.test.ts` 覆盖，以及 `drawing-edit-check.mjs` 23 断言（点击图片→编辑→画第二矩形→原地更新→验证引用与原数据 URL 改变、per-image scene 2 个矩形→模拟 legacy 场景回退提示与重新绑定）。
 - 验证：干净构建及线上通过 `drawing-edit-check` 23、`drawing-integration-check` 19、`MarkdownDocument.test.ts`、`drawingReferences.test.ts`、`pasteImage.test.ts`；editor-experience、mindmap、offline、responsive 回归通过，0 console error。线上测试产生的 page_view 已清理（保留既有 #183–#184）。
+
+### 修复：默认语言跟随系统语言（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T061822Z`，`REVISION` 为 commit `a0527bd`。
+- 原因：`i18next-browser-languagedetector` 的 `caches: ['localStorage']` 会把首次自动检测到的语言也写进 `i18nextLng`，之后系统/浏览器语言改变时仍会优先读这个自动缓存，表现为“默认语言不是系统语言”。
+- 修复：`web/src/i18n/config.ts` 将检测器 `caches` 设为 `[]`。检测顺序仍为 `localStorage → navigator.language → html lang`；未手动选择时每次加载都按当前系统语言；只有用户通过语言切换器（或 `utils.changeLanguage`）主动选择时才写入 `i18nextLng`，清除该键后重新跟随系统。
+- 新增 `web/scripts/language-default-check.mjs` 11 断言：无存储时首次加载为系统语言（ja-JP）、不写 localStorage；未手动选择时切换系统语言并刷新会跟随新语言（fr-FR）且仍不写存储；手动选项（es）写入 `i18nextLng` 并在系统语言变为 de-DE 后保持；移除键后重新跟随系统（de-DE）。
+- 验证：`tsc --noEmit`、`npm run build`、干净 worktree 构建；28 locale parity（239 键）、responsive（含 28 语言/手机/RTL）通过；`language-default-check` 本地干净构建与线上通过，0 console error。文档更新 `README.md` 与 `web/src/i18n/README.md`。
