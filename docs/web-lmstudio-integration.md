@@ -1,6 +1,8 @@
 # web-lmstudio 与 Markdown 编辑器文本协同
 
-日期：2026-12-22 · 状态：已实现并验证
+日期：2026-12-22 · 状态：Beta 已上线（release `20261222T074056Z`，REVISION `3a0b701`）
+
+线上入口：https://markdowntopdf.cn/web-lmstudio/index.html
 
 ![编辑器里的 web-lmstudio 协同入口](../web-lmstudio/docs/screenshots/16-editor-entry.png)
 
