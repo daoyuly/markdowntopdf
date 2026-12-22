@@ -43,7 +43,7 @@ node scripts/drawing-integration-check.mjs http://127.0.0.1:4173
 # 可选：CHROME_PATH / CDP_PORT（默认 9252）
 ```
 
-脚本用临时 Chrome profile 完成真实点击与鼠标拖拽，并捕获 console error / 未处理异常。本轮 19 个断言全部通过：
+脚本用临时 Chrome profile 完成真实点击与鼠标拖拽，并捕获 console error / 未处理异常。本轮本地 preview 与线上 `https://markdowntopdf.cn` 均跑通这 19 个断言（线上为发布 `deaf2b7` 之后）。
 
 1. 编辑器暴露画图按钮；点击后懒加载 Excalidraw 成功。
 2. Excalidraw 工具栏跟随站点中文界面（显示「矩形」等中文标签）。
@@ -56,6 +56,8 @@ node scripts/drawing-integration-check.mjs http://127.0.0.1:4173
 9. 刷新页面后引用图片与 data URL 仍在。
 10. 文档的 `mdp_drawing_scene_v1:<id>` 保存了包含 rectangle 元素的场景；关闭后重新打开可读取原场景。
 11. 全程 0 条 console error / 运行时异常。
+
+线上首次 PDF 导出来自全新 profile（无缓存，要下载字体子集和画图懒加载 chunk）；脚本将 PDF 下载等待上限从 30 秒调整到 120 秒后通过。后续可继续观察冷启动导出耗时。
 
 ## 已知边界
 

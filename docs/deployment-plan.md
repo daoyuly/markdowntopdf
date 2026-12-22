@@ -357,3 +357,11 @@ WantedBy=multi-user.target
 - Nginx：`gzip_types` 增加 `font/ttf`；新增 `location /fonts/` 显式 `types { font/ttf ttf; }`、`Cache-Control: public, max-age=604800`（7 天）。备份 `/var/backups/markdowntopdf/nginx.conf.20261222T110244` 后替换、`nginx -t` 通过并 reload；线上 `/fonts/NotoSansSC-Bold.ttf` 返回 `content-type: font/ttf`、`content-encoding: gzip`。
 - 验证：线上用 10 页长文导出（含公式、Mermaid、脚注、水印）请求的是 `*-Common.ttf` 字体，10 页、66 个书签、Tagged PDF 正常；含生僻字「龘靐」的文档自动使用完整字体且可提取。`tsc --noEmit`、`npm run build` 与 9 个测试文件通过（`MarkdownDocument.test.ts` 需用 CSS import stub loader 绕过其 CSS 导入，属于并行提交的测试环境问题）。
 - 剩余：子集之外字符会回退到较大的完整字体（首次较慢，HTTP 缓存 7 天）；KaTeX 仍加载完整的 20 个字体；尚未覆盖阿拉伯语、泰语、印地语等非 CJK 字体。
+
+### 功能：集成 Excalidraw 画图能力（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T032437Z`，`REVISION` 为 commit `deaf2b7`。
+- 编辑器顶部新增「画图」按钮，按需加载 Excalidraw；导出为 PNG 后以 Markdown 引用式图片插入光标处（PNG data URL 定义放在文档末尾）。每个文档在 `mdp_drawing_scene_v1:<documentId>` 记住最近一次场景。画板界面语言跟随站点语言，28 种界面语言的 6 个 `drawing.*` 文案已补齐。
+- 安全：sanitize 只为 img src 增加 data 协议，`transformImageUri` 仅放行 `data:image/png;base64` 的严格形状；其他 URL 保持默认过滤。
+- 构建：新增 DrawingModal 懒加载 chunk 1.14MB（gzip 360KB）与 CSS 145KB（gzip 23KB），入口 JS 仍约 149KB。固定 `@types/d3-dispatch@3.0.6` 兼容 TS 4.9。
+- 验证：`web/scripts/drawing-integration-check.mjs` 19 个断言本地与线上均通过（0 console error）；覆盖懒加载、中文工具栏、空画布提示、鼠标拖拽矩形、引用插图、预览解码、PDF 图像、刷新持久化、场景恢复。`editor-experience-check`、`mdp-md-format-test`、smoke、selection、默认示例、信息页、SEO、i18n 回归与全部单元测试通过。线上冷启动首次 PDF 等待超过 30s，放宽到 120s 后通过。

@@ -120,7 +120,8 @@ try {
   try { await send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadDir }) } catch { await send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadDir }) }
   await clickButtonByText(zh.editor.downloadPdf)
   let pdfFile = null
-  for (let i = 0; i < 120; i += 1) {
+  // Production can fetch multi-MB text-PDF font subsets; allow a slow first export.
+  for (let i = 0; i < 480; i += 1) {
     const files = fs.readdirSync(downloadDir).filter((name) => name.endsWith('.pdf'))
     if (files.length > 0) { pdfFile = path.join(downloadDir, files[0]); if (fs.statSync(pdfFile).size > 1000) break }
     await sleep(250)
