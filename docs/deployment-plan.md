@@ -454,3 +454,10 @@ WantedBy=multi-user.target
 - 实现：`web/src/utils/exportDocuments.ts` + `Sidebar.tsx` 按钮/状态/反馈；28 语言新增 5 个 `documents.export*` 文案；`fflate@0.8.2` 改为直接依赖并动态加载（独立 chunk 31.5KB / gzip 12.05KB，首屏不下载，离线预缓存自动包含）；Blob URL 下载，导出期间禁用避免重复点击，不经过网络上传。
 - 验证：单测 `exportDocuments.test.ts`；浏览器端 `web/scripts/export-all-check.mjs` 30 断言（ZIP 内容/条目/逐字节一致、重名与非法文件名、空标题、manifest、反馈、重复导出、刚输入未自动保存内容、0 console error）在干净构建本地与线上均通过；locale parity 221 键、响应式、编辑体验、离线、思维导图回归通过。离线预缓存增至 348 URL / 19.8MB（Cache Storage 349 含 manifest）。
 - 本轮线上测试产生 1 条 page_view 已清理（保留此前已有的 site_events #177）。
+
+### 产品：暂时隐藏站点统计展示（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T050919Z`，`REVISION` 为 commit `e53d2b0`。
+- 新增 `web/src/config/features.ts` 的 `SHOW_SITE_STATS` 开关（当前 `false`）：页脚不渲染「站点统计」链接，帮助页移除仪表盘入口，访问 `/stats` 用 `<Navigate to="/" replace />` 回到首页。匿名事件采集与 `/api/stats/*` 后端接口保持不变；开关改回 `true` 即恢复入口、链接和仪表盘。
+- `web/public/llms.txt` / `llms-full.txt` 删除 `/stats` 页面入口链接与过期 Baidu 例外措辞；README 的「站点统计」小节注明开关。
+- 验证：`npm run build` 通过，14 个单测文件通过；本地与线上 CDP 检查首页/帮助页无 `/stats` 链接、`/stats` 重定向到 `/` 并显示编辑器、`/api/stats/summary` 仍返回 200。线上检查产生的 3 条 page_view 已清理（site_events 恢复 182 条）。
