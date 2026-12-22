@@ -619,3 +619,10 @@ WantedBy=multi-user.target
 - 更正：28 个 locale 的 `privacy.sections.use.body` 均改为「我们不会上传你的文档或其他用户数据。目前服务端只处理注册、登录和账号认证，以及本政策所述的匿名使用事件。文档编辑、预览、PDF 生成等所有其他数据操作都在你的浏览器本地完成。账号数据仅用于身份验证和账号管理，匿名统计仅用于了解使用情况。我们不会将这些数据用于广告投放、用户画像或自动化决策。」（现存的匿名统计 API 不接收文档内容，因此正文同时保留该例外说明。）
 - 同步更新 `web/public/llms.txt` 与 `llms-full.txt` 中「只为转换上传」的旧措辞；中文和英文隐私文案增加回归断言。SSR 的 `/privacy` 已包含新段落，`/llms.txt` 已包含「服务端仅处理注册、登录、账号认证及匿名事件」的说明。
 - 验证：`locales.test.ts`（28 × 313 键及隐私文案断言）、`tsc --noEmit`、`npm run build`（390 URL / 21.1 MB，SW `4fafd965d1d6`）、本地与线上 `seo-check.mjs` 均通过，0 console error。线上 `current/REVISION` 与 HEAD 一致，`/health` 200，service active、`NRestarts=0`；site_events 前后均为 MAX(id)=223、COUNT=223，测试未新增事件。
+
+### 调整：思维导图默认折叠层级改为第二级（2026-12-22）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261222T130854Z`，`REVISION` 为 commit `c6f9f225223c45a5b8dcd0364a93831049116c50`。
+- 修改：`Markmap.create` 的 `initialExpandLevel` 从 `3` 改为 `2`。按 Markmap 0.18.13 的实际深度（根节点 depth=1），现在根节点展开，二级节点默认折叠；三级及更深子节点隐藏，点击二级节点的折叠圆点后逐级展开。
+- 回归：更新 `mindmap-fold-check.mjs` 16 断言（二级折叠、根/二级可见、逐级展开三级/四级/五级、其他二级分支、重新进入恢复默认）、`mindmap-check.mjs` 30 断言（先验证默认折叠再展开验证 9 节点）、`mindmap-edit-check.mjs` 36 断言（编辑后通过 `revealNode` 展开新出现的折叠分支）；`tsc --noEmit`、`npm run build` 通过（390 URL / 21.1 MB，SW `9c2bf2f76128`）。详阅 `docs/mindmap.md`。
+- 线上验证：三套思维导图检查 16 / 30 / 36 断言全部通过，0 console error；`current/REVISION` 与 HEAD 一致，`/health` 200，service active、`NRestarts=0`。测试均设置 DNT，site_events 前后均为 MAX(id)=227、COUNT=227，无新增。
