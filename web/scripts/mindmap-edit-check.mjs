@@ -47,7 +47,25 @@ try {
     if (!ok) throw new Error('button not found: ' + label)
   }
   const tabAndWaitEditor = async () => { await clickText(zh.editor.editor); await waitFor(() => evaluate(`Boolean(document.querySelector('.cm-content'))`), 'editor') }
-  const tabAndWaitMindmap = async () => { await clickText(zh.mindmap.title); await waitFor(() => evaluate(`Boolean(document.querySelector('[data-testid="mindmap-view"] .markmap-node'))`), 'mindmap') }
+  const expandFoldedNodes = async () => {
+    for (let pass = 0; pass < 20; pass += 1) {
+      const clicked = await evaluate(`(() => {
+        const node = Array.from(document.querySelectorAll('[data-testid="mindmap-view"] .markmap-node.markmap-fold')).find((candidate) => candidate.__data__?.children?.length)
+        const circle = node?.querySelector('circle')
+        if (!circle) return false
+        circle.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }))
+        return true
+      })()`)
+      if (!clicked) return
+      await sleep(260)
+    }
+    throw new Error('mindmap did not expand all folded branches')
+  }
+  const tabAndWaitMindmap = async (expand = true) => {
+    await clickText(zh.mindmap.title)
+    await waitFor(() => evaluate(`Boolean(document.querySelector('[data-testid="mindmap-view"] .markmap-node'))`), 'mindmap')
+    if (expand) await expandFoldedNodes()
+  }
   const nodeTexts = () => evaluate(`Array.from(document.querySelectorAll('[data-testid="mindmap-view"] .markmap-node')).map((n) => n.textContent.trim())`)
   const nodeExists = (text) => evaluate(`Array.from(document.querySelectorAll('[data-testid="mindmap-view"] .markmap-node')).some((n) => n.textContent.trim() === ${JSON.stringify(text)})`)
   const clickNode = async (text) => {
@@ -69,18 +87,27 @@ try {
   const actionButton = (label) => evaluate(`(() => { const b = Array.from(document.querySelectorAll('[data-testid="mindmap-view"] button')).find((x) => x.textContent.trim() === ${JSON.stringify(label)}); return b ? { disabled: b.disabled, title: b.title } : null })()`)
 
   await send('Page.enable'); await send('Runtime.enable')
-  await send('Page.addScriptToEvaluateOnNewDocument', { source: "try { localStorage.setItem('i18nextLng', 'zh'); } catch (e) {}" })
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: "try { localStorage.setItem('i18nextLng', 'zh'); Object.defineProperty(Navigator.prototype, 'doNotTrack', { configurable: true, get: () => '1' }); } catch (e) {}" })
   await send('Page.navigate', { url: appUrl + '/' })
   await waitFor(() => evaluate(`Boolean(document.querySelector('.cm-content'))`), 'editor ready')
   await sleep(300)
 
   let doc = '# 项目计划\n\n## 需求\n\n- 用户调研\n  - 访谈记录\n- **竞品**分析\n\n## 设计\n\n- 原型设计\n'
   await setDoc(doc)
-  await tabAndWaitMindmap()
+  await tabAndWaitMindmap(false)
   await sleep(500)
   assert(await evaluate(`(() => { const s = document.querySelector('[data-testid="mindmap-svg"]').getBoundingClientRect(); return Array.from(document.querySelectorAll('.markmap-node')).every((n) => { const r = n.getBoundingClientRect(); return r.left >= s.left - 1 && r.right <= s.right + 1 && r.top >= s.top - 1 && r.bottom <= s.bottom + 1; }); })()`), 'auto-fit keeps the entire initial mindmap inside the canvas')
   let nodes = await nodeTexts()
-  assert(nodes.length === 7 && nodes.includes('需求') && nodes.includes('竞品分析'), 'mindmap starts with all seven heading/list nodes')
+  assert(nodes.length === 6 && nodes.includes('需求') && nodes.includes('竞品分析'), 'mindmap initially folds deeper branches')
+  assert(!nodes.includes('访谈记录'), 'the fourth-level child is hidden by the default third-level fold')
+  assert(
+    await evaluate(`(() => { const node = Array.from(document.querySelectorAll('[data-testid="mindmap-view"] .markmap-node')).find((candidate) => candidate.textContent.trim() === '用户调研'); return Boolean(node?.classList.contains('markmap-fold') && node.__data__?.payload?.fold === 1) })()`),
+    'the third-level branch 用户调研 is folded by default'
+  )
+  await expandFoldedNodes()
+  await waitFor(() => nodeExists('访谈记录'), 'expanded branch shows its nested child')
+  nodes = await nodeTexts()
+  assert(nodes.length === 7 && nodes.includes('用户调研') && nodes.includes('访谈记录'), 'expanding the folded branch reveals all seven heading/list nodes')
 
   console.log('\n[1] selection state and edit dialog')
   await clickNode('项目计划')
@@ -127,6 +154,7 @@ try {
   assert((await evaluate(`document.querySelector('[role="dialog"] button[type="submit"]').disabled`)) === false, 'non-empty child text can be saved')
   await saveDialog()
   await waitFor(() => nodeExists('新增条目'), 'new child appears')
+  await expandFoldedNodes()
   nodes = await nodeTexts()
   assert(nodes.length === 8 && nodes.includes('用户调研') && nodes.includes('竞品对标'), 'adding a child keeps every existing mindmap node')
   await tabAndWaitEditor()
@@ -151,6 +179,9 @@ try {
   await waitFor(dialogOpen, 'add nested child dialog opens')
   await setDialogValue('访谈补充')
   await saveDialog()
+  await waitFor(async () => !(await nodeExists('访谈记录')), 'rebuilt map applies the default fold')
+  await waitFor(() => nodeExists('用户访谈'), 'rebuilt map shows the parent branch')
+  await expandFoldedNodes()
   await waitFor(() => nodeExists('访谈补充'), 'nested child appears')
   await tabAndWaitEditor()
   doc = await getDoc()
@@ -162,6 +193,8 @@ try {
   await clickNode('访谈记录')
   await clickText(zh.mindmap.deleteNode)
   await waitFor(async () => !(await nodeExists('访谈记录')), 'deleted leaf disappears')
+  await waitFor(() => nodeExists('用户访谈'), 'parent branch is present after deletion')
+  await expandFoldedNodes()
   assert((await nodeTexts()).includes('访谈补充'), 'deleting a leaf keeps its sibling')
   await tabAndWaitEditor()
   doc = await getDoc()

@@ -43,7 +43,7 @@ try {
   const nodeTexts = () => evaluate(`Array.from(document.querySelectorAll('[data-testid="mindmap-view"] .markmap-node')).map((n) => n.textContent.trim())`)
 
   await send('Page.enable'); await send('Runtime.enable')
-  await send('Page.addScriptToEvaluateOnNewDocument', { source: "try { if (!localStorage.getItem('i18nextLng')) localStorage.setItem('i18nextLng', 'zh') } catch (e) {}" })
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: "try { if (!localStorage.getItem('i18nextLng')) localStorage.setItem('i18nextLng', 'zh'); Object.defineProperty(Navigator.prototype, 'doNotTrack', { configurable: true, get: () => '1' }) } catch (e) {}" })
   await send('Page.navigate', { url: appUrl + '/' })
   await waitFor(() => evaluate(`Boolean(document.querySelector('.cm-content'))`), 'editor ready')
   const resourcesBefore = await evaluate(`performance.getEntriesByType('resource').map((r) => r.name)`)
