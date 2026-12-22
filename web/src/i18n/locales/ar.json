@@ -338,6 +338,12 @@
     "next": "الشريحة التالية",
     "exit": "الخروج من العرض",
     "keyboardHint": "استخدم ← → للتنقل · Esc للخروج",
-    "counter": "الشريحة {{current}} من {{total}}"
+    "counter": "الشريحة {{current}} من {{total}}",
+    "theme": "السمة",
+    "themeClassic": "كلاسيكي",
+    "themeMidnight": "منتصف الليل",
+    "themePaper": "ورقي",
+    "themeMint": "نعناعي",
+    "themeAurora": "الشفق"
   }
 }

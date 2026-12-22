@@ -338,6 +338,12 @@
     "next": "Slide berikutnya",
     "exit": "Keluar dari presentasi",
     "keyboardHint": "Gunakan ← → untuk navigasi · Esc untuk keluar",
-    "counter": "Slide {{current}} dari {{total}}"
+    "counter": "Slide {{current}} dari {{total}}",
+    "theme": "Tema",
+    "themeClassic": "Klasik",
+    "themeMidnight": "Tengah Malam",
+    "themePaper": "Kertas",
+    "themeMint": "Mint",
+    "themeAurora": "Aurora"
   }
 }

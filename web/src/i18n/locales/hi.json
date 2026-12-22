@@ -338,6 +338,12 @@
     "next": "अगली स्लाइड",
     "exit": "प्रस्तुति से बाहर निकलें",
     "keyboardHint": "← → से नेविगेट करें · Esc से बाहर निकलें",
-    "counter": "स्लाइड {{current}} / {{total}}"
+    "counter": "स्लाइड {{current}} / {{total}}",
+    "theme": "थीम",
+    "themeClassic": "क्लासिक",
+    "themeMidnight": "मध्यरात्रि",
+    "themePaper": "पेपर",
+    "themeMint": "मिंट",
+    "themeAurora": "ऑरोरा"
   }
 }

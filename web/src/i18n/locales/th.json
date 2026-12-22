@@ -338,6 +338,12 @@
     "next": "สไลด์ถัดไป",
     "exit": "ออกจากการนำเสนอ",
     "keyboardHint": "ใช้ ← → เพื่อเปลี่ยนหน้า · Esc เพื่อออก",
-    "counter": "สไลด์ {{current}} / {{total}}"
+    "counter": "สไลด์ {{current}} / {{total}}",
+    "theme": "ธีม",
+    "themeClassic": "คลาสสิก",
+    "themeMidnight": "เที่ยงคืน",
+    "themePaper": "กระดาษ",
+    "themeMint": "มินต์",
+    "themeAurora": "ออโรรา"
   }
 }

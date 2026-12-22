@@ -338,6 +338,12 @@
     "next": "Наступний слайд",
     "exit": "Вийти з презентації",
     "keyboardHint": "Стрілки ← → для переходу · Esc для виходу",
-    "counter": "Слайд {{current}} з {{total}}"
+    "counter": "Слайд {{current}} з {{total}}",
+    "theme": "Тема",
+    "themeClassic": "Класика",
+    "themeMidnight": "Північ",
+    "themePaper": "Папір",
+    "themeMint": "М’ята",
+    "themeAurora": "Аврора"
   }
 }

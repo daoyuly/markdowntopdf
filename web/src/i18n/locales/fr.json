@@ -338,6 +338,12 @@
     "next": "Diapositive suivante",
     "exit": "Quitter la présentation",
     "keyboardHint": "Utilisez ← → pour naviguer · Échap pour quitter",
-    "counter": "Diapositive {{current}} sur {{total}}"
+    "counter": "Diapositive {{current}} sur {{total}}",
+    "theme": "Thème",
+    "themeClassic": "Classique",
+    "themeMidnight": "Minuit",
+    "themePaper": "Papier",
+    "themeMint": "Menthe",
+    "themeAurora": "Aurore"
   }
 }

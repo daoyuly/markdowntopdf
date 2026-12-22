@@ -338,6 +338,12 @@
     "next": "次のスライド",
     "exit": "プレゼンテーションを終了",
     "keyboardHint": "← → で移動 · Esc で終了",
-    "counter": "スライド {{current}} / {{total}}"
+    "counter": "スライド {{current}} / {{total}}",
+    "theme": "テーマ",
+    "themeClassic": "クラシック",
+    "themeMidnight": "ミッドナイト",
+    "themePaper": "ペーパー",
+    "themeMint": "ミント",
+    "themeAurora": "オーロラ"
   }
 }

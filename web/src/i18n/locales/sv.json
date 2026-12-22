@@ -338,6 +338,12 @@
     "next": "Nästa bild",
     "exit": "Avsluta presentationen",
     "keyboardHint": "Använd ← → för att navigera · Esc för att avsluta",
-    "counter": "Bild {{current}} av {{total}}"
+    "counter": "Bild {{current}} av {{total}}",
+    "theme": "Tema",
+    "themeClassic": "Klassisk",
+    "themeMidnight": "Midnatt",
+    "themePaper": "Papper",
+    "themeMint": "Mint",
+    "themeAurora": "Aurora"
   }
 }

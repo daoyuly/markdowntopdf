@@ -402,3 +402,200 @@
     margin-right: 0.125rem;
   }
 }
+
+/* Slide colour themes. MarkdownDocument sets Tailwind text utilities on its
+   elements, so the theme rules intentionally use a more specific selector
+   instead of relying on inheritance. Code blocks keep a light surface and
+   GitHub token colours in every theme for reliable contrast. */
+.slides-canvas {
+  --slide-bg: #ffffff;
+  --slide-bg-image: none;
+  --slide-title: #111827;
+  --slide-text: #374151;
+  --slide-muted: #6b7280;
+  --slide-accent: #2563eb;
+  --slide-border: #d1d5db;
+  --slide-border-soft: #e5e7eb;
+  --slide-surface: #f3f4f6;
+  --slide-code-bg: #f3f4f6;
+  --slide-code-text: #1f2937;
+  background-color: var(--slide-bg);
+  background-image: var(--slide-bg-image);
+  color: var(--slide-text);
+}
+
+.slides-canvas.slides-theme-midnight {
+  --slide-bg: #0b1220;
+  --slide-bg-image: radial-gradient(circle at 100% 0%, rgba(59, 130, 246, 0.26), transparent 46%),
+    radial-gradient(circle at 0% 100%, rgba(14, 165, 233, 0.13), transparent 38%);
+  --slide-title: #f8fafc;
+  --slide-text: #cbd5e1;
+  --slide-muted: #94a3b8;
+  --slide-accent: #60a5fa;
+  --slide-border: #334155;
+  --slide-border-soft: #1e293b;
+  --slide-surface: #15243a;
+  --slide-code-bg: #e7eef8;
+  --slide-code-text: #1f2937;
+}
+
+.slides-canvas.slides-theme-paper {
+  --slide-bg: #f6efe2;
+  --slide-bg-image: radial-gradient(circle at 0% 0%, rgba(180, 83, 9, 0.1), transparent 38%);
+  --slide-title: #2f261d;
+  --slide-text: #45392e;
+  --slide-muted: #7a6a58;
+  --slide-accent: #b45309;
+  --slide-border: #d8c7ad;
+  --slide-border-soft: #e5d8c4;
+  --slide-surface: #eee5d3;
+  --slide-code-bg: #f1e8d7;
+  --slide-code-text: #3b2f23;
+  box-shadow: inset 0 5px 0 var(--slide-accent), 0 25px 50px -12px rgb(0 0 0 / 0.5);
+}
+
+.slides-canvas.slides-theme-paper .markdown-document {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+}
+
+.slides-canvas.slides-theme-mint {
+  --slide-bg: #f0fdf8;
+  --slide-bg-image: radial-gradient(circle at 100% 0%, rgba(16, 185, 129, 0.17), transparent 42%);
+  --slide-title: #0c3b2e;
+  --slide-text: #1c4537;
+  --slide-muted: #527767;
+  --slide-accent: #059669;
+  --slide-border: #a7d9c4;
+  --slide-border-soft: #d1eadd;
+  --slide-surface: #d7f3e7;
+  --slide-code-bg: #d7f3e7;
+  --slide-code-text: #113e30;
+}
+
+.slides-canvas.slides-theme-aurora {
+  --slide-bg: #120d2b;
+  --slide-bg-image: radial-gradient(circle at 82% 12%, rgba(34, 211, 238, 0.27), transparent 36%),
+    radial-gradient(circle at 10% 88%, rgba(168, 85, 247, 0.32), transparent 43%),
+    linear-gradient(135deg, #120d2b 0%, #1e133f 100%);
+  --slide-title: #faf5ff;
+  --slide-text: #d8d0ef;
+  --slide-muted: #a79ec8;
+  --slide-accent: #67e8f9;
+  --slide-border: #4a3772;
+  --slide-border-soft: #2d2151;
+  --slide-surface: #241547;
+  --slide-code-bg: #eef2ff;
+  --slide-code-text: #1e1b4b;
+}
+
+.slides-canvas .markdown-document {
+  color: var(--slide-text);
+}
+
+.slides-canvas .markdown-document :is(h1, h2, h3, h4, h5) {
+  color: var(--slide-title);
+}
+
+.slides-canvas .markdown-document h6 {
+  color: var(--slide-muted);
+}
+
+.slides-canvas .markdown-document :is(p, li) {
+  color: var(--slide-text);
+}
+
+.slides-canvas .markdown-document strong {
+  color: var(--slide-title);
+}
+
+.slides-canvas .markdown-document em {
+  color: inherit;
+}
+
+.slides-canvas .markdown-document del {
+  color: var(--slide-muted);
+}
+
+.slides-canvas .markdown-document a {
+  color: var(--slide-accent);
+  text-decoration-color: var(--slide-accent);
+}
+
+.slides-canvas .markdown-document hr {
+  border-color: var(--slide-border);
+}
+
+.slides-canvas .markdown-document blockquote {
+  border-color: var(--slide-accent);
+  color: var(--slide-muted);
+}
+
+.slides-canvas .markdown-document blockquote :is(p, li) {
+  color: var(--slide-muted);
+}
+
+.slides-canvas .markdown-document pre {
+  background-color: var(--slide-code-bg);
+  border: 1px solid var(--slide-border-soft);
+  color: var(--slide-code-text);
+}
+
+.slides-canvas .markdown-document code {
+  background-color: var(--slide-code-bg);
+  color: var(--slide-code-text);
+}
+
+.slides-canvas .markdown-document pre code {
+  background-color: transparent;
+}
+
+.slides-canvas .markdown-document .hljs {
+  background: transparent;
+  color: var(--slide-code-text);
+}
+
+.slides-canvas .markdown-document thead {
+  background-color: var(--slide-surface);
+}
+
+.slides-canvas .markdown-document tr {
+  border-color: var(--slide-border-soft);
+}
+
+.slides-canvas .markdown-document :is(th, td) {
+  border-color: var(--slide-border);
+}
+
+.slides-canvas .markdown-document th {
+  color: var(--slide-title);
+}
+
+.slides-canvas .markdown-document td {
+  color: var(--slide-text);
+}
+
+.slides-canvas .markdown-document kbd {
+  background-color: var(--slide-surface);
+  border-color: var(--slide-border);
+  color: var(--slide-title);
+}
+
+.slides-canvas .markdown-document mark {
+  background-color: #fde68a;
+  color: #111827;
+}
+
+.slides-canvas .markdown-document summary {
+  color: var(--slide-title);
+}
+
+.slides-canvas .markdown-document input[type="checkbox"] {
+  accent-color: var(--slide-accent);
+}
+
+.slides-theme-midnight .mermaid-diagram[data-mermaid-state="loaded"],
+.slides-theme-aurora .mermaid-diagram[data-mermaid-state="loaded"] {
+  background: #f8fafc;
+  border-radius: 0.75rem;
+  padding: 1rem;
+}

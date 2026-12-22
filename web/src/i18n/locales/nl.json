@@ -338,6 +338,12 @@
     "next": "Volgende dia",
     "exit": "Presentatie sluiten",
     "keyboardHint": "Gebruik ← → om te navigeren · Esc om te sluiten",
-    "counter": "Dia {{current}} van {{total}}"
+    "counter": "Dia {{current}} van {{total}}",
+    "theme": "Thema",
+    "themeClassic": "Klassiek",
+    "themeMidnight": "Middernacht",
+    "themePaper": "Papier",
+    "themeMint": "Munt",
+    "themeAurora": "Aurora"
   }
 }

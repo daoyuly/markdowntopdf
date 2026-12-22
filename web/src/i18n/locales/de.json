@@ -338,6 +338,12 @@
     "next": "Nächste Folie",
     "exit": "Präsentation beenden",
     "keyboardHint": "Mit ← → navigieren · Esc zum Beenden",
-    "counter": "Folie {{current}} von {{total}}"
+    "counter": "Folie {{current}} von {{total}}",
+    "theme": "Design",
+    "themeClassic": "Klassisch",
+    "themeMidnight": "Mitternacht",
+    "themePaper": "Papier",
+    "themeMint": "Minze",
+    "themeAurora": "Aurora"
   }
 }

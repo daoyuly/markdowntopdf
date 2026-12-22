@@ -338,6 +338,12 @@
     "next": "다음 슬라이드",
     "exit": "발표 종료",
     "keyboardHint": "← →로 이동 · Esc로 종료",
-    "counter": "{{total}}장 중 {{current}}장"
+    "counter": "{{total}}장 중 {{current}}장",
+    "theme": "테마",
+    "themeClassic": "클래식",
+    "themeMidnight": "미드나이트",
+    "themePaper": "페이퍼",
+    "themeMint": "민트",
+    "themeAurora": "오로라"
   }
 }

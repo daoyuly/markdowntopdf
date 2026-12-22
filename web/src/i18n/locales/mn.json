@@ -338,6 +338,12 @@
     "next": "Дараагийн слайд",
     "exit": "Танилцуулгаас гарах",
     "keyboardHint": "← → хөдлөх · Esc гарах",
-    "counter": "Слайд {{current}} / {{total}}"
+    "counter": "Слайд {{current}} / {{total}}",
+    "theme": "Загвар",
+    "themeClassic": "Сонгодог",
+    "themeMidnight": "Шөнө дунд",
+    "themePaper": "Цаас",
+    "themeMint": "Минт",
+    "themeAurora": "Аврора"
   }
 }

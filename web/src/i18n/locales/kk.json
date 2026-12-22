@@ -338,6 +338,12 @@
     "next": "Келесі слайд",
     "exit": "Таныстырудан шығу",
     "keyboardHint": "← → арқылы ауысу · Esc шығу",
-    "counter": "Слайд {{current}} / {{total}}"
+    "counter": "Слайд {{current}} / {{total}}",
+    "theme": "Тақырып",
+    "themeClassic": "Классик",
+    "themeMidnight": "Түн ортасы",
+    "themePaper": "Қағаз",
+    "themeMint": "Жалбыз",
+    "themeAurora": "Аврора"
   }
 }

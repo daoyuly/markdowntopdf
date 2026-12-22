@@ -338,6 +338,12 @@
     "next": "Slaid seterusnya",
     "exit": "Keluar daripada pembentangan",
     "keyboardHint": "Gunakan ← → untuk menavigasi · Esc untuk keluar",
-    "counter": "Slaid {{current}} daripada {{total}}"
+    "counter": "Slaid {{current}} daripada {{total}}",
+    "theme": "Tema",
+    "themeClassic": "Klasik",
+    "themeMidnight": "Tengah Malam",
+    "themePaper": "Kertas",
+    "themeMint": "Pudina",
+    "themeAurora": "Aurora"
   }
 }

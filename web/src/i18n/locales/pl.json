@@ -338,6 +338,12 @@
     "next": "Następny slajd",
     "exit": "Zakończ prezentację",
     "keyboardHint": "Użyj ← → do nawigacji · Esc, aby zakończyć",
-    "counter": "Slajd {{current}} z {{total}}"
+    "counter": "Slajd {{current}} z {{total}}",
+    "theme": "Motyw",
+    "themeClassic": "Klasyczny",
+    "themeMidnight": "Północ",
+    "themePaper": "Papier",
+    "themeMint": "Mięta",
+    "themeAurora": "Zorza"
   }
 }

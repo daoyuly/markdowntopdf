@@ -338,6 +338,12 @@
     "next": "Další snímek",
     "exit": "Ukončit prezentaci",
     "keyboardHint": "Pohyb ← → · Esc pro ukončení",
-    "counter": "Snímek {{current}} z {{total}}"
+    "counter": "Snímek {{current}} z {{total}}",
+    "theme": "Motiv",
+    "themeClassic": "Klasický",
+    "themeMidnight": "Půlnoc",
+    "themePaper": "Papír",
+    "themeMint": "Mátová",
+    "themeAurora": "Aurora"
   }
 }

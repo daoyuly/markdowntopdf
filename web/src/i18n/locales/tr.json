@@ -338,6 +338,12 @@
     "next": "Sonraki slayt",
     "exit": "Sunumdan çık",
     "keyboardHint": "Gezinmek için ← → · çıkmak için Esc",
-    "counter": "Slayt {{current}} / {{total}}"
+    "counter": "Slayt {{current}} / {{total}}",
+    "theme": "Tema",
+    "themeClassic": "Klasik",
+    "themeMidnight": "Gece Yarısı",
+    "themePaper": "Kağıt",
+    "themeMint": "Nane",
+    "themeAurora": "Aurora"
   }
 }

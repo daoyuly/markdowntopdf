@@ -1,12 +1,18 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChevronLeft, ChevronRight, Maximize2, Minimize2, X } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, Maximize2, Minimize2, Palette, X } from 'lucide-react'
 import MarkdownDocument from './MarkdownDocument'
 import {
   extractSlides,
   withSlideDefinitions,
   type SlideDeck,
 } from '../utils/slidesExtraction'
+import {
+  getSavedSlideTheme,
+  saveSlideTheme,
+  SLIDE_THEMES,
+  type SlideThemeId,
+} from '../utils/slideThemes'
 
 interface SlidesViewProps {
   content: string
@@ -25,9 +31,12 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
   const total = deck.slides.length
   const [index, setIndex] = useState(0)
   const [isFullscreen, setIsFullscreen] = useState(false)
+  const [theme, setTheme] = useState<SlideThemeId>(() => getSavedSlideTheme())
+  const [themeMenuOpen, setThemeMenuOpen] = useState(false)
   const [canvasSize, setCanvasSize] = useState<CanvasSize>({ width: 0, height: 0 })
   const rootRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
+  const themeMenuRef = useRef<HTMLDivElement>(null)
 
   const currentIndex = total === 0 ? 0 : Math.min(index, total - 1)
   const slide = total > 0 ? deck.slides[currentIndex] : null
@@ -85,6 +94,15 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
   }, [])
 
   useEffect(() => {
+    if (!themeMenuOpen) return undefined
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!themeMenuRef.current?.contains(event.target as Node)) setThemeMenuOpen(false)
+    }
+    document.addEventListener('pointerdown', handlePointerDown)
+    return () => document.removeEventListener('pointerdown', handlePointerDown)
+  }, [themeMenuOpen])
+
+  useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented) return
       const target = event.target as HTMLElement | null
@@ -92,6 +110,12 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
         target?.closest('button, a, input, textarea, select, [contenteditable="true"]')
       )
 
+      if (event.key === 'Escape' && themeMenuOpen) {
+        event.preventDefault()
+        setThemeMenuOpen(false)
+        return
+      }
+      if (themeMenuOpen) return
       if (event.key === 'Escape') {
         if (document.fullscreenElement) return
         event.preventDefault()
@@ -133,7 +157,7 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [currentIndex, goTo, onExit, total])
+  }, [currentIndex, goTo, onExit, themeMenuOpen, total])
 
   const toggleFullscreen = async () => {
     try {
@@ -142,6 +166,12 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
     } catch {
       // Fullscreen can be denied by the browser; the fixed overlay still works.
     }
+  }
+
+  const chooseTheme = (nextTheme: SlideThemeId) => {
+    setTheme(nextTheme)
+    saveSlideTheme(nextTheme)
+    setThemeMenuOpen(false)
   }
 
   const liveLabel = slide
@@ -164,7 +194,60 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
         <span className="min-w-0 truncate font-medium text-gray-100">
           {documentName || t('documents.untitled')}
         </span>
-        <span className="ml-auto shrink-0 tabular-nums" aria-live="polite">
+        <div className="relative ml-auto" ref={themeMenuRef}>
+          <button
+            type="button"
+            onClick={() => setThemeMenuOpen((open) => !open)}
+            aria-haspopup="menu"
+            aria-expanded={themeMenuOpen}
+            aria-label={t('slides.theme')}
+            title={t('slides.theme')}
+            className="flex items-center gap-1 rounded px-2 py-1.5 text-gray-300 hover:bg-white/10 hover:text-white"
+          >
+            <Palette size={16} aria-hidden="true" />
+            <span className="hidden sm:inline">{t('slides.theme')}</span>
+          </button>
+          {themeMenuOpen && (
+            <div
+              role="menu"
+              aria-label={t('slides.theme')}
+              className="absolute right-0 top-full z-50 mt-1 w-56 rounded-lg border border-white/10 bg-gray-900 p-1.5 shadow-xl"
+            >
+              {SLIDE_THEMES.map((option) => {
+                const selected = theme === option.id
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={selected}
+                    autoFocus={selected}
+                    onClick={() => chooseTheme(option.id)}
+                    className={`flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-sm hover:bg-white/10 ${
+                      selected ? 'bg-white/10 text-white' : 'text-gray-300'
+                    }`}
+                  >
+                    <span
+                      className="flex h-6 w-8 shrink-0 overflow-hidden rounded border border-white/20"
+                      aria-hidden="true"
+                    >
+                      {option.swatches.map((color) => (
+                        <span
+                          key={color}
+                          className="flex-1"
+                          style={{ backgroundColor: color }}
+                        />
+                      ))}
+                    </span>
+                    <span>{t(option.nameKey)}</span>
+                    {selected && <Check size={14} className="ml-auto shrink-0" />}
+                  </button>
+                )
+              })}
+            </div>
+          )}
+        </div>
+        <span className="shrink-0 tabular-nums" aria-live="polite">
           {liveLabel}
         </span>
         <button
@@ -201,7 +284,8 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
         {slide ? (
           <section
             key={slide.id}
-            className="slides-canvas shrink-0 overflow-hidden rounded-lg bg-white text-gray-900 shadow-2xl"
+            className={`slides-canvas slides-theme-${theme} shrink-0 overflow-hidden rounded-lg shadow-2xl`}
+            data-slide-theme={theme}
             style={{
               width: canvasSize.width > 0 ? canvasSize.width : '100%',
               height: canvasSize.height > 0 ? canvasSize.height : undefined,

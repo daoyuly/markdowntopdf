@@ -77,6 +77,26 @@ interface Slide {
 - `index.css`：`.slides-canvas` 内的演示字号覆盖（标题、正文、代码、表格），其余 Markdown 样式沿用预览。
 - 顺带修复：预览的图片 data URL 白名单从仅 PNG 扩展为 png/jpeg/jpg/gif/webp/bmp/avif（SVG 仍拒绝），否则粘贴的 JPEG/WebP 等图片在预览（以及幻灯片）里会变成 `javascript:void(0)`。
 
+
+
+## 演示样式模板
+
+演示界面右上角有调色板按钮，打开后提供 5 套预设主题，点击即应用并记住选择：
+
+| id | 名称 | 风格 |
+|---|---|---|
+| `classic` | 经典 | 白底、深灰正文、蓝色强调；默认主题 |
+| `midnight` | 午夜 | 深蓝底、浅色文字、蓝色强调，带径向光晕 |
+| `paper` | 纸感 | 米色纸张、衬线标题/正文、焦糖色强调与顶部色条 |
+| `mint` | 薄荷 | 浅薄荷绿底、深绿文字、绿色强调与光晕 |
+| `aurora` | 极光 | 深紫渐变底、淡紫文字、青色强调 |
+
+- 主题定义在 `web/src/utils/slideThemes.ts`（id、名称 i18n key、菜单三色色样）；默认 `classic`；持久化键 `mdp_slides_theme_v1`。读取/写入都有容错：存储不可用或值非法时回退默认主题，当前演示仍可切换。
+- 样式通过 `.slides-theme-<id>` 上的 CSS 自定义属性实现（背景色/渐变、标题/正文/弱化文字、强调色、边框、表头、代码表面等），再对 MarkdownDocument 的 Tailwind 颜色类做同范围覆盖，因此标题、正文、引用、链接、表格、代码、脚注等都跟随主题；`paper` 还切换为衬线字体。
+- 代码块在所有主题中都保留浅色表面与 GitHub 高亮配色，避免深色背景上语法高亮对比度不足；暗色主题中的 Mermaid 图会垫一层浅色圆角底板。
+- 主题按钮 `aria-haspopup` / `aria-expanded` 与菜单 `role=menu`、选项 `role=menuitemradio`、`aria-checked`；菜单打开时 Esc 只关闭菜单，再按一次才退出演示；点击菜单外部关闭；选中项自动聚焦。
+- 验证：`web/src/utils/slideThemes.test.ts`（5 个唯一主题、默认值、本地存储读写的合法/非法/异常分支）；无头 Chrome 检查主题菜单五项、选中态、Esc 优先级、五套主题即时生效、离开/刷新后保持、午夜主题背景与标题色、纸感主题衬线字体、深色主题代码块/行内代码对比度；`locales.test.ts` 同步 28 语言的 6 个新主题文案键。
+
 ## 验证
 
 - `web/src/utils/slidesExtraction.test.ts`：空文档、主导标题层级、单条 `---` 不抢占标题分页、多条 `---`、`<!-- slide -->`、代码块隔离、引用定义剥离/按页回填、超长章节拆页、无标题块分组、代码块空行不被压缩。

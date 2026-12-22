@@ -338,6 +338,12 @@
     "next": "Trang tiếp theo",
     "exit": "Thoát trình chiếu",
     "keyboardHint": "Dùng ← → để chuyển trang · Esc để thoát",
-    "counter": "Trang {{current}} / {{total}}"
+    "counter": "Trang {{current}} / {{total}}",
+    "theme": "Giao diện",
+    "themeClassic": "Cổ điển",
+    "themeMidnight": "Nửa đêm",
+    "themePaper": "Giấy",
+    "themeMint": "Bạc hà",
+    "themeAurora": "Cực quang"
   }
 }

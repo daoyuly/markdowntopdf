@@ -338,6 +338,12 @@
     "next": "下一頁",
     "exit": "結束演示",
     "keyboardHint": "← / → 切換投影片 · Esc 結束",
-    "counter": "第 {{current}} / {{total}} 頁"
+    "counter": "第 {{current}} / {{total}} 頁",
+    "theme": "主題",
+    "themeClassic": "經典",
+    "themeMidnight": "午夜",
+    "themePaper": "紙感",
+    "themeMint": "薄荷",
+    "themeAurora": "極光"
   }
 }

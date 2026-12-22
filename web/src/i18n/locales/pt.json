@@ -338,6 +338,12 @@
     "next": "Próximo slide",
     "exit": "Sair da apresentação",
     "keyboardHint": "Use ← → para navegar · Esc para sair",
-    "counter": "Slide {{current}} de {{total}}"
+    "counter": "Slide {{current}} de {{total}}",
+    "theme": "Tema",
+    "themeClassic": "Clássico",
+    "themeMidnight": "Meia-noite",
+    "themePaper": "Papel",
+    "themeMint": "Menta",
+    "themeAurora": "Aurora"
   }
 }

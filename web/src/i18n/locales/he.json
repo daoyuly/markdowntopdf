@@ -338,6 +338,12 @@
     "next": "השקופית הבאה",
     "exit": "יציאה מהמצגת",
     "keyboardHint": "השתמש ב-← → לניווט · Esc ליציאה",
-    "counter": "שקופית {{current}} מתוך {{total}}"
+    "counter": "שקופית {{current}} מתוך {{total}}",
+    "theme": "ערכת נושא",
+    "themeClassic": "קלאסי",
+    "themeMidnight": "חצות",
+    "themePaper": "נייר",
+    "themeMint": "מנטה",
+    "themeAurora": "זוהר"
   }
 }
