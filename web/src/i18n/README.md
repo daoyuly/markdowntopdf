@@ -51,9 +51,19 @@ t('documents.deleteConfirm', { title })
 ```
 
 切换语言使用 `LanguageSwitcher` 组件（点击展开、28 种语言、支持 Escape 与点击外部关闭）。
-首次访问按 `localStorage.i18nextLng` → `navigator.language` → `<html lang>` 的顺序检测，并写入
-`i18nextLng` 记住选择。地区语言会归一化：`zh-HK` / `zh-MO` / `zh-Hant*` → `zh-TW`，`zh-CN` → `zh`，
-`en-*` → `en`，未知语言回退到 `en`。
+加载时按 `localStorage.i18nextLng` → `navigator.language` → `<html lang>` 的顺序检测。自动检测结果**不写入**
+`i18nextLng`：没有手动选择过时，每次加载都跟随当前系统/浏览器语言；只有用户在语言切换器中主动选择
+（`LanguageSwitcher` 或 `utils.changeLanguage`）才写入 `i18nextLng` 记住该选择。地区语言会归一化：
+`zh-HK` / `zh-MO` / `zh-Hant*` → `zh-TW`，`zh-CN` → `zh`，`en-*` → `en`，未知语言回退到 `en`。
+
+## 默认语言检测验证
+
+`web/scripts/language-default-check.mjs` 会用浏览器 locale 覆盖验证：
+
+- 无 `i18nextLng` 时，首次加载跟随当前系统/浏览器语言；
+- 未手动选择时切换系统语言并刷新，会跟随新语言，自动检测结果不会写入 localStorage；
+- 手动在语言切换器选语言后写入 `i18nextLng`，刷新及系统语言改变后仍保留；
+- 删除 `i18nextLng` 后重新跟随系统。
 
 ## 添加一种语言
 

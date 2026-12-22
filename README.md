@@ -115,7 +115,7 @@ src/
 
 - 支持：English (US)、简体中文、繁體中文、日本語、Español、Français、Português、Deutsch、Italiano、Nederlands、Polski、Русский、Українська、한국어、العربية、हिन्दी、Bahasa Indonesia、Bahasa Melayu、Türkçe、Tiếng Việt、ไทย、Svenska、Čeština、עברית、བོད་སྐད、ئۇيغۇرچە、Монгол хэл、Қазақша。
 - 新增的藏语、维吾尔语、蒙古语、哈萨克语统一使用中华人民共和国国旗；维吾尔语使用 RTL 排版。
-- 首次访问按浏览器语言自动匹配，语言选择保存在 `localStorage` 的 `i18nextLng` 中；首页顶部和登录/注册页右上角都有语言切换器。
+- 未手动选择语言时，每次加载按浏览器/系统语言自动匹配；自动检测不会写入存储，只有用户在切换器中主动选择后才用 `localStorage` 的 `i18nextLng` 记住该选择（清除后重新跟随系统）。首页顶部和登录/注册页右上角都有语言切换器。
 - 阿拉伯语、希伯来语自动切换为 RTL 排版；页面 `lang` / `dir` 会随语言更新，浏览器标签标题与描述也会同步翻译。
 - 语言包在 `web/src/i18n/locales/*.json`，由 `web/src/i18n/locales.test.ts` 检查各语言键值与占位符是否一致。
 
@@ -223,4 +223,5 @@ MIT License
 - 思维导图：`web/scripts/mindmap-check.mjs`（大纲生成、懒加载、SVG 下载、HTML 安全、空状态与切回编辑），说明见 `docs/mindmap.md`。
 - 思维导图编辑：`web/scripts/mindmap-edit-check.mjs`（选中、双击编辑、添加/删除节点、标题/列表结构回写、取消/Escape 与只读节点），说明见 `docs/mindmap.md`。
 - 导出全部：`web/scripts/export-all-check.mjs`（ZIP 内容、文件名去重/清理、manifest、未自动保存的当前编辑），说明见 `docs/export-all.md`。
+- 默认语言：`web/scripts/language-default-check.mjs`（未手动选择时跟随系统语言、自动检测不缓存、手动选择后持久化），说明见 `web/src/i18n/README.md`。
 - 可靠性与持久性：`web/scripts/storage-reliability-check.mjs`（刷新/跳转前 flush、配额失败恢复、1MB 文档、损坏数据回退、浏览器重启）；方案与结果见 `docs/reliability-test-plan.md`。

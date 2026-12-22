@@ -99,7 +99,10 @@ export const i18nConfig = {
   defaultLanguage: 'en' as LanguageCode,
   supportedLanguages,
   detectionOrder: ['localStorage', 'navigator', 'htmlTag'],
-  caches: ['localStorage'],
+  // Do not cache an automatically detected language. Without an explicit
+  // choice, each load should follow the current browser/system language.
+  // LanguageSwitcher and utils.changeLanguage persist only deliberate choices.
+  caches: [],
   namespaces: ['translation'],
   defaultNS: 'translation',
   fallbackLng: 'en' as LanguageCode,
