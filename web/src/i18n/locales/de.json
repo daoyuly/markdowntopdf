@@ -224,5 +224,49 @@
         "body": "Fragen zu diesen Begriffen? Öffnen Sie ein Problem im Projekt-Repository:"
       }
     }
+  },
+  "privacy": {
+    "link": "Datenschutzrichtlinie",
+    "title": "Datenschutzrichtlinie",
+    "intro": "In dieser Datenschutzrichtlinie wird erläutert, welche Daten diese Website erfasst, warum wir sie verwenden und welche Wahlmöglichkeiten Sie haben. Dies gilt für markdowntopdf.cn und seine Seiten.",
+    "updated": "Letzte Aktualisierung: {{date}}",
+    "sections": {
+      "browserData": {
+        "title": "In Ihrem Browser gespeicherte Daten",
+        "body": "Im localStorage dieses Browsers werden Dokumente, Wasserzeicheneinstellungen, die Sprache der Benutzeroberfläche und eine zufällige Besucherkennung zusammen mit den Anmeldeinformationen gespeichert, wenn Sie sich anmelden. Diese Werte verbleiben auf Ihrem Gerät und werden nicht automatisch hochgeladen. Sie können sie löschen, indem Sie die Browserdaten dieser Website löschen."
+      },
+      "account": {
+        "title": "Kontoinformationen",
+        "body": "Wenn Sie sich registrieren oder anmelden, speichert der Server Ihren Benutzernamen, Ihre E-Mail-Adresse und ein gehashtes Passwort, um Sie zu authentifizieren und Ihr Konto zu verwalten. Wir laden oder speichern Ihre Markdown-Entwürfe nicht. Bitte fügen Sie keine sensiblen persönlichen Informationen in Dokumente oder Wasserzeichen ein."
+      },
+      "statistics": {
+        "title": "Anonyme Statistiken",
+        "body": "Wir zeichnen Seitenaufrufe, einzelne Besucher, PDF-Exporte und neue Dokumentereignisse auf, um die Nutzung zu verstehen und den Service zu verbessern. Ein Statistikereignis enthält lediglich eine zufällige, in Ihrem Browser gespeicherte Besucherkennung, den Seitenpfad, den Ereignistyp und die Zeit. Es enthält nicht Ihre IP-Adresse, Kontoinformationen oder Dokumentinhalte. Wenn Ihr Browser ein Do Not Track-Signal sendet, werden keine Ereignisse gesendet und Besuche auf der Seite „Site-Statistiken“ werden nicht gezählt."
+      },
+      "use": {
+        "title": "Wie wir Daten verwenden",
+        "body": "Wir verwenden diese Daten, um den Dienst zu betreiben und zu sichern, Ihre Präferenzen zu speichern und aggregierte Nutzungsstatistiken zu erstellen. Wir nutzen sie nicht für Werbung, Profiling oder automatisierte Entscheidungen."
+      },
+      "sharing": {
+        "title": "Teilen und Offenlegen",
+        "body": "Wir verkaufen Ihre persönlichen Daten nicht. Wir können Informationen offenlegen, wenn dies gesetzlich vorgeschrieben oder zum Schutz von Rechten und Sicherheit erforderlich ist. Dienstleister, die die Website hosten oder betreiben, können Daten in unserem Auftrag verarbeiten."
+      },
+      "retention": {
+        "title": "Aufbewahrung und Löschung",
+        "body": "Lokale Daten bleiben in Ihrem Browser, bis Sie sie löschen. Zur Serviceanalyse können anonyme Statistiken geführt werden. Sie können lokale Daten über Ihre Browsereinstellungen löschen und durch das Abmelden wird das gespeicherte Anmeldetoken gelöscht. Um den Zugriff auf oder die Löschung von Kontoinformationen anzufordern, kontaktieren Sie uns über das Projekt-Repository."
+      },
+      "rights": {
+        "title": "Ihre Wahlmöglichkeiten und Rechte",
+        "body": "Sie können den Kerneditor ohne Konto verwenden, Do Not Track senden, um die Statistikerfassung zu stoppen, Browserdaten löschen oder sich jederzeit abmelden. Vorbehaltlich des geltenden Rechts können Sie den Zugriff auf, die Berichtigung oder die Löschung von Kontoinformationen verlangen."
+      },
+      "updates": {
+        "title": "Richtlinienaktualisierungen",
+        "body": "Wir können diese Richtlinie aktualisieren. Die überarbeitete Version wird mit einem neuen Datum auf dieser Seite veröffentlicht. Die fortgesetzte Nutzung nach einem Update bedeutet, dass Sie die überarbeiteten Richtlinien akzeptieren."
+      },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Wenn Sie Fragen oder Wünsche zum Datenschutz haben, öffnen Sie ein Problem im Projekt-Repository:"
+      }
+    }
   }
 }

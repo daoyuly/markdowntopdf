@@ -224,5 +224,49 @@
         "body": "Questions about these terms? Open an issue in the project repository:"
       }
     }
+  },
+  "privacy": {
+    "link": "Privacy Policy",
+    "title": "Privacy Policy",
+    "intro": "This Privacy Policy explains what data this website collects, why we use it, and the choices you have. It applies to markdowntopdf.cn and its pages.",
+    "updated": "Last updated: {{date}}",
+    "sections": {
+      "browserData": {
+        "title": "Data kept in your browser",
+        "body": "Documents, watermark settings, interface language and a random visitor identifier are stored in this browser's localStorage, together with login information when you sign in. These values stay on your device and are not uploaded automatically. You can delete them by clearing this site's browser data."
+      },
+      "account": {
+        "title": "Account information",
+        "body": "If you register or sign in, the server stores your username, email address and a hashed password to authenticate you and manage your account. We do not upload or store your Markdown drafts. Please do not put sensitive personal information in documents or watermarks."
+      },
+      "statistics": {
+        "title": "Anonymous statistics",
+        "body": "We record page views, unique visitors, PDF exports and new document events to understand usage and improve the service. A statistics event contains only a random visitor identifier stored in your browser, the page path, the event type and the time. It does not contain your IP address, account information or document content. If your browser sends a Do Not Track signal, events are not sent, and visits to the Site statistics page are not counted."
+      },
+      "use": {
+        "title": "How we use data",
+        "body": "We use this data to operate and secure the service, remember your preferences and produce aggregate usage statistics. We do not use it for advertising, profiling or automated decisions."
+      },
+      "sharing": {
+        "title": "Sharing and disclosure",
+        "body": "We do not sell your personal information. We may disclose information where required by law or necessary to protect rights and security. Service providers that host or operate the site may process data on our behalf."
+      },
+      "retention": {
+        "title": "Retention and deletion",
+        "body": "Local data remains in your browser until you clear it. Anonymous statistics may be kept for service analysis. You can delete local data through your browser settings, and logging out clears the saved login token. To request access to or deletion of account information, contact us through the project repository."
+      },
+      "rights": {
+        "title": "Your choices and rights",
+        "body": "You can use the core editor without an account, send Do Not Track to stop statistics collection, clear browser data or log out at any time. Subject to applicable law, you may request access to, correction of or deletion of account information."
+      },
+      "updates": {
+        "title": "Policy updates",
+        "body": "We may update this policy. The revised version will be posted on this page with a new date. Continued use after an update means you accept the revised policy."
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "For privacy questions or requests, open an issue in the project repository:"
+      }
+    }
   }
 }

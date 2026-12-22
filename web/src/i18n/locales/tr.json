@@ -224,5 +224,49 @@
         "body": "Bu terimlerle ilgili sorularınız mı var? Proje deposunda bir sayı açın:"
       }
     }
+  },
+  "privacy": {
+    "link": "Gizlilik Politikası",
+    "title": "Gizlilik Politikası",
+    "intro": "Bu Gizlilik Politikası, bu web sitesinin hangi verileri topladığını, bunları neden kullandığımızı ve sahip olduğunuz seçenekleri açıklamaktadır. Markdowntopdf.cn ve sayfaları için geçerlidir.",
+    "updated": "Son güncelleme: {{date}}",
+    "sections": {
+      "browserData": {
+        "title": "Tarayıcınızda tutulan veriler",
+        "body": "Belgeler, filigran ayarları, arayüz dili ve rastgele bir ziyaretçi tanımlayıcı, oturum açtığınızda oturum açma bilgileriyle birlikte bu tarayıcının localStorage'sunda saklanır. Bu değerler cihazınızda kalır ve otomatik olarak yüklenmez. Bu sitenin tarayıcı verilerini temizleyerek bunları silebilirsiniz."
+      },
+      "account": {
+        "title": "Hesap bilgileri",
+        "body": "Kayıt olursanız veya oturum açarsanız sunucu, kimliğinizi doğrulamak ve hesabınızı yönetmek için kullanıcı adınızı, e-posta adresinizi ve karma şifrenizi saklar. Markdown taslaklarınızı yüklemiyoruz veya saklamıyoruz. Lütfen hassas kişisel bilgilerinizi belgelere veya filigranlara koymayın."
+      },
+      "statistics": {
+        "title": "Anonim istatistikler",
+        "body": "Kullanımı anlamak ve hizmeti geliştirmek için sayfa görüntülemelerini, benzersiz ziyaretçileri, PDF dışa aktarımlarını ve yeni belge etkinliklerini kaydediyoruz. Bir istatistik etkinliği yalnızca tarayıcınızda saklanan rastgele bir ziyaretçi tanımlayıcısını, sayfa yolunu, etkinlik türünü ve saati içerir. IP adresinizi, hesap bilgilerinizi veya belge içeriğini içermez. Tarayıcınız bir Do Not Track sinyali gönderirse etkinlikler gönderilmez ve Site istatistikleri sayfasına yapılan ziyaretler sayılmaz."
+      },
+      "use": {
+        "title": "Verileri nasıl kullanıyoruz?",
+        "body": "Bu verileri hizmeti işletmek ve güvence altına almak, tercihlerinizi hatırlamak ve toplu kullanım istatistikleri üretmek için kullanırız. Bunu reklam, profil oluşturma veya otomatik kararlar için kullanmayız."
+      },
+      "sharing": {
+        "title": "Paylaşma ve açıklama",
+        "body": "Kişisel bilgilerinizi satmıyoruz. Yasaların gerektirdiği veya hakların ve güvenliğin korunması için gerekli olduğu durumlarda bilgileri ifşa edebiliriz. Siteyi barındıran veya işleten hizmet sağlayıcılar bizim adımıza veri işleyebilir."
+      },
+      "retention": {
+        "title": "Saklama ve silme",
+        "body": "Yerel veriler siz temizleyene kadar tarayıcınızda kalır. Hizmet analizi için anonim istatistikler tutulabilir. Tarayıcınızın ayarlarını kullanarak yerel verileri silebilirsiniz ve oturumu kapatmak kayıtlı oturum açma belirtecini temizler. Hesap bilgilerine erişim veya bu bilgilerin silinmesini talep etmek için proje deposu aracılığıyla bizimle iletişime geçin."
+      },
+      "rights": {
+        "title": "Seçimleriniz ve haklarınız",
+        "body": "Çekirdek düzenleyiciyi hesap olmadan kullanabilir, istatistik toplamayı durdurmak için Do Not Track gönderebilir, tarayıcı verilerini temizleyebilir veya istediğiniz zaman çıkış yapabilirsiniz. Yürürlükteki yasalara tabi olarak, hesap bilgilerine erişmeyi, bunların düzeltilmesini veya silinmesini talep edebilirsiniz."
+      },
+      "updates": {
+        "title": "Politika güncellemeleri",
+        "body": "Bu politikayı güncelleyebiliriz. Revize edilmiş versiyon yeni bir tarihle bu sayfada yayınlanacaktır. Güncellemeden sonra kullanmaya devam etmeniz, revize edilen politikayı kabul ettiğiniz anlamına gelir."
+      },
+      "contact": {
+        "title": "Temas etmek",
+        "body": "Gizlilik soruları veya talepleri için proje deposunda bir konu açın:"
+      }
+    }
   }
 }

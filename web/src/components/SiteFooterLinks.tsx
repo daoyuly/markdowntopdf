@@ -9,6 +9,7 @@ const FOOTER_LINKS = [
   { to: '/stats', key: 'stats.link' },
   { to: '/help', key: 'help.link' },
   { to: '/terms', key: 'terms.link' },
+  { to: '/privacy', key: 'privacy.link' },
 ] as const
 
 const SiteFooterLinks = () => {

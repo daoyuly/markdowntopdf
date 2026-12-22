@@ -224,5 +224,49 @@
         "body": "Vragen over deze voorwaarden? Open een issue in de projectrepository:"
       }
     }
+  },
+  "privacy": {
+    "link": "Privacybeleid",
+    "title": "Privacybeleid",
+    "intro": "In dit privacybeleid wordt uitgelegd welke gegevens deze website verzamelt, waarom we deze gebruiken en welke keuzes u heeft. Het is van toepassing op markdowntopdf.cn en zijn pagina's.",
+    "updated": "Laatst bijgewerkt: {{date}}",
+    "sections": {
+      "browserData": {
+        "title": "Gegevens bewaard in uw browser",
+        "body": "Documenten, watermerkinstellingen, interfacetaal en een willekeurige bezoekersidentificatie worden opgeslagen in de localStorage van deze browser, samen met inloggegevens wanneer u zich aanmeldt. Deze waarden blijven op uw apparaat en worden niet automatisch geüpload. U kunt ze verwijderen door de browsergegevens van deze site te wissen."
+      },
+      "account": {
+        "title": "Accountinformatie",
+        "body": "Als u zich registreert of inlogt, slaat de server uw gebruikersnaam, e-mailadres en een gehasht wachtwoord op om u te authenticeren en uw account te beheren. We uploaden of bewaren uw Markdown-concepten niet. Plaats geen gevoelige persoonlijke informatie in documenten of watermerken."
+      },
+      "statistics": {
+        "title": "Anonieme statistieken",
+        "body": "We registreren paginaweergaven, unieke bezoekers, PDF-exports en nieuwe documentgebeurtenissen om het gebruik te begrijpen en de service te verbeteren. Een statistische gebeurtenis bevat alleen een willekeurige bezoekersidentificatie die in uw browser is opgeslagen, het paginapad, het gebeurtenistype en de tijd. Het bevat niet uw IP-adres, accountinformatie of documentinhoud. Als uw browser een Do Not Track-signaal verzendt, worden er geen gebeurtenissen verzonden en worden bezoeken aan de sitestatistiekenpagina niet geteld."
+      },
+      "use": {
+        "title": "Hoe wij gegevens gebruiken",
+        "body": "Wij gebruiken deze gegevens om de dienst te exploiteren en te beveiligen, uw voorkeuren te onthouden en geaggregeerde gebruiksstatistieken te produceren. Wij gebruiken het niet voor reclame, profilering of geautomatiseerde beslissingen."
+      },
+      "sharing": {
+        "title": "Delen en openbaar maken",
+        "body": "Wij verkopen uw persoonlijke gegevens niet. We kunnen informatie vrijgeven wanneer dit wettelijk vereist is of noodzakelijk is om rechten en veiligheid te beschermen. Dienstverleners die de site hosten of exploiteren, kunnen namens ons gegevens verwerken."
+      },
+      "retention": {
+        "title": "Bewaren en verwijderen",
+        "body": "Lokale gegevens blijven in uw browser staan ​​totdat u deze wist. Er kunnen anonieme statistieken worden bijgehouden voor serviceanalyse. U kunt lokale gegevens verwijderen via uw browserinstellingen, en door uit te loggen wordt het opgeslagen inlogtoken gewist. Als u toegang tot of verwijdering van accountgegevens wilt aanvragen, kunt u contact met ons opnemen via de projectrepository."
+      },
+      "rights": {
+        "title": "Jouw keuzes en rechten",
+        "body": "U kunt de kerneditor zonder account gebruiken, Do Not Track verzenden om het verzamelen van statistieken te stoppen, browsergegevens wissen of op elk gewenst moment uitloggen. Afhankelijk van de toepasselijke wetgeving kunt u verzoeken om toegang tot, correctie of verwijdering van accountgegevens."
+      },
+      "updates": {
+        "title": "Beleidsupdates",
+        "body": "We kunnen dit beleid bijwerken. De herziene versie zal op deze pagina worden geplaatst met een nieuwe datum. Voortgezet gebruik na een update betekent dat u het herziene beleid accepteert."
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "Voor privacyvragen of -verzoeken kunt u een issue openen in de projectrepository:"
+      }
+    }
   }
 }

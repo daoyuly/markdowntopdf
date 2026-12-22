@@ -224,5 +224,49 @@
         "body": "Des questions sur ces termes ? Ouvrez un ticket dans le référentiel du projet :"
       }
     }
+  },
+  "privacy": {
+    "link": "politique de confidentialité",
+    "title": "politique de confidentialité",
+    "intro": "Cette politique de confidentialité explique quelles données ce site Web collecte, pourquoi nous les utilisons et les choix qui s'offrent à vous. Cela s’applique à markdowntopdf.cn et à ses pages.",
+    "updated": "Dernière mise à jour : {{date}}",
+    "sections": {
+      "browserData": {
+        "title": "Données conservées dans votre navigateur",
+        "body": "Les documents, les paramètres de filigrane, la langue de l'interface et un identifiant de visiteur aléatoire sont stockés dans le localStorage de ce navigateur, ainsi que les informations de connexion lorsque vous vous connectez. Ces valeurs restent sur votre appareil et ne sont pas téléchargées automatiquement. Vous pouvez les supprimer en effaçant les données du navigateur de ce site."
+      },
+      "account": {
+        "title": "Informations sur le compte",
+        "body": "Si vous vous inscrivez ou vous connectez, le serveur stocke votre nom d'utilisateur, votre adresse e-mail et un mot de passe haché pour vous authentifier et gérer votre compte. Nous ne téléchargeons ni ne stockons vos brouillons Markdown. Veuillez ne pas mettre d'informations personnelles sensibles dans des documents ou des filigranes."
+      },
+      "statistics": {
+        "title": "Statistiques anonymes",
+        "body": "Nous enregistrons les pages vues, les visiteurs uniques, les exportations PDF et les nouveaux événements de documents pour comprendre l'utilisation et améliorer le service. Un événement statistique contient uniquement un identifiant de visiteur aléatoire stocké dans votre navigateur, le chemin de la page, le type d'événement et l'heure. Il ne contient pas votre adresse IP, les informations de compte ou le contenu du document. Si votre navigateur envoie un signal Do Not Track, les événements ne sont pas envoyés et les visites de la page de statistiques du Site ne sont pas comptabilisées."
+      },
+      "use": {
+        "title": "Comment nous utilisons les données",
+        "body": "Nous utilisons ces données pour exploiter et sécuriser le service, mémoriser vos préférences et produire des statistiques d'utilisation globales. Nous ne l'utilisons pas à des fins de publicité, de profilage ou de décisions automatisées."
+      },
+      "sharing": {
+        "title": "Partage et divulgation",
+        "body": "Nous ne vendons pas vos informations personnelles. Nous pouvons divulguer des informations lorsque la loi l'exige ou lorsque cela est nécessaire pour protéger les droits et la sécurité. Les prestataires de services qui hébergent ou exploitent le site peuvent traiter des données en notre nom."
+      },
+      "retention": {
+        "title": "Conservation et suppression",
+        "body": "Les données locales restent dans votre navigateur jusqu'à ce que vous les effaciez. Des statistiques anonymes peuvent être conservées à des fins d’analyse du service. Vous pouvez supprimer les données locales via les paramètres de votre navigateur et la déconnexion efface le jeton de connexion enregistré. Pour demander l'accès ou la suppression des informations de compte, contactez-nous via le référentiel du projet."
+      },
+      "rights": {
+        "title": "Vos choix et droits",
+        "body": "Vous pouvez utiliser l'éditeur principal sans compte, envoyer Do Not Track pour arrêter la collecte de statistiques, effacer les données du navigateur ou vous déconnecter à tout moment. Sous réserve de la loi applicable, vous pouvez demander l'accès, la correction ou la suppression des informations de compte."
+      },
+      "updates": {
+        "title": "Mises à jour des politiques",
+        "body": "Nous pouvons mettre à jour cette politique. La version révisée sera publiée sur cette page avec une nouvelle date. L'utilisation continue après une mise à jour signifie que vous acceptez la politique révisée."
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "Pour les questions ou demandes de confidentialité, ouvrez un ticket dans le référentiel du projet :"
+      }
+    }
   }
 }

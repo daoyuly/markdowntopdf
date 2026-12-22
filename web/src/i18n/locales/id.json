@@ -224,5 +224,49 @@
         "body": "Ada pertanyaan tentang istilah-istilah ini? Buka masalah di repositori proyek:"
       }
     }
+  },
+  "privacy": {
+    "link": "Kebijakan Privasi",
+    "title": "Kebijakan Privasi",
+    "intro": "Kebijakan Privasi ini menjelaskan data apa yang dikumpulkan situs web ini, alasan kami menggunakannya, dan pilihan yang Anda miliki. Ini berlaku untuk markdowntopdf.cn dan halaman-halamannya.",
+    "updated": "Terakhir diperbarui: {{date}}",
+    "sections": {
+      "browserData": {
+        "title": "Data disimpan di browser Anda",
+        "body": "Dokumen, pengaturan tanda air, bahasa antarmuka, dan pengidentifikasi pengunjung acak disimpan di localStorage browser ini, bersama dengan informasi login saat Anda masuk. Nilai-nilai ini tetap ada di perangkat Anda dan tidak diunggah secara otomatis. Anda dapat menghapusnya dengan menghapus data browser situs ini."
+      },
+      "account": {
+        "title": "Informasi akun",
+        "body": "Jika Anda mendaftar atau masuk, server menyimpan nama pengguna, alamat email, dan kata sandi hash untuk mengautentikasi dan mengelola akun Anda. Kami tidak mengunggah atau menyimpan draf Markdown Anda. Harap jangan memasukkan informasi pribadi sensitif ke dalam dokumen atau tanda air."
+      },
+      "statistics": {
+        "title": "Statistik anonim",
+        "body": "Kami mencatat tampilan halaman, pengunjung unik, ekspor PDF, dan peristiwa dokumen baru untuk memahami penggunaan dan meningkatkan layanan. Peristiwa statistik hanya berisi pengidentifikasi pengunjung acak yang disimpan di browser Anda, jalur halaman, jenis peristiwa, dan waktu. Itu tidak berisi alamat IP Anda, informasi akun atau konten dokumen. Jika browser Anda mengirimkan sinyal Do Not Track, peristiwa tidak dikirimkan, dan kunjungan ke halaman statistik Situs tidak dihitung."
+      },
+      "use": {
+        "title": "Bagaimana kami menggunakan data",
+        "body": "Kami menggunakan data ini untuk mengoperasikan dan mengamankan layanan, mengingat preferensi Anda dan menghasilkan statistik penggunaan agregat. Kami tidak menggunakannya untuk periklanan, pembuatan profil, atau keputusan otomatis."
+      },
+      "sharing": {
+        "title": "Berbagi dan pengungkapan",
+        "body": "Kami tidak menjual informasi pribadi Anda. Kami dapat mengungkapkan informasi jika diwajibkan oleh hukum atau diperlukan untuk melindungi hak dan keamanan. Penyedia layanan yang menghosting atau mengoperasikan situs dapat memproses data atas nama kami."
+      },
+      "retention": {
+        "title": "Retensi dan penghapusan",
+        "body": "Data lokal tetap ada di browser Anda sampai Anda menghapusnya. Statistik anonim dapat disimpan untuk analisis layanan. Anda dapat menghapus data lokal melalui pengaturan browser Anda, dan keluar akan menghapus token masuk yang disimpan. Untuk meminta akses atau penghapusan informasi akun, hubungi kami melalui repositori proyek."
+      },
+      "rights": {
+        "title": "Pilihan dan hak Anda",
+        "body": "Anda dapat menggunakan editor inti tanpa akun, mengirim Do Not Track untuk menghentikan pengumpulan statistik, menghapus data browser, atau keluar kapan saja. Tunduk pada hukum yang berlaku, Anda dapat meminta akses, koreksi, atau penghapusan informasi akun."
+      },
+      "updates": {
+        "title": "Pembaruan kebijakan",
+        "body": "Kami mungkin memperbarui kebijakan ini. Versi revisi akan diposting di halaman ini dengan tanggal baru. Penggunaan yang berkelanjutan setelah pembaruan berarti Anda menerima kebijakan yang direvisi."
+      },
+      "contact": {
+        "title": "Kontak",
+        "body": "Untuk pertanyaan atau permintaan privasi, buka masalah di repositori proyek:"
+      }
+    }
   }
 }

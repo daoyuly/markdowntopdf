@@ -12,6 +12,7 @@ import SiteFooterLinks from './components/SiteFooterLinks'
 import StatsPage from './pages/StatsPage'
 import HelpPage from './pages/HelpPage'
 import TermsPage from './pages/TermsPage'
+import PrivacyPage from './pages/PrivacyPage'
 import { trackStatEvent } from './services/analytics'
 import { useAuthStore } from './stores/authStore'
 import { useWatermarkStore } from './stores/watermarkStore'
@@ -63,6 +64,7 @@ function App() {
       <Route path="/stats" element={<StatsPage />} />
       <Route path="/help" element={<HelpPage />} />
       <Route path="/terms" element={<TermsPage />} />
+      <Route path="/privacy" element={<PrivacyPage />} />
       <Route path="/" element={
         <div className="flex h-screen flex-col bg-gray-100 overflow-hidden">
           {/* <Navigation /> */}

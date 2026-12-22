@@ -224,5 +224,49 @@
         "body": "¿Preguntas sobre estos términos? Abra una incidencia en el repositorio del proyecto:"
       }
     }
+  },
+  "privacy": {
+    "link": "política de privacidad",
+    "title": "política de privacidad",
+    "intro": "Esta Política de Privacidad explica qué datos recopila este sitio web, por qué los usamos y las opciones que tiene. Se aplica a markdowntopdf.cn y sus páginas.",
+    "updated": "Última actualización: {{date}}",
+    "sections": {
+      "browserData": {
+        "title": "Datos guardados en su navegador",
+        "body": "Los documentos, la configuración de la marca de agua, el idioma de la interfaz y un identificador de visitante aleatorio se almacenan en el localStorage de este navegador, junto con la información de inicio de sesión cuando inicia sesión. Estos valores permanecen en su dispositivo y no se cargan automáticamente. Puede eliminarlos borrando los datos del navegador de este sitio."
+      },
+      "account": {
+        "title": "Información de la cuenta",
+        "body": "Si se registra o inicia sesión, el servidor almacena su nombre de usuario, dirección de correo electrónico y una contraseña hash para autenticarlo y administrar su cuenta. No cargamos ni almacenamos sus borradores Markdown. No incluya información personal confidencial en documentos o marcas de agua."
+      },
+      "statistics": {
+        "title": "Estadísticas anónimas",
+        "body": "Registramos visitas a páginas, visitantes únicos, exportaciones PDF y eventos de nuevos documentos para comprender el uso y mejorar el servicio. Un evento estadístico contiene sólo un identificador de visitante aleatorio almacenado en su navegador, la ruta de la página, el tipo de evento y la hora. No contiene su dirección IP, información de cuenta ni contenido del documento. Si su navegador envía una señal Do Not Track, los eventos no se envían y las visitas a la página de estadísticas del sitio no se cuentan."
+      },
+      "use": {
+        "title": "Cómo utilizamos los datos",
+        "body": "Utilizamos estos datos para operar y proteger el servicio, recordar sus preferencias y producir estadísticas de uso agregadas. No lo utilizamos para publicidad, elaboración de perfiles o decisiones automatizadas."
+      },
+      "sharing": {
+        "title": "Compartir y divulgar",
+        "body": "No vendemos su información personal. Podemos divulgar información cuando lo exija la ley o sea necesario para proteger los derechos y la seguridad. Los proveedores de servicios que alojan u operan el sitio pueden procesar datos en nuestro nombre."
+      },
+      "retention": {
+        "title": "Retención y eliminación",
+        "body": "Los datos locales permanecen en su navegador hasta que los borre. Se pueden mantener estadísticas anónimas para el análisis del servicio. Puede eliminar datos locales a través de la configuración de su navegador y al cerrar sesión se borra el token de inicio de sesión guardado. Para solicitar acceso o eliminación de información de la cuenta, contáctenos a través del repositorio del proyecto."
+      },
+      "rights": {
+        "title": "Tus elecciones y derechos",
+        "body": "Puede utilizar el editor principal sin una cuenta, enviar Do Not Track para detener la recopilación de estadísticas, borrar los datos del navegador o cerrar sesión en cualquier momento. Sujeto a la ley aplicable, usted puede solicitar acceso, corrección o eliminación de la información de la cuenta."
+      },
+      "updates": {
+        "title": "Actualizaciones de políticas",
+        "body": "Es posible que actualicemos esta política. La versión revisada se publicará en esta página con una nueva fecha. El uso continuo después de una actualización significa que acepta la política revisada."
+      },
+      "contact": {
+        "title": "Contacto",
+        "body": "Para preguntas o solicitudes de privacidad, abra una incidencia en el repositorio del proyecto:"
+      }
+    }
   }
 }

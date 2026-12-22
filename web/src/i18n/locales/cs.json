@@ -224,5 +224,49 @@
         "body": "Máte otázky týkající se těchto podmínek? Otevřete problém v úložišti projektu:"
       }
     }
+  },
+  "privacy": {
+    "link": "Zásady ochrany osobních údajů",
+    "title": "Zásady ochrany osobních údajů",
+    "intro": "Tyto zásady ochrany osobních údajů vysvětlují, jaké údaje tento web shromažďuje, proč je používáme a jaké možnosti máte. Platí pro markdowntopdf.cn a jeho stránky.",
+    "updated": "Poslední aktualizace: {{date}}",
+    "sections": {
+      "browserData": {
+        "title": "Data uložená ve vašem prohlížeči",
+        "body": "Dokumenty, nastavení vodoznaku, jazyk rozhraní a identifikátor náhodného návštěvníka jsou uloženy v tomto prohlížeči localStorage spolu s přihlašovacími údaji, když se přihlásíte. Tyto hodnoty zůstanou ve vašem zařízení a nejsou automaticky nahrány. Můžete je smazat vymazáním dat prohlížeče tohoto webu."
+      },
+      "account": {
+        "title": "Informace o účtu",
+        "body": "Pokud se zaregistrujete nebo přihlásíte, server uloží vaše uživatelské jméno, e-mailovou adresu a hashované heslo, aby vás mohl ověřit a spravovat váš účet. Vaše koncepty Markdown nenahráváme ani neukládáme. Nevkládejte prosím citlivé osobní údaje do dokumentů nebo vodoznaků."
+      },
+      "statistics": {
+        "title": "Anonymní statistiky",
+        "body": "Zaznamenáváme zobrazení stránek, unikátní návštěvníky, exporty PDF a nové události dokumentů, abychom porozuměli použití a zlepšili službu. Událost statistik obsahuje pouze náhodný identifikátor návštěvníka uložený ve vašem prohlížeči, cestu ke stránce, typ události a čas. Neobsahuje vaši adresu IP, informace o účtu ani obsah dokumentu. Pokud váš prohlížeč odešle signál Do Not Track, události se neodesílají a návštěvy stránky statistik webu se nezapočítávají."
+      },
+      "use": {
+        "title": "Jak data používáme",
+        "body": "Tyto údaje používáme k provozu a zabezpečení služby, zapamatování si vašich preferencí a vytváření souhrnných statistik využití. Nepoužíváme je pro reklamu, profilování nebo automatizovaná rozhodnutí."
+      },
+      "sharing": {
+        "title": "Sdílení a zveřejňování",
+        "body": "Vaše osobní údaje neprodáváme. Můžeme zveřejnit informace, pokud to vyžaduje zákon nebo je to nutné k ochraně práv a bezpečnosti. Poskytovatelé služeb, kteří web hostí nebo provozují, mohou zpracovávat údaje naším jménem."
+      },
+      "retention": {
+        "title": "Uchování a vymazání",
+        "body": "Místní data zůstanou ve vašem prohlížeči, dokud je nevymažete. Pro analýzu služeb mohou být uchovávány anonymní statistiky. Místní data můžete smazat prostřednictvím nastavení prohlížeče a odhlášením se vymaže uložený přihlašovací token. Chcete-li požádat o přístup k informacím o účtu nebo o jejich odstranění, kontaktujte nás prostřednictvím úložiště projektu."
+      },
+      "rights": {
+        "title": "Vaše volby a práva",
+        "body": "Můžete použít základní editor bez účtu, odeslat Do Not Track k zastavení shromažďování statistik, vymazat data prohlížeče nebo se kdykoli odhlásit. V souladu s platnými zákony můžete požádat o přístup k informacím o účtu, jejich opravu nebo vymazání."
+      },
+      "updates": {
+        "title": "Aktualizace zásad",
+        "body": "Tyto zásady můžeme aktualizovat. Upravená verze bude zveřejněna na této stránce s novým datem. Pokračování v používání po aktualizaci znamená, že přijímáte revidované zásady."
+      },
+      "contact": {
+        "title": "Kontakt",
+        "body": "V případě dotazů nebo požadavků na ochranu soukromí otevřete problém v úložišti projektu:"
+      }
+    }
   }
 }

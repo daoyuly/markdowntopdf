@@ -224,5 +224,49 @@
         "body": "Ada soalan tentang istilah ini? Buka isu dalam repositori projek:"
       }
     }
+  },
+  "privacy": {
+    "link": "Dasar Privasi",
+    "title": "Dasar Privasi",
+    "intro": "Dasar Privasi ini menerangkan data yang dikumpul oleh tapak web ini, sebab kami menggunakannya dan pilihan yang anda ada. Ia digunakan untuk markdowntopdf.cn dan halamannya.",
+    "updated": "Kemas kini terakhir: {{date}}",
+    "sections": {
+      "browserData": {
+        "title": "Data disimpan dalam penyemak imbas anda",
+        "body": "Dokumen, tetapan tera air, bahasa antara muka dan pengecam pelawat rawak disimpan dalam localStorage penyemak imbas ini, bersama-sama dengan maklumat log masuk apabila anda log masuk. Nilai ini kekal pada peranti anda dan tidak dimuat naik secara automatik. Anda boleh memadamkannya dengan mengosongkan data penyemak imbas tapak ini."
+      },
+      "account": {
+        "title": "Maklumat akaun",
+        "body": "Jika anda mendaftar atau log masuk, pelayan menyimpan nama pengguna, alamat e-mel dan kata laluan yang dicincang untuk mengesahkan anda dan mengurus akaun anda. Kami tidak memuat naik atau menyimpan draf Markdown anda. Tolong jangan letakkan maklumat peribadi yang sensitif dalam dokumen atau tera air."
+      },
+      "statistics": {
+        "title": "Statistik tanpa nama",
+        "body": "Kami merekodkan paparan halaman, pelawat unik, eksport PDF dan acara dokumen baharu untuk memahami penggunaan dan menambah baik perkhidmatan. Peristiwa statistik mengandungi hanya pengecam pelawat rawak yang disimpan dalam penyemak imbas anda, laluan halaman, jenis acara dan masa. Ia tidak mengandungi alamat IP anda, maklumat akaun atau kandungan dokumen. Jika penyemak imbas anda menghantar isyarat Do Not Track, acara tidak dihantar dan lawatan ke halaman statistik tapak tidak dikira."
+      },
+      "use": {
+        "title": "Cara kami menggunakan data",
+        "body": "Kami menggunakan data ini untuk mengendalikan dan menjamin perkhidmatan, mengingati keutamaan anda dan menghasilkan statistik penggunaan agregat. Kami tidak menggunakannya untuk pengiklanan, pemprofilan atau keputusan automatik."
+      },
+      "sharing": {
+        "title": "Perkongsian dan pendedahan",
+        "body": "Kami tidak menjual maklumat peribadi anda. Kami mungkin mendedahkan maklumat jika dikehendaki oleh undang-undang atau perlu untuk melindungi hak dan keselamatan. Pembekal perkhidmatan yang mengehoskan atau mengendalikan tapak mungkin memproses data bagi pihak kami."
+      },
+      "retention": {
+        "title": "Pengekalan dan pemadaman",
+        "body": "Data setempat kekal dalam penyemak imbas anda sehingga anda mengosongkannya. Statistik tanpa nama boleh disimpan untuk analisis perkhidmatan. Anda boleh memadamkan data setempat melalui tetapan penyemak imbas anda, dan log keluar mengosongkan token log masuk yang disimpan. Untuk meminta akses kepada atau pemadaman maklumat akaun, hubungi kami melalui repositori projek."
+      },
+      "rights": {
+        "title": "Pilihan dan hak anda",
+        "body": "Anda boleh menggunakan editor teras tanpa akaun, menghantar Do Not Track untuk menghentikan pengumpulan statistik, mengosongkan data pelayar atau log keluar pada bila-bila masa. Tertakluk kepada undang-undang yang terpakai, anda boleh meminta akses kepada, pembetulan atau pemadaman maklumat akaun."
+      },
+      "updates": {
+        "title": "Kemas kini dasar",
+        "body": "Kami mungkin mengemas kini dasar ini. Versi yang disemak akan disiarkan pada halaman ini dengan tarikh baharu. Penggunaan berterusan selepas kemas kini bermakna anda menerima dasar yang disemak."
+      },
+      "contact": {
+        "title": "Kenalan",
+        "body": "Untuk pertanyaan atau permintaan privasi, buka isu dalam repositori projek:"
+      }
+    }
   }
 }

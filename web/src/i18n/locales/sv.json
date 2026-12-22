@@ -224,5 +224,49 @@
         "body": "Frågor om dessa villkor? Öppna ett problem i projektförrådet:"
       }
     }
+  },
+  "privacy": {
+    "link": "Sekretesspolicy",
+    "title": "Sekretesspolicy",
+    "intro": "Denna integritetspolicy förklarar vilken data den här webbplatsen samlar in, varför vi använder den och vilka val du har. Det gäller markdowntopdf.cn och dess sidor.",
+    "updated": "Senast uppdaterad: {{date}}",
+    "sections": {
+      "browserData": {
+        "title": "Data som lagras i din webbläsare",
+        "body": "Dokument, vattenstämpelinställningar, gränssnittsspråk och en slumpmässig besökaridentifierare lagras i denna webbläsares localStorage, tillsammans med inloggningsinformation när du loggar in. Dessa värden stannar på din enhet och laddas inte upp automatiskt. Du kan ta bort dem genom att rensa webbplatsens webbläsardata."
+      },
+      "account": {
+        "title": "Kontoinformation",
+        "body": "Om du registrerar dig eller loggar in lagrar servern ditt användarnamn, e-postadress och ett hashat lösenord för att autentisera dig och hantera ditt konto. Vi laddar inte upp eller lagrar dina Markdown-utkast. Vänligen placera inte känslig personlig information i dokument eller vattenstämplar."
+      },
+      "statistics": {
+        "title": "Anonym statistik",
+        "body": "Vi registrerar sidvisningar, unika besökare, PDF-exporter och nya dokumenthändelser för att förstå användningen och förbättra tjänsten. En statistikhändelse innehåller endast en slumpmässig besökaridentifierare som lagras i din webbläsare, sökvägen till sidan, händelsetypen och tiden. Den innehåller inte din IP-adress, kontoinformation eller dokumentinnehåll. Om din webbläsare skickar en Do Not Track-signal, skickas inte händelser och besök på sidan för webbplatsstatistik räknas inte."
+      },
+      "use": {
+        "title": "Hur vi använder data",
+        "body": "Vi använder denna data för att driva och säkra tjänsten, komma ihåg dina preferenser och producera aggregerad användningsstatistik. Vi använder det inte för reklam, profilering eller automatiserade beslut."
+      },
+      "sharing": {
+        "title": "Delning och avslöjande",
+        "body": "Vi säljer inte dina personuppgifter. Vi kan avslöja information där det krävs enligt lag eller är nödvändigt för att skydda rättigheter och säkerhet. Tjänsteleverantörer som är värd för eller driver webbplatsen kan behandla data på våra vägnar."
+      },
+      "retention": {
+        "title": "Retention och radering",
+        "body": "Lokal data finns kvar i din webbläsare tills du rensar den. Anonym statistik kan föras för tjänsteanalys. Du kan radera lokal data via webbläsarinställningarna och om du loggar ut rensas den sparade inloggningstokenen. För att begära åtkomst till eller radering av kontoinformation, kontakta oss via projektförrådet."
+      },
+      "rights": {
+        "title": "Dina val och rättigheter",
+        "body": "Du kan använda kärnredigeraren utan konto, skicka Do Not Track för att stoppa statistikinsamling, rensa webbläsardata eller logga ut när som helst. I enlighet med tillämplig lag kan du begära tillgång till, rättelse av eller radering av kontoinformation."
+      },
+      "updates": {
+        "title": "Policyuppdateringar",
+        "body": "Vi kan komma att uppdatera denna policy. Den reviderade versionen kommer att publiceras på denna sida med ett nytt datum. Fortsatt användning efter en uppdatering innebär att du accepterar den reviderade policyn."
+      },
+      "contact": {
+        "title": "Kontakta",
+        "body": "För sekretessfrågor eller förfrågningar, öppna ett problem i projektförrådet:"
+      }
+    }
   }
 }
