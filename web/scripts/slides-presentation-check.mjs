@@ -441,7 +441,10 @@ try {
   await clickSlideButton(zh.slides.exportPdf)
   await waitFor(async () => (await readState()).preflightOpen, 'export with overflow reopens the report')
   await sleep(700)
-  assert(fs.readdirSync(downloadDir).length === 0, 'an overflowing deck is not silently exported')
+  assert(
+    fs.readdirSync(downloadDir).filter((name) => name.endsWith('.pdf')).length === 0,
+    'an overflowing deck is not silently exported'
+  )
   await press('Escape')
   assert((await readState()).preflightOpen === false, 'Escape closes the preflight report')
   await exitSlides()

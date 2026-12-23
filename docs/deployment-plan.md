@@ -662,3 +662,12 @@ WantedBy=multi-user.target
 - 修复：`MarkdownDocument` 用 `useMemo` 缓存 `createComponents()` 结果（依赖 mode、编辑回调、翻译标签、gfmTables）。滚动引起父组件重渲染时复用同一组组件类型，`MermaidDiagram` 的 state/effect 不再重置。未改滚动规则。
 - 回归：`slides-scroll-check.mjs` 新增第 [4] 场景「Mermaid + 文字溢出页」，用 `MutationObserver` 断言加载后滚动期间状态变化只有 `["loaded"]`，滚动位置保持、SVG 仍在；总计 34 断言。本地通过 `slides-title-check` 17、`slides-list-check` 9、`slides-subheadings-check` 14、`MarkdownDocument.test.ts`（esbuild CSS stub）、`tsc --noEmit` 与 `npm run build`（390 URL / 21.2 MB，SW `0ce82c19a417`）。
 - 线上验证：`current/REVISION` 与代码 HEAD 一致，`/health` 200，service active、`NRestarts=0`；线上 `slides-scroll-check.mjs` 34 断言及三套既有演示检查全部通过，0 console error。测试注入 DNT，site_events 前后均为 MAX(id)=247、COUNT=247，无新增。
+
+### 演示功能：固定逻辑画布、放映态、大纲、检查与 16:9 PDF 导出（2026-12-23）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261223T101032Z`，`REVISION` 为 commit `3d8ecf130d7c1b84505406a53ce295ae3fc6809b`；构建为 392 URL / 21.2 MB，SW 版本 `36c2520ef477`。设计和取舍见 `docs/slides-redesign.md`、`docs/slides.md`。
+- 固定画布：新增 `SlideCanvas` 与 `slideCanvas.ts`，屏幕播放、离屏测量、PDF 导出共用固定 1440×810 逻辑画布；`SlidesView` 用 `computeSlideScale` 只做外层等比缩放，移除 H1 的 `vw/clamp`。在 800×600 下同一页的排版、字号和溢出量与 1440×913 相同。
+- 放映与导航：新增从当前页开始的「放映」态（隐藏全部 chrome、指针、2.5 秒自动隐藏、指针/键盘唤出、B/W 黑屏、Esc 返回预览）；`SlidesView` 支持键盘焦点保持 chrome、Tab 模态内循环、标题+内容指纹的 sessionStorage 页码恢复；尝试 Fullscreen API / Keyboard Lock，并处理 `fullscreenchange`。主翻页键和按钮永远翻页，ArrowDown/ArrowUp 只在溢出页滚动；大纲（G）、跳页和问题页跳转已接入。
+- 放映前检查与导出：新增 `slidesPreflight.tsx`、`slidesPdfGenerator.tsx`。检查逐页 `flushSync` 渲染、等待图片/字体/Mermaid，并检查内部可滚动容器；有溢出时阻止导出，取消或切换主题使进行中的扫描结果失效。工具栏新增「插入幻灯片分页」；导出为 960×540 pt、一页一张、使用当前主题的图片型 PDF，按需加载。`MarkdownDocument` 新增 slides 专用的 eager 图片加载，避免离屏 lazy 图永不完结。
+- 验证：本地和线上均通过 `slides-presentation-check` 72、`slides-scroll-check` 26、`slides-title-check` 17、`slides-list-check` 9、`slides-subheadings-check` 14 断言，0 console error；`slidesExtraction.test.ts`、`slideThemes.test.ts`、`slideCanvas.test.ts`、`locales.test.ts`（28×337 键）、`MarkdownDocument.test.ts`、`editor-experience-check.mjs`、`responsive-layout-check.mjs`、`tsc --noEmit`、`npm run build` 均通过。
+- 线上：`current/REVISION` 为 `3d8ecf130d7c1b84505406a53ce295ae3fc6809b`，`/health` 200，service active、`NRestarts=0`；`site_events` 在线上浏览器测试前后均为 MAX(id)=248、COUNT=248（测试设置 DNT，无新增）。无头浏览器无法授予真实全屏，真实 Fullscreen/Keyboard Lock 路径需由实际浏览器交互再确认；无 chrome 的放映态和 Esc/黑屏/焦点路径已覆盖。
