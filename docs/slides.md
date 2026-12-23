@@ -5,12 +5,13 @@
 ## 使用方式
 
 - 编辑器顶部的视图切换新增「演示」标签。进入后是覆盖整个窗口的 16:9 slides 预览/准备态，带检查、大纲、导出、主题、全屏和退出入口。
+- 顶部栏中央显示当前页标题（`slide.title`；无标题页回退到文档名），顶部不再显示页数；页数只在底部导航中保留。桌面宽度下标题居中对齐，窄屏时标题独占一行。
 - 顶部「放映」从当前页开始一次真正的放映：隐藏所有工具栏、页码、进度条和鼠标指针，并尝试进入浏览器全屏。移动鼠标会显示控制层，约 2.5 秒无操作后再次隐藏；`Esc` 结束放映并回到当前页的预览态。
 - 翻页：`ArrowRight`、`ArrowLeft`、`PageDown`、`PageUp`、`Space`、`Shift+Space`、`Enter`、上一页/下一页按钮和 `Home`/`End`。翻页永远从目标页顶部开始。
 - 长页阅读：`ArrowDown` / `ArrowUp` 每次滚动当前溢出页视口高度的 10%，到边界后再按方向键才翻页；鼠标滚轮在页内自然滚动，到边界后一个连续手势最多翻一页。滚动只是长内容的兜底阅读，不是翻页语义。
 - `G` 打开幻灯片大纲，点击条目直接跳页；底部页码按钮也可打开大纲。
 - 放映中 `B` 切黑屏，`W` 切白屏；再按同一键、`Esc` 或点击屏幕恢复。`Esc` 的优先级为黑屏 → 检查/主题菜单/大纲 → 结束放映 → 退出演示视图。
-- 当前页超出画布时，工具栏立即提示「本页超出画布 +N px」；「检查」会扫描所有页面并列出具体页码，导出前必须先处理这些页。
+- 当前页超出画布时，检查按钮变为琥珀色，并在悬停/无障碍文本中给出「本页超出画布 +N px」；「检查」会扫描所有页面并列出具体页码，导出前必须先处理这些页。
 - 在同标签页重新打开同一份内容时，会回到上次所在的页码（`sessionStorage`，页数、内容长度和内容指纹都一致时生效）。
 - 正文、代码、公式、Mermaid、表格与图片继续复用 Markdown 渲染器；`5.` 等有序列表自定义起始序号在预览、PDF 与演示中均保留。
 
@@ -88,7 +89,7 @@ interface Slide {
 
 ## 放映前检查与可控分页
 
-- `SlidesView` 用 `ResizeObserver` 和 `measureSlideOverflow` 判断当前页溢出；预览工具栏显示「本页超出画布 +N px」。这不再是按钮禁用条件，也不再被用于翻页。
+- `SlidesView` 用 `ResizeObserver` 和 `measureSlideOverflow` 判断当前页溢出；预览工具栏的检查按钮会变为琥珀色，并把「本页超出画布 +N px」放进悬停/无障碍文本以保持顶栏居中。这不再是按钮禁用条件，也不再被用于翻页。
 - `measureSlideOverflow` 不只读最外层 `.slides-document`：它还会检查内部的 `overflow-x/y: auto|scroll` 容器（`pre`、表格 wrapper、Mermaid、Sheet 嵌入等）。这些组件会自己吸收横向宽度，只看外层 `scrollWidth` 会漏报，导出时又会只截到左边缘。
 - 「检查」调用 `findOverflowingSlides(deck, theme)`：把所有页按 `slide.id` 逐页 `flushSync` 渲染到屏幕外、固定 1440×810 的同一个 `SlideCanvas`，等待图片、字体和 Mermaid 就绪后读取实际溢出；返回页码、标题和溢出量。离屏幻灯片使用 `eagerImages`，否则位于视口外的 `loading="lazy"` 图片不会开始加载，检查会永久等待。
 - 结果对话框列出溢出页；点击条目跳到该页。没有问题时显示「N 页检查通过」。
@@ -146,7 +147,7 @@ interface Slide {
 ## 验证
 
 - `web/src/utils/slideCanvas.test.ts`：1440×810、16:9、比例缩放和 0/负数/NaN 边界。
-- `web/scripts/slides-presentation-check.mjs`（72 断言，真实 Chrome）：固定逻辑画布和 800×600 缩放下逐行一致；主翻页不滚动、ArrowDown 可滚动、返回顶部；大纲 G / 跳页 / Esc；同标签页恢复上次页码；放映态隐藏 chrome、指针唤醒、2.5 秒自动隐藏、焦点阻止隐藏、Tab 唤出、B/W/Esc；当前溢出、全体检查、问题跳页、阻止截断导出；编辑器工具栏插入分页；2 页 960×540 PDF / 图片数 / 文件名；图片、连续 Mermaid 的检查与导出；宽表格内部横向溢出；取消在飞检查不下载 PDF；Tab 焦点不泄漏；0 console error。
+- `web/scripts/slides-presentation-check.mjs`（76 断言，真实 Chrome）：顶部不显示页码且当前页标题在 1440 与 800 宽度下居中；固定逻辑画布和 800×600 缩放下逐行一致；主翻页不滚动、ArrowDown 可滚动、返回顶部；大纲 G / 跳页 / Esc；同标签页恢复上次页码；放映态隐藏 chrome、指针唤醒、2.5 秒自动隐藏、焦点阻止隐藏、Tab 唤出、B/W/Esc；当前溢出、全体检查、问题跳页、阻止截断导出；编辑器工具栏插入分页；2 页 960×540 PDF / 图片数 / 文件名；图片、连续 Mermaid 的检查与导出；宽表格内部横向溢出；取消在飞检查不下载 PDF；Tab 焦点不泄漏；0 console error。
 - `web/scripts/slides-scroll-check.mjs`（26 断言，真实 Chrome）：长页的 ArrowDown、边界（含到底才翻页）、主翻页键/按钮、滚轮一次手势最多一页、末页不回弹、Mermaid + 文字滚动不重载；0 console error。
 - `web/scripts/slides-title-check.mjs`（17 断言）、`web/scripts/slides-list-check.mjs`（9 断言）、`web/scripts/slides-subheadings-check.mjs`（14 断言）继续通过。
 - `web/src/utils/slidesExtraction.test.ts`、`web/src/utils/slideThemes.test.ts`、`slideCanvas.test.ts` 通过；`npx tsc --noEmit`、`npm run build` 通过。

@@ -192,7 +192,7 @@ try {
         nextDisabled: Boolean(next?.disabled),
         prevDisabled: Boolean(prev?.disabled),
         exportDisabled: Boolean(exportButton?.disabled),
-        overflowBadge: root.querySelector('[data-testid="slides-overflow-badge"]')?.innerText.trim() ?? '',
+        overflowBadge: root.querySelector('[data-testid="slides-overflow-badge"]')?.getAttribute('data-overflow') ?? 'false',
         label,
       }
     })()`)
@@ -242,6 +242,21 @@ try {
   const baseline = { scrollHeight: state.scrollHeight, clientHeight: state.clientHeight, h2: state.fontH2, body: state.fontBody }
   const baselineScale = state.scale
   const baselineRenderedWidth = state.renderedWidth
+  const topbar = await evaluate(`(() => {
+    const bar = document.querySelector('[data-testid="slides-topbar"]')
+    const title = bar.querySelector('[data-testid="slides-topbar-title"]')
+    const barRect = bar.getBoundingClientRect()
+    const titleRect = title.getBoundingClientRect()
+    return {
+      text: bar.innerText,
+      title: title.innerText.trim(),
+      centerDelta: Math.abs((titleRect.left + titleRect.right) / 2 - (barRect.left + barRect.right) / 2),
+      footer: document.querySelector('[data-testid="slides-footer"]')?.innerText ?? '',
+    }
+  })()`)
+  assert(!/第 \d+ \/ \d+ 页/.test(topbar.text), 'the topbar no longer displays the page counter')
+  assert(topbar.title === '密度测试' && topbar.centerDelta <= 2, 'the current slide title is centered in the topbar')
+  assert(/1 \/ 1/.test(topbar.footer), 'the bottom page control still shows the page number')
 
   await send('Emulation.setDeviceMetricsOverride', { width: 800, height: 600, deviceScaleFactor: 1, mobile: false })
   await waitFor(async () => (await readState()).scale < baselineScale, 'canvas scales down after resize')
@@ -251,6 +266,14 @@ try {
   assert(state.scrollHeight === baseline.scrollHeight && state.clientHeight === baseline.clientHeight, 'the slide keeps exactly the same layout height')
   assert(state.fontH2 === baseline.h2 && state.fontBody === baseline.body, 'font sizes and line breaks do not change with the viewport')
   assert(state.max <= 1, 'a page that fits at 1440 still fits at 800 without a scrollbar')
+  const narrowTopbar = await evaluate(`(() => {
+    const bar = document.querySelector('[data-testid="slides-topbar"]')
+    const title = bar.querySelector('[data-testid="slides-topbar-title"]')
+    const barRect = bar.getBoundingClientRect()
+    const titleRect = title.getBoundingClientRect()
+    return { centerDelta: Math.abs((titleRect.left + titleRect.right) / 2 - (barRect.left + barRect.right) / 2) }
+  })()`)
+  assert(narrowTopbar.centerDelta <= 2, 'the slide title stays centered below the desktop breakpoint')
   await send('Emulation.clearDeviceMetricsOverride')
   await waitFor(async () => (await readState()).scale === baselineScale, 'canvas scale restored')
 
@@ -415,7 +438,7 @@ try {
   await press('Home')
   await waitPage(1)
   state = await readState()
-  assert(state.overflowBadge.includes(zh.slides.overflowBadge), 'the current overflowing slide is flagged in the toolbar')
+  assert(state.overflowBadge === 'true', 'the current overflowing slide is flagged in the toolbar')
   await press('ArrowRight')
   await waitPage(2)
   await evaluate(`document.querySelector('[data-testid="slides-overflow-badge"]').click()`)
@@ -570,7 +593,7 @@ try {
   await enterSlides()
   state = await readState()
   assert(
-    state.overflowBadge.includes(zh.slides.overflowBadge),
+    state.overflowBadge === 'true',
     'the current-slide badge reports the table wrapper’s inner horizontal overflow'
   )
   await evaluate(`document.querySelector('[data-testid="slides-overflow-badge"]').click()`)

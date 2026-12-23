@@ -746,7 +746,11 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
     : t('slides.empty')
 
   const documentLabel = documentName || t('documents.untitled')
+  const topbarTitle = slide?.title
+    ? `${slide.title}${slide.continued ? ` ${t('slides.continued')}` : ''}`
+    : documentLabel
   const overflowAmount = Math.max(currentOverflow.vertical, currentOverflow.horizontal)
+  const hasCurrentOverflow = currentOverflow.vertical > 1 || currentOverflow.horizontal > 1
   const chromeClass = isPresenting
     ? 'absolute inset-x-0 top-0 z-30 bg-gray-950/90 backdrop-blur-sm'
     : ''
@@ -773,10 +777,14 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
       {showChrome && (
         <div
           data-testid="slides-topbar"
-          className={`flex min-h-0 flex-wrap items-center gap-x-2 gap-y-1 px-3 py-2 text-sm text-gray-300 sm:px-5 ${chromeClass}`}
+          className={`relative flex min-h-0 flex-wrap items-center gap-x-2 gap-y-1 px-3 py-2 text-sm text-gray-300 sm:px-5 ${chromeClass}`}
         >
-          <span className="min-w-0 max-w-full flex-1 truncate font-medium text-gray-100">
-            {documentLabel}
+          <span
+            data-testid="slides-topbar-title"
+            title={topbarTitle}
+            className="w-full min-w-0 truncate text-center font-medium text-gray-100 xl:absolute xl:left-1/2 xl:top-1/2 xl:w-auto xl:max-w-[30rem] xl:-translate-x-1/2 xl:-translate-y-1/2"
+          >
+            {topbarTitle}
           </span>
           {!isPresenting && (
             <button
@@ -784,24 +792,25 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
               onClick={handleCheck}
               disabled={preflightChecking}
               data-testid="slides-overflow-badge"
+              data-overflow={hasCurrentOverflow ? 'true' : 'false'}
               className={`flex shrink-0 items-center gap-1 rounded px-2 py-1.5 hover:bg-white/10 ${
-                currentOverflow.vertical > 1 || currentOverflow.horizontal > 1
-                  ? 'text-amber-300'
-                  : 'text-gray-300 hover:text-white'
+                hasCurrentOverflow ? 'text-amber-300' : 'text-gray-300 hover:text-white'
               }`}
-              aria-label={t('slides.check')}
-              title={t('slides.checkHint')}
+              aria-label={
+                hasCurrentOverflow
+                  ? `${t('slides.check')} · ${t('slides.overflowBadge')} +${overflowAmount}px`
+                  : t('slides.check')
+              }
+              title={
+                hasCurrentOverflow
+                  ? `${t('slides.checkHint')} · ${t('slides.overflowBadge')} +${overflowAmount}px`
+                  : t('slides.checkHint')
+              }
             >
               <ListChecks size={16} aria-hidden="true" />
-              <span className="hidden lg:inline">
+              <span className="hidden 2xl:inline">
                 {preflightChecking ? t('slides.checking') : t('slides.check')}
               </span>
-              {(currentOverflow.vertical > 1 || currentOverflow.horizontal > 1) && (
-                <span className="hidden items-center gap-1 text-xs sm:flex">
-                  <AlertTriangle size={14} aria-hidden="true" />
-                  {t('slides.overflowBadge')} +{overflowAmount}px
-                </span>
-              )}
             </button>
           )}
           <div className="relative ml-auto flex shrink-0 items-center gap-0.5" ref={themeMenuRef}>
@@ -828,7 +837,7 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
                 ) : (
                   <Download size={16} aria-hidden="true" />
                 )}
-                <span className="hidden xl:inline">
+                <span className="hidden 2xl:inline">
                   {isExporting ? t('slides.exporting') : t('slides.exportPdf')}
                 </span>
               </button>
@@ -921,9 +930,6 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
               <X size={16} aria-hidden="true" />
               <span className="hidden sm:inline">{t('slides.exit')}</span>
             </button>
-            <span className="ml-1 hidden shrink-0 whitespace-nowrap tabular-nums md:inline">
-              {liveLabel}
-            </span>
           </div>
         </div>
       )}
