@@ -238,7 +238,7 @@ MIT License
 ## 幻灯片演示
 
 - 编辑模式顶部新增「演示」标签，进入覆盖全窗口的 16:9 slides 视图。方向键、PageUp/PageDown、空格、Home/End 翻页；Esc 退出；右上角可进入浏览器全屏。
-- 内容抽取为确定性的本地 Markdown 解析，不调用 AI：先剥离引用定义（不让 base64 图片影响分页），再按主导标题层级分页；没有标题时按块分组；含多条 `---` / `***` / `___` 或 `<!-- slide -->` 时按显式分隔分页。单条 `---` 在有标题的文档中仍视为普通水平线，避免默认文档被误切。
+- 内容抽取为确定性的本地 Markdown 解析，不调用 AI：先剥离引用定义（不让 base64 图片影响分页），再按出现至少两次的最深标题层级分页；没有标题时按块分组；含多条 `---` / `***` / `___` 或 `<!-- slide -->` 时按显式分隔分页。单条 `---` 在有标题的文档中仍视为普通水平线，避免默认文档被误切。
 - 正文超过约 600 个非空白字符的章节会在顶层块边界拆为续页并重复标题；围栏代码块不被拆开。引用定义只回填到实际引用它的页面，跨页图片和脚注仍能解析。
 - 自动按标题分页时，每个一级标题（`#`）会成为只含标题本身的独立封面页：水平垂直居中，字号放大到约 4.5rem；其后的正文保留并顺延到下一页，后续二级标题仍是普通内容页；显式分隔线模式不自动拆分 H1。
 - 有序列表的显式起始序号会透传到 `<ol start>`，例如从 `5.` 开始的内容在演示中显示 5、6、7，而不是重置为 1；预览与 PDF 共用同一渲染修复。
@@ -265,6 +265,7 @@ MIT License
 - 幻灯片内容抽取：`web/src/utils/slidesExtraction.test.ts`（分隔线/标题层级、围栏代码、引用定义、长节拆页、块分组），说明见 `docs/slides.md`。
 - 演示有序列表起始序号：`web/scripts/slides-list-check.mjs`（9 断言：两页演示的 `5.`/`10.` 起始、十进制样式、翻页、预览一致），说明见 `docs/slides.md`。
 - 演示一级标题封面：`web/scripts/slides-title-check.mjs`（17 断言：H1 独立页、居中和放大、正文顺延、后续 H2 内容页、0 console error），说明见 `docs/slides.md`。
+- 演示二级标题分页：`web/scripts/slides-subheadings-check.mjs`（14 断言：H1 多于 H2 时多个 H2 仍各自成页、H1/H2 打平时同样拆页、标题正文不丢、0 console error），说明见 `docs/slides.md`。
 - 水印预览覆盖：`web/scripts/watermark-overlay-check.mjs`（10 断言：长文首屏、整篇覆盖高度、滚动到底后水印仍可见、0 console error），说明见 `docs/watermark-overlay.md`。
 - 默认语言：`web/scripts/language-default-check.mjs`（未手动选择时跟随系统语言、自动检测不缓存、手动选择后持久化），说明见 `web/src/i18n/README.md`。
 - 性能：`web/scripts/performance-check.mjs`（Editor modulepreload、四个重型视图懒加载、hover/focus 预取），方案与基准见 `docs/performance.md`。

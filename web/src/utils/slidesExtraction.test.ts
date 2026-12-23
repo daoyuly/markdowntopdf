@@ -16,7 +16,7 @@ import {
 }
 
 {
-  // The dominant heading level (h3 here) creates slides; h1 and h2 remain
+  // The deepest repeated heading level (h3 here) creates slides; h1 and h2 remain
   // boundaries because they are at or above that level. H1 becomes a
   // standalone cover and its following prose moves to the next slide.
   const md = [
@@ -53,6 +53,48 @@ import {
   assert.equal(deck.slides[0].content, '# Deck')
   assert.equal(deck.slides[1].content, 'intro')
   assert.equal(deck.slides[2].content, '## Part')
+}
+
+{
+  // Regression: a chapter can have several second-level headings even when
+  // H1 happens to be more frequent in the whole document. The old
+  // "most frequent level" heuristic picked H1 here and merged both H2s into
+  // one page, so only the first H2 became a slide title.
+  const md = [
+    '# Chapter A',
+    '',
+    '## A1',
+    '',
+    'a1',
+    '',
+    '## A2',
+    '',
+    'a2',
+    '',
+    '# Chapter B',
+    '',
+    '# Chapter C',
+  ].join('\n')
+  const deck = extractSlides(md)
+  assert.deepEqual(
+    deck.slides.map((slide) => slide.title),
+    ['Chapter A', 'A1', 'A2', 'Chapter B', 'Chapter C']
+  )
+  assert.deepEqual(
+    deck.slides.map((slide) => slide.level),
+    [1, 2, 2, 1, 1]
+  )
+  assert.equal(deck.slides[1].content, '## A1\n\na1')
+  assert.equal(deck.slides[2].content, '## A2\n\na2')
+}
+
+{
+  // Equal H1/H2 counts also split at the deeper level.
+  const deck = extractSlides('# One\n\n## A\n\nalpha\n\n## B\n\nbeta\n\n# Two\n\ntail')
+  assert.deepEqual(
+    deck.slides.map((slide) => slide.title),
+    ['One', 'A', 'B', 'Two', '']
+  )
 }
 
 {

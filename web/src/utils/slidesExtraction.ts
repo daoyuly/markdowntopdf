@@ -140,22 +140,26 @@ const splitByExplicitSeparators = (
   return { chunks: chunks.filter(Boolean), separatorCount, commentSeparator }
 }
 
-/** Choose the most frequently used heading level; ties prefer shallower. */
+/**
+ * Use the deepest heading level that occurs more than once. Frequency alone
+ * under-splits documents with several sections where one section has multiple
+ * subsection headings: e.g. three H1 chapters with two H2s in one chapter
+ * would choose H1 and merge both H2 slides into a single page.
+ *
+ * The deepest *repeated* level keeps every sibling subsection as its own
+ * slide. If no level repeats, use the deepest heading so a short
+ * `# Deck` + `## Section` document still yields two slides.
+ */
 const chooseSlideLevel = (headings: Heading[]): number => {
   const counts = new Map<number, number>()
   for (const heading of headings) counts.set(heading.level, (counts.get(heading.level) ?? 0) + 1)
-  let level: number | null = null
-  let best = 1
+  let repeatedLevel: number | null = null
   for (let candidate = 1; candidate <= 6; candidate += 1) {
-    const count = counts.get(candidate) ?? 0
-    if (count > best) {
-      best = count
-      level = candidate
+    if ((counts.get(candidate) ?? 0) > 1) {
+      repeatedLevel = candidate
     }
   }
-  if (level !== null) return level
-  // No level is repeated: use the deepest heading level so a short
-  // `# Deck` + `## Section` document still yields both a title and a content slide.
+  if (repeatedLevel !== null) return repeatedLevel
   return Math.max(...headings.map((heading) => heading.level))
 }
 
