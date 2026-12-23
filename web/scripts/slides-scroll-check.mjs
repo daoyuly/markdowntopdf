@@ -334,6 +334,63 @@ try {
   state = await readState()
   assert(state.page === 1 && state.top < state.max, 'further wheel up scrolls inside the current slide')
 
+  console.log('\n[4] A Mermaid diagram plus text keeps its SVG mounted while scrolling')
+  await clickSlideButton(zh.slides.exit)
+  await waitFor(() => evaluate(`Boolean(document.querySelector('.cm-content'))`), 'editor after leaving slides')
+  const mermaid = [
+    '```mermaid',
+    'flowchart TD',
+    ...Array.from({ length: 14 }, (_, index) => `  N${index}[步骤 ${index}] --> N${index + 1}[步骤 ${index + 1}]`),
+    '```',
+  ].join('\n')
+  await setDoc(
+    [
+      '# 标题',
+      '',
+      '这是一段用于测试流程图画面的文字。'.repeat(10),
+      '',
+      mermaid,
+      '',
+      '<!-- slide -->',
+      '',
+      '# 第二页',
+      '',
+      '结束。',
+    ].join('\n')
+  )
+  await clickViewButton(zh.slides.title)
+  await waitFor(() => evaluate(`Boolean(document.querySelector('[data-testid="slides-view"]'))`), 'slides view reopens')
+  await waitFor(
+    () => evaluate(`Boolean(document.querySelector('[data-testid="slides-view"] [data-mermaid-state="loaded"] svg'))`),
+    'mermaid diagram loaded',
+    30000
+  )
+  await waitFor(async () => (await readState()).max > 100, 'the Mermaid plus text slide overflows')
+  await sleep(100)
+  await evaluate(`(() => {
+    const root = document.querySelector('[data-testid="slides-view"]')
+    const current = () => root.querySelector('[data-mermaid-state]')?.getAttribute('data-mermaid-state') || 'none'
+    window.__mermaidStates = [current()]
+    new MutationObserver(() => {
+      const value = current()
+      if (window.__mermaidStates[window.__mermaidStates.length - 1] !== value) window.__mermaidStates.push(value)
+    }).observe(root, { subtree: true, attributes: true })
+  })()`)
+  await setScrollTop(80)
+  await sleep(700)
+  const mermaidStates = await evaluate(`window.__mermaidStates`)
+  console.log('  mermaid state transitions:', JSON.stringify(mermaidStates))
+  assert(
+    JSON.stringify(mermaidStates) === JSON.stringify(['loaded']),
+    'scrolling after the diagram loads does not remount or reload Mermaid'
+  )
+  state = await readState()
+  assert(state.page === 1 && state.top === 80, 'the scroll position survives the state update')
+  assert(
+    await evaluate(`Boolean(document.querySelector('[data-testid="slides-view"] [data-mermaid-state="loaded"] svg'))`),
+    'the loaded diagram SVG is still present after scrolling'
+  )
+
   console.log('\nproblems captured:', problems.length)
   problems.forEach((problem) => console.log(problem))
   assert(problems.length === 0, 'no console errors or runtime exceptions')

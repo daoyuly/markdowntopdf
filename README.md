@@ -267,7 +267,7 @@ MIT License
 - 演示有序列表起始序号：`web/scripts/slides-list-check.mjs`（9 断言：两页演示的 `5.`/`10.` 起始、十进制样式、翻页、预览一致），说明见 `docs/slides.md`。
 - 演示一级标题封面：`web/scripts/slides-title-check.mjs`（17 断言：H1 独立页、居中和放大、正文顺延、后续 H2 内容页、0 console error），说明见 `docs/slides.md`。
 - 演示二级标题分页：`web/scripts/slides-subheadings-check.mjs`（14 断言：H1 多于 H2 时多个 H2 仍各自成页、H1/H2 打平时同样拆页、标题正文不丢、0 console error），说明见 `docs/slides.md`。
-- 演示滚动与翻页：`web/scripts/slides-scroll-check.mjs`（31 断言：有滚动条时键盘/按钮/滚轮先滚动到边界才翻页，返回上一页定位到底部，短页仍立即翻页，0 console error），说明见 `docs/slides.md`。
+- 演示滚动与翻页：`web/scripts/slides-scroll-check.mjs`（34 断言：有滚动条时键盘/按钮/滚轮先滚动到边界才翻页，返回上一页定位到底部，短页仍立即翻页，Mermaid + 文字溢出滚动不重载图表，0 console error），说明见 `docs/slides.md`。
 - 水印预览覆盖：`web/scripts/watermark-overlay-check.mjs`（10 断言：长文首屏、整篇覆盖高度、滚动到底后水印仍可见、0 console error），说明见 `docs/watermark-overlay.md`。
 - 默认语言：`web/scripts/language-default-check.mjs`（未手动选择时跟随系统语言、自动检测不缓存、手动选择后持久化），说明见 `web/src/i18n/README.md`。
 - 性能：`web/scripts/performance-check.mjs`（Editor modulepreload、四个重型视图懒加载、hover/focus 预取），方案与基准见 `docs/performance.md`。

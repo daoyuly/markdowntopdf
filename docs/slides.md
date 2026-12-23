@@ -92,6 +92,12 @@ interface Slide {
 - 底部翻页按钮的禁用态由「索引 + 当前滚动位置」共同决定：第一页向下滚动后上一页按钮会启用，最后一页在底部时才禁用下一页。按钮点击后焦点回到演示对话框，`Shift+Space` 等键盘操作不会变成“再点一次按钮”。
 - 滚轮在边界处阻止原生 overscroll，并累积小增量直到达到阈值；一次连续滚轮手势最多翻一页，停顿约 160ms 后的新手势才能进入下一页。滚动条拖动、键盘滚动和按钮滚动都会通过 `onScroll` 与 `ResizeObserver` 更新边界状态。
 
+### 6. 滚动状态更新不能反复挂载 Mermaid 图表
+
+- 滚动时更新上下边界 state 会让 `SlidesView` 重新渲染。此前 `MarkdownDocument` 每次渲染都会重新调用 `createComponents()` 得到一组新的 React 组件函数，react-markdown 会卸载并重建整棵内容树；含 Mermaid 的页面因此闪回 `loading`，图表高度变化又触发 `ResizeObserver` → 边界 state 更新 → 再次挂载，形成 `loading` / `loaded` 循环闪烁。文字 + 流程图刚超出画布时最容易触发。
+- 修复：`MarkdownDocument` 用 `useMemo` 缓存组件映射（依赖 mode、编辑回调、翻译后的标签和 gfmTables）。滚动导致的重渲染复用同一组组件类型，`MermaidDiagram` 的 state 与 effect 不再重置。
+- 回归：`slides-scroll-check.mjs` 新增「Mermaid + 文字超出一页」场景；记录 `data-mermaid-state` 变化必须只有 `["loaded"]`，滚动后 `scrollTop` 与 SVG 都保持。
+
 ## UI 实现
 
 - `Editor.tsx`：`viewMode` 增加 `'slides'`；顶部新增 `Presentation` 图标的「演示」标签；该分支懒加载 `SlidesView`，退出时回到编辑模式。进入非编辑模式时原有编辑器清理逻辑自动生效。
@@ -131,7 +137,7 @@ interface Slide {
 - 本地无头 Chrome 端到端：默认文档 12 页；16:9 画布；下一/上一、空格/Shift+空格、Home/End 键盘；按钮禁用态；Esc 恢复编辑器与 body 滚动；显式分隔 3 页；跨页引用定义在分页之后仍能渲染图片且不误挂到无关页；空文档提示；`# Deck + ## Section` 两页；无页面异常。
 - `web/scripts/slides-title-check.mjs` 17 断言：H1 封面只含标题、无正文段落、水平/垂直居中、字号大于原 3rem、正文顺延到下一页、后续 H2 仍为普通内容页、总计 3 页、0 console error。
 - `web/scripts/slides-subheadings-check.mjs` 14 断言：H1 数量多于 H2 时一章里的多个 H2 仍各自成页（5 页而不是合并成 4 页），两页 H2 的标题与正文都不丢；H1/H2 数量打平时同样按 H2 拆页；0 console error。
-- `web/scripts/slides-scroll-check.mjs` 31 断言（真实 Chrome）：滚轮/方向键/PageDown/空格/按钮在超长页先滚动、到底才翻页；反向回上一页落在其底部；短页立即翻页；首末页边界不会回弹；按钮得到焦点后 `Shift+Space` 反向；滚轮一次手势最多一页；0 console error。
+- `web/scripts/slides-scroll-check.mjs` 34 断言（真实 Chrome）：滚轮/方向键/PageDown/空格/按钮在超长页先滚动、到底才翻页；反向回上一页落在其底部；短页立即翻页；首末页边界不会回弹；按钮得到焦点后 `Shift+Space` 反向；滚轮一次手势最多一页；Mermaid + 文字溢出时滚动不重载图表（状态变化只有 `loaded`）；0 console error。
 - 相关单测、`tsc --noEmit`、`npm run build` 与 `editor-experience-check` 通过。
 
 ## 边界与后续可改进

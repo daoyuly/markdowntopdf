@@ -491,6 +491,22 @@ const MarkdownDocument = ({
     () => (onEditTable ? findGfmTables(parseableContent) : []),
     [parseableContent, onEditTable]
   )
+  const editDrawingLabel = onEditDrawing ? t('drawing.editFromDocument') : undefined
+  const editTableLabel = t('sheets.editTable')
+  // Keep renderer identities stable: scroll-only parent rerenders must not
+  // remount Mermaid (it would flash back to loading and resize the scroll box).
+  const components = useMemo(
+    () =>
+      createComponents(mode, {
+        onEditDrawing,
+        editDrawingLabel,
+        onEditTable,
+        editTableLabel,
+        onOpenSheet,
+        gfmTables,
+      }),
+    [mode, onEditDrawing, editDrawingLabel, onEditTable, editTableLabel, onOpenSheet, gfmTables]
+  )
 
   return (
     <div
@@ -506,14 +522,7 @@ const MarkdownDocument = ({
         <ReactMarkdown
           remarkPlugins={remarkPlugins}
           rehypePlugins={rehypePlugins}
-          components={createComponents(mode, {
-            onEditDrawing,
-            editDrawingLabel: onEditDrawing ? t('drawing.editFromDocument') : undefined,
-            onEditTable,
-            editTableLabel: t('sheets.editTable'),
-            onOpenSheet,
-            gfmTables,
-          })}
+          components={components}
           transformImageUri={transformImageUri}
         >
           {parseableContent}
