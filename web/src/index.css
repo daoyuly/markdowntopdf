@@ -334,7 +334,9 @@
 }
 
 .slides-canvas .markdown-document h1 {
-  font-size: clamp(3rem, 5vw, 4.5rem);
+  /* Slides render in a fixed 1440×810 logical canvas; viewport units would
+     make the same slide re-paginate between screens. */
+  font-size: 4.5rem;
   line-height: 1.12;
   text-align: center;
   text-wrap: balance;

@@ -61,6 +61,7 @@ import {
   Network,
   PencilRuler,
   Presentation,
+  SeparatorHorizontal,
   Sparkles,
   Table2,
   Type
@@ -815,6 +816,19 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
     list: () => editSelectedLines((lines) => lines.map(toggleBullet)),
     orderedList: () => editSelectedLines(toggleOrderedList),
     horizontalRule: () => wrapSelection('\n---\n', ''),
+    slideBreak: () => {
+      const view = editorViewRef.current
+      if (!view) return
+      const line = view.state.doc.lineAt(view.state.selection.main.from)
+      const prefix = line.from === 0 ? '' : '\n'
+      const insertion = `${prefix}<!-- slide -->\n\n`
+      view.dispatch({
+        changes: { from: line.from, insert: insertion },
+        selection: { anchor: line.from + insertion.length },
+        scrollIntoView: true,
+      })
+      view.focus()
+    },
   }
 
   // 工具栏组件
@@ -938,6 +952,16 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
           aria-label={t('editor.toolbar.horizontalRule')}
         >
           <Minus size={16} />
+        </button>
+        <button
+          type="button"
+          onClick={toolbarActions.slideBreak}
+          className="p-2 hover:bg-gray-200 rounded text-gray-600 hover:text-gray-800"
+          title={t('editor.toolbar.slideBreak')}
+          aria-label={t('editor.toolbar.slideBreak')}
+          data-testid="editor-slide-break"
+        >
+          <SeparatorHorizontal size={16} />
         </button>
       </div>
 

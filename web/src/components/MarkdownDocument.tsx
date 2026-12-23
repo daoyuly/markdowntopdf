@@ -33,6 +33,9 @@ interface MarkdownDocumentProps {
   onEditTable?: (table: GfmTable) => void
   /** Called when a preview user opens an embedded standalone sheet. */
   onOpenSheet?: (sheetId: string) => void
+  /** Slides also render off-screen for measurement/export; lazy images there
+   * would never start loading because they are outside the viewport. */
+  eagerImages?: boolean
 }
 
 type MarkdownAstNode = {
@@ -197,12 +200,20 @@ const createComponents = (
     onEditTable?: (table: GfmTable) => void
     editTableLabel?: string
     onOpenSheet?: (sheetId: string) => void
+    eagerImages?: boolean
     gfmTables: GfmTable[]
   }
 ): Components => {
   const isPdf = mode === 'pdf'
-  const { onEditDrawing, editDrawingLabel, onEditTable, editTableLabel, onOpenSheet, gfmTables } =
-    options
+  const {
+    onEditDrawing,
+    editDrawingLabel,
+    onEditTable,
+    editTableLabel,
+    onOpenSheet,
+    eagerImages,
+    gfmTables,
+  } = options
 
   return {
     h1: ({ children, node, level, className, ...props }) => (
@@ -384,7 +395,7 @@ const createComponents = (
           src={src}
           alt={alt ?? ''}
           className={imageClassName}
-          loading={isPdf ? 'eager' : 'lazy'}
+          loading={isPdf || eagerImages ? 'eager' : 'lazy'}
           crossOrigin="anonymous"
         />
       )
@@ -483,6 +494,7 @@ const MarkdownDocument = ({
   onEditDrawing,
   onEditTable,
   onOpenSheet,
+  eagerImages = false,
 }: MarkdownDocumentProps) => {
   const { t } = useTranslation()
   const empty = !content.trim()
@@ -503,9 +515,19 @@ const MarkdownDocument = ({
         onEditTable,
         editTableLabel,
         onOpenSheet,
+        eagerImages,
         gfmTables,
       }),
-    [mode, onEditDrawing, editDrawingLabel, onEditTable, editTableLabel, onOpenSheet, gfmTables]
+    [
+      mode,
+      onEditDrawing,
+      editDrawingLabel,
+      onEditTable,
+      editTableLabel,
+      onOpenSheet,
+      eagerImages,
+      gfmTables,
+    ]
   )
 
   return (

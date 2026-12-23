@@ -137,10 +137,10 @@ try {
     evaluate(`(() => {
       const target = document.activeElement instanceof HTMLElement ? document.activeElement : document.body
       target.dispatchEvent(new KeyboardEvent('keydown', {
-        key: ${JSON.stringify(key)}, bubbles: true, cancelable: true, shiftKey: ${shiftKey}
+        key: ${JSON.stringify(key)}, bubbles: true, cancelable: true, shiftKey: ${JSON.stringify(shiftKey)}
       }))
       return true
-    })()`)
+    })()`).then(() => sleep(40))
   const clickSlideButton = (label) =>
     evaluate(`document.querySelector('[data-testid="slides-view"] button[aria-label="${label}"]').click()`)
   const waitPage = (page) => waitFor(async () => (await readState())?.page === page, 'slide ' + page)
@@ -161,19 +161,19 @@ try {
   const longParagraph = '这是一段用于测试滚动交互的很长内容。'.repeat(90)
   await setDoc(
     [
-      '# 长页',
+      '## 长页',
       '',
       longParagraph,
       '',
       '<!-- slide -->',
       '',
-      '# 中页',
+      '## 中页',
       '',
       '短内容。',
       '',
       '<!-- slide -->',
       '',
-      '# 末页',
+      '## 末页',
       '',
       longParagraph,
     ].join('\n')
@@ -188,109 +188,80 @@ try {
   assert(state.prevEnabled === false, 'previous is disabled at the start of the first slide')
   assert(state.nextEnabled === true, 'next is enabled on the scrollable first slide')
   await press('ArrowUp')
-  await sleep(40)
   state = await readState()
   assert(state.page === 1 && state.top === 0, 'ArrowUp at the top of the first slide does not jump to its bottom')
 
-  console.log('\n[1] Next/previous keys scroll the current slide before turning the page')
+  console.log('\n[1] Primary navigation always changes pages; ArrowDown is only a reading fallback')
   await press('ArrowDown')
-  await sleep(40)
   state = await readState()
-  assert(state.page === 1 && state.top > 0, 'ArrowDown scrolls instead of leaving the scrollable slide')
-  assert(state.prevEnabled === true, 'scrolling down makes previous (scroll up) available')
-
-  await setScrollTop(0)
-  let before = 0
-  await press('ArrowRight')
-  await sleep(40)
+  assert(state.page === 1 && state.top > 0, 'ArrowDown scrolls an overflowing page instead of navigating')
+  assert(state.prevEnabled === false, 'scrolling down does not enable the previous-page button')
+  await clickSlideButton(zh.slides.next)
+  await waitPage(2)
   state = await readState()
-  assert(state.page === 1 && state.top > before, 'ArrowRight follows the same scroll-first rule')
+  assert(state.top === 0, 'the next button goes directly to slide 2 even when slide 1 is scrolled')
+  assert(state.prevEnabled === true, 'previous stays page-based after navigating')
 
-  await setScrollTop(0)
-  before = 0
-  await press('PageDown')
-  await sleep(40)
-  state = await readState()
-  assert(state.page === 1 && state.top > before, 'PageDown scrolls a larger step, still on slide 1')
-
-  before = state.top
   await press('ArrowLeft')
-  await sleep(40)
-  state = await readState()
-  assert(state.page === 1 && state.top < before, 'ArrowLeft scrolls back up before going to the previous slide')
-
-  for (let index = 0; index < 100; index += 1) {
-    state = await readState()
-    if (state.top >= state.max - 0.5) break
-    await press('PageDown')
-    await sleep(10)
-  }
-  state = await readState()
-  assert(state.page === 1 && state.top >= state.max - 0.5, 'repeated PageDown reaches the bottom without leaving the slide')
-  await press('PageDown')
-  await waitPage(2)
-  state = await readState()
-  assert(state.page === 2 && state.top === 0, 'the next PageDown at the bottom turns to slide 2 at its top')
-
-  await press('ArrowDown')
-  await waitPage(3)
-  assert(true, 'a short slide without a scrollbar still turns immediately with ArrowDown')
-  await press('ArrowUp')
-  await waitPage(2)
-  assert(true, 'ArrowUp at the top of a scrollable slide turns immediately to the previous slide')
-
-  await press('ArrowUp')
   await waitPage(1)
   state = await readState()
-  assert(state.top >= state.max - 0.5, 'turning backward into a scrollable slide starts at its bottom')
-  before = state.top
-  await press('ArrowUp')
-  await sleep(40)
+  assert(state.top === 0, 'returning to a scrollable slide starts at its top, not its bottom')
+  await press('ArrowRight')
+  await waitPage(2)
   state = await readState()
-  assert(state.page === 1 && state.top < before, 'the next ArrowUp scrolls the current slide instead of leaving it')
+  assert(state.page === 2 && state.top === 0, 'ArrowRight does not scroll the previous slide first')
+  await press('PageDown')
+  await waitPage(3)
+  await press('PageUp')
+  await waitPage(2)
+  await press(' ')
+  await waitPage(3)
+  await press(' ', true)
+  await waitPage(2)
+  await press('ArrowLeft')
+  await waitPage(1)
 
-  console.log('\n[2] Next/previous buttons use the same scroll-first rule')
+  // At the last slide the next button must be disabled even with an overflow
+  // scrollbar, otherwise its page semantics are still tied to scroll state.
+  await press('End')
+  await waitPage(3)
+  state = await readState()
+  assert(state.max > 100 && state.nextEnabled === false, 'the last page disables next even though it has more scrollable content')
+  await press('PageDown')
+  state = await readState()
+  assert(state.page === 3, 'PageDown at the end of the last slide does not leave the deck')
   await press('Home')
   await waitPage(1)
-  await sleep(40)
   state = await readState()
   assert(state.top === 0 && state.prevEnabled === false, 'Home returns to the top of slide 1')
   await clickSlideButton(zh.slides.next)
-  await sleep(40)
-  state = await readState()
-  assert(state.page === 1 && state.top > 0, 'the next button scrolls a scrollable slide first')
-  assert(state.prevEnabled === true, 'the previous button becomes enabled after scrolling down')
+  await waitPage(2)
   assert(
     (await evaluate(`document.activeElement?.getAttribute('role')`)) === 'dialog',
     'clicking a navigation button returns keyboard focus to the slide dialog'
   )
-  const afterButtonTop = state.top
   await press(' ', true)
-  await sleep(40)
-  state = await readState()
-  assert(state.page === 1 && state.top < afterButtonTop, 'Shift+Space scrolls backward after a button click')
-  await setScrollTop(state.max)
-  await sleep(80)
-  await clickSlideButton(zh.slides.next)
-  await waitPage(2)
-  await clickSlideButton(zh.slides.previous)
   await waitPage(1)
+  assert(true, 'Shift+Space after a button click goes back a page instead of re-scrolling')
+  await press('ArrowDown')
+  await press('ArrowUp')
   state = await readState()
-  assert(state.top >= state.max - 0.5, 'the previous button lands at the bottom of a scrollable slide')
-  await clickSlideButton(zh.slides.previous)
-  await sleep(40)
+  assert(state.page === 1 && state.top === 0, 'ArrowUp after ArrowDown scrolls back up one step')
+  await setScrollTop(state.max)
+  await press('ArrowDown')
+  await waitPage(2)
   state = await readState()
-  assert(state.page === 1 && state.top < state.max, 'the previous button scrolls up before leaving the slide')
-
-  console.log('\n[3] Wheel/trackpad uses the same boundary rule')
+  assert(state.page === 2 && state.top === 0, 'ArrowDown only turns the page once the slide has been scrolled to its bottom')
   await press('Home')
   await waitPage(1)
-  await sleep(200)
+
+  console.log('\n[2] Wheel/trackpad still reads overflow and flips once at the boundary')
+  await sleep(250)
   const point = await evaluate(`(() => {
     const rect = document.querySelector('.slides-document').getBoundingClientRect()
     return { x: Math.round(rect.left + rect.width / 2), y: Math.round(rect.top + rect.height / 2) }
   })()`)
-  const wheel = async (deltaY) => {
+  const wheel = async (deltaY, wait = 90) => {
     await send('Input.dispatchMouseEvent', {
       type: 'mouseWheel',
       x: point.x,
@@ -298,7 +269,7 @@ try {
       deltaX: 0,
       deltaY,
     })
-    await sleep(100)
+    await sleep(wait)
   }
   await wheel(180)
   state = await readState()
@@ -308,33 +279,28 @@ try {
   await sleep(220)
   await wheel(120)
   await waitPage(2)
-  assert(true, 'wheel at the bottom turns to the next slide')
-  await sleep(220)
+  await wheel(120, 0)
+  state = await readState()
+  assert(state.page === 2, 'one continuous wheel gesture turns at most one page')
+  await sleep(250)
   await wheel(120)
   await waitPage(3)
-  assert(true, 'wheel turns a short slide to the next one')
   await setScrollTop((await readState()).max)
-  await press('ArrowDown')
-  await sleep(40)
+  await sleep(220)
+  await wheel(120)
   state = await readState()
-  assert(state.page === 3 && state.top >= state.max - 0.5, 'next at the end of the final slide neither turns nor resets it')
-
+  assert(state.page === 3, 'wheel at the end of the final slide does not leave it or reset it')
   await setScrollTop(0)
   await sleep(220)
   await wheel(-120)
   await waitPage(2)
-  assert(true, 'wheel up on a short slide turns to the previous slide')
   await sleep(220)
   await wheel(-120)
   await waitPage(1)
   state = await readState()
-  assert(state.top >= state.max - 0.5, 'wheel up enters the previous slide at its bottom')
-  await sleep(220)
-  await wheel(-120)
-  state = await readState()
-  assert(state.page === 1 && state.top < state.max, 'further wheel up scrolls inside the current slide')
+  assert(state.top === 0, 'wheel up enters the previous page at its top')
 
-  console.log('\n[4] A Mermaid diagram plus text keeps its SVG mounted while scrolling')
+  console.log('\n[3] A Mermaid diagram plus text keeps its SVG mounted while scrolling')
   await clickSlideButton(zh.slides.exit)
   await waitFor(() => evaluate(`Boolean(document.querySelector('.cm-content'))`), 'editor after leaving slides')
   const mermaid = [

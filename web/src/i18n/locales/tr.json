@@ -79,7 +79,8 @@
       "fontSize": "Yazı tipi boyutu",
       "fontSizeDecrease": "Yazı tipi boyutunu küçült",
       "fontSizeIncrease": "Yazı tipi boyutunu büyüt",
-      "fontSizeReset": "Yazı tipi boyutunu sıfırla"
+      "fontSizeReset": "Yazı tipi boyutunu sıfırla",
+      "slideBreak": "Insert slide break"
     },
     "pasteImageTooLarge": "Yapıştırılan resim çok büyük (en fazla 2 MB).",
     "pasteImageFailed": "Yapıştırılan resim okunamadı."
@@ -345,7 +346,30 @@
     "themeMidnight": "Gece Yarısı",
     "themePaper": "Kağıt",
     "themeMint": "Nane",
-    "themeAurora": "Aurora"
+    "themeAurora": "Aurora",
+    "present": "Present",
+    "presentHint": "Present from this slide and hide the interface and cursor",
+    "presentingHint": "Move the pointer for controls · Esc to exit",
+    "overview": "Slide overview",
+    "overviewHint": "Open the slide overview and jump to a slide (G)",
+    "overviewCount": "{{total}} slides",
+    "untitledSlide": "Untitled",
+    "continued": "continued",
+    "close": "Close",
+    "check": "Check",
+    "checking": "Checking…",
+    "checkHint": "Check every slide for content that overflows the canvas",
+    "checkClean": "{{total}} slides passed — nothing overflows the canvas.",
+    "checkIssues": "{{count}} slide(s) overflow the canvas",
+    "checkIssuesHint": "Use “Insert slide break” on the editor toolbar to split the content, or shorten the text, table or image, then check again.",
+    "checkFailed": "The slide check failed. Please try again.",
+    "overflowBadge": "This slide overflows",
+    "checkedIssuesBadge": "{{count}} slide(s) overflow the canvas — open Check to review",
+    "exportPdf": "Export slide PDF",
+    "exporting": "Exporting slide PDF…",
+    "exportFailed": "The slide PDF export failed. Please try again.",
+    "preflightTitle": "Preflight check",
+    "blackoutHint": "Black screen · press B, W or Esc to resume"
   },
   "webLmStudio": {
     "link": "Collaborate in web-lmstudio",

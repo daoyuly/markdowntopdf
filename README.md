@@ -15,7 +15,7 @@
 - 🧩 **增强 Markdown 渲染** - GFM 表格/任务列表/脚注、代码高亮、KaTeX 公式、Mermaid 图表、内联 HTML、标题锚点
 - 🎨 **内置画图** - 点击编辑器顶部「画图」打开 Excalidraw 画板，手绘流程图/草图后以 PNG 插图插入文档，预览与 PDF 导出都可显示；预览中点击已插入的画图可重新打开对应画板并原地更新图片
 - 🧠 **思维导图** - 「思维导图」视图可按文档的标题和列表自动生成可交互思维导图，支持缩放、折叠、节点编辑/添加子节点/删除（直接回写 Markdown）与下载 SVG；默认显示到第二级，第二级节点默认折叠（更深子节点点击展开）；正文也支持 Mermaid mindmap 代码块
-- 🎞️ **幻灯片演示** - 顶部「演示」进入 16:9 幻灯片视图：按标题层级、显式分隔线（多条 `---` 或 `<!-- slide -->`）抽取页面，过长的标题章节自动拆成续页；一级标题（`#`）自动成为独立封面页，居中并放大显示，后续正文另起页；支持键盘/按钮翻页、浏览器全屏和 Esc 退出，正文、代码、公式、Mermaid、表格与图片照常渲染；`5.` 等有序列表自定义起始序号在预览、PDF 与演示中均保留；右上角可选经典、午夜、纸感、薄荷、极光 5 套样式模板并记住选择
+- 🎞️ **幻灯片演示** - 顶部「演示」进入 16:9 视图：固定 1440×810 逻辑画布等比缩放；「放映」隐藏全部界面和指针，支持 B/W 黑屏、大纲跳页、当前页溢出提示、全体放映前检查、编辑器插入分页和 16:9 幻灯片 PDF 导出；按标题层级或显式分隔线抽取页面，H1 封面、长节续页，正文、代码、公式、Mermaid、表格与图片照常渲染；`5.` 等有序列表自定义起始序号在预览、PDF 与演示中均保留；支持经典、午夜、纸感、薄荷、极光 5 套主题
 - 🔠 **字体缩放** - 编辑器工具栏提供 A− / A+ 与当前比例按钮，只缩放编辑区内的文字（80%–200%），其他界面与预览保持不变；设置保存在本地，导出 PDF 版式不受影响
 - 🧠 **发送到 DeepSeek** - 左侧栏「用 DeepSeek 继续讨论」把编辑器选中的文本（没有选区时为当前文档全文）通过 `chat.deepseek.com/?q=` 带入新对话输入框；编码后 URL 超过 6000 字符时改为复制文本并打开首页，且提供手动复制弹窗
 - 🧩 **web-lmstudio 文本协同** - 编辑器视图栏的「用 web-lmstudio 协同」会打开 `/web-lmstudio/index.html`；有选区时带选区，否则带全文。web-lmstudio 通过同源 BroadcastChannel 读取上下文，回答可「替换选区 / 替换全文 / 插入到编辑器」，且保留编辑器撤销。也可在模型库连接 LM Studio 本地 OpenAI 兼容服务，让对话真实走本地模型流式生成
@@ -237,13 +237,18 @@ MIT License
 
 ## 幻灯片演示
 
-- 编辑模式顶部新增「演示」标签，进入覆盖全窗口的 16:9 slides 视图。方向键、PageUp/PageDown、空格、Home/End 翻页；Esc 退出；右上角可进入浏览器全屏。
-- 有滚动条的幻灯片沿用同一套翻页 / 滚动操作：方向键、翻页键、空格、上一页/下一页按钮和滚轮都先滚动当前页，到底/到顶才翻页；向前翻页从顶部开始，返回到上一页时定位其底部，继续向上滚动可回看内容。滚轮一次连续手势最多翻一页。
+- 编辑模式顶部新增「演示」标签，打开覆盖全窗口的 16:9 slides 预览/准备态。顶部有检查、大纲、导出幻灯片 PDF、放映、主题、全屏和退出入口；底部有上一页/页码/下一页。
+- 「放映」从当前页开始并隐藏所有工具栏和鼠标指针；移动鼠标短暂显示控制层，2.5 秒无操作后再次隐藏；`Esc` 结束放映回到预览。放映中 `B` 切黑屏、`W` 切白屏，再按一次、`Esc` 或点击屏幕恢复。预览或放映都可用 `G` 打开大纲并直接跳页。
+- 逻辑画布固定为 1440×810，外层只按窗口高度/宽度等比缩放。改变窗口或进入全屏不改变字号、换行和是否溢出；H1 的 `vw/clamp` 字号已改为固定逻辑字号。屏幕播放、隐藏测量和 PDF 导出共用同一个 `SlideCanvas`。
+- 主翻页键（左右方向键、PageUp/PageDown、空格、Shift+空格、Enter）、上一页/下一页按钮和 `Home`/`End` 永远只翻页并回到目标页顶部。`ArrowDown`/`ArrowUp` 仅作为长页阅读滚动（每次 10%），到边界才翻页；滚轮在页内滚动，到边界后一次连续手势最多翻一页。上一页/下一页的禁用态只由页码决定。
+- 当前页超出画布时工具栏显示「本页超出画布 +N px」；「检查」会逐页在固定画布渲染并读取真实 `scrollHeight`/`scrollWidth`，列出溢出的页码、标题和超出量，点击可跳到该页。有溢出页时不生成缺内容的幻灯片 PDF。编辑器工具栏的「插入幻灯片分页」按钮会在当前行前插入 `<!-- slide -->`，用于手动控制分页。
+- 有溢出或主题变化时只重新测量当前页；`MarkdownDocument` 的组件映射保持稳定，Mermaid + 文字超出一页时滚动不会重载图表。
+- 幻灯片 PDF 导出使用与屏幕相同的主题和画布，`html2canvas` 截图后由 `jsPDF` 写成 960×540 pt、一页一张的 16:9 PDF，文件名 `文档名-slides.pdf`。导出代码按需加载；是图片型 PDF，暂不导出 PPTX。
 - 内容抽取为确定性的本地 Markdown 解析，不调用 AI：先剥离引用定义（不让 base64 图片影响分页），再按出现至少两次的最深标题层级分页；没有标题时按块分组；含多条 `---` / `***` / `___` 或 `<!-- slide -->` 时按显式分隔分页。单条 `---` 在有标题的文档中仍视为普通水平线，避免默认文档被误切。
 - 正文超过约 600 个非空白字符的章节会在顶层块边界拆为续页并重复标题；围栏代码块不被拆开。引用定义只回填到实际引用它的页面，跨页图片和脚注仍能解析。
 - 自动按标题分页时，每个一级标题（`#`）会成为只含标题本身的独立封面页：水平垂直居中，字号放大到约 4.5rem；其后的正文保留并顺延到下一页，后续二级标题仍是普通内容页；显式分隔线模式不自动拆分 H1。
 - 有序列表的显式起始序号会透传到 `<ol start>`，例如从 `5.` 开始的内容在演示中显示 5、6、7，而不是重置为 1；预览与 PDF 共用同一渲染修复。
-- 实现：`web/src/utils/slidesExtraction.ts`、`web/src/components/SlidesView.tsx`；设计与规则见 `docs/slides.md`，测试见 `web/src/utils/slidesExtraction.test.ts`。
+- 实现：`web/src/utils/slidesExtraction.ts`、`web/src/components/SlidesView.tsx`、`web/src/components/SlideCanvas.tsx`、`web/src/utils/slidesPreflight.tsx`、`web/src/utils/slidesPdfGenerator.tsx`；设计与规则见 `docs/slides.md`、[演示功能优化方案](docs/slides-redesign.md)，测试见 `web/src/utils/slidesExtraction.test.ts`。
 - 演示主题：右上角调色板按钮可选 5 套预定义样式（Classic / Midnight / Paper / Mint / Aurora），通过 `.slides-theme-*` 的 CSS 变量覆盖正文、标题、引用、表格与代码等配色；选择保存在浏览器 `mdp_slides_theme_v1`，下次演示沿用。实现见 `web/src/utils/slideThemes.ts` 与 `web/src/index.css`，测试见 `web/src/utils/slideThemes.test.ts`。
 
 ## 离线使用
@@ -267,7 +272,9 @@ MIT License
 - 演示有序列表起始序号：`web/scripts/slides-list-check.mjs`（9 断言：两页演示的 `5.`/`10.` 起始、十进制样式、翻页、预览一致），说明见 `docs/slides.md`。
 - 演示一级标题封面：`web/scripts/slides-title-check.mjs`（17 断言：H1 独立页、居中和放大、正文顺延、后续 H2 内容页、0 console error），说明见 `docs/slides.md`。
 - 演示二级标题分页：`web/scripts/slides-subheadings-check.mjs`（14 断言：H1 多于 H2 时多个 H2 仍各自成页、H1/H2 打平时同样拆页、标题正文不丢、0 console error），说明见 `docs/slides.md`。
-- 演示滚动与翻页：`web/scripts/slides-scroll-check.mjs`（34 断言：有滚动条时键盘/按钮/滚轮先滚动到边界才翻页，返回上一页定位到底部，短页仍立即翻页，Mermaid + 文字溢出滚动不重载图表，0 console error），说明见 `docs/slides.md`。
+- 演示固定画布与放映：`web/scripts/slides-presentation-check.mjs`（72 断言：1440×810 逻辑画布与窗口缩放后版式不变、主翻页不滚动、大纲跳页、恢复上次页、放映态隐藏 chrome / 指针唤醒 / B·W 黑屏 / Esc、溢出检查与问题跳页、导出阻止、编辑器插入分页、16:9 PDF 页数/尺寸/图片、图片与连续 Mermaid 检查、宽表格内部溢出、取消检查不下载、Tab 焦点循环、0 console error），说明见 `docs/slides.md`。
+- 演示导航与长页：`web/scripts/slides-scroll-check.mjs`（26 断言：主翻页始终翻页、ArrowDown 到边界才翻页、滚轮边界与单手势限制、末页不回弹、Mermaid + 文字溢出滚动不重载图表、0 console error），说明见 `docs/slides.md`。
+- 演示画布与本地化：`web/src/utils/slideCanvas.test.ts`、`web/src/i18n/locales.test.ts`（28 语言、337 个 key，占位符一致）。
 - 水印预览覆盖：`web/scripts/watermark-overlay-check.mjs`（10 断言：长文首屏、整篇覆盖高度、滚动到底后水印仍可见、0 console error），说明见 `docs/watermark-overlay.md`。
 - 默认语言：`web/scripts/language-default-check.mjs`（未手动选择时跟随系统语言、自动检测不缓存、手动选择后持久化），说明见 `web/src/i18n/README.md`。
 - 性能：`web/scripts/performance-check.mjs`（Editor modulepreload、四个重型视图懒加载、hover/focus 预取），方案与基准见 `docs/performance.md`。
