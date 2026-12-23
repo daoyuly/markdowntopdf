@@ -636,3 +636,12 @@ WantedBy=multi-user.target
 - 测试：新增 `web/scripts/pdf-performance-check.mjs` 16 断言（默认示例不请求完整字体、KaTeX ≤5 实际 3 个、公式 2 个 face、纯文本 0 个 KaTeX/mono、生僻字仍回退完整字体），本地与线上通过；`textPdfOptions.test.ts` 补充覆盖断言；`tsc --noEmit`、`npm run build` 通过（390 URL / 21.2 MB，SW `00bebee0d0e8`）；`offline-check.mjs` 本地通过。
 - 线上验证：发布时 `current/REVISION` 与代码 HEAD 一致，`/health` 200，service active、`NRestarts=0`；`pdf-performance-check.mjs https://markdowntopdf.cn` 16 断言通过，0 console error；测试注入 DNT，site_events 前后均为 MAX(id)=231、COUNT=231，无新增。
 - 边界：首次新会话仍需下载压缩后约 2.1–2.4MB 的 Common 字库（本次最慢网络实测约 28 秒）；生僻字仍走 15.27MB 完整字体（线上实测约 69 秒），未在本次改为动态子集或多级字库。
+
+### 修复：演示模式多个二级标题被合并（2026-12-23）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261223T031837Z`，`REVISION` 为 commit `101401d5bbd809e27857822f62b63d9d302c89d2`。
+- 现象：一张文档有 3 个 H1，其中某个 H1 下有 2 个 H2 时，整篇最频繁的标题层级是 H1（3 次 > 2 次）；旧 `chooseSlideLevel` 选 H1，导致这两个 H2 被塞进同一个内容页，只有第一个 H2 成为页首标题。H1/H2 数量打平时「平局取较浅」也会合并。
+- 修改：`chooseSlideLevel` 改为选择**出现至少两次的最深标题层级**；没有重复层级时仍取最深层级。原默认文档是 1 个 H1、1 个 H2、9 个 H3，仍选 H3、仍为 12 页；`# Deck` + `## Section` 仍为两页。`docs/slides.md` 同步规则说明。
+- 测试：`slidesExtraction.test.ts` 增加 H1 多于 H2 与 H1/H2 打平两组回归。新增 `web/scripts/slides-subheadings-check.mjs` 14 断言（真实 Chrome：5 页不是合并的 4 页、两个 H2 各自成页且标题正文不丢、后续 H1 仍为封面、打平同样拆页、0 console error）。
+- 回归：本地 `slidesExtraction.test.ts`、`slides-title-check.mjs`（17 断言）、`slides-list-check.mjs`（9 断言）、`tsc --noEmit`、`npm run build` 通过（390 URL / 21.2 MB，SW `e192b60b215e`）。
+- 线上验证：`current/REVISION` 与代码 HEAD 一致，`/health` 200，service active、`NRestarts=0`。线上 `slides-subheadings-check.mjs` 14 断言、`slides-title-check.mjs` 17 断言、`slides-list-check.mjs` 9 断言全部通过，0 console error；测试注入 DNT，site_events 前后均为 MAX(id)=242、COUNT=242（部署前自然增长到 242），无新增。
