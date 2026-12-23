@@ -339,7 +339,7 @@
     "previous": "上一页",
     "next": "下一页",
     "exit": "退出演示",
-    "keyboardHint": "← / → 翻页 · G 大纲 · B 黑屏 · Esc 退出",
+    "keyboardHint": "← / → 翻页 · ↑ / ↓ 滚动 · G 大纲 · B 黑屏 · Esc 退出",
     "counter": "第 {{current}} / {{total}} 页",
     "theme": "主题",
     "themeClassic": "经典",

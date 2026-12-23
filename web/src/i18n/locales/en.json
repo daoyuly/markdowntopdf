@@ -339,7 +339,7 @@
     "previous": "Previous slide",
     "next": "Next slide",
     "exit": "Exit presentation",
-    "keyboardHint": "← → to navigate · G overview · B black · Esc exit",
+    "keyboardHint": "← → pages · ↑ ↓ scroll · G overview · B black · Esc exit",
     "counter": "Slide {{current}} of {{total}}",
     "theme": "Theme",
     "themeClassic": "Classic",

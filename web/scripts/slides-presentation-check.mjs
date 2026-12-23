@@ -343,7 +343,7 @@ try {
   await waitPage(3)
   await press('Home')
   await waitPage(1)
-  assert(true, 'arrow keys, Space, PageUp/PageDown, Home and End all navigate slides')
+  assert(true, 'horizontal arrow keys, Space, PageUp/PageDown, Home and End all navigate slides')
   await clickSlideButton(zh.slides.next)
   await waitPage(2)
   await exitSlides()

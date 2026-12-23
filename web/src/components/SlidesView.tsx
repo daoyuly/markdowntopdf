@@ -144,7 +144,6 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
   const isPresentingRef = useRef(isPresenting)
   const preflightRunRef = useRef(0)
   const wasOverlayOpenRef = useRef(false)
-  const wheelStateRef = useRef({ lastAt: 0, used: false, accumulated: 0 })
 
   const currentIndex = total === 0 ? 0 : Math.min(index, total - 1)
   const slide = total > 0 ? deck.slides[currentIndex] : null
@@ -222,15 +221,13 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
 
   const step = useCallback(
     (direction: -1 | 1, unit: 'line' | 'page' = 'page') => {
-      const element = scrollRef.current
-      if (unit === 'line' && element) {
+      if (unit === 'line') {
+        const element = scrollRef.current
+        if (!element) return
         const max = Math.max(0, element.scrollHeight - element.clientHeight)
-        const canScroll = direction > 0 ? element.scrollTop < max - 0.5 : element.scrollTop > 0.5
-        if (canScroll) {
-          const amount = Math.max(40, Math.round(element.clientHeight * 0.1))
-          element.scrollTop = Math.max(0, Math.min(max, element.scrollTop + direction * amount))
-          return
-        }
+        const amount = Math.max(40, Math.round(element.clientHeight * 0.1))
+        element.scrollTop = Math.max(0, Math.min(max, element.scrollTop + direction * amount))
+        return
       }
       if (direction > 0) {
         if (currentIndex < total - 1) goTo(currentIndex + 1)
@@ -305,35 +302,18 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
     if (!element) return undefined
     const handleWheel = (event: WheelEvent) => {
       if (event.ctrlKey || Math.abs(event.deltaY) < 0.5) return
-      const state = wheelStateRef.current
-      const now = performance.now()
-      if (now - state.lastAt > 160) {
-        state.used = false
-        state.accumulated = 0
-      }
-      state.lastAt = now
-
       const max = Math.max(0, element.scrollHeight - element.clientHeight)
       const forward = event.deltaY > 0
       const atBoundary = forward
         ? element.scrollTop >= max - 0.5
         : element.scrollTop <= 0.5
-      if (!atBoundary) return
-
-      // Stop native overscroll when there is no more content in that
-      // direction, then turn one page per continuous gesture.
-      event.preventDefault()
-      if (state.used) return
-      if (Math.sign(state.accumulated) !== Math.sign(event.deltaY)) state.accumulated = 0
-      state.accumulated += event.deltaY
-      if (Math.abs(state.accumulated) < 24) return
-      state.accumulated = 0
-      state.used = true
-      step(forward ? 1 : -1)
+      // Wheel/trackpad is a scroll gesture only. Stop native overscroll at
+      // the boundary; never turn that momentum into a page transition.
+      if (atBoundary) event.preventDefault()
     }
     element.addEventListener('wheel', handleWheel, { passive: false })
     return () => element.removeEventListener('wheel', handleWheel)
-  }, [currentIndex, step])
+  }, [currentIndex])
 
   const clearChromeTimer = useCallback(() => {
     if (chromeTimerRef.current !== null) {

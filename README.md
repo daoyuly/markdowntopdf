@@ -240,7 +240,7 @@ MIT License
 - 编辑模式顶部新增「演示」标签，打开覆盖全窗口的 16:9 slides 预览/准备态。顶部居中显示当前页标题（无标题时回退到文档名），不再显示页数；检查、大纲、导出幻灯片 PDF、放映、主题、全屏和退出入口保留。底部有上一页/页码/下一页。
 - 「放映」从当前页开始并隐藏所有工具栏和鼠标指针；移动鼠标短暂显示控制层，2.5 秒无操作后再次隐藏；`Esc` 结束放映回到预览。放映中 `B` 切黑屏、`W` 切白屏，再按一次、`Esc` 或点击屏幕恢复。预览或放映都可用 `G` 打开大纲并直接跳页。
 - 逻辑画布固定为 1440×810，外层只按窗口高度/宽度等比缩放。改变窗口或进入全屏不改变字号、换行和是否溢出；H1 的 `vw/clamp` 字号已改为固定逻辑字号。屏幕播放、隐藏测量和 PDF 导出共用同一个 `SlideCanvas`。
-- 主翻页键（左右方向键、PageUp/PageDown、空格、Shift+空格、Enter）、上一页/下一页按钮和 `Home`/`End` 永远只翻页并回到目标页顶部。`ArrowDown`/`ArrowUp` 仅作为长页阅读滚动（每次 10%），到边界才翻页；滚轮在页内滚动，到边界后一次连续手势最多翻一页。上一页/下一页的禁用态只由页码决定。
+- 主翻页键（左右方向键、PageUp/PageDown、空格、Shift+空格、Enter）、上一页/下一页按钮和 `Home`/`End` 永远只翻页并回到目标页顶部。`ArrowDown`/`ArrowUp` 和鼠标滚轮只滚动当前页（方向键每次 10%），到达顶部或底部也不会翻页；上一页/下一页的禁用态只由页码决定。
 - 当前页超出画布时，检查按钮变为琥珀色并在悬停/无障碍文本中给出「本页超出画布 +N px」；「检查」会逐页在固定画布渲染并读取真实 `scrollHeight`/`scrollWidth`，列出溢出的页码、标题和超出量，点击可跳到该页。有溢出页时不生成缺内容的幻灯片 PDF。编辑器工具栏的「插入幻灯片分页」按钮会在当前行前插入 `<!-- slide -->`，用于手动控制分页。
 - 有溢出或主题变化时只重新测量当前页；`MarkdownDocument` 的组件映射保持稳定，Mermaid + 文字超出一页时滚动不会重载图表。
 - 幻灯片 PDF 导出使用与屏幕相同的主题和画布，`html2canvas` 截图后由 `jsPDF` 写成 960×540 pt、一页一张的 16:9 PDF，文件名 `文档名-slides.pdf`。导出代码按需加载；是图片型 PDF，暂不导出 PPTX。
@@ -273,7 +273,7 @@ MIT License
 - 演示一级标题封面：`web/scripts/slides-title-check.mjs`（17 断言：H1 独立页、居中和放大、正文顺延、后续 H2 内容页、0 console error），说明见 `docs/slides.md`。
 - 演示二级标题分页：`web/scripts/slides-subheadings-check.mjs`（14 断言：H1 多于 H2 时多个 H2 仍各自成页、H1/H2 打平时同样拆页、标题正文不丢、0 console error），说明见 `docs/slides.md`。
 - 演示固定画布与放映：`web/scripts/slides-presentation-check.mjs`（76 断言：顶部只显示居中页标题、1440×810 逻辑画布与窗口缩放后版式不变、主翻页不滚动、大纲跳页、恢复上次页、放映态隐藏 chrome / 指针唤醒 / B·W 黑屏 / Esc、溢出检查与问题跳页、导出阻止、编辑器插入分页、16:9 PDF 页数/尺寸/图片、图片与连续 Mermaid 检查、宽表格内部溢出、取消检查不下载、Tab 焦点循环、0 console error），说明见 `docs/slides.md`。
-- 演示导航与长页：`web/scripts/slides-scroll-check.mjs`（26 断言：主翻页始终翻页、ArrowDown 到边界才翻页、滚轮边界与单手势限制、末页不回弹、Mermaid + 文字溢出滚动不重载图表、0 console error），说明见 `docs/slides.md`。
+- 演示导航与长页：`web/scripts/slides-scroll-check.mjs`（28 断言：左右键/按钮翻页、上下键和滚轮只滚动且边界不翻页、单屏页不因上下滚动误翻页、末页不回弹、Mermaid + 文字溢出滚动不重载图表、0 console error），说明见 `docs/slides.md`。
 - 演示画布与本地化：`web/src/utils/slideCanvas.test.ts`、`web/src/i18n/locales.test.ts`（28 语言、337 个 key，占位符一致）。
 - 水印预览覆盖：`web/scripts/watermark-overlay-check.mjs`（10 断言：长文首屏、整篇覆盖高度、滚动到底后水印仍可见、0 console error），说明见 `docs/watermark-overlay.md`。
 - 默认语言：`web/scripts/language-default-check.mjs`（未手动选择时跟随系统语言、自动检测不缓存、手动选择后持久化），说明见 `web/src/i18n/README.md`。
