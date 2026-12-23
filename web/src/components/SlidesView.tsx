@@ -36,18 +36,132 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
   const [canvasSize, setCanvasSize] = useState<CanvasSize>({ width: 0, height: 0 })
   const rootRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
+  const scrollRef = useRef<HTMLDivElement>(null)
   const themeMenuRef = useRef<HTMLDivElement>(null)
+  const scrollAlignRef = useRef<'start' | 'end'>('start')
+  const wheelStateRef = useRef({ lastAt: 0, used: false, accumulated: 0 })
+  const [scrollEdges, setScrollEdges] = useState({ up: false, down: false })
 
   const currentIndex = total === 0 ? 0 : Math.min(index, total - 1)
   const slide = total > 0 ? deck.slides[currentIndex] : null
   const renderedContent = slide ? withSlideDefinitions(slide, deck.definitions) : ''
 
+  const updateScrollEdges = useCallback(() => {
+    const element = scrollRef.current
+    if (!element) return
+    const max = Math.max(0, element.scrollHeight - element.clientHeight)
+    const next = {
+      up: element.scrollTop > 0.5,
+      down: element.scrollTop < max - 0.5,
+    }
+    setScrollEdges((previous) =>
+      previous.up === next.up && previous.down === next.down ? previous : next
+    )
+  }, [])
+
   const goTo = useCallback(
-    (next: number) => {
-      setIndex(Math.max(0, Math.min(total - 1, next)))
+    (next: number, align: 'start' | 'end' = 'start') => {
+      const target = Math.max(0, Math.min(total - 1, next))
+      if (target === currentIndex) {
+        const element = scrollRef.current
+        if (element) {
+          element.scrollTop = align === 'end' ? element.scrollHeight : 0
+          updateScrollEdges()
+        }
+        return
+      }
+      scrollAlignRef.current = align
+      setIndex(target)
     },
-    [total]
+    [currentIndex, total, updateScrollEdges]
   )
+
+  const step = useCallback(
+    (direction: -1 | 1, unit: 'line' | 'page' = 'page') => {
+      const element = scrollRef.current
+      if (element) {
+        const max = Math.max(0, element.scrollHeight - element.clientHeight)
+        const canScroll = direction > 0 ? element.scrollTop < max - 0.5 : element.scrollTop > 0.5
+        if (canScroll) {
+          const page = Math.max(40, Math.round(element.clientHeight * 0.85))
+          const line = Math.max(40, Math.round(element.clientHeight * 0.1))
+          const amount = unit === 'page' ? page : line
+          element.scrollTop = Math.max(0, Math.min(max, element.scrollTop + direction * amount))
+          updateScrollEdges()
+          return
+        }
+      }
+      if (direction > 0) {
+        if (currentIndex < total - 1) goTo(currentIndex + 1, 'start')
+      } else if (currentIndex > 0) {
+        goTo(currentIndex - 1, 'end')
+      }
+    },
+    [currentIndex, goTo, total, updateScrollEdges]
+  )
+
+  // Reset to the top after a forward slide change, or to the bottom when
+  // moving backwards through a scrollable slide (so that continued scrolling
+  // reads it in reverse from its end). The extra layout effect keeps the
+  // scroll controls below accurate without an intermediate paint.
+  useLayoutEffect(() => {
+    const element = scrollRef.current
+    if (!element) return
+    element.scrollTop = scrollAlignRef.current === 'end' ? element.scrollHeight : 0
+    scrollAlignRef.current = 'start'
+    updateScrollEdges()
+  }, [currentIndex, updateScrollEdges])
+
+  useEffect(() => {
+    const element = scrollRef.current
+    if (!element) return undefined
+    const observer = new ResizeObserver(updateScrollEdges)
+    observer.observe(element)
+    if (element.firstElementChild) observer.observe(element.firstElementChild)
+    window.addEventListener('resize', updateScrollEdges)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', updateScrollEdges)
+    }
+  }, [currentIndex, renderedContent, updateScrollEdges])
+
+  // Wheel/trackpad uses the same boundary rule as the keyboard: scroll the
+  // current slide first and only turn the page once its end has been reached.
+  // One continuous wheel gesture can turn at most one page; releasing it and
+  // scrolling again is required for the next boundary.
+  useEffect(() => {
+    const element = scrollRef.current
+    if (!element) return undefined
+    const handleWheel = (event: WheelEvent) => {
+      if (event.ctrlKey || Math.abs(event.deltaY) < 0.5) return
+      const state = wheelStateRef.current
+      const now = performance.now()
+      if (now - state.lastAt > 160) {
+        state.used = false
+        state.accumulated = 0
+      }
+      state.lastAt = now
+
+      const max = Math.max(0, element.scrollHeight - element.clientHeight)
+      const forward = event.deltaY > 0
+      const atBoundary = forward
+        ? element.scrollTop >= max - 0.5
+        : element.scrollTop <= 0.5
+      if (!atBoundary) return
+
+      // Stop native overscroll when there is no more content to scroll.
+      event.preventDefault()
+      if (state.used) return
+      if (Math.sign(state.accumulated) !== Math.sign(event.deltaY)) state.accumulated = 0
+      state.accumulated += event.deltaY
+      if (Math.abs(state.accumulated) < 24) return
+      state.accumulated = 0
+      state.used = true
+      step(forward ? 1 : -1, 'page')
+    }
+    element.addEventListener('wheel', handleWheel, { passive: false })
+    return () => element.removeEventListener('wheel', handleWheel)
+  }, [step])
 
   useEffect(() => {
     rootRef.current?.focus()
@@ -125,16 +239,23 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
       if (event.altKey || event.ctrlKey || event.metaKey) return
 
       let action: 'next' | 'prev' | 'first' | 'last' | null = null
+      let unit: 'line' | 'page' = 'page'
       switch (event.key) {
         case 'ArrowRight':
-        case 'ArrowDown':
         case 'PageDown':
           action = 'next'
           break
+        case 'ArrowDown':
+          action = 'next'
+          unit = 'line'
+          break
         case 'ArrowLeft':
-        case 'ArrowUp':
         case 'PageUp':
           action = 'prev'
+          break
+        case 'ArrowUp':
+          action = 'prev'
+          unit = 'line'
           break
         case 'Home':
           action = 'first'
@@ -150,14 +271,13 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
           return
       }
       event.preventDefault()
-      if (action === 'first') goTo(0)
-      else if (action === 'last') goTo(total - 1)
-      else if (action === 'next') goTo(currentIndex + 1)
-      else goTo(currentIndex - 1)
+      if (action === 'first') goTo(0, 'start')
+      else if (action === 'last') goTo(total - 1, 'start')
+      else step(action === 'next' ? 1 : -1, unit)
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [currentIndex, goTo, onExit, themeMenuOpen, total])
+  }, [goTo, onExit, step, themeMenuOpen, total])
 
   const toggleFullscreen = async () => {
     try {
@@ -295,7 +415,11 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
             aria-label={t('slides.counter', { current: currentIndex + 1, total })}
           >
             <div className="slides-canvas-inner h-full w-full overflow-hidden px-[5%] py-[4.5%]">
-              <div className="slides-document h-full overflow-y-auto pr-1">
+              <div
+                ref={scrollRef}
+                className="slides-document h-full overflow-y-auto pr-1"
+                onScroll={updateScrollEdges}
+              >
                 <MarkdownDocument content={renderedContent} />
               </div>
             </div>
@@ -311,8 +435,11 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => goTo(currentIndex - 1)}
-              disabled={currentIndex === 0}
+              onClick={() => {
+                step(-1, 'page')
+                rootRef.current?.focus()
+              }}
+              disabled={currentIndex === 0 && !scrollEdges.up}
               className="rounded-full p-2 text-gray-200 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
               aria-label={t('slides.previous')}
               title={t('slides.previous')}
@@ -324,8 +451,11 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
             </span>
             <button
               type="button"
-              onClick={() => goTo(currentIndex + 1)}
-              disabled={currentIndex === total - 1}
+              onClick={() => {
+                step(1, 'page')
+                rootRef.current?.focus()
+              }}
+              disabled={currentIndex === total - 1 && !scrollEdges.down}
               className="rounded-full p-2 text-gray-200 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
               aria-label={t('slides.next')}
               title={t('slides.next')}
