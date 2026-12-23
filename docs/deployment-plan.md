@@ -645,3 +645,11 @@ WantedBy=multi-user.target
 - 测试：`slidesExtraction.test.ts` 增加 H1 多于 H2 与 H1/H2 打平两组回归。新增 `web/scripts/slides-subheadings-check.mjs` 14 断言（真实 Chrome：5 页不是合并的 4 页、两个 H2 各自成页且标题正文不丢、后续 H1 仍为封面、打平同样拆页、0 console error）。
 - 回归：本地 `slidesExtraction.test.ts`、`slides-title-check.mjs`（17 断言）、`slides-list-check.mjs`（9 断言）、`tsc --noEmit`、`npm run build` 通过（390 URL / 21.2 MB，SW `e192b60b215e`）。
 - 线上验证：`current/REVISION` 与代码 HEAD 一致，`/health` 200，service active、`NRestarts=0`。线上 `slides-subheadings-check.mjs` 14 断言、`slides-title-check.mjs` 17 断言、`slides-list-check.mjs` 9 断言全部通过，0 console error；测试注入 DNT，site_events 前后均为 MAX(id)=242、COUNT=242（部署前自然增长到 242），无新增。
+
+### 交互：演示模式有滚动条时翻页与滚动统一（2026-12-23）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261223T044045Z`，`REVISION` 为 commit `91c7bf98c1e58959a411206714f3be188855e76c`。
+- 实现：`SlidesView` 的 `.slides-document` 作为当前页滚动容器，键盘、按钮和滚轮走同一套 `step(direction, unit)`：该方向还有内容就滚动，到顶/底边界才翻页。`ArrowDown`/`ArrowUp` 每次滚视口 10%，`PageDown`/`PageUp`/空格/左右方向键/按钮滚 85%；无滚动条时保持立即翻页。向前翻页从顶部开始，向后返回时定位到上一页底部，继续向上滚动可回看。
+- 交互细节：`onScroll` + `ResizeObserver` 更新滚动边界，上一页/下一页按钮的禁用态同时考虑当前索引与能否继续滚动；点击翻页按钮后焦点回到演示对话框，`Shift+Space` 不会因按钮焦点再次向前。滚轮在边界处 `preventDefault`，累积到阈值后翻页；连续手势最多翻一页，间隔约 160ms 后的新手势才能再次触发。
+- 测试：新增 `web/scripts/slides-scroll-check.mjs` 31 断言（真实 Chrome：滚动条页面键盘/按钮/滚轮先滚动，到边界才翻页；反向回上一页在底部；短页立即翻页；边界不回弹；按钮焦点与 Shift+Space；0 console error）。本地通过 `slidesExtraction.test.ts`、`slides-title-check.mjs` 17 断言、`slides-list-check.mjs` 9 断言、`slides-subheadings-check.mjs` 14 断言、`tsc --noEmit`、`npm run build`（390 URL / 21.2 MB，SW `e1eee97f83b6`）。
+- 线上验证：`current/REVISION` 与代码 HEAD 一致，`/health` 200，service active、`NRestarts=0`。线上四套演示检查（31 / 17 / 9 / 14 断言）全部通过，0 console error；测试注入 DNT，site_events 前后均为 MAX(id)=243、COUNT=243，无新增。
