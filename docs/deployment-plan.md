@@ -679,3 +679,11 @@ WantedBy=multi-user.target
 - 同时把当前页溢出提示从顶部栏长文本改为检查按钮琥珀色 + 悬停/无障碍文本，避免挤压居中标题；检查弹窗仍列出完整溢出页码、标题和像素。
 - 测试/验证：`slides-presentation-check.mjs` 扩为 76 断言（新增顶部无页码、1440 与 800 宽度标题居中、底部页码保留；旧 readState 改为读取检查按钮的 `data-overflow`）。本地与线上五套演示检查均通过：76 / 26 / 17 / 9 / 14 断言，0 console error；`tsc --noEmit`、`npm run build` 通过。
 - 线上：`current/REVISION` 与代码 commit 一致，`/health` 200，service active、`NRestarts=0`；DNT 浏览器测试前后 `site_events` 均为 MAX(id)=249、COUNT=249。
+
+### 演示导航：左右键翻页，上下键/滚轮只滚动（2026-12-23）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261223T105702Z`，`REVISION` 为 commit `cfd70a67fa1e917895171ab6b1f28368041d7246`；构建 392 URL / 21.2 MB，SW `ff62239f3bff`。
+- 修改：`SlidesView` 的 `step(..., 'line')` 不再在到达边界时调用 `goTo`；鼠标滚轮事件只保留边界处 `preventDefault`，删除旧的滚轮累积翻页状态 `wheelStateRef`。现在 `ArrowDown`/`ArrowUp` 和滚轮永远不会改变页码；`ArrowLeft`/`ArrowRight`、PageUp/PageDown、Space、Shift+Space、Enter、上下页按钮和 Home/End 继续翻页。上下键的单屏页测试与滚轮在顶部/底部不翻页测试已补。
+- 文案：中文和英文的键盘提示增加「↑ / ↓ 滚动」。
+- 测试/验证：`slides-scroll-check.mjs` 改为 28 断言（覆盖单屏页上下键不翻页、滚轮边界不翻页），`slides-presentation-check.mjs` 保持 76 断言。本地和线上五套演示检查全部通过（28 / 76 / 17 / 9 / 14），0 console error；`tsc --noEmit`、`npm run build` 通过。
+- 线上：`current/REVISION` 与代码 commit 一致，`/health` 200，service active、`NRestarts=0`；DNT 浏览器测试前后 `site_events` 均为 MAX(id)=249、COUNT=249。
