@@ -671,3 +671,11 @@ WantedBy=multi-user.target
 - 放映前检查与导出：新增 `slidesPreflight.tsx`、`slidesPdfGenerator.tsx`。检查逐页 `flushSync` 渲染、等待图片/字体/Mermaid，并检查内部可滚动容器；有溢出时阻止导出，取消或切换主题使进行中的扫描结果失效。工具栏新增「插入幻灯片分页」；导出为 960×540 pt、一页一张、使用当前主题的图片型 PDF，按需加载。`MarkdownDocument` 新增 slides 专用的 eager 图片加载，避免离屏 lazy 图永不完结。
 - 验证：本地和线上均通过 `slides-presentation-check` 72、`slides-scroll-check` 26、`slides-title-check` 17、`slides-list-check` 9、`slides-subheadings-check` 14 断言，0 console error；`slidesExtraction.test.ts`、`slideThemes.test.ts`、`slideCanvas.test.ts`、`locales.test.ts`（28×337 键）、`MarkdownDocument.test.ts`、`editor-experience-check.mjs`、`responsive-layout-check.mjs`、`tsc --noEmit`、`npm run build` 均通过。
 - 线上：`current/REVISION` 为 `3d8ecf130d7c1b84505406a53ce295ae3fc6809b`，`/health` 200，service active、`NRestarts=0`；`site_events` 在线上浏览器测试前后均为 MAX(id)=248、COUNT=248（测试设置 DNT，无新增）。无头浏览器无法授予真实全屏，真实 Fullscreen/Keyboard Lock 路径需由实际浏览器交互再确认；无 chrome 的放映态和 Esc/黑屏/焦点路径已覆盖。
+
+### 演示顶部栏：去掉顶部页码，标题居中（2026-12-23）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261223T105118Z`，`REVISION` 为 commit `fa2b23211dcd2d79f0bf96ef37fd93588fbcfd8e`；构建 392 URL / 21.2 MB，SW `9b3cb81fe829`。
+- 修改：`SlidesView` 顶部栏移除「第 N / M 页 — 标题」页码，也不再在左侧显示文档名；中央显示当前页标题（`slide.title`，无标题回退文档名，续页带「续」）。顶部标题在桌面宽度绝对居中，窄屏独占一行；检查/导出按钮在窄一些的桌面宽度下改为图标以留出居中空间。底部页码和翻页按钮保留，屏读 live region 仍带页码。
+- 同时把当前页溢出提示从顶部栏长文本改为检查按钮琥珀色 + 悬停/无障碍文本，避免挤压居中标题；检查弹窗仍列出完整溢出页码、标题和像素。
+- 测试/验证：`slides-presentation-check.mjs` 扩为 76 断言（新增顶部无页码、1440 与 800 宽度标题居中、底部页码保留；旧 readState 改为读取检查按钮的 `data-overflow`）。本地与线上五套演示检查均通过：76 / 26 / 17 / 9 / 14 断言，0 console error；`tsc --noEmit`、`npm run build` 通过。
+- 线上：`current/REVISION` 与代码 commit 一致，`/health` 200，service active、`NRestarts=0`；DNT 浏览器测试前后 `site_events` 均为 MAX(id)=249、COUNT=249。
