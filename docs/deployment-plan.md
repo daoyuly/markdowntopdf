@@ -653,3 +653,12 @@ WantedBy=multi-user.target
 - 交互细节：`onScroll` + `ResizeObserver` 更新滚动边界，上一页/下一页按钮的禁用态同时考虑当前索引与能否继续滚动；点击翻页按钮后焦点回到演示对话框，`Shift+Space` 不会因按钮焦点再次向前。滚轮在边界处 `preventDefault`，累积到阈值后翻页；连续手势最多翻一页，间隔约 160ms 后的新手势才能再次触发。
 - 测试：新增 `web/scripts/slides-scroll-check.mjs` 31 断言（真实 Chrome：滚动条页面键盘/按钮/滚轮先滚动，到边界才翻页；反向回上一页在底部；短页立即翻页；边界不回弹；按钮焦点与 Shift+Space；0 console error）。本地通过 `slidesExtraction.test.ts`、`slides-title-check.mjs` 17 断言、`slides-list-check.mjs` 9 断言、`slides-subheadings-check.mjs` 14 断言、`tsc --noEmit`、`npm run build`（390 URL / 21.2 MB，SW `e1eee97f83b6`）。
 - 线上验证：`current/REVISION` 与代码 HEAD 一致，`/health` 200，service active、`NRestarts=0`。线上四套演示检查（31 / 17 / 9 / 14 断言）全部通过，0 console error；测试注入 DNT，site_events 前后均为 MAX(id)=243、COUNT=243，无新增。
+
+### 修复：演示中 Mermaid 图表 + 文字溢出一页时滚动闪烁（2026-12-23）
+
+- 发布：`/work/markdowntopdf.cn/releases/20261223T085917Z`，`REVISION` 为 commit `ea7b21d684e158afb6ac737c36abe7c5c464e168`。
+- 现象：上一轮滚动交互上线后，当一页同时含 Mermaid 流程图和较长文字、内容超出画布时，滚动会反复闪回图表的 loading 占位并再次显示，`data-mermaid-state` 在 `loading` / `loaded` 之间循环。
+- 根因：滚动边界 state 更新导致 `SlidesView` 重渲染；`MarkdownDocument` 每次渲染重新调用 `createComponents()`，react-markdown 拿到新的 React 组件函数后会卸载并重建整棵内容树，`MermaidDiagram` 随之重新挂载、重新进入 loading；图表加载后高度变化触发 `ResizeObserver` → 边界 state 再更新 → 再次重挂载，形成闪烁循环。
+- 修复：`MarkdownDocument` 用 `useMemo` 缓存 `createComponents()` 结果（依赖 mode、编辑回调、翻译标签、gfmTables）。滚动引起父组件重渲染时复用同一组组件类型，`MermaidDiagram` 的 state/effect 不再重置。未改滚动规则。
+- 回归：`slides-scroll-check.mjs` 新增第 [4] 场景「Mermaid + 文字溢出页」，用 `MutationObserver` 断言加载后滚动期间状态变化只有 `["loaded"]`，滚动位置保持、SVG 仍在；总计 34 断言。本地通过 `slides-title-check` 17、`slides-list-check` 9、`slides-subheadings-check` 14、`MarkdownDocument.test.ts`（esbuild CSS stub）、`tsc --noEmit` 与 `npm run build`（390 URL / 21.2 MB，SW `0ce82c19a417`）。
+- 线上验证：`current/REVISION` 与代码 HEAD 一致，`/health` 200，service active、`NRestarts=0`；线上 `slides-scroll-check.mjs` 34 断言及三套既有演示检查全部通过，0 console error。测试注入 DNT，site_events 前后均为 MAX(id)=247、COUNT=247，无新增。
