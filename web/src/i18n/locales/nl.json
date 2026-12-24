@@ -15,7 +15,7 @@
     "alreadyRegistered": "Al geregistreerd?",
     "dontHaveAccount": "Heeft u geen account?",
     "needHelp": "Hulp nodig?",
-    "contactSupport": "Neem contact op met ondersteuning",
+    "contactSupport": "Hulp",
     "loginFailed": "Inloggen mislukt. Probeer het opnieuw.",
     "registrationFailed": "Registratie mislukt. Probeer het opnieuw.",
     "invalidCredentials": "Ongeldig e-mailadres of wachtwoord",
@@ -32,9 +32,9 @@
     "enterName": "Voer uw naam in",
     "confirmYourPassword": "Bevestig uw wachtwoord",
     "signInTitle": "Meld u aan bij uw account",
-    "signInSubtitle": "Converteer uw Markdown eenvoudig naar PDF",
+    "signInSubtitle": "Er is momenteel geen cloudsynchronisatie: lokale documenten worden niet gedeeld tussen apparaten of browsers. Inloggen wordt gebruikt voor accountfuncties en uploadt niet uw lokale concepten.",
     "registerTitle": "Maak uw account aan",
-    "registerSubtitle": "Begin met het omzetten van uw Markdown naar PDF"
+    "registerSubtitle": "Er is momenteel geen cloudsynchronisatie: lokale documenten worden niet gedeeld tussen apparaten of browsers. Inloggen wordt gebruikt voor accountfuncties en uploadt niet uw lokale concepten."
   },
   "editor": {
     "row": "Rij",
@@ -91,7 +91,7 @@
     "pasteImageFailed": "De geplakte afbeelding kon niet worden gelezen."
   },
   "documents": {
-    "subtitle": "Lokale Markdown-editor",
+    "subtitle": "Schrijf je ideeën op. Zie je gedachten vorm krijgen.",
     "newDocument": "Nieuw Markdown document",
     "localDocuments": "Lokale documenten",
     "untitled": "Naamloos document",
@@ -134,8 +134,8 @@
     "diagramError": "Kan dit Mermaid-diagram niet weergeven."
   },
   "meta": {
-    "title": "Markdown naar PDF Converter – Gratis online tool",
-    "description": "Gratis online Markdown naar PDF converter. Zet uw Markdown-bestanden rechtstreeks in uw browser om in schone PDF-bestanden, zonder dat u zich hoeft aan te melden."
+    "title": "Markdown to PDF | Schrijf je ideeën op. Zie je gedachten vorm krijgen.",
+    "description": "Schrijf je ideeën op. Zie je gedachten vorm krijgen. Editor → Mindmap → Dia's → Voorvertoning. PDF-bestanden worden gegenereerd in uw browser; documentinhoud wordt niet voor conversie naar de server geüpload."
   },
   "stats": {
     "title": "Sitestatistieken",
@@ -163,10 +163,10 @@
     "intro": "Alles wat u moet weten over basisgebruik, lokale gegevensopslag, beveiliging en privacy.",
     "quickStart": {
       "title": "Snel beginnen",
-      "step1": "Typ of plak Markdown in de editor. De werkbalk voegt koppen, vetgedrukte tekst, lijsten, koppelingen, formules en meer in.",
+      "step1": "Nieuw Markdown document · Upload een Markdown bestand als nieuw document (.md, .markdown, .txt)",
       "step2": "Klik op Voorbeeld om het weergegeven resultaat te zien, inclusief codeaccentuering, KaTeX-wiskunde, Mermaid-diagrammen, tabellen en takenlijsten.",
-      "step3": "Klik op PDF downloaden, kies exportinstellingen zoals papierformaat en lettertypen en download vervolgens de PDF.",
-      "step4": "Gebruik de zijbalk om documenten te maken, hernoemen, schakelen tussen en verwijderen. U kunt ook lokale .md-bestanden uploaden."
+      "step3": "PDF downloaden — PDF-bestanden worden gegenereerd in uw browser; documentinhoud wordt niet voor conversie naar de server geüpload.",
+      "step4": "Lokale documenten → Alle Markdown exporteren — Download alle documenten als Markdown-bestanden in een ZIP-archief."
     },
     "localData": {
       "title": "Uw gegevens blijven in deze browser",
@@ -177,7 +177,7 @@
     "security": {
       "title": "Beveiliging en privacy",
       "sanitize": "Inline HTML in de preview wordt opgeschoond met een toelatingslijst; scripts, gebeurtenisattributen en javascript: links zijn verwijderd.",
-      "privacy": "Sitestatistieken zijn anonieme aggregaten. Er wordt geen Markdown-inhoud verzameld, bezoekers-ID's zijn niet gekoppeld aan accounts en Do Not Track wordt gerespecteerd. Zie Sitestatistieken voor details.",
+      "privacy": "Anonieme statistieken van deze website. Er worden geen persoonsgegevens opgeslagen.",
       "account": "Blijf niet ingelogd op een gedeeld apparaat en plaats geen wachtwoorden in documenten of watermerken. Geëxporteerde PDF's bevatten de watermerktekst die u configureert, dus bekijk ze voordat u ze deelt.",
       "pdf": "PDF-bestanden worden gegenereerd in uw browser; documentinhoud wordt niet voor conversie naar de server geüpload."
     },
@@ -186,12 +186,22 @@
       "q1": "Wanneer gebeurt automatisch opslaan?",
       "a1": "Ongeveer 400 ms nadat u bent gestopt met typen. Inhoud wordt ook opgeslagen wanneer u van document wisselt of de pagina verbergt of sluit.",
       "q2": "Waarom hebben geëxporteerde PDF's lege ruimte of afgekapte kopjes?",
-      "a2": "Pas de paginering en lettertypen aan in de exportinstellingen en bekijk een voorbeeld van lange codeblokken, tabellen en Mermaid-diagrammen voordat u deze exporteert.",
+      "a2": "Controleer brede tabellen, afbeeldingen en lange coderegels in het voorbeeld. Splits ze en exporteer opnieuw.",
       "q3": "Waarom is er een watermerk na het inloggen?",
       "a3": "Ingelogde gebruikers krijgen een standaardwatermerk bij hun gebruikersnaam. U kunt de tekst en de dekking wijzigen of uitschakelen in de Watermerkinstellingen. Als dit ongewijzigd blijft, wordt het automatische watermerk verwijderd bij het uitloggen.",
       "q4": "Wat verzamelen sitestatistieken?",
-      "a4": "Alleen verzamelde paginaweergaven, unieke bezoekers, PDF-exports en nieuwe documenten. Er wordt geen documentinhoud vastgelegd. Bezoek de pagina Sitestatistieken voor het live dashboard."
-    }
+      "a4": "Anonieme statistieken van deze website. Er worden geen persoonsgegevens opgeslagen."
+    },
+    "viewTip": "Schrijf beide routes in Markdown. Vergelijk ze in de mindmap en bespreek de keuze aan de hand van dia’s.",
+    "mapGuide": "Gegenereerd op basis van de koppen en lijsten van het document. Klik op een knooppunt om het te selecteren, dubbelklik om het te bewerken; sleep om te pannen, scrol om te zoomen, klik op de cirkel om een tak in te klappen.",
+    "slideGuide": "Dit document omzetten naar dia’s en de presentatie starten",
+    "pdfGuide": "PDF-bestanden worden gegenereerd in uw browser; documentinhoud wordt niet voor conversie naar de server geüpload.",
+    "tools": "Opmaak en werkbladen",
+    "drawGuide": "De tekening wordt als een PNG-afbeelding op de plaats van de cursor ingevoegd.",
+    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "studioGuide": "Het tabblad web-lmstudio ontvangt het hele document, ook bij een selectie. Met een actief model gaan berichten en context naar de ingestelde dienst.",
+    "syntaxGuide": "Markdown · KaTeX · Mermaid",
+    "guideLink": "Handleiding Markdown naar PDF"
   },
   "terms": {
     "link": "Servicevoorwaarden",
@@ -202,7 +212,7 @@
     "sections": {
       "service": {
         "title": "De dienst",
-        "body": "Deze website biedt online tools voor het bewerken van Markdown, het bekijken ervan en het exporteren als PDF. De dienst wordt geleverd op een ‘as is’- en ‘asavailable’-basis en kan worden onderbroken, fouten bevatten of worden gewijzigd."
+        "body": "Editor → Mindmap → Dia's → Voorvertoning → PDF. Deze website biedt online tools voor het bewerken van Markdown, het bekijken ervan en het exporteren als PDF. De dienst wordt geleverd op een ‘as is’- en ‘asavailable’-basis en kan worden onderbroken, fouten bevatten of worden gewijzigd."
       },
       "account": {
         "title": "Rekeningen",
@@ -222,7 +232,7 @@
       },
       "privacy": {
         "title": "Privacy en statistieken",
-        "body": "Om de service te verbeteren, registreren we anonieme verzamelde gebeurtenissen (paginaweergaven, unieke bezoekers, PDF-exports en nieuwe documenten). Statistische gebeurtenissen bevatten alleen een willekeurige lokale bezoekers-ID, pad en gebeurtenistype; ze bevatten geen IP-adressen, accountinformatie of documentinhoud. Zie de Help-pagina en Sitestatistieken voor details."
+        "body": "Anonieme statistieken van deze website. Er worden geen persoonsgegevens opgeslagen. Het tabblad web-lmstudio ontvangt het hele document, ook bij een selectie. Met een actief model gaan berichten en context naar de ingestelde dienst."
       },
       "disclaimer": {
         "title": "Vrijwaring",
@@ -262,7 +272,7 @@
       },
       "use": {
         "title": "Hoe wij gegevens gebruiken",
-        "body": "We uploaden je documenten of andere gebruikersgegevens niet. De server verwerkt momenteel alleen registratie, aanmelding en accountauthenticatie, plus de anonieme gebruiksgebeurtenissen die in dit beleid worden beschreven. Documentbewerking, voorvertoning, PDF-generatie en alle andere gegevensbewerkingen worden lokaal in je browser uitgevoerd. We gebruiken accountgegevens alleen voor authenticatie en accountbeheer, en anonieme statistieken om het gebruik te begrijpen. We gebruiken deze gegevens niet voor advertenties, profilering of geautomatiseerde beslissingen."
+        "body": "PDF-bestanden worden gegenereerd in uw browser; documentinhoud wordt niet voor conversie naar de server geüpload. Het tabblad web-lmstudio ontvangt het hele document, ook bij een selectie. Met een actief model gaan berichten en context naar de ingestelde dienst."
       },
       "sharing": {
         "title": "Delen en openbaar maken",
@@ -305,7 +315,7 @@
     "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
-    "slogan": "Draait lokaal. Geen AI. Dit is jouw denkruimte.",
+    "slogan": "Schrijf je ideeën op. Zie je gedachten vorm krijgen.",
     "feedback": "问题反馈-盗愚斎"
   },
   "offline": {
@@ -378,7 +388,7 @@
   },
   "webLmStudio": {
     "link": "Collaborate in web-lmstudio",
-    "linkTitle": "Open the selected text (or the whole document) in web-lmstudio and bring the result back to the editor",
+    "linkTitle": "Het tabblad web-lmstudio ontvangt het hele document, ook bij een selectie. Met een actief model gaan berichten en context naar de ingestelde dienst.",
     "empty": "The current document is empty — there is no text to collaborate on.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
     "appliedReplace": "Replaced the text with the web-lmstudio reply.",
@@ -438,5 +448,20 @@
     "canvasLoading": "Loading sheet editor…",
     "canvasLoadFailed": "Could not load the sheet editor.",
     "loadUnavailable": "The sheet editor could not be loaded. If you are offline, open this sheet once while online so the editor can be cached."
+  },
+  "brand": {
+    "link": "Over ons",
+    "principle": "Zicht op je gedachtegang helpt je beter te kiezen.",
+    "statement": "Ook als AI altijd een antwoord heeft, hebben we een plek nodig om onze ideeën op te schrijven, andere invalshoeken te bekijken en een eigen oordeel te vormen.",
+    "start": "Begin met schrijven",
+    "views": "Eén notitie, vier weergaven",
+    "tryExample": "Maak een document van dit voorbeeld",
+    "question": "Welke weg nemen we naar het meer?",
+    "hill": "Over de heuvel",
+    "steps": "20 minuten, met trappen",
+    "river": "Langs de rivier",
+    "flat": "30 minuten, helemaal vlak",
+    "story": "We wilden de kortste weg nemen. Toen vroeg iemand “Hoe krijgen we de kinderwagen die trap af?” Ineens waren die tien minuten extra de moeite waard.",
+    "explain": "Schrijf beide routes in Markdown. Vergelijk ze in de mindmap en bespreek de keuze aan de hand van dia’s."
   }
 }

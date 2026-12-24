@@ -1,5 +1,5 @@
 export const SITE_URL = 'https://markdowntopdf.cn'
-export const SEO_LAST_MODIFIED = '2026-12-22'
+export const SEO_LAST_MODIFIED = '2026-12-24'
 
 /** Open Graph wants language_TERRITORY; Arabic has no region in our locale table. */
 export const getOpenGraphLocale = (locale: string): string => {
@@ -69,10 +69,32 @@ export const getPageSeo = (
   const siteTitle = translate('meta.title')
   const siteDescription = translate('meta.description')
 
+  if (path === '/about') {
+    const name = translate('footer.slogan')
+    const description = translate('brand.statement')
+    return {
+      title: `${name} | Markdown to PDF`,
+      description, url, indexable: true,
+      structuredData: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          createBreadcrumb(translate('brand.link'), url),
+          {
+            '@type': 'AboutPage',
+            '@id': `${url}#webpage`,
+            name, description, url,
+            isPartOf: { '@id': `${SITE_URL}/#website` },
+            breadcrumb: { '@id': `${url}#breadcrumb` },
+          },
+        ],
+      },
+    }
+  }
+
   if (path === '/help') {
     const name = translate('help.title')
     const description = translate('help.intro')
-    const title = `${name} | ${siteTitle}`
+    const title = `${name} | Markdown to PDF`
     const structuredData = {
       '@context': 'https://schema.org',
       '@graph': [
@@ -118,7 +140,7 @@ export const getPageSeo = (
       ],
     }
     return {
-      title: `${name} | ${siteTitle}`,
+      title: `${name} | Markdown to PDF`,
       description,
       url,
       indexable: true,

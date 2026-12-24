@@ -15,7 +15,7 @@
     "alreadyRegistered": "Sudah terdaftar?",
     "dontHaveAccount": "Belum punya akun?",
     "needHelp": "Butuh bantuan?",
-    "contactSupport": "Hubungi dukungan",
+    "contactSupport": "Bantuan",
     "loginFailed": "Gagal masuk. Silakan coba lagi.",
     "registrationFailed": "Pendaftaran gagal. Silakan coba lagi.",
     "invalidCredentials": "Email atau kata sandi tidak valid",
@@ -32,9 +32,9 @@
     "enterName": "Masukkan nama Anda",
     "confirmYourPassword": "Konfirmasikan kata sandi Anda",
     "signInTitle": "Masuk ke akun Anda",
-    "signInSubtitle": "Ubah Markdown Anda menjadi PDF dengan mudah",
+    "signInSubtitle": "Saat ini tidak ada sinkronisasi cloud: dokumen lokal tidak dibagikan antar perangkat atau browser. Masuk digunakan untuk fitur akun dan tidak mengunggah draf lokal Anda.",
     "registerTitle": "Buat akun Anda",
-    "registerSubtitle": "Mulai konversi Markdown Anda menjadi PDF"
+    "registerSubtitle": "Saat ini tidak ada sinkronisasi cloud: dokumen lokal tidak dibagikan antar perangkat atau browser. Masuk digunakan untuk fitur akun dan tidak mengunggah draf lokal Anda."
   },
   "editor": {
     "row": "Baris",
@@ -91,7 +91,7 @@
     "pasteImageFailed": "Tidak dapat membaca gambar yang ditempel."
   },
   "documents": {
-    "subtitle": "Editor Markdown lokal",
+    "subtitle": "Catat ide, lihat alur pikiran Anda.",
     "newDocument": "Dokumen Markdown baru",
     "localDocuments": "Dokumen lokal",
     "untitled": "Dokumen tanpa judul",
@@ -134,8 +134,8 @@
     "diagramError": "Tidak dapat merender diagram Mermaid ini."
   },
   "meta": {
-    "title": "Konverter Markdown ke PDF – Alat Online Gratis",
-    "description": "Konverter Markdown ke PDF online gratis. Ubah file Markdown Anda menjadi PDF bersih langsung di browser Anda — tidak perlu mendaftar."
+    "title": "Markdown to PDF | Catat ide, lihat alur pikiran Anda.",
+    "description": "Catat ide, lihat alur pikiran Anda. Editor → Peta pikiran → Slide → Pratinjau. File PDF dibuat di browser Anda; konten dokumen tidak diunggah ke server untuk konversi."
   },
   "stats": {
     "title": "Statistik situs",
@@ -163,10 +163,10 @@
     "intro": "Semua yang perlu Anda ketahui tentang penggunaan dasar, penyimpanan data lokal, keamanan, dan privasi.",
     "quickStart": {
       "title": "Mulai cepat",
-      "step1": "Ketik atau tempel Markdown di editor. Bilah alat menyisipkan judul, teks tebal, daftar, tautan, rumus, dan lainnya.",
+      "step1": "Dokumen Markdown baru · Unggah file Markdown sebagai dokumen baru (.md, .markdown, .txt)",
       "step2": "Klik Pratinjau untuk melihat hasil yang diberikan, termasuk penyorotan kode, matematika KaTeX, diagram Mermaid, tabel dan daftar tugas.",
-      "step3": "Klik Unduh PDF, pilih pengaturan ekspor seperti ukuran kertas dan font, lalu unduh PDF.",
-      "step4": "Gunakan sidebar untuk membuat, mengganti nama, beralih di antara, dan menghapus dokumen. Anda juga dapat mengunggah file .md lokal."
+      "step3": "Unduh PDF — File PDF dibuat di browser Anda; konten dokumen tidak diunggah ke server untuk konversi.",
+      "step4": "Dokumen lokal → Ekspor semua Markdown — Unduh semua dokumen sebagai file Markdown dalam arsip ZIP."
     },
     "localData": {
       "title": "Data Anda tetap ada di browser ini",
@@ -177,7 +177,7 @@
     "security": {
       "title": "Keamanan dan privasi",
       "sanitize": "HTML sebaris di pratinjau dibersihkan dengan daftar yang diizinkan; skrip, atribut acara, dan javascript: tautan dihapus.",
-      "privacy": "Statistik situs adalah agregat anonim. Tidak ada konten Markdown yang dikumpulkan, ID pengunjung tidak ditautkan ke akun, dan Do Not Track dihormati. Lihat Statistik situs untuk detailnya.",
+      "privacy": "Statistik anonim yang dikumpulkan situs ini. Tidak ada data pribadi yang disimpan.",
       "account": "Jangan tetap masuk di perangkat bersama, dan jangan masukkan kata sandi di dokumen atau tanda air. PDF yang diekspor menyertakan teks tanda air yang Anda konfigurasikan, jadi tinjau teks tersebut sebelum membagikannya.",
       "pdf": "File PDF dibuat di browser Anda; konten dokumen tidak diunggah ke server untuk konversi."
     },
@@ -186,12 +186,22 @@
       "q1": "Kapan penyimpanan otomatis dilakukan?",
       "a1": "Sekitar 400 ms setelah Anda berhenti mengetik. Konten juga disimpan saat Anda berpindah dokumen atau menyembunyikan atau menutup halaman.",
       "q2": "Mengapa PDF yang diekspor memiliki spasi kosong atau judul terpotong?",
-      "a2": "Sesuaikan penomoran halaman dan font dalam pengaturan ekspor, dan pratinjau blok kode panjang, tabel, dan diagram Mermaid sebelum mengekspor.",
+      "a2": "Periksa tabel lebar, gambar dan baris kode panjang di pratinjau. Pecah konten lalu ekspor lagi.",
       "q3": "Mengapa ada tanda air setelah masuk?",
       "a3": "Pengguna yang masuk mendapatkan tanda air default dengan nama pengguna mereka. Anda dapat mengubah teks, opasitas, atau mematikannya di pengaturan Tanda Air. Jika tidak diubah, tanda air otomatis akan dihapus saat logout.",
       "q4": "Apa yang dikumpulkan oleh statistik situs?",
-      "a4": "Hanya tampilan halaman agregat, pengunjung unik, ekspor PDF, dan dokumen baru. Tidak ada konten dokumen yang direkam. Kunjungi halaman Statistik situs untuk dasbor langsung."
-    }
+      "a4": "Statistik anonim yang dikumpulkan situs ini. Tidak ada data pribadi yang disimpan."
+    },
+    "viewTip": "Tulis kedua rute dalam satu catatan Markdown, bandingkan di peta pikiran, lalu diskusikan lewat slide.",
+    "mapGuide": "Dihasilkan dari judul dan daftar dokumen. Klik simpul untuk memilihnya, klik dua kali untuk mengedit; seret untuk menggeser, gulir untuk memperbesar, klik lingkaran untuk melipat cabang.",
+    "slideGuide": "Ubah dokumen ini menjadi slide dan mulai presentasi",
+    "pdfGuide": "File PDF dibuat di browser Anda; konten dokumen tidak diunggah ke server untuk konversi.",
+    "tools": "Format dan lembar kerja",
+    "drawGuide": "Gambar akan disisipkan sebagai gambar PNG di kursor.",
+    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "studioGuide": "Tab web-lmstudio menerima seluruh dokumen meski hanya sebagian yang dipilih. Saat model aktif, pesan dan konteks dikirim ke layanan yang dikonfigurasi.",
+    "syntaxGuide": "Markdown · KaTeX · Mermaid",
+    "guideLink": "Panduan Markdown ke PDF"
   },
   "terms": {
     "link": "Ketentuan Layanan",
@@ -202,7 +212,7 @@
     "sections": {
       "service": {
         "title": "Layanan",
-        "body": "Situs web ini menyediakan alat online untuk mengedit Markdown, mempratinjaunya, dan mengekspornya sebagai PDF. Layanan ini disediakan atas dasar “sebagaimana adanya” dan “sebagaimana tersedia” dan dapat terganggu, mengandung kesalahan, atau berubah."
+        "body": "Editor → Peta pikiran → Slide → Pratinjau → PDF. Situs web ini menyediakan alat online untuk mengedit Markdown, mempratinjaunya, dan mengekspornya sebagai PDF. Layanan ini disediakan atas dasar “sebagaimana adanya” dan “sebagaimana tersedia” dan dapat terganggu, mengandung kesalahan, atau berubah."
       },
       "account": {
         "title": "Akun",
@@ -222,7 +232,7 @@
       },
       "privacy": {
         "title": "Privasi dan statistik",
-        "body": "Untuk meningkatkan layanan, kami mencatat peristiwa agregat anonim (tampilan halaman, pengunjung unik, ekspor PDF, dan dokumen baru). Statistik peristiwa hanya berisi ID pengunjung lokal acak, jalur, dan jenis peristiwa; mereka tidak menyertakan alamat IP, informasi akun, atau konten dokumen. Lihat halaman Bantuan dan Statistik situs untuk rinciannya."
+        "body": "Statistik anonim yang dikumpulkan situs ini. Tidak ada data pribadi yang disimpan. Tab web-lmstudio menerima seluruh dokumen meski hanya sebagian yang dipilih. Saat model aktif, pesan dan konteks dikirim ke layanan yang dikonfigurasi."
       },
       "disclaimer": {
         "title": "Penafian",
@@ -262,7 +272,7 @@
       },
       "use": {
         "title": "Bagaimana kami menggunakan data",
-        "body": "Kami tidak mengunggah dokumen atau data pengguna Anda yang lain. Saat ini server hanya memproses pendaftaran, masuk, dan autentikasi akun, serta peristiwa penggunaan anonim yang dijelaskan dalam kebijakan ini. Pengeditan dokumen, pratinjau, pembuatan PDF, dan semua operasi data lainnya dilakukan secara lokal di browser Anda. Data akun hanya digunakan untuk autentikasi dan pengelolaan akun, sedangkan statistik anonim hanya untuk memahami penggunaan. Kami tidak menggunakan data ini untuk iklan, pembuatan profil, atau keputusan otomatis."
+        "body": "File PDF dibuat di browser Anda; konten dokumen tidak diunggah ke server untuk konversi. Tab web-lmstudio menerima seluruh dokumen meski hanya sebagian yang dipilih. Saat model aktif, pesan dan konteks dikirim ke layanan yang dikonfigurasi."
       },
       "sharing": {
         "title": "Berbagi dan pengungkapan",
@@ -305,7 +315,7 @@
     "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
-    "slogan": "Berjalan secara lokal. Tanpa AI. Ini adalah ruang berpikir Anda.",
+    "slogan": "Catat ide, lihat alur pikiran Anda.",
     "feedback": "问题反馈-盗愚斎"
   },
   "offline": {
@@ -378,7 +388,7 @@
   },
   "webLmStudio": {
     "link": "Collaborate in web-lmstudio",
-    "linkTitle": "Open the selected text (or the whole document) in web-lmstudio and bring the result back to the editor",
+    "linkTitle": "Tab web-lmstudio menerima seluruh dokumen meski hanya sebagian yang dipilih. Saat model aktif, pesan dan konteks dikirim ke layanan yang dikonfigurasi.",
     "empty": "The current document is empty — there is no text to collaborate on.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
     "appliedReplace": "Replaced the text with the web-lmstudio reply.",
@@ -438,5 +448,20 @@
     "canvasLoading": "Loading sheet editor…",
     "canvasLoadFailed": "Could not load the sheet editor.",
     "loadUnavailable": "The sheet editor could not be loaded. If you are offline, open this sheet once while online so the editor can be cached."
+  },
+  "brand": {
+    "link": "Tentang",
+    "principle": "Melihat alur pikiran membantu kita mengambil keputusan yang beralasan.",
+    "statement": "Meski AI selalu punya jawaban, kita tetap butuh ruang untuk mencatat ide, menjelajahi berbagai sudut pandang, dan menilai sendiri.",
+    "start": "Mulai menulis",
+    "views": "Satu catatan, empat tampilan",
+    "tryExample": "Buat dokumen dari contoh ini",
+    "question": "Lewat mana ke danau?",
+    "hill": "Melewati bukit",
+    "steps": "20 menit, ada tangga",
+    "river": "Menyusuri sungai",
+    "flat": "30 menit, datar sepanjang jalan",
+    "story": "Kami hampir mengambil jalan pintas. Ada yang bertanya, “Bagaimana menurunkan kereta bayi lewat tangga?” Tiba-tiba berjalan sepuluh menit lebih lama terasa sepadan.",
+    "explain": "Tulis kedua rute dalam satu catatan Markdown, bandingkan di peta pikiran, lalu diskusikan lewat slide."
   }
 }

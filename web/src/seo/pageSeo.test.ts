@@ -26,8 +26,18 @@ const translate = (key: string): string =>
 }
 
 {
+  const seo = getPageSeo('/about/', translate)
+  assert.equal(seo.title, `${en.footer.slogan} | Markdown to PDF`)
+  assert.equal(seo.description, en.brand.statement)
+  assert.equal(seo.url, `${SITE_URL}/about`)
+  assert.equal(seo.indexable, true)
+  const graph = seo.structuredData?.['@graph']
+  assert.ok(Array.isArray(graph) && graph.some(node => node['@type'] === 'AboutPage'))
+}
+
+{
   const seo = getPageSeo('/help', translate)
-  assert.equal(seo.title, `${en.help.title} | ${en.meta.title}`)
+  assert.equal(seo.title, `${en.help.title} | Markdown to PDF`)
   assert.equal(seo.description, en.help.intro)
   assert.equal(seo.indexable, true)
   const graph = seo.structuredData?.['@graph']
@@ -48,7 +58,7 @@ for (const [path, titleKey] of [
   ['/privacy', 'privacy'],
 ] as const) {
   const seo = getPageSeo(`${path}/`, translate)
-  assert.equal(seo.title, `${en[titleKey].title} | ${en.meta.title}`)
+  assert.equal(seo.title, `${en[titleKey].title} | Markdown to PDF`)
   assert.equal(seo.indexable, true)
   assert.equal(seo.url, `${SITE_URL}${path}`)
   assert.ok(seo.structuredData)

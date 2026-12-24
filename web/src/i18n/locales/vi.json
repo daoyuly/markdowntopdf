@@ -15,7 +15,7 @@
     "alreadyRegistered": "Đã đăng ký chưa?",
     "dontHaveAccount": "Bạn chưa có tài khoản?",
     "needHelp": "Cần giúp đỡ?",
-    "contactSupport": "Liên hệ hỗ trợ",
+    "contactSupport": "Trợ giúp",
     "loginFailed": "Đăng nhập không thành công. Vui lòng thử lại.",
     "registrationFailed": "Đăng ký không thành công. Vui lòng thử lại.",
     "invalidCredentials": "Email hoặc mật khẩu không hợp lệ",
@@ -32,9 +32,9 @@
     "enterName": "Nhập tên của bạn",
     "confirmYourPassword": "Xác nhận mật khẩu của bạn",
     "signInTitle": "Đăng nhập vào tài khoản của bạn",
-    "signInSubtitle": "Chuyển đổi Markdown thành PDF của bạn một cách dễ dàng",
+    "signInSubtitle": "Hiện tại không có đồng bộ hóa trên đám mây: tài liệu cục bộ không được chia sẻ giữa các thiết bị hoặc trình duyệt. Việc đăng nhập được sử dụng cho các tính năng của tài khoản và không tải lên bản nháp địa phương của bạn.",
     "registerTitle": "Tạo tài khoản của bạn",
-    "registerSubtitle": "Bắt đầu chuyển đổi Markdown của bạn thành PDF"
+    "registerSubtitle": "Hiện tại không có đồng bộ hóa trên đám mây: tài liệu cục bộ không được chia sẻ giữa các thiết bị hoặc trình duyệt. Việc đăng nhập được sử dụng cho các tính năng của tài khoản và không tải lên bản nháp địa phương của bạn."
   },
   "editor": {
     "row": "Hàng",
@@ -91,7 +91,7 @@
     "pasteImageFailed": "Không thể đọc ảnh đã dán."
   },
   "documents": {
-    "subtitle": "Biên tập viên địa phương Markdown",
+    "subtitle": "Viết ra ý tưởng, nhìn rõ mạch suy nghĩ.",
     "newDocument": "Tài liệu Markdown mới",
     "localDocuments": "Tài liệu địa phương",
     "untitled": "Tài liệu không có tiêu đề",
@@ -134,8 +134,8 @@
     "diagramError": "Không thể hiển thị sơ đồ Mermaid này."
   },
   "meta": {
-    "title": "Công cụ chuyển đổi Markdown sang PDF – Công cụ trực tuyến miễn phí",
-    "description": "Công cụ chuyển đổi Markdown sang PDF trực tuyến miễn phí. Biến các tệp Markdown của bạn thành PDF sạch trực tiếp trong trình duyệt của bạn — không cần đăng ký."
+    "title": "Markdown to PDF | Viết ra ý tưởng, nhìn rõ mạch suy nghĩ.",
+    "description": "Viết ra ý tưởng, nhìn rõ mạch suy nghĩ. Trình soạn thảo → Sơ đồ tư duy → Trang trình chiếu → Xem trước. Các tệp PDF được tạo trong trình duyệt của bạn; nội dung tài liệu không được tải lên máy chủ để chuyển đổi."
   },
   "stats": {
     "title": "Thống kê trang web",
@@ -163,10 +163,10 @@
     "intro": "Mọi thứ bạn cần biết về cách sử dụng cơ bản, lưu trữ dữ liệu cục bộ, bảo mật và quyền riêng tư.",
     "quickStart": {
       "title": "Bắt đầu nhanh",
-      "step1": "Nhập hoặc dán Markdown vào trình chỉnh sửa. Thanh công cụ chèn tiêu đề, văn bản in đậm, danh sách, liên kết, công thức và hơn thế nữa.",
+      "step1": "Tài liệu Markdown mới · Tải tệp Markdown lên làm tài liệu mới (.md, .markdown, .txt)",
       "step2": "Nhấp vào Xem trước để xem kết quả được hiển thị, bao gồm đánh dấu mã, phép toán KaTeX, sơ đồ Mermaid, bảng và danh sách nhiệm vụ.",
-      "step3": "Nhấp vào Tải xuống PDF, chọn cài đặt xuất như khổ giấy và phông chữ, sau đó tải xuống PDF.",
-      "step4": "Sử dụng thanh bên để tạo, đổi tên, chuyển đổi giữa và xóa tài liệu. Bạn cũng có thể tải lên các tệp .md cục bộ."
+      "step3": "Tải xuống PDF — Các tệp PDF được tạo trong trình duyệt của bạn; nội dung tài liệu không được tải lên máy chủ để chuyển đổi.",
+      "step4": "Tài liệu địa phương → Xuất tất cả tệp Markdown — Tải xuống tất cả các tài liệu dưới dạng tệp Markdown trong một tệp lưu trữ ZIP."
     },
     "localData": {
       "title": "Dữ liệu của bạn vẫn còn trong trình duyệt này",
@@ -177,7 +177,7 @@
     "security": {
       "title": "Bảo mật và quyền riêng tư",
       "sanitize": "HTML nội tuyến trong bản xem trước được loại bỏ bằng danh sách cho phép; tập lệnh, thuộc tính sự kiện và javascript: các liên kết sẽ bị xóa.",
-      "privacy": "Số liệu thống kê trang web là tổng hợp ẩn danh. Không có nội dung Markdown nào được thu thập, ID khách truy cập không được liên kết với tài khoản và Do Not Track được tôn trọng. Xem số liệu thống kê trang web để biết chi tiết.",
+      "privacy": "Thống kê ẩn danh do trang web này thu thập. Không lưu trữ dữ liệu cá nhân.",
       "account": "Không duy trì trạng thái đăng nhập trên thiết bị dùng chung và không đặt mật khẩu vào tài liệu hoặc hình mờ. PDF đã xuất bao gồm văn bản hình mờ mà bạn định cấu hình, vì vậy hãy xem lại chúng trước khi chia sẻ.",
       "pdf": "Các tệp PDF được tạo trong trình duyệt của bạn; nội dung tài liệu không được tải lên máy chủ để chuyển đổi."
     },
@@ -186,12 +186,22 @@
       "q1": "Khi nào việc tự động lưu xảy ra?",
       "a1": "Khoảng 400 ms sau khi bạn ngừng gõ. Nội dung cũng được lưu lại khi bạn chuyển đổi tài liệu hoặc ẩn hoặc đóng trang.",
       "q2": "Tại sao PDF đã xuất có khoảng trống hoặc tiêu đề bị cắt bớt?",
-      "a2": "Điều chỉnh phân trang và phông chữ trong cài đặt xuất, đồng thời xem trước các khối mã dài, bảng và sơ đồ Mermaid trước khi xuất.",
+      "a2": "Kiểm tra bảng rộng, ảnh lớn và dòng mã dài ở bản xem trước. Chia nhỏ rồi xuất lại.",
       "q3": "Tại sao có hình mờ sau khi đăng nhập?",
       "a3": "Người dùng đã đăng nhập sẽ nhận được hình mờ mặc định với tên người dùng của họ. Bạn có thể thay đổi văn bản, độ mờ hoặc tắt nó trong cài đặt Hình chìm mờ. Nếu không được sửa đổi, hình mờ tự động sẽ bị xóa khi đăng xuất.",
       "q4": "Thống kê trang web thu thập những gì?",
-      "a4": "Chỉ tổng hợp lượt xem trang, số lượng khách truy cập, xuất PDF và tài liệu mới. Không có nội dung tài liệu nào được ghi lại. Truy cập trang thống kê trang web để xem bảng điều khiển trực tiếp."
-    }
+      "a4": "Thống kê ẩn danh do trang web này thu thập. Không lưu trữ dữ liệu cá nhân."
+    },
+    "viewTip": "Ghi cả hai tuyến đường vào một ghi chú Markdown, so sánh trên sơ đồ tư duy rồi thảo luận qua các trang chiếu.",
+    "mapGuide": "Được tạo từ các tiêu đề và danh sách của tài liệu. Nhấp vào một nút để chọn nút đó, nhấp đúp để chỉnh sửa; kéo để di chuyển, cuộn để phóng to, nhấp vào vòng tròn để thu gọn một nhánh.",
+    "slideGuide": "Chuyển tài liệu này thành trang trình chiếu và bắt đầu thuyết trình",
+    "pdfGuide": "Các tệp PDF được tạo trong trình duyệt của bạn; nội dung tài liệu không được tải lên máy chủ để chuyển đổi.",
+    "tools": "Định dạng và trang tính",
+    "drawGuide": "Bản vẽ sẽ được chèn dưới dạng hình ảnh PNG tại vị trí con trỏ.",
+    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "studioGuide": "Thẻ web-lmstudio nhận toàn bộ tài liệu ngay cả khi bạn chỉ chọn một đoạn. Khi bật mô hình, tin nhắn và ngữ cảnh được gửi tới dịch vụ bạn đã cấu hình.",
+    "syntaxGuide": "Markdown · KaTeX · Mermaid",
+    "guideLink": "Hướng dẫn chuyển Markdown sang PDF"
   },
   "terms": {
     "link": "Điều khoản dịch vụ",
@@ -202,7 +212,7 @@
     "sections": {
       "service": {
         "title": "Dịch vụ",
-        "body": "Trang web này cung cấp các công cụ trực tuyến để chỉnh sửa Markdown, xem trước và xuất dưới dạng PDF. Dịch vụ được cung cấp trên cơ sở “nguyên trạng” và “có sẵn” và có thể bị gián đoạn, có lỗi hoặc thay đổi."
+        "body": "Trình soạn thảo → Sơ đồ tư duy → Trang trình chiếu → Xem trước → PDF. Trang web này cung cấp các công cụ trực tuyến để chỉnh sửa Markdown, xem trước và xuất dưới dạng PDF. Dịch vụ được cung cấp trên cơ sở “nguyên trạng” và “có sẵn” và có thể bị gián đoạn, có lỗi hoặc thay đổi."
       },
       "account": {
         "title": "Tài khoản",
@@ -222,7 +232,7 @@
       },
       "privacy": {
         "title": "Quyền riêng tư và số liệu thống kê",
-        "body": "Để cải thiện dịch vụ, chúng tôi ghi lại các sự kiện tổng hợp ẩn danh (lượt xem trang, số lượng khách truy cập, xuất PDF và tài liệu mới). Các sự kiện thống kê chỉ chứa ID khách truy cập địa phương, đường dẫn và loại sự kiện ngẫu nhiên; chúng không bao gồm địa chỉ IP, thông tin tài khoản hoặc nội dung tài liệu. Xem trang Trợ giúp và Thống kê trang web để biết chi tiết."
+        "body": "Thống kê ẩn danh do trang web này thu thập. Không lưu trữ dữ liệu cá nhân. Thẻ web-lmstudio nhận toàn bộ tài liệu ngay cả khi bạn chỉ chọn một đoạn. Khi bật mô hình, tin nhắn và ngữ cảnh được gửi tới dịch vụ bạn đã cấu hình."
       },
       "disclaimer": {
         "title": "Tuyên bố miễn trừ trách nhiệm",
@@ -262,7 +272,7 @@
       },
       "use": {
         "title": "Cách chúng tôi sử dụng dữ liệu",
-        "body": "Chúng tôi không tải lên tài liệu hoặc dữ liệu người dùng khác của bạn. Máy chủ hiện chỉ xử lý việc đăng ký, đăng nhập và xác thực tài khoản, cùng các sự kiện sử dụng ẩn danh được mô tả trong chính sách này. Việc chỉnh sửa tài liệu, xem trước, tạo PDF và mọi thao tác dữ liệu khác diễn ra cục bộ trong trình duyệt của bạn. Dữ liệu tài khoản chỉ được dùng để xác thực và quản lý tài khoản, còn thống kê ẩn danh chỉ để hiểu cách sử dụng. Chúng tôi không dùng dữ liệu này cho quảng cáo, lập hồ sơ hoặc quyết định tự động."
+        "body": "Các tệp PDF được tạo trong trình duyệt của bạn; nội dung tài liệu không được tải lên máy chủ để chuyển đổi. Thẻ web-lmstudio nhận toàn bộ tài liệu ngay cả khi bạn chỉ chọn một đoạn. Khi bật mô hình, tin nhắn và ngữ cảnh được gửi tới dịch vụ bạn đã cấu hình."
       },
       "sharing": {
         "title": "Chia sẻ và tiết lộ",
@@ -305,7 +315,7 @@
     "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
-    "slogan": "Chạy cục bộ. Không có AI. Đây là không gian suy nghĩ của bạn.",
+    "slogan": "Viết ra ý tưởng, nhìn rõ mạch suy nghĩ.",
     "feedback": "问题反馈-盗愚斎"
   },
   "offline": {
@@ -378,7 +388,7 @@
   },
   "webLmStudio": {
     "link": "Collaborate in web-lmstudio",
-    "linkTitle": "Open the selected text (or the whole document) in web-lmstudio and bring the result back to the editor",
+    "linkTitle": "Thẻ web-lmstudio nhận toàn bộ tài liệu ngay cả khi bạn chỉ chọn một đoạn. Khi bật mô hình, tin nhắn và ngữ cảnh được gửi tới dịch vụ bạn đã cấu hình.",
     "empty": "The current document is empty — there is no text to collaborate on.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
     "appliedReplace": "Replaced the text with the web-lmstudio reply.",
@@ -438,5 +448,20 @@
     "canvasLoading": "Loading sheet editor…",
     "canvasLoadFailed": "Could not load the sheet editor.",
     "loadUnavailable": "The sheet editor could not be loaded. If you are offline, open this sheet once while online so the editor can be cached."
+  },
+  "brand": {
+    "link": "Giới thiệu",
+    "principle": "Nhìn rõ mạch suy nghĩ giúp ta quyết định có cơ sở hơn.",
+    "statement": "Khi AI có thể trả lời bất cứ lúc nào, ta vẫn cần một nơi để viết ra ý tưởng, xem xét nhiều góc nhìn và tự mình đưa ra nhận định.",
+    "start": "Bắt đầu viết",
+    "views": "Một ghi chú, bốn góc nhìn",
+    "tryExample": "Tạo tài liệu từ ví dụ này",
+    "question": "Đi đường nào ra hồ?",
+    "hill": "Qua đồi",
+    "steps": "20 phút, có bậc thang",
+    "river": "Dọc bờ sông",
+    "flat": "30 phút, đường bằng phẳng",
+    "story": "Chúng tôi định đi đường tắt. Có người hỏi “Đưa xe đẩy em bé xuống cầu thang thế nào?” Bỗng dưng đi thêm mười phút cũng đáng.",
+    "explain": "Ghi cả hai tuyến đường vào một ghi chú Markdown, so sánh trên sơ đồ tư duy rồi thảo luận qua các trang chiếu."
   }
 }

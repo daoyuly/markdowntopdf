@@ -6,6 +6,7 @@ const rounds = Math.max(1, Number(process.env.AVAILABILITY_ROUNDS || 5))
 
 const checks = [
   { path: '/', expect: '<title>' },
+  { path: '/about', expect: '写下想法，看见思路。' },
   { path: '/help', expect: '快速开始' },
   { path: '/terms', expect: '服务协议' },
   { path: '/privacy', expect: '隐私政策' },

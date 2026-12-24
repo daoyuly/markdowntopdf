@@ -1,36 +1,48 @@
-import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft } from 'lucide-react'
-import LanguageSwitcher from './LanguageSwitcher'
-import SiteFooter from './SiteFooter'
+import GuideLayout from './GuideLayout'
+import { SEO_LAST_MODIFIED } from '../seo/pageSeo'
 
 interface InfoPageLayoutProps {
-  children: ReactNode
+  page: 'privacy' | 'terms'
+  sections: readonly string[]
 }
 
-const InfoPageLayout = ({ children }: InfoPageLayoutProps) => {
+const InfoPageLayout = ({ page, sections }: InfoPageLayoutProps) => {
   const { t } = useTranslation()
-
+  const related = page === 'privacy' ? 'terms' : 'privacy'
+  const title = (key: string) => t(`${page}.sections.${key}.title`)
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900 flex flex-col">
-      <header className="bg-white border-b border-gray-200">
-        <div className="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1.5 text-sm text-gray-600 hover:text-gray-900"
-          >
-            <ArrowLeft size={16} />
-            {t('stats.backHome')}
-          </Link>
-          <LanguageSwitcher />
-        </div>
+    <GuideLayout>
+      <header className="help-title">
+        <h1>{t(`${page}.title`)}</h1>
+        <p>{t(`${page}.intro`)}</p>
+        <time dateTime={SEO_LAST_MODIFIED}>{t(`${page}.updated`, { date: SEO_LAST_MODIFIED })}</time>
       </header>
-
-      <main className="w-full max-w-4xl mx-auto flex-1 px-4 py-8">{children}</main>
-
-      <SiteFooter />
-    </div>
+      <div className="help-grid">
+        <nav aria-label={t(`${page}.title`)}>
+          {sections.map((key, i) => (
+            <a key={key} href={'#' + key}><span>{String(i + 1).padStart(2, '0')}</span>{title(key)}</a>
+          ))}
+        </nav>
+        <article>
+          {sections.map((key, i) => (
+            <section key={key} id={key}>
+              <h2><span>{String(i + 1).padStart(2, '0')}</span>{title(key)}</h2>
+              <p>{t(`${page}.sections.${key}.body`)}</p>
+              {key === 'contact' && (
+                <a className="guide-text-link" href="https://github.com/daoyuly/markdowntopdf/issues"
+                  target="_blank" rel="noopener noreferrer">GitHub Issues ↗</a>
+              )}
+              {key === 'privacy' && <Link to="/privacy" className="guide-text-link">{t('privacy.link')}</Link>}
+              {key === 'localData' && <Link to="/help#backup" className="guide-text-link">{t('help.localData.title')}</Link>}
+            </section>
+          ))}
+          <Link to={'/' + related} className="guide-text-link">{t(related + '.link')}</Link>
+          <Link to="/help" className="guide-text-link">{t('help.title')}</Link>
+        </article>
+      </div>
+    </GuideLayout>
   )
 }
 

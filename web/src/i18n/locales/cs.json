@@ -15,7 +15,7 @@
     "alreadyRegistered": "Jste již zaregistrováni?",
     "dontHaveAccount": "Nemáte účet?",
     "needHelp": "Potřebujete pomoc?",
-    "contactSupport": "Kontaktujte podporu",
+    "contactSupport": "Pomoc",
     "loginFailed": "Přihlášení se nezdařilo. Zkuste to prosím znovu.",
     "registrationFailed": "Registrace se nezdařila. Zkuste to prosím znovu.",
     "invalidCredentials": "Neplatný e-mail nebo heslo",
@@ -32,9 +32,9 @@
     "enterName": "Zadejte své jméno",
     "confirmYourPassword": "Potvrďte své heslo",
     "signInTitle": "Přihlaste se ke svému účtu",
-    "signInSubtitle": "Převeďte své Markdown na PDF snadno",
+    "signInSubtitle": "V současné době neexistuje žádná synchronizace s cloudem: místní dokumenty nejsou sdíleny mezi zařízeními nebo prohlížeči. Přihlášení se používá pro funkce účtu a nenahrává místní koncepty.",
     "registerTitle": "Vytvořte si účet",
-    "registerSubtitle": "Začněte převádět své Markdown na PDF"
+    "registerSubtitle": "V současné době neexistuje žádná synchronizace s cloudem: místní dokumenty nejsou sdíleny mezi zařízeními nebo prohlížeči. Přihlášení se používá pro funkce účtu a nenahrává místní koncepty."
   },
   "editor": {
     "row": "Řádek",
@@ -91,7 +91,7 @@
     "pasteImageFailed": "Vložený obrázek se nepodařilo načíst."
   },
   "documents": {
-    "subtitle": "Místní editor Markdown",
+    "subtitle": "Zapište si nápady. Sledujte tok myšlenek.",
     "newDocument": "Nový dokument Markdown",
     "localDocuments": "Místní dokumenty",
     "untitled": "Dokument bez názvu",
@@ -134,8 +134,8 @@
     "diagramError": "Tento diagram Mermaid nelze vykreslit."
   },
   "meta": {
-    "title": "Převodník Markdown na PDF – bezplatný online nástroj",
-    "description": "Bezplatný online převodník Markdown na PDF. Proměňte své soubory Markdown na čisté soubory PDF přímo ve svém prohlížeči – není nutná žádná registrace."
+    "title": "Markdown to PDF | Zapište si nápady. Sledujte tok myšlenek.",
+    "description": "Zapište si nápady. Sledujte tok myšlenek. Editor → Myšlenková mapa → Snímky → Náhled. Soubory PDF se generují ve vašem prohlížeči; obsah dokumentu není nahrán na server ke konverzi."
   },
   "stats": {
     "title": "Statistiky stránek",
@@ -163,10 +163,10 @@
     "intro": "Vše, co potřebujete vědět o základním použití, místním ukládání dat, zabezpečení a soukromí.",
     "quickStart": {
       "title": "Rychlý start",
-      "step1": "Zadejte nebo vložte Markdown v editoru. Panel nástrojů vkládá nadpisy, tučný text, seznamy, odkazy, vzorce a další.",
+      "step1": "Nový dokument Markdown · Nahrajte soubor Markdown jako nový dokument (.md, .markdown, .txt)",
       "step2": "Kliknutím na Náhled zobrazíte vykreslený výsledek, včetně zvýraznění kódu, matematiky KaTeX, diagramů Mermaid, tabulek a seznamů úkolů.",
-      "step3": "Klikněte na Stáhnout PDF, vyberte nastavení exportu, jako je velikost papíru a písma, a poté stáhněte PDF.",
-      "step4": "Pomocí postranního panelu můžete vytvářet, přejmenovávat, přepínat a mazat dokumenty. Můžete také nahrát místní soubory .md."
+      "step3": "Stáhnout PDF — Soubory PDF se generují ve vašem prohlížeči; obsah dokumentu není nahrán na server ke konverzi.",
+      "step4": "Místní dokumenty → Exportovat veškerý Markdown — Stáhněte si všechny dokumenty jako soubory Markdown v ZIP archivu."
     },
     "localData": {
       "title": "Vaše data zůstanou v tomto prohlížeči",
@@ -177,7 +177,7 @@
     "security": {
       "title": "Bezpečnost a soukromí",
       "sanitize": "Vložený HTML v náhledu je dezinfikován pomocí seznamu povolených; skripty, atributy událostí a javascript: odkazy jsou odstraněny.",
-      "privacy": "Statistiky stránek jsou anonymní souhrny. Neshromažďuje se žádný obsah Markdown, ID návštěvníků nejsou propojena s účty a je respektováno Do Not Track. Podrobnosti viz Statistika webu.",
+      "privacy": "Anonymní statistiky shromažďované tímto webem. Neukládáme žádné osobní údaje.",
       "account": "Nezůstávejte přihlášeni na sdíleném zařízení a nevkládejte hesla do dokumentů ani vodoznaků. Exportované soubory PDF obsahují vámi nakonfigurovaný text vodoznaku, proto je před sdílením zkontrolujte.",
       "pdf": "Soubory PDF se generují ve vašem prohlížeči; obsah dokumentu není nahrán na server ke konverzi."
     },
@@ -186,12 +186,22 @@
       "q1": "Kdy dojde k automatickému ukládání?",
       "a1": "Asi 400 ms poté, co přestanete psát. Obsah se také uloží, když přepnete dokumenty nebo skryjete nebo zavřete stránku.",
       "q2": "Proč mají exportované PDF prázdné místo nebo oříznuté nadpisy?",
-      "a2": "Upravte stránkování a písma v nastavení exportu a před exportem si prohlédněte dlouhé bloky kódu, tabulky a diagramy Mermaid.",
+      "a2": "V náhledu zkontrolujte široké tabulky, obrázky a dlouhé řádky kódu. Rozdělte je a export opakujte.",
       "q3": "Proč je po přihlášení vodoznak?",
       "a3": "Přihlášení uživatelé získají výchozí vodoznak se svým uživatelským jménem. V nastavení vodoznaku můžete změnit text, neprůhlednost nebo je vypnout. Pokud zůstane nezměněn, automatický vodoznak se při odhlášení odstraní.",
       "q4": "Co shromažďuje statistika webu?",
-      "a4": "Pouze souhrnné zobrazení stránek, unikátní návštěvníky, exporty PDF a nové dokumenty. Není zaznamenán žádný obsah dokumentu. Navštivte stránku statistik webu pro živý řídicí panel."
-    }
+      "a4": "Anonymní statistiky shromažďované tímto webem. Neukládáme žádné osobní údaje."
+    },
+    "viewTip": "Zapište obě trasy do jedné poznámky Markdown. Porovnejte je na myšlenkové mapě a proberte je pomocí snímků.",
+    "mapGuide": "Vytvořeno z nadpisů a seznamů dokumentu. Kliknutím na uzel jej vyberete, dvojitým kliknutím jej upravíte; přetažením posunete, posouváním kolečkem myši přiblížíte, kliknutím na kruh složíte větev.",
+    "slideGuide": "Převést tento dokument na snímky a spustit prezentaci",
+    "pdfGuide": "Soubory PDF se generují ve vašem prohlížeči; obsah dokumentu není nahrán na server ke konverzi.",
+    "tools": "Formátování a listy",
+    "drawGuide": "Kresba bude vložena jako obrázek ve formátu PNG na místo kurzoru.",
+    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "studioGuide": "Karta web-lmstudio přijme celý dokument i při výběru části. Při zapnutém modelu se zprávy a kontext odesílají nastavené službě.",
+    "syntaxGuide": "Markdown · KaTeX · Mermaid",
+    "guideLink": "Průvodce převodem Markdown do PDF"
   },
   "terms": {
     "link": "Podmínky služby",
@@ -202,7 +212,7 @@
     "sections": {
       "service": {
         "title": "Služba",
-        "body": "Tento web poskytuje online nástroje pro úpravu Markdown, jeho náhled a export jako PDF. Služba je poskytována „tak jak je“ a „jak je dostupná“ a může být přerušena, může obsahovat chyby nebo se může změnit."
+        "body": "Editor → Myšlenková mapa → Snímky → Náhled → PDF. Tento web poskytuje online nástroje pro úpravu Markdown, jeho náhled a export jako PDF. Služba je poskytována „tak jak je“ a „jak je dostupná“ a může být přerušena, může obsahovat chyby nebo se může změnit."
       },
       "account": {
         "title": "Účty",
@@ -222,7 +232,7 @@
       },
       "privacy": {
         "title": "Soukromí a statistiky",
-        "body": "Pro zlepšení služby zaznamenáváme anonymní souhrnné události (zobrazení stránek, unikátní návštěvníky, exporty PDF a nové dokumenty). Události statistik obsahují pouze náhodné ID místního návštěvníka, cestu a typ události; nezahrnují adresy IP, informace o účtu nebo obsah dokumentu. Podrobnosti najdete na stránce nápovědy a statistikách webu."
+        "body": "Anonymní statistiky shromažďované tímto webem. Neukládáme žádné osobní údaje. Karta web-lmstudio přijme celý dokument i při výběru části. Při zapnutém modelu se zprávy a kontext odesílají nastavené službě."
       },
       "disclaimer": {
         "title": "Zřeknutí se odpovědnosti",
@@ -262,7 +272,7 @@
       },
       "use": {
         "title": "Jak data používáme",
-        "body": "Nenašíráme vaše dokumenty ani jiná uživatelská data. Server momentálně zpracovává pouze registraci, přihlášení a ověření účtu a anonymní události používání popsané v těchto zásadách. Úprava dokumentů, náhled, generování PDF a všechny další datové operace probíhají lokálně ve vašem prohlížeči. Data účtu používáme pouze k ověřování a správě účtu a anonymní statistiky k pochopení používání. Tato data nepoužíváme k reklamě, profilování ani automatizovanému rozhodování."
+        "body": "Soubory PDF se generují ve vašem prohlížeči; obsah dokumentu není nahrán na server ke konverzi. Karta web-lmstudio přijme celý dokument i při výběru části. Při zapnutém modelu se zprávy a kontext odesílají nastavené službě."
       },
       "sharing": {
         "title": "Sdílení a zveřejňování",
@@ -305,7 +315,7 @@
     "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
-    "slogan": "Běží lokálně. Bez umělé inteligence. Tohle je váš prostor pro přemýšlení.",
+    "slogan": "Zapište si nápady. Sledujte tok myšlenek.",
     "feedback": "问题反馈-盗愚斎"
   },
   "offline": {
@@ -378,7 +388,7 @@
   },
   "webLmStudio": {
     "link": "Collaborate in web-lmstudio",
-    "linkTitle": "Open the selected text (or the whole document) in web-lmstudio and bring the result back to the editor",
+    "linkTitle": "Karta web-lmstudio přijme celý dokument i při výběru části. Při zapnutém modelu se zprávy a kontext odesílají nastavené službě.",
     "empty": "The current document is empty — there is no text to collaborate on.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
     "appliedReplace": "Replaced the text with the web-lmstudio reply.",
@@ -438,5 +448,20 @@
     "canvasLoading": "Loading sheet editor…",
     "canvasLoadFailed": "Could not load the sheet editor.",
     "loadUnavailable": "The sheet editor could not be loaded. If you are offline, open this sheet once while online so the editor can be cached."
+  },
+  "brand": {
+    "link": "O nás",
+    "principle": "Když vidíte souvislosti, můžete se lépe rozhodnout.",
+    "statement": "I když má AI vždy po ruce odpověď, potřebujeme místo, kde si můžeme zapsat nápady, prozkoumat různé pohledy a udělat si vlastní úsudek.",
+    "start": "Začít psát",
+    "views": "Jedna poznámka, čtyři pohledy",
+    "tryExample": "Vytvořit dokument z ukázky",
+    "question": "Kudy k jezeru?",
+    "hill": "Přes kopec",
+    "steps": "20 minut, cestou jsou schody",
+    "river": "Podél řeky",
+    "flat": "30 minut po rovině",
+    "story": "Chtěli jsme jít zkratkou. Někdo se zeptal „Jak dostaneme kočárek ze schodů?“ Najednou těch deset minut navíc stálo za to.",
+    "explain": "Zapište obě trasy do jedné poznámky Markdown. Porovnejte je na myšlenkové mapě a proberte je pomocí snímků."
   }
 }

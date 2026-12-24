@@ -120,10 +120,10 @@ const EditorHeader = ({ sidebarOpen, onOpenSidebar, views }: EditorHeaderProps) 
   return (
     <header className="shanye-header">
       <div className="shanye-top">
-        <div className="shanye-brand" dir="ltr">
+        <Link className="shanye-brand" dir="ltr" to="/about" aria-label={t('brand.link')} title={t('brand.link')}>
           <MountainMark />
           <span>Markdown <i>to</i> PDF</span>
-        </div>
+        </Link>
         <div className="shanye-tabs editor-view-bar editor-scroll-x">{views}</div>
         <div className="shanye-actions">
           <span

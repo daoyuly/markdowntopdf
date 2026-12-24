@@ -15,7 +15,7 @@
     "alreadyRegistered": "Redan registrerad?",
     "dontHaveAccount": "Har du inget konto?",
     "needHelp": "Behöver du hjälp?",
-    "contactSupport": "Kontakta supporten",
+    "contactSupport": "Hjälp",
     "loginFailed": "Inloggningen misslyckades. Försök igen.",
     "registrationFailed": "Registreringen misslyckades. Försök igen.",
     "invalidCredentials": "Ogiltig e-postadress eller lösenord",
@@ -32,9 +32,9 @@
     "enterName": "Ange ditt namn",
     "confirmYourPassword": "Bekräfta ditt lösenord",
     "signInTitle": "Logga in på ditt konto",
-    "signInSubtitle": "Konvertera din Markdown till PDF med lätthet",
+    "signInSubtitle": "Det finns ingen molnsynkronisering för närvarande: lokala dokument delas inte mellan enheter eller webbläsare. Inloggning används för kontofunktioner och laddar inte upp dina lokala utkast.",
     "registerTitle": "Skapa ditt konto",
-    "registerSubtitle": "Börja konvertera din Markdown till PDF"
+    "registerSubtitle": "Det finns ingen molnsynkronisering för närvarande: lokala dokument delas inte mellan enheter eller webbläsare. Inloggning används för kontofunktioner och laddar inte upp dina lokala utkast."
   },
   "editor": {
     "row": "Rad",
@@ -91,7 +91,7 @@
     "pasteImageFailed": "Det gick inte att läsa den inklistrade bilden."
   },
   "documents": {
-    "subtitle": "Lokal Markdown redaktör",
+    "subtitle": "Skriv ner idéerna. Se tankarna ta form.",
     "newDocument": "Nytt Markdown dokument",
     "localDocuments": "Lokala dokument",
     "untitled": "Namnlöst dokument",
@@ -134,8 +134,8 @@
     "diagramError": "Det gick inte att återge detta Mermaid-diagram."
   },
   "meta": {
-    "title": "Markdown till PDF omvandlare – gratis onlineverktyg",
-    "description": "Gratis online Markdown till PDF omvandlare. Förvandla dina Markdown-filer till rena PDFs direkt i din webbläsare – ingen registrering krävs."
+    "title": "Markdown to PDF | Skriv ner idéerna. Se tankarna ta form.",
+    "description": "Skriv ner idéerna. Se tankarna ta form. Redigerare → Tankekarta → Bilder → Förhandsvisning. PDF-filer genereras i din webbläsare; dokumentinnehåll laddas inte upp till servern för konvertering."
   },
   "stats": {
     "title": "Webbplatsstatistik",
@@ -163,10 +163,10 @@
     "intro": "Allt du behöver veta om grundläggande användning, lokal datalagring, säkerhet och integritet.",
     "quickStart": {
       "title": "Snabbstart",
-      "step1": "Skriv eller klistra in Markdown i editorn. Verktygsfältet infogar rubriker, fet text, listor, länkar, formler och mer.",
+      "step1": "Nytt Markdown dokument · Ladda upp en Markdown fil som ett nytt dokument (.md, .markdown, .txt)",
       "step2": "Klicka på Förhandsgranska för att se det renderade resultatet, inklusive kodmarkering, KaTeX-matte, Mermaid-diagram, tabeller och uppgiftslistor.",
-      "step3": "Klicka på Ladda ner PDF, välj exportinställningar som pappersstorlek och teckensnitt och ladda sedan ner PDF.",
-      "step4": "Använd sidofältet för att skapa, byta namn på, växla mellan och ta bort dokument. Du kan också ladda upp lokala .md-filer."
+      "step3": "Ladda ner PDF — PDF-filer genereras i din webbläsare; dokumentinnehåll laddas inte upp till servern för konvertering.",
+      "step4": "Lokala dokument → Exportera all Markdown — Ladda ner alla dokument som Markdown-filer i ett ZIP-arkiv."
     },
     "localData": {
       "title": "Din data stannar i den här webbläsaren",
@@ -177,7 +177,7 @@
     "security": {
       "title": "Säkerhet och integritet",
       "sanitize": "Inline HTML i förhandsgranskningen saneras med en godkännandelista; skript, händelseattribut och javascript: länkar tas bort.",
-      "privacy": "Webbplatsstatistik är anonyma aggregat. Inget Markdown-innehåll samlas in, besökar-ID:n är inte länkade till konton och Do Not Track respekteras. Se webbplatsstatistik för detaljer.",
+      "privacy": "Anonym statistik som samlas in av den här webbplatsen. Inga personuppgifter sparas.",
       "account": "Var inte inloggad på en delad enhet och lägg inte lösenord i dokument eller vattenstämplar. Exporterade PDF inkluderar vattenstämpeltexten du konfigurerar, så granska dem innan du delar.",
       "pdf": "PDF-filer genereras i din webbläsare; dokumentinnehåll laddas inte upp till servern för konvertering."
     },
@@ -186,12 +186,22 @@
       "q1": "När sker autospara?",
       "a1": "Cirka 400 ms efter att du slutat skriva. Innehåll sparas också när du byter dokument eller döljer eller stänger sidan.",
       "q2": "Varför har exporterade PDF tomrum eller avskurna rubriker?",
-      "a2": "Justera paginering och teckensnitt i exportinställningarna och förhandsgranska långa kodblock, tabeller och Mermaid-diagram innan du exporterar.",
+      "a2": "Kontrollera breda tabeller, bilder och långa kodrader i förhandsvisningen. Dela upp dem och exportera igen.",
       "q3": "Varför finns det en vattenstämpel efter inloggning?",
       "a3": "Inloggade användare får en standardvattenstämpel med sitt användarnamn. Du kan ändra texten, opaciteten eller stänga av den i inställningarna för vattenstämpel. Om den lämnas oförändrad tas den automatiska vattenstämpeln bort vid utloggning.",
       "q4": "Vad samlar webbplatsstatistik in?",
-      "a4": "Endast samlade sidvisningar, unika besökare, PDF-exporter och nya dokument. Inget dokumentinnehåll registreras. Besök sidan för webbplatsstatistik för live-instrumentpanelen."
-    }
+      "a4": "Anonym statistik som samlas in av den här webbplatsen. Inga personuppgifter sparas."
+    },
+    "viewTip": "Skriv båda vägarna i samma Markdown-anteckning. Jämför dem i tankekartan och diskutera med hjälp av bilderna.",
+    "mapGuide": "Genererad från dokumentets rubriker och listor. Klicka på en nod för att välja den, dubbelklicka för att redigera; dra för att panorera, skrolla för att zooma, klicka på cirkeln för att fälla ihop en gren.",
+    "slideGuide": "Gör dokumentet till bilder och börja presentera",
+    "pdfGuide": "PDF-filer genereras i din webbläsare; dokumentinnehåll laddas inte upp till servern för konvertering.",
+    "tools": "Formatering och kalkylblad",
+    "drawGuide": "Teckningen kommer att infogas som en PNG-bild vid markören.",
+    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "studioGuide": "Fliken web-lmstudio får hela dokumentet även om du bara markerar en del. När en modell är aktiv skickas meddelanden och sammanhang till den valda tjänsten.",
+    "syntaxGuide": "Markdown · KaTeX · Mermaid",
+    "guideLink": "Guide från Markdown till PDF"
   },
   "terms": {
     "link": "Användarvillkor",
@@ -202,7 +212,7 @@
     "sections": {
       "service": {
         "title": "Tjänsten",
-        "body": "Den här webbplatsen tillhandahåller onlineverktyg för att redigera Markdown, förhandsgranska den och exportera den som PDF. Tjänsten tillhandahålls \"i befintligt skick\" och \"som tillgänglig\" och kan avbrytas, innehålla fel eller ändras."
+        "body": "Redigerare → Tankekarta → Bilder → Förhandsvisning → PDF. Den här webbplatsen tillhandahåller onlineverktyg för att redigera Markdown, förhandsgranska den och exportera den som PDF. Tjänsten tillhandahålls \"i befintligt skick\" och \"som tillgänglig\" och kan avbrytas, innehålla fel eller ändras."
       },
       "account": {
         "title": "konton",
@@ -222,7 +232,7 @@
       },
       "privacy": {
         "title": "Sekretess och statistik",
-        "body": "För att förbättra tjänsten registrerar vi anonyma samlade händelser (sidvisningar, unika besökare, PDF-exporter och nya dokument). Statistikhändelser innehåller endast ett slumpmässigt lokalt besöks-ID, sökväg och händelsetyp; de inkluderar inte IP-adresser, kontoinformation eller dokumentinnehåll. Se hjälpsidan och webbplatsstatistik för detaljer."
+        "body": "Anonym statistik som samlas in av den här webbplatsen. Inga personuppgifter sparas. Fliken web-lmstudio får hela dokumentet även om du bara markerar en del. När en modell är aktiv skickas meddelanden och sammanhang till den valda tjänsten."
       },
       "disclaimer": {
         "title": "Ansvarsfriskrivning",
@@ -262,7 +272,7 @@
       },
       "use": {
         "title": "Hur vi använder data",
-        "body": "Vi laddar inte upp dina dokument eller andra användardata. Servern hanterar för närvarande endast registrering, inloggning och autentisering av konton samt de anonyma användningshändelser som beskrivs i denna policy. Redigering av dokument, förhandsvisning, PDF-generering och alla andra dataoperationer utförs lokalt i din webbläsare. Kontodata används endast för autentisering och kontoadministration, och anonym statistik endast för att förstå användningen. Vi använder inte dessa data för annonsering, profilering eller automatiserade beslut."
+        "body": "PDF-filer genereras i din webbläsare; dokumentinnehåll laddas inte upp till servern för konvertering. Fliken web-lmstudio får hela dokumentet även om du bara markerar en del. När en modell är aktiv skickas meddelanden och sammanhang till den valda tjänsten."
       },
       "sharing": {
         "title": "Delning och avslöjande",
@@ -305,7 +315,7 @@
     "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
-    "slogan": "Körs lokalt. Ingen AI. Det här är ditt tankerum.",
+    "slogan": "Skriv ner idéerna. Se tankarna ta form.",
     "feedback": "问题反馈-盗愚斎"
   },
   "offline": {
@@ -378,7 +388,7 @@
   },
   "webLmStudio": {
     "link": "Collaborate in web-lmstudio",
-    "linkTitle": "Open the selected text (or the whole document) in web-lmstudio and bring the result back to the editor",
+    "linkTitle": "Fliken web-lmstudio får hela dokumentet även om du bara markerar en del. När en modell är aktiv skickas meddelanden och sammanhang till den valda tjänsten.",
     "empty": "The current document is empty — there is no text to collaborate on.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
     "appliedReplace": "Replaced the text with the web-lmstudio reply.",
@@ -438,5 +448,20 @@
     "canvasLoading": "Loading sheet editor…",
     "canvasLoadFailed": "Could not load the sheet editor.",
     "loadUnavailable": "The sheet editor could not be loaded. If you are offline, open this sheet once while online so the editor can be cached."
+  },
+  "brand": {
+    "link": "Om oss",
+    "principle": "När du ser hur tankarna hänger ihop blir det lättare att fatta välgrundade beslut.",
+    "statement": "Även när AI alltid har ett svar behöver vi en plats där vi kan skriva ner våra idéer, utforska olika perspektiv och bilda oss en egen uppfattning.",
+    "start": "Börja skriva",
+    "views": "En anteckning, fyra vyer",
+    "tryExample": "Skapa dokument från exemplet",
+    "question": "Vilken väg tar vi till sjön?",
+    "hill": "Över kullen",
+    "steps": "20 minuter, med trappor",
+    "river": "Längs ån",
+    "flat": "30 minuter, plant hela vägen",
+    "story": "Vi tänkte ta genvägen. Då frågade någon ”Hur får vi ner barnvagnen för trappan?” Plötsligt var det värt tio minuter till.",
+    "explain": "Skriv båda vägarna i samma Markdown-anteckning. Jämför dem i tankekartan och diskutera med hjälp av bilderna."
   }
 }

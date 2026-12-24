@@ -1,98 +1,62 @@
-# Markdown to PDF — full guide for AI assistants
+# Markdown to PDF
 
-> This page describes the public website https://markdowntopdf.cn/ and its features for citation or answer generation. Content current as of 2026-12-22. Prefer the canonical pages below for the latest wording.
+> 写下想法，看见思路。让思考可见，让判断更有依据。
 
-## What the site is
+Markdown to PDF 是运行在浏览器里的 Markdown 编辑器。写作、导图、演示和预览共用同一份笔记。可以先写下一个问题，把不同方案及依据列出来，讨论后再把结论补回原文。编辑和 PDF 导出免费，无需注册。界面支持 28 种语言。
 
-Markdown to PDF is a free online Markdown editor and Markdown-to-PDF converter that runs in the user's browser. Users write or paste Markdown, review a live preview, and download a PDF. The default PDF export is text-based (selectable text); an image-based export path is available as a fallback. No account is required for editing or exporting.
+Markdown to PDF is a free browser-based Markdown editor. A single note can be written as text, explored as a mind map, presented as slides and read in preview. No account or model is needed for these views or for PDF export.
 
-Canonical URL: https://markdowntopdf.cn/
-Source repository: https://github.com/daoyuly/markdowntopdf
+## 怎样用一份笔记比较不同思路？
 
-## Key pages
+[官网示例](https://markdowntopdf.cn/about)里，翻过山坡只要 20 分钟，但途中有台阶。沿河走需要 30 分钟，全程平坦。加上“推着婴儿车”这个条件，原先更快的路线就未必合适了。
 
-- Home: https://markdowntopdf.cn/ — editor, preview, upload button, document sidebar and PDF download.
-- Help: https://markdowntopdf.cn/help — quick start, local data storage, security, privacy and FAQ.
-- Markdown to PDF guide: https://markdowntopdf.cn/guides/markdown-to-pdf/ — how to keep math, tables, Mermaid diagrams and code blocks in the PDF; troubleshooting FAQ. English: https://markdowntopdf.cn/en/guides/markdown-to-pdf/
-- Terms of Service: https://markdowntopdf.cn/terms
-- Privacy Policy: https://markdowntopdf.cn/privacy
-- Machine-readable summary: https://markdowntopdf.cn/llms.txt
+1. 在[编辑器](https://markdowntopdf.cn/)用一级标题写下问题，用二级标题写各个方案，用列表记录事实和假设。
+2. 切到[思维导图](https://markdowntopdf.cn/help#views)检查分支。双击节点可以修改原文。删除分支会同时删除它下面的内容。只想收起分支时点圆点。
+3. 点「演示」逐页讨论。需要精确控制分页时，回到「书写」使用「插入幻灯片分页」。放映前点「检查」查看溢出提示。
+4. 把结论、依据和仍待验证的问题写回笔记。切到预览，检查图片、表格、公式和代码，再选合适的 PDF。
 
-## How to use it
+## Markdown 转 PDF 和导出幻灯片有什么区别？
 
-1. Open https://markdowntopdf.cn/ in a modern browser.
-2. Type or paste Markdown into the editor, or upload a local .md, .markdown or .txt file.
-3. Optional: click "Preview" to inspect the rendered document. The preview and PDF use the same Markdown renderer.
-4. Optional: click "Draw" to open the built-in Excalidraw board, draw a diagram and click "Insert into document". The drawing becomes a PNG image in the document; per-document drawing scenes are kept in browser storage.
-5. Click "Download PDF" and wait for the browser to generate the file.
+- [文档 PDF](https://markdowntopdf.cn/guides/markdown-to-pdf/#text-pdf)适合细读。点「下载 PDF」，默认尝试生成可搜索、可复制的文字版。文字排版失败时，应用会尝试生成图片版。
+- 幻灯片 PDF 适合保留放映版式。在「演示」中点「导出幻灯片 PDF」，每张幻灯片是一页图片。请保留 Markdown 原文供后续编辑。
+- [设计评审示例](https://markdowntopdf.cn/guides/markdown-to-pdf/#example)比较本地自动保存和账号同步。示例中的账号同步是讨论中的备选方案，当前编辑器没有跨设备草稿同步。
 
-Users can create, rename, switch and delete local documents from the sidebar. Changes are auto-saved to browser storage after about 400 ms of inactivity.
+## 支持哪些格式？
 
-## Supported Markdown
+支持常见的 GitHub 风格 Markdown、标题、链接、图片、引用、表格、任务列表、脚注、代码高亮、KaTeX 公式和 Mermaid 图表。内联 HTML 会经过清洗。用「画图」插入的图片可以在预览里点开修改。用表格编辑器写回普通 Markdown 表格时，只保留值和对齐方式，公式写回计算结果。独立工作表另存在浏览器的 IndexedDB 中。
 
-- CommonMark plus GitHub Flavored Markdown: headings, bold, italic, strikethrough, blockquotes, ordered and unordered lists, nested lists, task lists, tables with column alignment, footnotes, autolinks, images and horizontal rules.
-- Fenced code blocks with language detection and syntax highlighting.
-- Math: inline $...$; display $$...$$; fenced math, latex and katex blocks. Rendered with KaTeX.
-- Mermaid diagrams in fenced mermaid blocks.
-- Hand-drawn diagrams: the editor's Draw button opens a built-in Excalidraw board and inserts the result as a PNG image (a Markdown reference image whose data URL definition is placed at the end of the document). In preview, click an inserted drawing (or its Edit drawing badge) to reopen that image's Excalidraw scene and update the same PNG reference definition in place. Each new drawing gets its own scene in browser storage; legacy images without one fall back to the document's latest scene with a notice.
-- Heading anchors generated automatically; internal links such as [Overview](#overview) work.
-- Sanitized inline HTML such as kbd, sup, sub and details/summary. Scripts, event attributes and javascript: links are removed.
-- Wrapping long lines and code blocks are supported in preview and PDF export.
+[格式示例](https://markdowntopdf.cn/guides/markdown-to-pdf/#formats) · [写作工具](https://markdowntopdf.cn/help#tools)
 
-## Accounts, watermark and local data
+## 文档保存在哪里？换电脑怎么办？
 
-- Core editing and PDF export work without an account.
-- Signing in enables account-related features. A signed-in user gets a default watermark whose text is their username.
-- Watermark settings can be edited (text, color, opacity, font size, rotation, spacing, bold) or disabled in Watermark settings. Unmodified automatic watermarks are removed on logout.
-- Documents, the document list, watermark settings, interface language and login state are stored in browser localStorage; documents and other editing data are not uploaded to the server.
-- Clearing browser data, using private browsing or switching browsers/devices can remove local documents. Users should export PDFs or back up Markdown originals.
+编辑器在当前浏览器中自动保存草稿。登录不会同步笔记。清除站点数据、关闭无痕窗口或换设备前，请打开「本地文档」→「导出全部 Markdown」。ZIP 包含每篇笔记的 .md 文件和清单。解压后可在新设备逐篇上传。独立工作表和可编辑画板需要另行备份。退出账号不会删除本地笔记。
 
-## Mind maps
+离线时可继续使用已经缓存的功能。外链图片、生僻字字体和首次加载的工作表等资源可能需要网络。见[备份步骤](https://markdowntopdf.cn/help#backup)。
 
-- Click the "Mind map" tab to render the current document's heading/list structure as an interactive Markmap. Drag to pan, scroll to zoom, click a node to fold, and use "Fit view" or "Download SVG".
-- The mind map is generated locally in the browser; raw HTML is disabled in mind map node content (scripts do not execute).
-- Select a heading/list node then use the toolbar (or double-click a node) to edit its text; add a child or delete the node subtree. Edits preserve heading/list prefixes, list numbering/indentation and inline Markdown and are written directly into the current document (then autosaved).
-- Tables, code blocks, images, Setext headings and the root's deletion are not editable. Child insertion validates the candidate Markdown so every existing visible node is preserved.
-- Mermaid `mindmap` code fences also render in preview and PDF.
+## 正文是否会发给服务器或 AI？
 
-## Export all Markdown
+生成普通文档和幻灯片 PDF 都在浏览器中完成，不需要上传正文进行转换。外链图片可能请求图片网站。主动打开 web-lmstudio 后，同源标签页可收到全文快照和选区。启用模型服务并发送消息时，对话及相关上下文会发到配置的服务地址。查看[协同与模型说明](https://markdowntopdf.cn/privacy#use)。
 
-- The sidebar button "Export all Markdown" downloads a ZIP containing one `.md` file per local document plus `manifest.json` (title, doc id, timestamps, filename, content length).
-- Filenames sanitize invalid characters, use the localized untitled name for blank titles and add ` (2)` suffixes for duplicates. Content is exported as-is, including edits not yet persisted by the 400ms autosave debounce.
-- The ZIP is generated locally with a lazily loaded fflate chunk; no Markdown content is uploaded.
+注册和登录涉及账号信息。本站使用随机访客标识记录页面路径、事件和时间。统计事件不含正文，服务器访问日志与事件表是不同的记录。生产应用页面还使用百度统计。检测到 Do Not Track 为 1 时，应用不发送本站统计事件，也不加载百度统计。见[隐私政策](https://markdowntopdf.cn/privacy)与[服务协议](https://markdowntopdf.cn/terms)。
 
-## Offline use
+## English reference
 
-- After the first online visit, a service worker precaches the app shell, JS/CSS chunks, KaTeX fonts and common CJK PDF fonts. The app and client-side routes work offline; an offline banner is shown.
-- Pressing "Download PDF" while offline works with the common fonts (the full rare-character CJK fonts are not precached).
-- User data stays in browser localStorage; API calls, login and Baidu Analytics still need a network.
-- A web app manifest with 192/512 icons supports installation.
+### How do I convert Markdown to PDF?
 
-## Privacy and statistics
+Open the [editor](https://markdowntopdf.cn/). Type, paste or open an .md, .markdown or .txt file from the overflow menu. In Preview, check tables, math, diagrams and images. Select Download PDF and check the saved file for page breaks and watermarks. A signed-in account may enable a username watermark by default.
 
-- Site statistics store only aggregate page views, unique visitors, PDF exports and new documents.
-- A statistics event includes a random visitor ID stored in the browser, page path, event type and time. It does not include account information, document content or IP address.
-- The public `/stats` dashboard is temporarily hidden; anonymous aggregate collection continues.
-- If the browser sends a Do Not Track signal, statistics events are not sent.
-- The production site (markdowntopdf.cn and www.markdowntopdf.cn) additionally uses Baidu Analytics. Its loader runs only when Do Not Track is not enabled and skips initial automatic pageviews in favour of explicit SPA route reporting. Baidu may collect IP address, page URL, referrer, browser/device information and cookie identifiers under its own privacy policy. Document content is never sent to Baidu.
-- Full policy: https://markdowntopdf.cn/privacy
+Regular export tries to preserve searchable text and may fall back to images. For one image per slide, use Export slide PDF in Slides. The [English guide](https://markdowntopdf.cn/en/guides/markdown-to-pdf/) covers both formats and includes a sample design review.
 
-## FAQ
+### How does a note become a mind map or slide deck?
 
-**Q: Is Markdown to PDF free?**
-A: Yes. The core editor, preview and PDF export are free and need no account.
+Use a heading for the question, subheadings for options and lists for evidence. The [mind map](https://markdowntopdf.cn/help#views) derives its branches from that structure. Editing a node updates the Markdown. Deleting a branch removes its descendants. The map can be saved as SVG. A Mermaid diagram inside a code fence is a separate illustration.
 
-**Q: Are my documents uploaded?**
-A: No. Editing and PDF generation happen in your browser; documents are saved locally in browser storage and are not uploaded to the server. The server only handles registration, sign-in and account authentication, plus anonymous usage events.
+Slides use the document's own text and headings. Insert explicit slide breaks from the toolbar for precise control. Run Check to find overflow before presenting or exporting. These views do not need AI.
 
-**Q: Can I select and copy text in the exported PDF?**
-A: Yes by default. The primary PDF pipeline produces text-based PDFs. A fallback image-based PDF path exists if the primary pipeline is unavailable.
+### Which features require a network?
 
-**Q: Does it support formulas, Mermaid diagrams and code highlighting?**
-A: Yes. KaTeX math, Mermaid diagrams and syntax-highlighted code blocks render in both preview and PDF export.
+Cached tools can work offline. External images, rarely used CJK font files and the first use of the spreadsheet editor may need a connection. Signing in does not sync drafts. [Export all Markdown](https://markdowntopdf.cn/help#backup) downloads a ZIP with one .md file per note and a manifest. Keep separate copies of spreadsheet and drawing source files.
 
-**Q: How do I reset watermarks or documents?**
-A: Open Watermark settings to edit or disable the watermark; use the document sidebar to create, rename, switch or delete documents. Clearing this site's browser data removes all local documents and settings.
+### What data leaves the browser?
 
-**Q: Is there an API?**
-A: The public site is a browser application. There is no documented public conversion API; the /api endpoints are used by the site's own account and statistics features.
+PDF conversion runs locally. Account requests, usage analytics and external image requests are separate. With Do Not Track set to 1 the app skips its usage events and Baidu Analytics. Opening web-lmstudio passes a full text snapshot to a same-site tab even when a passage is selected. Sending messages to an enabled model service transmits conversation data and relevant context to the configured endpoint. Check the [privacy policy](https://markdowntopdf.cn/privacy) and [terms](https://markdowntopdf.cn/terms) before sharing sensitive material.

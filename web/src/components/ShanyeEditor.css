@@ -128,3 +128,38 @@
 }
 .manuscript .editor-codemirror + div p { color: #687267 }
 .manuscript .editor-codemirror + div button { color: var(--pine) }
+
+/* Scope focus mode to writing so rotating from another view keeps navigation. */
+@media (max-width: 810px), (pointer: coarse) and (max-width: 1024px) {
+  [data-fullscreen-writing] > .shanye-header,
+  [data-fullscreen-writing] .manuscript-meta,
+  [data-fullscreen-writing] #format-tools,
+  [data-fullscreen-writing] .manuscript-actions > :not(.manuscript-fullscreen),
+  .app-height:has([data-fullscreen-writing]) > footer {
+    display: none;
+  }
+  [data-fullscreen-writing] {
+    height: 100dvh;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+    background: #faf9f4;
+  }
+  [data-fullscreen-writing] .manuscript-actions {
+    position: absolute;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    inset-inline-end: 12px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    z-index: 2;
+  }
+  [data-fullscreen-writing] .manuscript-fullscreen {
+    width: 44px;
+    height: 44px;
+    justify-content: center;
+    border-radius: 50%;
+  }
+  [data-fullscreen-writing] .cm-editor .cm-content {
+    padding-top: 16px;
+    padding-bottom: max(20vh, 60px + env(safe-area-inset-bottom));
+  }
+}

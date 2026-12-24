@@ -100,6 +100,7 @@ try {
   assert(Boolean(homeGraph.find((node) => node['@type'] === 'Organization').logo), 'Organization has a logo')
 
   for (const [route, expectedH1, expectedCanonical] of [
+    ['/about', zh.footer.slogan, 'https://markdowntopdf.cn/about'],
     ['/help', zh.help.title, 'https://markdowntopdf.cn/help'],
     ['/terms', zh.terms.title, 'https://markdowntopdf.cn/terms'],
     ['/privacy', zh.privacy.title, 'https://markdowntopdf.cn/privacy'],
@@ -141,7 +142,7 @@ try {
   console.log('\n[3] Sitemap, robots and GEO index include the new pages')
   const sitemap = await fetchPage('/sitemap.xml')
   for (const loc of [
-    'https://markdowntopdf.cn/', 'https://markdowntopdf.cn/help', 'https://markdowntopdf.cn/terms', 'https://markdowntopdf.cn/privacy',
+    'https://markdowntopdf.cn/', 'https://markdowntopdf.cn/about', 'https://markdowntopdf.cn/help', 'https://markdowntopdf.cn/terms', 'https://markdowntopdf.cn/privacy',
     'https://markdowntopdf.cn/guides/markdown-to-pdf/', 'https://markdowntopdf.cn/en/guides/markdown-to-pdf/',
   ]) assert(sitemap.includes(`<loc>${loc}</loc>`), `sitemap contains ${loc}`)
   assert(sitemap.includes('xmlns:xhtml='), 'sitemap declares xhtml hreflang namespace')

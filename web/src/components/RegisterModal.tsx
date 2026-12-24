@@ -81,6 +81,7 @@ const RegisterModal = ({ onClose, onSwitchToLogin }: RegisterModalProps) => {
         {/* Form */}
         <div className="p-6">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+            <p className="text-sm leading-6 text-gray-600">{t('auth.registerSubtitle')}</p>
             <div>
               <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
                 {t('auth.name')}

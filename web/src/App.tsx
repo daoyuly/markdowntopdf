@@ -3,6 +3,8 @@ import { Routes, Route, Navigate, Link, useLocation } from 'react-router-dom'
 import Sidebar from './components/Sidebar'
 import SiteFooter from './components/SiteFooter'
 import OfflineBanner from './components/OfflineBanner'
+import './pages/Guide.css'
+import AboutPage from './pages/AboutPage'
 import HelpPage from './pages/HelpPage'
 import TermsPage from './pages/TermsPage'
 import PrivacyPage from './pages/PrivacyPage'
@@ -131,6 +133,7 @@ function App() {
         path="/stats"
         element={SHOW_SITE_STATS ? <StatsPage /> : <Navigate to="/" replace />}
       />
+      <Route path="/about" element={<AboutPage />} />
       <Route path="/help" element={<HelpPage />} />
       <Route path="/terms" element={<TermsPage />} />
       <Route path="/privacy" element={<PrivacyPage />} />

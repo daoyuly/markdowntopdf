@@ -79,23 +79,24 @@ for (const code of EXPECTED_LOCALES) {
   }
 }
 
-const privacyUseBody = (code: string): string => {
-  const parsed = JSON.parse(
-    readFileSync(join(localeDir, `${code}.json`), 'utf8')
-  ) as { privacy: { sections: { use: { body: string } } } }
-  return parsed.privacy.sections.use.body
+for (const code of EXPECTED_LOCALES) {
+  const raw = readFileSync(join(localeDir, code + '.json'), 'utf8')
+  const messages = flatten(JSON.parse(raw))
+  assert.ok(messages['privacy.sections.use.body'].includes('web-lmstudio'), code)
+  assert.ok(messages['brand.explain'].includes('Markdown'), code)
+  assert.ok(messages['meta.title'].includes('Markdown'), code)
+  assert.ok(messages['meta.description'].includes('PDF'), code)
+  assert.ok(messages['meta.description'].includes('Markdown') || messages['meta.title'].includes('Markdown to PDF'), code)
 }
 
-const zhPrivacyUse = privacyUseBody('zh')
-assert.ok(zhPrivacyUse.includes('我们不会上传你的文档或其他用户数据'))
-assert.ok(zhPrivacyUse.includes('服务端只处理注册、登录和账号认证'))
-assert.ok(zhPrivacyUse.includes('浏览器本地完成'))
-assert.ok(zhPrivacyUse.includes('匿名使用事件'))
-
-const enPrivacyUse = privacyUseBody('en')
-assert.ok(enPrivacyUse.includes('We do not upload your documents or other user data'))
-assert.ok(enPrivacyUse.includes('registration, sign-in and account authentication'))
-assert.ok(enPrivacyUse.includes('locally in your browser'))
-assert.ok(enPrivacyUse.includes('anonymous usage events'))
+const zh = JSON.parse(readFileSync(join(localeDir, 'zh.json'), 'utf8'))
+assert.equal(zh.footer.slogan, '写下想法，看见思路。')
+assert.ok(zh.privacy.sections.use.body.includes('全文快照'))
+assert.ok(zh.privacy.sections.statistics.body.includes('随机访客标识'))
+assert.ok(zh.privacy.sections.account.body.includes('不会删除本地笔记'))
+assert.ok(zh.help.localData.paragraph3.includes('登录不会同步草稿'))
+assert.ok(en['privacy.sections.use.body'].includes('full text'))
+assert.ok(en['privacy.sections.use.body'].includes('address you configured'))
+assert.ok(en['help.localData.paragraph3'].includes('does not sync drafts'))
 
 console.log(`locale tests passed (${EXPECTED_LOCALES.length} locales, ${keys.length} keys each)`)

@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { I18nextProvider, initReactI18next } from 'react-i18next'
 import i18next from 'i18next'
 import zh from '../i18n/locales/zh.json'
+import AboutPage from '../pages/AboutPage'
 import HelpPage from '../pages/HelpPage'
 import TermsPage from '../pages/TermsPage'
 import PrivacyPage from '../pages/PrivacyPage'
@@ -18,9 +19,10 @@ void i18n.use(initReactI18next).init({
   initImmediate: false,
 })
 
-export const PRERENDER_ROUTES = ['/help', '/terms', '/privacy'] as const
+export const PRERENDER_ROUTES = ['/about', '/help', '/terms', '/privacy'] as const
 
 const PAGES = {
+  '/about': AboutPage,
   '/help': HelpPage,
   '/terms': TermsPage,
   '/privacy': PrivacyPage,

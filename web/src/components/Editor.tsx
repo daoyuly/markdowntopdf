@@ -1058,7 +1058,7 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
         <button onClick={handleOpenWebLmStudio} title={t('webLmStudio.linkTitle')} aria-label={t('webLmStudio.link')}>
           <Sparkles size={17} />
         </button>
-        <button onClick={() => setIsFullscreen(!isFullscreen)} aria-pressed={isFullscreen}
+        <button className="manuscript-fullscreen" onClick={() => setIsFullscreen(!isFullscreen)} aria-pressed={isFullscreen}
           title={isFullscreen ? t('editor.exitFullscreen') : t('editor.fullscreen')}
           aria-label={isFullscreen ? t('editor.exitFullscreen') : t('editor.fullscreen')}>
           {isFullscreen ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
@@ -1321,7 +1321,9 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
   }
 
   return (
-    <div className={`flex-1 flex flex-col h-full ${isFullscreen ? 'fixed inset-0 z-50 bg-white' : ''}`}>
+    <div
+      data-fullscreen-writing={isFullscreen && viewMode === 'editor' ? true : undefined}
+      className={`flex-1 flex flex-col h-full ${isFullscreen ? 'fixed inset-0 z-50 bg-white' : ''}`}>
       <h1 className="sr-only">{t('meta.title')}</h1>
 
       <EditorHeader sidebarOpen={sidebarOpen} onOpenSidebar={onOpenSidebar}

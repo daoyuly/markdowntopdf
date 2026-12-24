@@ -57,6 +57,7 @@ const LoginModal = ({ onClose, onSwitchToRegister }: LoginModalProps) => {
         {/* Form */}
         <div className="p-6">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+            <p className="text-sm leading-6 text-gray-600">{t('auth.signInSubtitle')}</p>
             <div>
               <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
                 {t('auth.email')}
@@ -102,8 +103,8 @@ const LoginModal = ({ onClose, onSwitchToRegister }: LoginModalProps) => {
             </div>
 
             <div className="text-right">
-              <a href="#" className="text-sm text-blue-600 hover:text-blue-800">
-                {t('auth.forgotPassword')}
+              <a href="/privacy#account" className="text-sm text-blue-600 hover:text-blue-800">
+                {t('privacy.link')}
               </a>
             </div>
 
@@ -143,7 +144,7 @@ const LoginModal = ({ onClose, onSwitchToRegister }: LoginModalProps) => {
             </p>
             <p>
               {t('auth.needHelp')}{' '}
-              <a href="#" className="text-blue-600 hover:text-blue-800 font-medium">
+              <a href="/help" className="text-blue-600 hover:text-blue-800 font-medium">
                 {t('auth.contactSupport')}
               </a>
             </p>

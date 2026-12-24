@@ -15,7 +15,7 @@
     "alreadyRegistered": "Zaten kayıtlı mısınız?",
     "dontHaveAccount": "Hesabınız yok mu?",
     "needHelp": "Yardıma mı ihtiyacınız var?",
-    "contactSupport": "Desteğe başvurun",
+    "contactSupport": "Yardım",
     "loginFailed": "Giriş başarısız oldu. Lütfen tekrar deneyin.",
     "registrationFailed": "Kayıt başarısız oldu. Lütfen tekrar deneyin.",
     "invalidCredentials": "Geçersiz e-posta veya şifre",
@@ -32,9 +32,9 @@
     "enterName": "Adınızı girin",
     "confirmYourPassword": "Şifrenizi onaylayın",
     "signInTitle": "Hesabınızda oturum açın",
-    "signInSubtitle": "Markdown'nizi kolaylıkla PDF'ye dönüştürün",
+    "signInSubtitle": "Şu anda bulut senkronizasyonu yok: Yerel belgeler cihazlar veya tarayıcılar arasında paylaşılmıyor. Oturum açma, hesap özellikleri için kullanılır ve yerel taslaklarınızı yüklemez.",
     "registerTitle": "Hesabınızı oluşturun",
-    "registerSubtitle": "Markdown'nizi PDF'ye dönüştürmeye başlayın"
+    "registerSubtitle": "Şu anda bulut senkronizasyonu yok: Yerel belgeler cihazlar veya tarayıcılar arasında paylaşılmıyor. Oturum açma, hesap özellikleri için kullanılır ve yerel taslaklarınızı yüklemez."
   },
   "editor": {
     "row": "Satır",
@@ -91,7 +91,7 @@
     "pasteImageFailed": "Yapıştırılan resim okunamadı."
   },
   "documents": {
-    "subtitle": "Yerel Markdown düzenleyici",
+    "subtitle": "Fikirlerini yaz, düşünce akışını gör.",
     "newDocument": "Yeni Markdown doküman",
     "localDocuments": "Yerel belgeler",
     "untitled": "Başlıksız belge",
@@ -134,8 +134,8 @@
     "diagramError": "Bu Mermaid diyagramı işlenemedi."
   },
   "meta": {
-    "title": "Markdown ila PDF Dönüştürücü – Ücretsiz Çevrimiçi Araç",
-    "description": "Ücretsiz çevrimiçi Markdown ila PDF dönüştürücü. Markdown dosyalarınızı doğrudan tarayıcınızda temiz PDF dosyalarına dönüştürün; kaydolmanıza gerek yok."
+    "title": "Markdown to PDF | Fikirlerini yaz, düşünce akışını gör.",
+    "description": "Fikirlerini yaz, düşünce akışını gör. Editör → Zihin haritası → Slaytlar → Önizleme. PDF dosyaları tarayıcınızda oluşturulur; belge içeriği dönüştürme için sunucuya yüklenmedi."
   },
   "stats": {
     "title": "Site istatistikleri",
@@ -163,10 +163,10 @@
     "intro": "Temel kullanım, yerel veri depolama, güvenlik ve gizlilik hakkında bilmeniz gereken her şey.",
     "quickStart": {
       "title": "Hızlı başlangıç",
-      "step1": "Düzenleyiciye Markdown yazın veya yapıştırın. Araç çubuğu; başlıkları, kalın metinleri, listeleri, bağlantıları, formülleri ve daha fazlasını ekler.",
+      "step1": "Yeni Markdown doküman · Markdown dosyasını yeni belge olarak yükleyin (.md, .markdown, .txt)",
       "step2": "Kod vurgulama, KaTeX matematiği, Mermaid diyagramları, tablolar ve görev listeleri dahil olmak üzere oluşturulan sonucu görmek için Önizleme'ye tıklayın.",
-      "step3": "PDF'yi İndir'e tıklayın, kağıt boyutu ve yazı tipleri gibi dışa aktarma ayarlarını seçin ve ardından PDF'yi indirin.",
-      "step4": "Belgeleri oluşturmak, yeniden adlandırmak, aralarında geçiş yapmak ve silmek için kenar çubuğunu kullanın. Ayrıca yerel .md dosyalarını da yükleyebilirsiniz."
+      "step3": "PDF indir — PDF dosyaları tarayıcınızda oluşturulur; belge içeriği dönüştürme için sunucuya yüklenmedi.",
+      "step4": "Yerel belgeler → Tüm Markdown'ları dışa aktar — Tüm belgeleri bir ZIP arşivinde Markdown dosyaları olarak indirin."
     },
     "localData": {
       "title": "Verileriniz bu tarayıcıda kalır",
@@ -177,7 +177,7 @@
     "security": {
       "title": "Güvenlik ve gizlilik",
       "sanitize": "Önizlemedeki satır içi HTML, bir izin verilenler listesiyle arındırılmıştır; komut dosyaları, etkinlik özellikleri ve javascript: bağlantılar kaldırılır.",
-      "privacy": "Site istatistikleri anonim toplamlardır. Hiçbir Markdown içeriği toplanmaz, ziyaretçi kimlikleri hesaplara bağlanmaz ve Do Not Track'ye saygı gösterilir. Ayrıntılar için Site istatistiklerine bakın.",
+      "privacy": "Bu site tarafından toplanan anonim istatistikler. Hiçbir kişisel veri saklanmaz.",
       "account": "Paylaşılan bir cihazda oturumunuzu açık tutmayın ve belgelere veya filigranlara parola koymayın. Dışa aktarılan PDF'ler, yapılandırdığınız filigran metnini içerir; bu nedenle paylaşmadan önce bunları inceleyin.",
       "pdf": "PDF dosyaları tarayıcınızda oluşturulur; belge içeriği dönüştürme için sunucuya yüklenmedi."
     },
@@ -186,12 +186,22 @@
       "q1": "Otomatik kaydetme ne zaman gerçekleşir?",
       "a1": "Yazmayı bıraktıktan yaklaşık 400 ms sonra. Belgeleri değiştirdiğinizde veya sayfayı gizlediğinizde veya kapattığınızda da içerik kaydedilir.",
       "q2": "Dışa aktarılan PDF'lerde neden boş alan veya kesme başlıkları var?",
-      "a2": "Dışa aktarma ayarlarında sayfalandırmayı ve yazı tiplerini ayarlayın ve dışa aktarmadan önce uzun kod bloklarını, tabloları ve Mermaid diyagramlarını önizleyin.",
+      "a2": "Önizlemede geniş tabloları, resimleri ve uzun kod satırlarını kontrol et. Bölüp yeniden dışa aktar.",
       "q3": "Oturum açtıktan sonra neden filigran görünüyor?",
       "a3": "Oturum açan kullanıcılar, kullanıcı adlarıyla birlikte varsayılan bir filigran alır. Filigran ayarlarında metni veya opaklığı değiştirebilir veya kapatabilirsiniz. Değiştirilmeden bırakılırsa, oturum kapatıldığında otomatik filigran kaldırılır.",
       "q4": "Site istatistikleri ne toplar?",
-      "a4": "Yalnızca toplu sayfa görünümleri, benzersiz ziyaretçiler, PDF dışa aktarmaları ve yeni belgeler. Hiçbir belge içeriği kaydedilmez. Canlı kontrol paneli için Site istatistikleri sayfasını ziyaret edin."
-    }
+      "a4": "Bu site tarafından toplanan anonim istatistikler. Hiçbir kişisel veri saklanmaz."
+    },
+    "viewTip": "İki yolu tek bir Markdown notuna yaz, zihin haritasında karşılaştır ve slaytlarla birlikte tartış.",
+    "mapGuide": "Belgenin başlıklarından ve listelerinden oluşturulmuştur. Bir düğümü seçmek için üzerine tıklayın, düzenlemek için çift tıklayın; kaydırmak için sürükleyin, yakınlaştırmak için kaydırın, bir dalı katlamak için daireye tıklayın.",
+    "slideGuide": "Bu belgeyi slaytlara dönüştür ve sunumu başlat",
+    "pdfGuide": "PDF dosyaları tarayıcınızda oluşturulur; belge içeriği dönüştürme için sunucuya yüklenmedi.",
+    "tools": "Biçimlendirme ve sayfalar",
+    "drawGuide": "Çizim, imlecin bulunduğu yere PNG görüntüsü olarak eklenecektir.",
+    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "studioGuide": "Sadece bir bölüm seçsen de web-lmstudio sekmesi belgenin tamamını alır. Model açıkken mesajlar ve bağlam ayarladığın hizmete gönderilir.",
+    "syntaxGuide": "Markdown · KaTeX · Mermaid",
+    "guideLink": "Markdown’dan PDF’ye kılavuz"
   },
   "terms": {
     "link": "Hizmet Şartları",
@@ -202,7 +212,7 @@
     "sections": {
       "service": {
         "title": "Hizmet",
-        "body": "Bu web sitesi Markdown'yi düzenlemek, önizlemek ve PDF olarak dışa aktarmak için çevrimiçi araçlar sağlar. Hizmet \"olduğu gibi\" ve \"mevcut olduğu şekilde\" sağlanmaktadır ve kesintiye uğrayabilir, hatalar içerebilir veya değişebilir."
+        "body": "Editör → Zihin haritası → Slaytlar → Önizleme → PDF. Bu web sitesi Markdown'yi düzenlemek, önizlemek ve PDF olarak dışa aktarmak için çevrimiçi araçlar sağlar. Hizmet \"olduğu gibi\" ve \"mevcut olduğu şekilde\" sağlanmaktadır ve kesintiye uğrayabilir, hatalar içerebilir veya değişebilir."
       },
       "account": {
         "title": "Hesaplar",
@@ -222,7 +232,7 @@
       },
       "privacy": {
         "title": "Gizlilik ve istatistikler",
-        "body": "Hizmeti geliştirmek için anonim toplu olayları (sayfa görüntülemeleri, benzersiz ziyaretçiler, PDF dışa aktarmaları ve yeni belgeler) kaydediyoruz. İstatistik olayları yalnızca rastgele bir yerel ziyaretçi kimliğini, yolunu ve olay türünü içerir; IP adreslerini, hesap bilgilerini veya belge içeriğini içermezler. Ayrıntılar için Yardım sayfasına ve Site istatistiklerine bakın."
+        "body": "Bu site tarafından toplanan anonim istatistikler. Hiçbir kişisel veri saklanmaz. Sadece bir bölüm seçsen de web-lmstudio sekmesi belgenin tamamını alır. Model açıkken mesajlar ve bağlam ayarladığın hizmete gönderilir."
       },
       "disclaimer": {
         "title": "Sorumluluk reddi beyanı",
@@ -262,7 +272,7 @@
       },
       "use": {
         "title": "Verileri nasıl kullanıyoruz?",
-        "body": "Belgelerinizi veya diğer kullanıcı verilerinizi yüklemeyiz. Sunucu şu anda yalnızca kaydolma, oturum açma ve hesap kimlik doğrulamasını ve bu politikada açıklanan anonim kullanım olaylarını işler. Belge düzenleme, önizleme, PDF oluşturma ve diğer tüm veri işlemleri tarayıcınızda yerel olarak gerçekleşir. Hesap verileri yalnızca kimlik doğrulama ve hesap yönetimi için, anonim istatistikler ise yalnızca kullanımı anlamak için kullanılır. Bu verileri reklam, profil oluşturma veya otomatik kararlar için kullanmayız."
+        "body": "PDF dosyaları tarayıcınızda oluşturulur; belge içeriği dönüştürme için sunucuya yüklenmedi. Sadece bir bölüm seçsen de web-lmstudio sekmesi belgenin tamamını alır. Model açıkken mesajlar ve bağlam ayarladığın hizmete gönderilir."
       },
       "sharing": {
         "title": "Paylaşma ve açıklama",
@@ -305,7 +315,7 @@
     "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
-    "slogan": "Yerel olarak çalışır. Yapay zekâ yok. Burası sizin düşünme alanınız.",
+    "slogan": "Fikirlerini yaz, düşünce akışını gör.",
     "feedback": "问题反馈-盗愚斎"
   },
   "offline": {
@@ -378,7 +388,7 @@
   },
   "webLmStudio": {
     "link": "Collaborate in web-lmstudio",
-    "linkTitle": "Open the selected text (or the whole document) in web-lmstudio and bring the result back to the editor",
+    "linkTitle": "Sadece bir bölüm seçsen de web-lmstudio sekmesi belgenin tamamını alır. Model açıkken mesajlar ve bağlam ayarladığın hizmete gönderilir.",
     "empty": "The current document is empty — there is no text to collaborate on.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
     "appliedReplace": "Replaced the text with the web-lmstudio reply.",
@@ -438,5 +448,20 @@
     "canvasLoading": "Loading sheet editor…",
     "canvasLoadFailed": "Could not load the sheet editor.",
     "loadUnavailable": "The sheet editor could not be loaded. If you are offline, open this sheet once while online so the editor can be cached."
+  },
+  "brand": {
+    "link": "Hakkında",
+    "principle": "Düşünce akışını görmek daha bilinçli kararlar almayı sağlar.",
+    "statement": "Yapay zekâ her an yanıt verebilse de fikirlerimizi yazmak, farklı bakış açılarını görmek ve kendi kararımızı vermek için hâlâ bir yere ihtiyacımız var.",
+    "start": "Yazmaya başla",
+    "views": "Tek not, dört görünüm",
+    "tryExample": "Bu örnekten belge oluştur",
+    "question": "Göle hangi yoldan gidelim?",
+    "hill": "Tepenin üzerinden",
+    "steps": "20 dakika, merdivenli",
+    "river": "Nehir boyunca",
+    "flat": "30 dakika, dümdüz",
+    "story": "Kestirmeden gidecektik. Biri “Bebek arabasını merdivenden nasıl indireceğiz?” diye sordu. On dakika fazla yürümeye değerdi.",
+    "explain": "İki yolu tek bir Markdown notuna yaz, zihin haritasında karşılaştır ve slaytlarla birlikte tartış."
   }
 }

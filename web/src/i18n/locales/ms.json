@@ -15,7 +15,7 @@
     "alreadyRegistered": "Sudah mendaftar?",
     "dontHaveAccount": "Tiada akaun?",
     "needHelp": "Perlukan bantuan?",
-    "contactSupport": "Hubungi sokongan",
+    "contactSupport": "Bantuan",
     "loginFailed": "Log masuk gagal. Sila cuba lagi.",
     "registrationFailed": "Pendaftaran gagal. Sila cuba lagi.",
     "invalidCredentials": "E-mel atau kata laluan tidak sah",
@@ -32,9 +32,9 @@
     "enterName": "Masukkan nama anda",
     "confirmYourPassword": "Sahkan kata laluan anda",
     "signInTitle": "Log masuk ke akaun anda",
-    "signInSubtitle": "Tukarkan Markdown anda kepada PDF dengan mudah",
+    "signInSubtitle": "Tiada penyegerakan awan pada masa ini: dokumen tempatan tidak dikongsi antara peranti atau penyemak imbas. Log masuk digunakan untuk ciri akaun dan tidak memuat naik draf setempat anda.",
     "registerTitle": "Buat akaun anda",
-    "registerSubtitle": "Mula menukar Markdown anda kepada PDF"
+    "registerSubtitle": "Tiada penyegerakan awan pada masa ini: dokumen tempatan tidak dikongsi antara peranti atau penyemak imbas. Log masuk digunakan untuk ciri akaun dan tidak memuat naik draf setempat anda."
   },
   "editor": {
     "row": "Baris",
@@ -91,7 +91,7 @@
     "pasteImageFailed": "Tidak dapat membaca imej yang ditampal."
   },
   "documents": {
-    "subtitle": "Editor Markdown tempatan",
+    "subtitle": "Catat idea, lihat aliran fikiran anda.",
     "newDocument": "Dokumen Markdown baharu",
     "localDocuments": "Dokumen tempatan",
     "untitled": "Dokumen tanpa tajuk",
@@ -134,8 +134,8 @@
     "diagramError": "Tidak dapat memaparkan rajah Mermaid ini."
   },
   "meta": {
-    "title": "Markdown hingga PDF Penukar – Alat Dalam Talian Percuma",
-    "description": "Penukar Markdown hingga PDF dalam talian percuma. Tukar Markdown fail anda menjadi PDFs bersih terus dalam penyemak imbas anda — tiada pendaftaran diperlukan."
+    "title": "Markdown to PDF | Catat idea, lihat aliran fikiran anda.",
+    "description": "Catat idea, lihat aliran fikiran anda. Editor → Peta minda → Slaid → Pratonton. Fail PDF dijana dalam penyemak imbas anda; kandungan dokumen tidak dimuat naik ke pelayan untuk penukaran."
   },
   "stats": {
     "title": "Statistik tapak",
@@ -163,10 +163,10 @@
     "intro": "Semua yang anda perlu tahu tentang penggunaan asas, penyimpanan data tempatan, keselamatan dan privasi.",
     "quickStart": {
       "title": "Permulaan cepat",
-      "step1": "Taip atau tampal Markdown dalam editor. Bar alat memasukkan tajuk, teks tebal, senarai, pautan, formula dan banyak lagi.",
+      "step1": "Dokumen Markdown baharu · Muat naik fail Markdown sebagai dokumen baharu (.md, .markdown, .txt)",
       "step2": "Klik Pratonton untuk melihat hasil yang diberikan, termasuk penyerlahan kod, matematik KaTeX, gambar rajah Mermaid, jadual dan senarai tugas.",
-      "step3": "Klik Muat Turun PDF, pilih tetapan eksport seperti saiz kertas dan fon, kemudian muat turun PDF.",
-      "step4": "Gunakan bar sisi untuk mencipta, menamakan semula, bertukar antara dan memadam dokumen. Anda juga boleh memuat naik fail .md setempat."
+      "step3": "Muat turun PDF — Fail PDF dijana dalam penyemak imbas anda; kandungan dokumen tidak dimuat naik ke pelayan untuk penukaran.",
+      "step4": "Dokumen tempatan → Eksport semua Markdown — Muat turun semua dokumen sebagai fail Markdown dalam arkib ZIP."
     },
     "localData": {
       "title": "Data anda kekal dalam penyemak imbas ini",
@@ -177,7 +177,7 @@
     "security": {
       "title": "Keselamatan dan privasi",
       "sanitize": "HTML sebaris dalam pratonton dibersihkan dengan senarai yang dibenarkan; skrip, atribut acara dan javascript: pautan dialih keluar.",
-      "privacy": "Statistik tapak ialah agregat tanpa nama. Tiada kandungan Markdown dikumpulkan, ID pelawat tidak dipautkan ke akaun dan Do Not Track dihormati. Lihat statistik tapak untuk butiran.",
+      "privacy": "Statistik tanpa nama yang dikumpul oleh tapak ini. Tiada data peribadi disimpan.",
       "account": "Jangan kekal log masuk pada peranti yang dikongsi dan jangan letak kata laluan dalam dokumen atau tera air. PDF yang dieksport termasuk teks tera air yang anda konfigurasikan, jadi semaknya sebelum berkongsi.",
       "pdf": "Fail PDF dijana dalam penyemak imbas anda; kandungan dokumen tidak dimuat naik ke pelayan untuk penukaran."
     },
@@ -186,12 +186,22 @@
       "q1": "Bilakah autosimpan berlaku?",
       "a1": "Kira-kira 400 ms selepas anda berhenti menaip. Kandungan juga disimpan apabila anda menukar dokumen atau menyembunyikan atau menutup halaman.",
       "q2": "Mengapakah PDF yang dieksport mempunyai ruang kosong atau tajuk terputus?",
-      "a2": "Laraskan penomboran dan fon dalam tetapan eksport, dan pratonton blok kod panjang, jadual dan gambar rajah Mermaid sebelum mengeksport.",
+      "a2": "Semak jadual lebar, gambar dan baris kod panjang dalam pratonton. Pecahkan kandungan dan eksport semula.",
       "q3": "Mengapakah terdapat tera air selepas log masuk?",
       "a3": "Pengguna yang dilog masuk mendapat tera air lalai dengan nama pengguna mereka. Anda boleh menukar teks, kelegapan atau mematikannya dalam tetapan Tera Air. Jika dibiarkan tanpa diubah suai, tera air automatik akan dialih keluar semasa log keluar.",
       "q4": "Apakah yang dikumpulkan oleh statistik tapak?",
-      "a4": "Hanya paparan halaman agregat, pelawat unik, eksport PDF dan dokumen baharu. Tiada kandungan dokumen direkodkan. Lawati halaman statistik tapak untuk papan pemuka langsung."
-    }
+      "a4": "Statistik tanpa nama yang dikumpul oleh tapak ini. Tiada data peribadi disimpan."
+    },
+    "viewTip": "Tulis kedua-dua laluan dalam satu nota Markdown, bandingkan pada peta minda dan bincangkan melalui slaid.",
+    "mapGuide": "Dijana daripada tajuk dan senarai dokumen. Klik nod untuk memilihnya, klik dua kali untuk mengedit; seret untuk mengalihkan, tatal untuk zum, klik bulatan untuk melipat cabang.",
+    "slideGuide": "Tukar dokumen ini kepada slaid dan mula membentangkan",
+    "pdfGuide": "Fail PDF dijana dalam penyemak imbas anda; kandungan dokumen tidak dimuat naik ke pelayan untuk penukaran.",
+    "tools": "Format dan helaian",
+    "drawGuide": "Lukisan akan dimasukkan sebagai imej PNG pada kursor.",
+    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "studioGuide": "Tab web-lmstudio menerima seluruh dokumen walaupun hanya sebahagian dipilih. Apabila model aktif, mesej dan konteks dihantar ke perkhidmatan yang ditetapkan.",
+    "syntaxGuide": "Markdown · KaTeX · Mermaid",
+    "guideLink": "Panduan Markdown ke PDF"
   },
   "terms": {
     "link": "Syarat Perkhidmatan",
@@ -202,7 +212,7 @@
     "sections": {
       "service": {
         "title": "Perkhidmatan",
-        "body": "Laman web ini menyediakan alatan dalam talian untuk mengedit Markdown, melihatnya dan mengeksportnya sebagai PDF. Perkhidmatan ini disediakan atas dasar \"seadanya\" dan \"sebagaimana tersedia\" dan mungkin terganggu, mengandungi ralat, atau perubahan."
+        "body": "Editor → Peta minda → Slaid → Pratonton → PDF. Laman web ini menyediakan alatan dalam talian untuk mengedit Markdown, melihatnya dan mengeksportnya sebagai PDF. Perkhidmatan ini disediakan atas dasar \"seadanya\" dan \"sebagaimana tersedia\" dan mungkin terganggu, mengandungi ralat, atau perubahan."
       },
       "account": {
         "title": "Akaun",
@@ -222,7 +232,7 @@
       },
       "privacy": {
         "title": "Privasi dan statistik",
-        "body": "Untuk meningkatkan perkhidmatan, kami merekodkan acara agregat tanpa nama (paparan halaman, pelawat unik, eksport PDF dan dokumen baharu). Peristiwa statistik mengandungi hanya ID pelawat setempat rawak, laluan dan jenis acara; ia tidak termasuk alamat IP, maklumat akaun atau kandungan dokumen. Lihat halaman Bantuan dan statistik tapak untuk mendapatkan butiran."
+        "body": "Statistik tanpa nama yang dikumpul oleh tapak ini. Tiada data peribadi disimpan. Tab web-lmstudio menerima seluruh dokumen walaupun hanya sebahagian dipilih. Apabila model aktif, mesej dan konteks dihantar ke perkhidmatan yang ditetapkan."
       },
       "disclaimer": {
         "title": "Penafian",
@@ -262,7 +272,7 @@
       },
       "use": {
         "title": "Cara kami menggunakan data",
-        "body": "Kami tidak memuat naik dokumen anda atau data pengguna lain. Pada masa ini pelayan hanya memproses pendaftaran, log masuk dan pengesahan akaun, serta peristiwa penggunaan tanpa nama yang diterangkan dalam dasar ini. Penyuntingan dokumen, pratonton, penjanaan PDF dan semua operasi data lain dilakukan secara setempat dalam pelayar anda. Data akaun hanya digunakan untuk pengesahan dan pengurusan akaun, manakala statistik tanpa nama hanya untuk memahami penggunaan. Kami tidak menggunakan data ini untuk pengiklanan, pemprofilan atau keputusan automatik."
+        "body": "Fail PDF dijana dalam penyemak imbas anda; kandungan dokumen tidak dimuat naik ke pelayan untuk penukaran. Tab web-lmstudio menerima seluruh dokumen walaupun hanya sebahagian dipilih. Apabila model aktif, mesej dan konteks dihantar ke perkhidmatan yang ditetapkan."
       },
       "sharing": {
         "title": "Perkongsian dan pendedahan",
@@ -305,7 +315,7 @@
     "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
-    "slogan": "Berjalan secara setempat. Tiada AI. Ini ruang pemikiran anda.",
+    "slogan": "Catat idea, lihat aliran fikiran anda.",
     "feedback": "问题反馈-盗愚斎"
   },
   "offline": {
@@ -378,7 +388,7 @@
   },
   "webLmStudio": {
     "link": "Collaborate in web-lmstudio",
-    "linkTitle": "Open the selected text (or the whole document) in web-lmstudio and bring the result back to the editor",
+    "linkTitle": "Tab web-lmstudio menerima seluruh dokumen walaupun hanya sebahagian dipilih. Apabila model aktif, mesej dan konteks dihantar ke perkhidmatan yang ditetapkan.",
     "empty": "The current document is empty — there is no text to collaborate on.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
     "appliedReplace": "Replaced the text with the web-lmstudio reply.",
@@ -438,5 +448,20 @@
     "canvasLoading": "Loading sheet editor…",
     "canvasLoadFailed": "Could not load the sheet editor.",
     "loadUnavailable": "The sheet editor could not be loaded. If you are offline, open this sheet once while online so the editor can be cached."
+  },
+  "brand": {
+    "link": "Tentang kami",
+    "principle": "Memahami aliran fikiran membantu kita membuat keputusan yang berasas.",
+    "statement": "Walaupun AI mampu menjawab pada bila-bila masa, kita masih perlukan ruang untuk mencatat idea, meneliti pelbagai pandangan dan membuat pertimbangan sendiri.",
+    "start": "Mula menulis",
+    "views": "Satu nota, empat paparan",
+    "tryExample": "Cipta dokumen daripada contoh ini",
+    "question": "Ikut jalan mana ke tasik?",
+    "hill": "Merentasi bukit",
+    "steps": "20 minit, ada tangga",
+    "river": "Menyusuri sungai",
+    "flat": "30 minit, jalan rata",
+    "story": "Kami mahu mengambil jalan pintas. Seseorang bertanya, “Bagaimana hendak turunkan kereta sorong bayi melalui tangga?” Berjalan sepuluh minit lagi tiba-tiba terasa berbaloi.",
+    "explain": "Tulis kedua-dua laluan dalam satu nota Markdown, bandingkan pada peta minda dan bincangkan melalui slaid."
   }
 }

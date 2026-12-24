@@ -15,7 +15,7 @@
     "alreadyRegistered": "Schon registriert?",
     "dontHaveAccount": "Sie haben noch kein Konto?",
     "needHelp": "Brauchen Sie Hilfe?",
-    "contactSupport": "Kontaktieren Sie den Support",
+    "contactSupport": "Hilfe",
     "loginFailed": "Fehler bei der Anmeldung. Bitte versuchen Sie es erneut.",
     "registrationFailed": "Die Registrierung ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
     "invalidCredentials": "Ungültige E-Mail-Adresse oder ungültiges Passwort",
@@ -32,9 +32,9 @@
     "enterName": "Geben Sie Ihren Namen ein",
     "confirmYourPassword": "Bestätigen Sie Ihr Passwort",
     "signInTitle": "Melden Sie sich bei Ihrem Konto an",
-    "signInSubtitle": "Konvertieren Sie Ihr Markdown ganz einfach in PDF",
+    "signInSubtitle": "Derzeit gibt es keine Cloud-Synchronisierung: Lokale Dokumente werden nicht zwischen Geräten oder Browsern geteilt. Die Anmeldung wird für Kontofunktionen verwendet und lädt Ihre lokalen Entwürfe nicht hoch.",
     "registerTitle": "Erstellen Sie Ihr Konto",
-    "registerSubtitle": "Beginnen Sie mit der Konvertierung Ihres Markdown in PDF"
+    "registerSubtitle": "Derzeit gibt es keine Cloud-Synchronisierung: Lokale Dokumente werden nicht zwischen Geräten oder Browsern geteilt. Die Anmeldung wird für Kontofunktionen verwendet und lädt Ihre lokalen Entwürfe nicht hoch."
   },
   "editor": {
     "row": "Zeile",
@@ -91,7 +91,7 @@
     "pasteImageFailed": "Das eingefügte Bild konnte nicht gelesen werden."
   },
   "documents": {
-    "subtitle": "Lokaler Markdown-Editor",
+    "subtitle": "Ideen aufschreiben. Gedankengänge erkennen.",
     "newDocument": "Neues Markdown-Dokument",
     "localDocuments": "Lokale Dokumente",
     "untitled": "Unbenanntes Dokument",
@@ -134,8 +134,8 @@
     "diagramError": "Dieses Mermaid-Diagramm konnte nicht gerendert werden."
   },
   "meta": {
-    "title": "Markdown zu PDF Konverter – Kostenloses Online-Tool",
-    "description": "Kostenloser Online-Konverter von Markdown zu PDF. Verwandeln Sie Ihre Markdown-Dateien direkt in Ihrem Browser in saubere PDFs – keine Anmeldung erforderlich."
+    "title": "Markdown to PDF | Ideen aufschreiben. Gedankengänge erkennen.",
+    "description": "Ideen aufschreiben. Gedankengänge erkennen. Editor → Mindmap → Folien → Vorschau. PDF-Dateien werden in Ihrem Browser generiert; Der Dokumentinhalt wird nicht zur Konvertierung auf den Server hochgeladen."
   },
   "stats": {
     "title": "Website-Statistiken",
@@ -163,10 +163,10 @@
     "intro": "Alles, was Sie über grundlegende Nutzung, lokale Datenspeicherung, Sicherheit und Datenschutz wissen müssen.",
     "quickStart": {
       "title": "Schnellstart",
-      "step1": "Geben oder fügen Sie Markdown in den Editor ein. Die Symbolleiste fügt Überschriften, fetten Text, Listen, Links, Formeln und mehr ein.",
+      "step1": "Neues Markdown-Dokument · Laden Sie eine Markdown-Datei als neues Dokument hoch (.md, .markdown, .txt)",
       "step2": "Klicken Sie auf „Vorschau“, um das gerenderte Ergebnis anzuzeigen, einschließlich Code-Hervorhebung, KaTeX-Mathematik, Mermaid-Diagrammen, Tabellen und Aufgabenlisten.",
-      "step3": "Klicken Sie auf PDF herunterladen, wählen Sie Exporteinstellungen wie Papiergröße und Schriftarten und laden Sie dann PDF herunter.",
-      "step4": "Verwenden Sie die Seitenleiste, um Dokumente zu erstellen, umzubenennen, zwischen ihnen zu wechseln und sie zu löschen. Sie können auch lokale .md-Dateien hochladen."
+      "step3": "PDF herunterladen — PDF-Dateien werden in Ihrem Browser generiert; Der Dokumentinhalt wird nicht zur Konvertierung auf den Server hochgeladen.",
+      "step4": "Lokale Dokumente → Alle Markdown-Dateien exportieren — Laden Sie alle Dokumente als Markdown-Dateien in einem ZIP-Archiv herunter."
     },
     "localData": {
       "title": "Ihre Daten bleiben in diesem Browser",
@@ -177,7 +177,7 @@
     "security": {
       "title": "Sicherheit und Privatsphäre",
       "sanitize": "Inline-HTML in der Vorschau wird mit einer Zulassungsliste bereinigt; Skripte, Ereignisattribute und Javascript: Links werden entfernt.",
-      "privacy": "Site-Statistiken sind anonyme Aggregate. Es werden keine Markdown-Inhalte erfasst, Besucher-IDs werden nicht mit Konten verknüpft und Do Not Track wird respektiert. Weitere Informationen finden Sie unter Site-Statistiken.",
+      "privacy": "Anonyme Statistik dieser Website. Es werden keine personenbezogenen Daten gespeichert.",
       "account": "Bleiben Sie nicht auf einem gemeinsam genutzten Gerät angemeldet und fügen Sie keine Passwörter in Dokumente oder Wasserzeichen ein. Exportierte PDFs enthalten den von Ihnen konfigurierten Wasserzeichentext. Überprüfen Sie ihn daher vor der Freigabe.",
       "pdf": "PDF-Dateien werden in Ihrem Browser generiert; Der Dokumentinhalt wird nicht zur Konvertierung auf den Server hochgeladen."
     },
@@ -186,12 +186,22 @@
       "q1": "Wann erfolgt die automatische Speicherung?",
       "a1": "Ungefähr 400 ms, nachdem Sie mit der Eingabe aufgehört haben. Der Inhalt wird auch gespeichert, wenn Sie Dokumente wechseln oder die Seite ausblenden oder schließen.",
       "q2": "Warum haben exportierte PDFs Leerzeichen oder abgeschnittene Überschriften?",
-      "a2": "Passen Sie Paginierung und Schriftarten in den Exporteinstellungen an und zeigen Sie vor dem Export eine Vorschau langer Codeblöcke, Tabellen und Mermaid-Diagramme an.",
+      "a2": "Prüfe breite Tabellen, Bilder und Codezeilen in der Vorschau. Teile sie vor dem nächsten Export auf.",
       "q3": "Warum gibt es nach der Anmeldung ein Wasserzeichen?",
       "a3": "Angemeldete Benutzer erhalten ein Standardwasserzeichen mit ihrem Benutzernamen. Sie können den Text und die Deckkraft ändern oder sie in den Wasserzeicheneinstellungen deaktivieren. Wenn keine Änderungen vorgenommen werden, wird das automatische Wasserzeichen beim Abmelden entfernt.",
       "q4": "Was erfasst die Website-Statistik?",
-      "a4": "Nur aggregierte Seitenaufrufe, einzelne Besucher, PDF-Exporte und neue Dokumente. Es werden keine Dokumentinhalte erfasst. Besuchen Sie die Seite „Site-Statistiken“ für das Live-Dashboard."
-    }
+      "a4": "Anonyme Statistik dieser Website. Es werden keine personenbezogenen Daten gespeichert."
+    },
+    "viewTip": "Notiere beide Wege in Markdown. Vergleiche sie in der Mindmap und besprecht die Folien gemeinsam.",
+    "mapGuide": "Aus den Überschriften und Listen des Dokuments generiert. Klicken Sie auf einen Knoten, um ihn auszuwählen, und doppelklicken Sie, um ihn zu bearbeiten. Ziehen Sie, um zu schwenken, scrollen Sie, um zu zoomen, und klicken Sie auf den Kreis, um einen Zweig einzuklappen.",
+    "slideGuide": "Dieses Dokument in Folien umwandeln und die Präsentation starten",
+    "pdfGuide": "PDF-Dateien werden in Ihrem Browser generiert; Der Dokumentinhalt wird nicht zur Konvertierung auf den Server hochgeladen.",
+    "tools": "Formatierung und Arbeitsblätter",
+    "drawGuide": "Die Zeichnung wird als PNG-Bild an der Cursorposition eingefügt.",
+    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "studioGuide": "Der Tab web-lmstudio erhält auch bei einer Auswahl das ganze Dokument. Bei aktiviertem Modell werden Nachrichten und Kontext an den eingestellten Dienst gesendet.",
+    "syntaxGuide": "Markdown · KaTeX · Mermaid",
+    "guideLink": "Anleitung für Markdown zu PDF"
   },
   "terms": {
     "link": "Nutzungsbedingungen",
@@ -202,7 +212,7 @@
     "sections": {
       "service": {
         "title": "Der Dienst",
-        "body": "Diese Website bietet Online-Tools zum Bearbeiten von Markdown, zur Vorschau und zum Exportieren als PDF. Der Dienst wird „wie besehen“ und „wie verfügbar“ bereitgestellt und kann unterbrochen werden, Fehler enthalten oder sich ändern."
+        "body": "Editor → Mindmap → Folien → Vorschau → PDF. Diese Website bietet Online-Tools zum Bearbeiten von Markdown, zur Vorschau und zum Exportieren als PDF. Der Dienst wird „wie besehen“ und „wie verfügbar“ bereitgestellt und kann unterbrochen werden, Fehler enthalten oder sich ändern."
       },
       "account": {
         "title": "Konten",
@@ -222,7 +232,7 @@
       },
       "privacy": {
         "title": "Datenschutz und Statistiken",
-        "body": "Um den Service zu verbessern, zeichnen wir anonyme aggregierte Ereignisse auf (Seitenaufrufe, einzelne Besucher, PDF-Exporte und neue Dokumente). Statistikereignisse enthalten nur eine zufällige lokale Besucher-ID, einen Pfad und einen Ereignistyp; Sie enthalten keine IP-Adressen, Kontoinformationen oder Dokumentinhalte. Weitere Informationen finden Sie auf der Hilfeseite und in den Site-Statistiken."
+        "body": "Anonyme Statistik dieser Website. Es werden keine personenbezogenen Daten gespeichert. Der Tab web-lmstudio erhält auch bei einer Auswahl das ganze Dokument. Bei aktiviertem Modell werden Nachrichten und Kontext an den eingestellten Dienst gesendet."
       },
       "disclaimer": {
         "title": "Haftungsausschluss",
@@ -262,7 +272,7 @@
       },
       "use": {
         "title": "Wie wir Daten verwenden",
-        "body": "Wir laden Ihre Dokumente oder andere Nutzerdaten nicht hoch. Der Server verarbeitet derzeit nur Registrierung, Anmeldung und Kontoauthentifizierung sowie die in dieser Richtlinie beschriebenen anonymen Nutzungsereignisse. Die Bearbeitung von Dokumenten, die Vorschau, die PDF-Erzeugung und alle anderen Datenvorgänge werden lokal in Ihrem Browser ausgeführt. Kontodaten verwenden wir ausschließlich für Authentifizierung und Kontoverwaltung, anonyme Statistiken nur zum Verständnis der Nutzung. Wir verwenden diese Daten nicht für Werbung, Profiling oder automatisierte Entscheidungen."
+        "body": "PDF-Dateien werden in Ihrem Browser generiert; Der Dokumentinhalt wird nicht zur Konvertierung auf den Server hochgeladen. Der Tab web-lmstudio erhält auch bei einer Auswahl das ganze Dokument. Bei aktiviertem Modell werden Nachrichten und Kontext an den eingestellten Dienst gesendet."
       },
       "sharing": {
         "title": "Teilen und Offenlegen",
@@ -305,7 +315,7 @@
     "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
-    "slogan": "Wird lokal ausgeführt. Keine KI. Dies ist Ihr Raum zum Nachdenken.",
+    "slogan": "Ideen aufschreiben. Gedankengänge erkennen.",
     "feedback": "问题反馈-盗愚斎"
   },
   "offline": {
@@ -378,7 +388,7 @@
   },
   "webLmStudio": {
     "link": "Collaborate in web-lmstudio",
-    "linkTitle": "Open the selected text (or the whole document) in web-lmstudio and bring the result back to the editor",
+    "linkTitle": "Der Tab web-lmstudio erhält auch bei einer Auswahl das ganze Dokument. Bei aktiviertem Modell werden Nachrichten und Kontext an den eingestellten Dienst gesendet.",
     "empty": "The current document is empty — there is no text to collaborate on.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
     "appliedReplace": "Replaced the text with the web-lmstudio reply.",
@@ -438,5 +448,20 @@
     "canvasLoading": "Loading sheet editor…",
     "canvasLoadFailed": "Could not load the sheet editor.",
     "loadUnavailable": "The sheet editor could not be loaded. If you are offline, open this sheet once while online so the editor can be cached."
+  },
+  "brand": {
+    "link": "Über uns",
+    "principle": "Wer Gedankengänge sieht, kann fundierter entscheiden.",
+    "statement": "Auch wenn KI jederzeit Antworten liefert, brauchen wir einen Ort, um eigene Ideen aufzuschreiben, andere Sichtweisen zu erkunden und uns ein eigenes Urteil zu bilden.",
+    "start": "Losschreiben",
+    "views": "Eine Notiz, vier Ansichten",
+    "tryExample": "Aus dem Beispiel ein Dokument erstellen",
+    "question": "Wie kommen wir zum See?",
+    "hill": "Über den Hügel",
+    "steps": "20 Minuten, mit Treppen",
+    "river": "Am Fluss entlang",
+    "flat": "30 Minuten, durchgehend eben",
+    "story": "Wir wollten die Abkürzung nehmen. Dann fragte jemand „Wie kriegen wir den Kinderwagen die Treppe runter?“ Plötzlich lohnten sich die zehn Minuten mehr.",
+    "explain": "Notiere beide Wege in Markdown. Vergleiche sie in der Mindmap und besprecht die Folien gemeinsam."
   }
 }

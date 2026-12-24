@@ -73,7 +73,9 @@ console.error = (...args) => {
 for (const route of PRERENDER_ROUTES) {
   const seo = getRouteSeo(route)
   const page = renderRoute(route)
-  let html = baseHtml
+  // The fallback instructions belong to the editor. Content routes already
+  // have their own full HTML, including their own main landmark.
+  let html = baseHtml.replace(/<noscript>\s*<main[\s\S]*?<\/main>\s*<\/noscript>/, '')
 
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(seo.title)}</title>`)
   html = replaceMeta(html, 'name', 'description', seo.description)

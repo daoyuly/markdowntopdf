@@ -15,7 +15,7 @@
     "alreadyRegistered": "이미 등록하셨나요?",
     "dontHaveAccount": "계정이 없나요?",
     "needHelp": "도움이 필요하신가요?",
-    "contactSupport": "지원팀에 문의",
+    "contactSupport": "도움말",
     "loginFailed": "로그인에 실패했습니다. 다시 시도해 주세요.",
     "registrationFailed": "등록에 실패했습니다. 다시 시도해 주세요.",
     "invalidCredentials": "잘못된 이메일 또는 비밀번호",
@@ -32,9 +32,9 @@
     "enterName": "이름을 입력하세요",
     "confirmYourPassword": "비밀번호를 확인하세요",
     "signInTitle": "귀하의 계정에 로그인하세요",
-    "signInSubtitle": "Markdown을 PDF로 쉽게 변환하세요",
+    "signInSubtitle": "현재 클라우드 동기화가 없습니다. 로컬 문서는 장치나 브라우저 간에 공유되지 않습니다. 로그인은 계정 기능에 사용되며 로컬 초안을 업로드하지 않습니다.",
     "registerTitle": "계정 만들기",
-    "registerSubtitle": "Markdown을 PDF로 변환 시작하기"
+    "registerSubtitle": "현재 클라우드 동기화가 없습니다. 로컬 문서는 장치나 브라우저 간에 공유되지 않습니다. 로그인은 계정 기능에 사용되며 로컬 초안을 업로드하지 않습니다."
   },
   "editor": {
     "row": "행",
@@ -91,7 +91,7 @@
     "pasteImageFailed": "붙여넣은 이미지를 읽을 수 없습니다."
   },
   "documents": {
-    "subtitle": "로컬 Markdown 편집기",
+    "subtitle": "생각을 적고, 생각의 흐름을 보세요.",
     "newDocument": "새로운 Markdown 문서",
     "localDocuments": "로컬 문서",
     "untitled": "제목 없는 문서",
@@ -134,8 +134,8 @@
     "diagramError": "이 Mermaid 다이어그램을 렌더링할 수 없습니다."
   },
   "meta": {
-    "title": "Markdown - PDF 변환기 – 무료 온라인 도구",
-    "description": "무료 온라인 Markdown - PDF 변환기. Markdown 파일을 브라우저에서 직접 깔끔한 PDF 파일로 변환하세요. 가입이 필요하지 않습니다."
+    "title": "Markdown to PDF | 생각을 적고, 생각의 흐름을 보세요.",
+    "description": "생각을 적고, 생각의 흐름을 보세요. 편집기 → 마인드맵 → 슬라이드 → 미리보기. PDF 파일은 브라우저에서 생성됩니다. 문서 내용은 변환을 위해 서버에 업로드되지 않습니다."
   },
   "stats": {
     "title": "사이트 통계",
@@ -163,10 +163,10 @@
     "intro": "기본 사용법, 로컬 데이터 저장, 보안 및 개인 정보 보호에 대해 알아야 할 모든 것입니다.",
     "quickStart": {
       "title": "빠른 시작",
-      "step1": "편집기에 Markdown를 입력하거나 붙여넣습니다. 도구 모음에는 제목, 굵은 텍스트, 목록, 링크, 공식 등이 삽입됩니다.",
+      "step1": "새로운 Markdown 문서 · Markdown 파일을 새 문서로 업로드 (.md, .markdown, .txt)",
       "step2": "코드 강조 표시, KaTeX 수학, Mermaid 다이어그램, 테이블 및 작업 목록을 포함하여 렌더링된 결과를 보려면 미리보기를 클릭하세요.",
-      "step3": "PDF 다운로드를 클릭하고 용지 크기 및 글꼴과 같은 내보내기 설정을 선택한 다음 PDF를 다운로드합니다.",
-      "step4": "사이드바를 사용하여 문서를 생성하고, 이름을 바꾸고, 전환하고, 삭제할 수 있습니다. 로컬 .md 파일을 업로드할 수도 있습니다."
+      "step3": "PDF 다운로드 — PDF 파일은 브라우저에서 생성됩니다. 문서 내용은 변환을 위해 서버에 업로드되지 않습니다.",
+      "step4": "로컬 문서 → 모든 마크다운 내보내기 — 모든 문서를 ZIP 아카이브의 마크다운 파일로 다운로드합니다."
     },
     "localData": {
       "title": "귀하의 데이터는 이 브라우저에 유지됩니다",
@@ -177,7 +177,7 @@
     "security": {
       "title": "보안 및 개인 정보 보호",
       "sanitize": "미리보기의 인라인 HTML은 허용 목록을 통해 삭제됩니다. 스크립트, 이벤트 속성 및 자바스크립트: 링크가 제거됩니다.",
-      "privacy": "사이트 통계는 익명으로 집계됩니다. Markdown 콘텐츠는 수집되지 않으며 방문자 ID는 계정에 연결되지 않으며 Do Not Track가 존중됩니다. 자세한 내용은 사이트 통계를 참조하세요.",
+      "privacy": "이 사이트에서 수집하는 익명 통계입니다. 개인 데이터는 저장되지 않습니다.",
       "account": "공유 장치에 로그인 상태를 유지하지 말고, 문서나 워터마크에 비밀번호를 입력하지 마세요. 내보낸 PDF에는 구성한 워터마크 텍스트가 포함되어 있으므로 공유하기 전에 검토하세요.",
       "pdf": "PDF 파일은 브라우저에서 생성됩니다. 문서 내용은 변환을 위해 서버에 업로드되지 않습니다."
     },
@@ -186,12 +186,22 @@
       "q1": "자동 저장은 언제 이루어지나요?",
       "a1": "입력을 중지한 후 약 400ms입니다. 문서를 전환하거나 페이지를 숨기거나 닫을 때도 콘텐츠가 저장됩니다.",
       "q2": "내보낸 PDF에 공백이 있거나 제목이 잘린 이유는 무엇입니까?",
-      "a2": "내보내기 설정에서 페이지 매김 및 글꼴을 조정하고 내보내기 전에 긴 코드 블록, 테이블 및 Mermaid 다이어그램을 미리 보세요.",
+      "a2": "미리보기에서 넓은 표, 큰 이미지, 긴 코드 줄을 확인하세요. 나누거나 줄인 뒤 다시 내보내세요.",
       "q3": "로그인 후 워터마크가 나타나는 이유는 무엇입니까?",
       "a3": "로그인한 사용자에게는 사용자 이름과 함께 기본 워터마크가 표시됩니다. 워터마크 설정에서 텍스트, 불투명도를 변경하거나 끌 수 있습니다. 수정하지 않은 채로 두면 로그아웃 시 자동 워터마크가 제거됩니다.",
       "q4": "사이트 통계는 무엇을 수집하나요?",
-      "a4": "집계된 페이지 보기, 고유 방문자, PDF 내보내기 및 새 문서만 해당됩니다. 문서 내용이 기록되지 않습니다. 라이브 대시보드를 보려면 사이트 통계 페이지를 방문하세요."
-    }
+      "a4": "이 사이트에서 수집하는 익명 통계입니다. 개인 데이터는 저장되지 않습니다."
+    },
+    "viewTip": "두 경로를 한 Markdown 문서에 적고 마인드맵으로 비교한 뒤 슬라이드로 함께 이야기해 보세요.",
+    "mapGuide": "문서의 제목과 목록에서 생성되었습니다. 노드를 클릭하여 선택하고, 더블 클릭하여 편집합니다. 드래그하여 팬하고, 스크롤하여 확대/축소하고, 원을 클릭하여 브랜치를 접습니다.",
+    "slideGuide": "이 문서를 슬라이드로 변환하고 발표를 시작합니다",
+    "pdfGuide": "PDF 파일은 브라우저에서 생성됩니다. 문서 내용은 변환을 위해 서버에 업로드되지 않습니다.",
+    "tools": "서식 및 시트",
+    "drawGuide": "그림은 커서 위치에 PNG 이미지로 삽입됩니다.",
+    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "studioGuide": "일부만 선택해도 web-lmstudio 탭에는 전체 문서가 전달됩니다. 모델을 활성화하고 메시지를 보내면 대화와 관련 맥락이 설정한 서비스로 전송됩니다.",
+    "syntaxGuide": "Markdown · KaTeX · Mermaid",
+    "guideLink": "Markdown을 PDF로 변환하는 방법"
   },
   "terms": {
     "link": "서비스 약관",
@@ -202,7 +212,7 @@
     "sections": {
       "service": {
         "title": "서비스",
-        "body": "이 웹사이트는 Markdown를 편집하고 미리 보고 PDF로 내보내기 위한 온라인 도구를 제공합니다. 서비스는 \"있는 그대로\" 및 \"사용 가능한 대로\" 제공되며 중단되거나 오류가 포함되거나 변경될 수 있습니다."
+        "body": "편집기 → 마인드맵 → 슬라이드 → 미리보기 → PDF. 이 웹사이트는 Markdown를 편집하고 미리 보고 PDF로 내보내기 위한 온라인 도구를 제공합니다. 서비스는 \"있는 그대로\" 및 \"사용 가능한 대로\" 제공되며 중단되거나 오류가 포함되거나 변경될 수 있습니다."
       },
       "account": {
         "title": "계정",
@@ -222,7 +232,7 @@
       },
       "privacy": {
         "title": "개인정보 보호 및 통계",
-        "body": "서비스 개선을 위해 당사는 익명의 집계 이벤트(페이지 조회수, 고유 방문자, PDF 내보내기 및 새 문서)를 기록합니다. 통계 이벤트에는 임의의 로컬 방문자 ID, 경로 및 이벤트 유형만 포함됩니다. IP 주소, 계정 정보 또는 문서 내용은 포함되지 않습니다. 자세한 내용은 도움말 페이지와 사이트 통계를 참조하세요."
+        "body": "이 사이트에서 수집하는 익명 통계입니다. 개인 데이터는 저장되지 않습니다. 일부만 선택해도 web-lmstudio 탭에는 전체 문서가 전달됩니다. 모델을 활성화하고 메시지를 보내면 대화와 관련 맥락이 설정한 서비스로 전송됩니다."
       },
       "disclaimer": {
         "title": "부인 성명",
@@ -262,7 +272,7 @@
       },
       "use": {
         "title": "데이터를 사용하는 방법",
-        "body": "당사는 귀하의 문서 또는 기타 사용자 데이터를 업로드하지 않습니다. 현재 서버가 처리하는 것은 회원가입, 로그인, 계정 인증 및 이 정책에 설명된 익명 사용 이벤트뿐입니다. 문서 편집, 미리 보기, PDF 생성 등 모든 기타 데이터 작업은 귀하의 브라우저에서 로컬로 수행됩니다. 계정 데이터는 인증 및 계정 관리에만 사용하며, 익명 통계는 사용 현황을 이해하는 데에만 사용합니다. 당사는 이 데이터를 광고, 프로파일링 또는 자동화된 의사 결정에 사용하지 않습니다."
+        "body": "PDF 파일은 브라우저에서 생성됩니다. 문서 내용은 변환을 위해 서버에 업로드되지 않습니다. 일부만 선택해도 web-lmstudio 탭에는 전체 문서가 전달됩니다. 모델을 활성화하고 메시지를 보내면 대화와 관련 맥락이 설정한 서비스로 전송됩니다."
       },
       "sharing": {
         "title": "공유 및 공개",
@@ -305,7 +315,7 @@
     "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
-    "slogan": "로컬에서 실행됩니다. AI 없음. 여기는 여러분의 사고 공간입니다.",
+    "slogan": "생각을 적고, 생각의 흐름을 보세요.",
     "feedback": "问题反馈-盗愚斎"
   },
   "offline": {
@@ -378,7 +388,7 @@
   },
   "webLmStudio": {
     "link": "Collaborate in web-lmstudio",
-    "linkTitle": "Open the selected text (or the whole document) in web-lmstudio and bring the result back to the editor",
+    "linkTitle": "일부만 선택해도 web-lmstudio 탭에는 전체 문서가 전달됩니다. 모델을 활성화하고 메시지를 보내면 대화와 관련 맥락이 설정한 서비스로 전송됩니다.",
     "empty": "The current document is empty — there is no text to collaborate on.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
     "appliedReplace": "Replaced the text with the web-lmstudio reply.",
@@ -438,5 +448,20 @@
     "canvasLoading": "Loading sheet editor…",
     "canvasLoadFailed": "Could not load the sheet editor.",
     "loadUnavailable": "The sheet editor could not be loaded. If you are offline, open this sheet once while online so the editor can be cached."
+  },
+  "brand": {
+    "link": "소개",
+    "principle": "생각의 흐름이 보이면 판단의 근거가 뚜렷해집니다.",
+    "statement": "AI가 언제든 답을 내놓는 시대에도 내 생각을 적고, 다양한 관점을 살펴보며, 스스로 판단할 공간이 필요합니다.",
+    "start": "글쓰기 시작",
+    "views": "하나의 노트, 네 가지 보기",
+    "tryExample": "예시로 새 문서 만들기",
+    "question": "호수까지 어느 길로 갈까?",
+    "hill": "언덕 너머로",
+    "steps": "20분, 중간에 계단이 있음",
+    "river": "강을 따라서",
+    "flat": "30분, 내내 평지",
+    "story": "지름길로 가려던 참에 누군가 물었어요. “유모차는 어떻게 계단으로 내려가죠?” 갑자기 10분 더 걸을 만하다는 생각이 들었어요.",
+    "explain": "두 경로를 한 Markdown 문서에 적고 마인드맵으로 비교한 뒤 슬라이드로 함께 이야기해 보세요."
   }
 }

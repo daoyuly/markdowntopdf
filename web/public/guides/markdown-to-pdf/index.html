@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Markdown 转 PDF 完全指南：公式、表格与 Mermaid 图表 | Markdown to PDF</title>
-  <meta name="description" content="从 Markdown 到可搜索的文字版 PDF：如何保留标题、表格、KaTeX 公式、Mermaid 图表与代码块，以及常见导出问题。">
+  <title>Markdown 转 PDF 指南｜从方案讨论到定稿 | Markdown to PDF</title>
+  <meta name="description" content="用一份设计评审笔记练习 Markdown 转 PDF。先在导图中比较两种保存方案，再切到演示征求意见，最后导出文档或幻灯片，并检查公式、表格和 Mermaid 图表。">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#315749">
   <link rel="icon" type="image/png" href="/icons/icon-192.png">
   <link rel="stylesheet" href="/guides/guide.css">
   <link rel="canonical" href="https://markdowntopdf.cn/guides/markdown-to-pdf/">
@@ -16,151 +16,193 @@
   <link rel="alternate" type="text/plain" title="LLM-friendly site guide" href="/llms.txt">
 
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Markdown 转 PDF 完全指南：公式、表格与 Mermaid 图表">
-  <meta property="og:description" content="从 Markdown 到可搜索的文字版 PDF：如何保留标题、表格、KaTeX 公式、Mermaid 图表与代码块，以及常见导出问题。">
+  <meta property="og:title" content="Markdown 转 PDF 指南｜从方案讨论到定稿">
+  <meta property="og:description" content="用一份设计评审笔记练习 Markdown 转 PDF。先在导图中比较两种保存方案，再切到演示征求意见，最后导出文档或幻灯片，并检查公式、表格和 Mermaid 图表。">
   <meta property="og:url" content="https://markdowntopdf.cn/guides/markdown-to-pdf/">
   <meta property="og:site_name" content="Markdown to PDF">
   <meta property="og:image" content="https://markdowntopdf.cn/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Markdown to PDF — 免费在线 Markdown 转 PDF 工具">
+  <meta property="og:image:alt" content="Markdown to PDF">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="article:published_time" content="2026-12-22">
-  <meta property="article:modified_time" content="2026-12-22">
+  <meta property="article:modified_time" content="2026-12-24">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Markdown 转 PDF 完全指南：公式、表格与 Mermaid 图表">
-  <meta name="twitter:description" content="从 Markdown 到可搜索的文字版 PDF：如何保留标题、表格、KaTeX 公式、Mermaid 图表与代码块，以及常见导出问题。">
+  <meta name="twitter:title" content="Markdown 转 PDF 指南｜从方案讨论到定稿">
+  <meta name="twitter:description" content="用一份设计评审笔记练习 Markdown 转 PDF。先在导图中比较两种保存方案，再切到演示征求意见，最后导出文档或幻灯片，并检查公式、表格和 Mermaid 图表。">
   <meta name="twitter:image" content="https://markdowntopdf.cn/og-image.png">
-  <meta name="twitter:image:alt" content="Markdown to PDF — 免费在线 Markdown 转 PDF 工具">
+  <meta name="twitter:image:alt" content="Markdown to PDF">
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://markdowntopdf.cn/#organization",
-        "name": "Markdown to PDF",
-        "url": "https://markdowntopdf.cn/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://markdowntopdf.cn/icons/icon-512.png",
-          "width": 512,
-          "height": 512
-        }
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://markdowntopdf.cn/guides/markdown-to-pdf/#webpage",
-        "url": "https://markdowntopdf.cn/guides/markdown-to-pdf/",
-        "name": "Markdown 转 PDF 完全指南：公式、表格与 Mermaid 图表",
-        "description": "从 Markdown 到可搜索的文字版 PDF：如何保留标题、表格、KaTeX 公式、Mermaid 图表与代码块，以及常见导出问题。",
-        "inLanguage": "zh-CN",
-        "isPartOf": { "@id": "https://markdowntopdf.cn/#website" },
-        "breadcrumb": { "@id": "https://markdowntopdf.cn/guides/markdown-to-pdf/#breadcrumb" },
-        "primaryImageOfPage": {
-          "@type": "ImageObject",
-          "url": "https://markdowntopdf.cn/og-image.png",
-          "width": 1200,
-          "height": 630
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://markdowntopdf.cn/guides/markdown-to-pdf/#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Markdown to PDF",
-            "item": "https://markdowntopdf.cn/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Markdown 转 PDF 完全指南",
-            "item": "https://markdowntopdf.cn/guides/markdown-to-pdf/"
-          }
-        ]
-      },
-      {
-        "@type": "Article",
-        "@id": "https://markdowntopdf.cn/guides/markdown-to-pdf/#article",
-        "headline": "Markdown 转 PDF 完全指南：公式、表格与 Mermaid 图表",
-        "description": "从 Markdown 到可搜索的文字版 PDF：如何保留标题、表格、KaTeX 公式、Mermaid 图表与代码块，以及常见导出问题。",
-        "inLanguage": "zh-CN",
-        "mainEntityOfPage": { "@id": "https://markdowntopdf.cn/guides/markdown-to-pdf/#webpage" },
-        "datePublished": "2026-12-22",
-        "dateModified": "2026-12-22",
-        "author": { "@id": "https://markdowntopdf.cn/#organization" },
-        "publisher": { "@id": "https://markdowntopdf.cn/#organization" },
-        "image": "https://markdowntopdf.cn/og-image.png"
-      },
-      {
-        "@type": "HowTo",
-        "@id": "https://markdowntopdf.cn/guides/markdown-to-pdf/#howto",
-        "name": "三步把 Markdown 转成 PDF",
-        "description": "在浏览器中打开编辑器，输入 Markdown，检查预览并下载文字版 PDF。",
-        "totalTime": "PT2M",
-        "step": [
-          { "@type": "HowToStep", "position": 1, "name": "输入 Markdown", "text": "在编辑器中输入或粘贴 Markdown，也可以点击上传打开 .md、.markdown 或 .txt 文件。" },
-          { "@type": "HowToStep", "position": 2, "name": "检查预览", "text": "点击预览，检查标题层级、表格、公式、Mermaid 图表和代码块。" },
-          { "@type": "HowToStep", "position": 3, "name": "下载 PDF", "text": "点击“下载 PDF”，在浏览器中生成并保存文字版 PDF。" }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://markdowntopdf.cn/guides/markdown-to-pdf/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Markdown 转 PDF 是免费的吗？需要注册吗？",
-            "acceptedAnswer": { "@type": "Answer", "text": "核心的编辑、预览和 PDF 导出都免费，无需注册或登录。账号功能只用于登录、注册等可选功能，不是导出 PDF 的前提。" }
-          },
-          {
-            "@type": "Question",
-            "name": "文档会被上传到服务器吗？",
-            "acceptedAnswer": { "@type": "Answer", "text": "不会。编辑、预览和 PDF 生成在浏览器本地完成，文档内容不会上传。文档自动保存在当前浏览器，清理浏览器数据后可能丢失，请另行备份重要内容。" }
-          },
-          {
-            "@type": "Question",
-            "name": "为什么导出的 PDF 里文字不能被选中？",
-            "acceptedAnswer": { "@type": "Answer", "text": "默认导出的是可选中的文字版 PDF。如果浏览器不支持 WASM，或文字版管线失败，应用会回退为图片版 PDF；图片版的文字无法选中。" }
-          },
-          {
-            "@type": "Question",
-            "name": "公式、图表或代码块没有正确显示怎么办？",
-            "acceptedAnswer": { "@type": "Answer", "text": "先在预览里检查语法：行内公式写成 $...$，独立公式用 $$ 包围，Mermaid 图表使用 ```mermaid 围栏代码块，普通代码也使用带语言名的围栏代码块。" }
-          },
-          {
-            "@type": "Question",
-            "name": "支持中文和 KaTeX 字体吗？",
-            "acceptedAnswer": { "@type": "Answer", "text": "支持。文字版 PDF 会嵌入中文字体和 KaTeX 字体；遇到常用字符集以外的汉字时，会按需加载更完整的字体。" }
-          },
-          {
-            "@type": "Question",
-            "name": "手机上可以导出 PDF 吗？",
-            "acceptedAnswer": { "@type": "Answer", "text": "现代手机浏览器可以打开编辑器和导出 PDF。很长的文档或包含大量图片、图表的文档，使用桌面浏览器会更稳定。" }
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://markdowntopdf.cn/#organization",
+      "name": "Markdown to PDF",
+      "url": "https://markdowntopdf.cn/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://markdowntopdf.cn/icons/icon-512.png",
+        "width": 512,
+        "height": 512
       }
-    ]
-  }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://markdowntopdf.cn/guides/markdown-to-pdf/#webpage",
+      "url": "https://markdowntopdf.cn/guides/markdown-to-pdf/",
+      "name": "Markdown 转 PDF 指南｜从方案讨论到定稿",
+      "description": "用一份设计评审笔记练习 Markdown 转 PDF。先在导图中比较两种保存方案，再切到演示征求意见，最后导出文档或幻灯片，并检查公式、表格和 Mermaid 图表。",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://markdowntopdf.cn/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://markdowntopdf.cn/guides/markdown-to-pdf/#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://markdowntopdf.cn/og-image.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://markdowntopdf.cn/guides/markdown-to-pdf/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Markdown to PDF",
+          "item": "https://markdowntopdf.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Markdown 转 PDF 指南｜从方案讨论到定稿",
+          "item": "https://markdowntopdf.cn/guides/markdown-to-pdf/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://markdowntopdf.cn/guides/markdown-to-pdf/#article",
+      "headline": "Markdown 转 PDF 指南｜从方案讨论到定稿",
+      "description": "用一份设计评审笔记练习 Markdown 转 PDF。先在导图中比较两种保存方案，再切到演示征求意见，最后导出文档或幻灯片，并检查公式、表格和 Mermaid 图表。",
+      "inLanguage": "zh-CN",
+      "mainEntityOfPage": {
+        "@id": "https://markdowntopdf.cn/guides/markdown-to-pdf/#webpage"
+      },
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@id": "https://markdowntopdf.cn/#organization"
+      },
+      "publisher": {
+        "@id": "https://markdowntopdf.cn/#organization"
+      },
+      "image": "https://markdowntopdf.cn/og-image.png"
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://markdowntopdf.cn/guides/markdown-to-pdf/#howto",
+      "name": "三步把 Markdown 转成 PDF",
+      "description": "用一份设计评审笔记练习 Markdown 转 PDF。先在导图中比较两种保存方案，再切到演示征求意见，最后导出文档或幻灯片，并检查公式、表格和 Mermaid 图表。",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "写出两个选择",
+          "text": "新建笔记，粘贴下面的例子。也可以从「⋯」上传 .md、.markdown 或 .txt 文件。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "把依据摆在一起",
+          "text": "切到「思维导图」对照两个分支。用「演示」逐页讨论，再回到「书写」补上结论和未决问题。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "检查并导出 PDF",
+          "text": "在「预览」检查图表和段落，点「下载 PDF」。打开成品，确认读者能看清选择、依据和适用范围。"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://markdowntopdf.cn/guides/markdown-to-pdf/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Markdown 转 PDF 需要注册吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。你可以免费编辑、预览和导出。登录不会同步本地草稿。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "转换文件会把正文发到服务器吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "编辑器在浏览器中生成 PDF，无需上传正文。外链图片可能请求图片网站。可选的 web-lmstudio 协同会把全文快照传给同源标签页，启用模型后发送消息还会把相关上下文发给你配置的服务。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎样让 PDF 里的文字可以复制？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "优先选「下载 PDF」。普通文档默认使用文字排版，失败时会尝试图片版。幻灯片 PDF 也是图片版。打开成品，搜索正文中的一个词就能检查。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mermaid 为什么只显示代码？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "检查开头一行是否为三个反引号紧跟 mermaid。图表内容从下一行开始，结尾单独一行写三个反引号。移除包在外面的多余代码块，再检查预览。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "离线能导出中文、公式和图片吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "已缓存的功能可以离线用。生僻字字体、外链图片和首次打开的工作表可能需要联网。重要文档请提前在目标设备上完整导出一次。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如何保留能继续修改的原稿？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "打开「本地文档」并选择「导出全部 Markdown」。将 ZIP 和 PDF 一起保存。换设备时解压 ZIP，再把需要的 .md 文件逐篇上传。独立工作表和绘图源文件需要另行备份。"
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/">
+      <a class="brand" href="/about">
         <img src="/icons/icon-192.png" width="30" height="30" alt="">
         Markdown to PDF
       </a>
       <nav class="site-nav" aria-label="站点导航">
         <a href="/">打开编辑器</a>
-        <a href="/help">帮助</a>
+        <a href="/help">帮助中心</a>
         <a href="/en/guides/markdown-to-pdf/" hreflang="en" lang="en">English</a>
       </nav>
     </div>
@@ -176,48 +218,46 @@
 
       <header class="hero">
         <p class="kicker">使用指南</p>
-        <h1>Markdown 转 PDF 完全指南</h1>
-        <p class="lead">在浏览器里把 Markdown 变成排版清晰的 PDF。标题、表格、KaTeX 公式、Mermaid 图表和代码块都能保留，默认生成的 PDF 还可以选中、复制和搜索文字。</p>
+        <h1>Markdown 转 PDF 指南｜从方案讨论到定稿</h1>
+        <p class="lead">评审会上，大家都同意“自动保存”。直到有人问：“换一台电脑，草稿还在吗？”你在“保存”前加了“本地”两个字。接下来要讨论的，是这次承诺了什么，还有什么没解决。</p>
         <div class="cta-row">
-          <a class="button" href="/">打开在线转换器</a>
-          <a class="button secondary" href="/help">查看帮助</a>
+          <a class="button" href="/">打开编辑器</a>
+          <a class="button secondary" href="#example">查看评审笔记</a>
         </div>
-        <p class="hero-note">免费使用 · 无需注册 · 文档不上传服务器 · 支持离线使用</p>
+        <p class="hero-note">免费使用 · 无需注册 · 浏览器本地生成 PDF</p>
       </header>
-
-      <nav class="toc" aria-label="本页目录">
+      <nav class="toc">
         <h2>本页内容</h2>
         <ol>
-          <li><a href="#steps">三步生成 PDF</a></li>
-          <li><a href="#formats">可以保留哪些格式</a></li>
-          <li><a href="#text-pdf">文字版 PDF 与图片版 PDF</a></li>
-          <li><a href="#tips">让导出更稳定</a></li>
+          <li><a href="#steps">三步把 Markdown 转成 PDF</a></li>
+          <li><a href="#example">示例：这次评审决定了什么？</a></li>
+          <li><a href="#formats">标题、公式和图表怎么写？</a></li>
+          <li><a href="#text-pdf">发文档，还是发幻灯片？</a></li>
+          <li><a href="#tips">发出去之前，检查这四处</a></li>
           <li><a href="#faq">常见问题</a></li>
-        </ol>
-      </nav>
-
+</ol></nav>
       <article>
         <section id="steps">
           <h2>三步把 Markdown 转成 PDF</h2>
-          <ol class="steps">
-            <li>
-              <h3>输入 Markdown</h3>
-              <p>在首页编辑器里输入或粘贴 Markdown，也可以点击“上传”打开 <code>.md</code>、<code>.markdown</code> 或 <code>.txt</code> 文件。</p>
-            </li>
-            <li>
-              <h3>检查预览</h3>
-              <p>点击“预览”，检查标题层级、表格、公式、Mermaid 图表和代码块。右侧预览和导出的分页效果更接近。</p>
-            </li>
-            <li>
-              <h3>下载 PDF</h3>
-              <p>点击“下载 PDF”。默认在浏览器中生成文字版 PDF，无需安装软件，也不会上传文档。</p>
-            </li>
-          </ol>
-          <div class="callout"><p>内容会自动保存在当前浏览器。清理浏览器数据前，请把重要的 Markdown 原文或导出的 PDF 另存一份。</p></div>
+          <ol class="steps"><li><h3>写出两个选择</h3><p>新建笔记，粘贴下面的例子。也可以从「⋯」上传 .md、.markdown 或 .txt 文件。</p></li><li><h3>把依据摆在一起</h3><p>切到「思维导图」对照两个分支。用「演示」逐页讨论，再回到「书写」补上结论和未决问题。</p></li><li><h3>检查并导出 PDF</h3><p>在「预览」检查图表和段落，点「下载 PDF」。打开成品，确认读者能看清选择、依据和适用范围。</p></li></ol>
         </section>
+        <section id="example">
+          <h2>示例：这次评审决定了什么？</h2>
+          <p>这是一场产品设计讨论的示例。试着把“经常换设备”加成一个新条件，再看原来的决定是否合理。</p><pre><code># 草稿怎样保存？
 
+## 本地自动保存
+- 断网也能写
+- 换设备要手动备份
+
+## 账号同步
+- 换设备可以接着写
+- 要处理多端修改冲突
+
+## 本次决定
+先做本地自动保存。下一轮访谈再确认跨设备写作的频率。</code></pre><p>双击导图节点会修改对应原文。想保留评审前的版本，请先导出 Markdown。</p>
+        </section>
         <section id="formats">
-          <h2>Markdown 转 PDF 可以保留哪些格式？</h2>
+          <h2>标题、公式和图表怎么写？</h2>
           <div class="table-wrap">
             <table>
               <thead>
@@ -235,73 +275,44 @@
             </table>
           </div>
           <p>也支持引用、有序/无序嵌套列表、脚注和安全的行内 HTML。复杂公式和图表建议在导出前先预览一次。</p>
-        </section>
+          <pre><code>$$
+a^2 + b^2 = c^2
+$$
 
+```mermaid
+flowchart LR
+  A[Markdown] --&gt; B[PDF]
+```</code></pre>
+        </section>
         <section id="text-pdf">
-          <h2>文字版 PDF 与图片版 PDF 的区别</h2>
-          <p>默认的“下载 PDF”会生成<strong>文字版 PDF</strong>：正文、标题和代码是真正的文字，可以用 PDF 阅读器搜索、复制，也能生成标题书签与文档内部链接。中文字体、等宽字体和 KaTeX 字体会以子集方式嵌入，因此文档保留排版，文件也不必过于臃肿。</p>
-          <p>旧的、不支持 WebAssembly 的浏览器，或遇到文字排版管线无法处理的内容时，应用会回退为<strong>图片版 PDF</strong>。这种 PDF 保留页面的视觉样式，但文字不能选中或搜索。要判断文件是哪种版本，在 PDF 阅读器里尝试搜索一个正文词语即可。</p>
-          <div class="callout"><p>PDF 在浏览器本地生成，不会上传文档内容。若文件只用于电子阅读，文字版更小、更清晰；若要打印，二者都可以使用。</p></div>
+          <h2>发文档，还是发幻灯片？</h2>
+          <p><strong>给没参加会议的人</strong>，用「下载 PDF」。保留问题、备选方案和结论，读者可以回头查找细节。常规导出优先生成可搜索的文字版，必要时回退为图片版。</p><p><strong>给需要重看现场演示的人</strong>，切到「演示」，点击「检查」，再选「导出幻灯片 PDF」。每张幻灯片保存为一页图片，保留放映时的版式。</p>
         </section>
-
         <section id="tips">
-          <h2>让导出更稳定的 5 个建议</h2>
-          <ul class="tips">
-            <li>用围栏代码块包住 Mermaid 图表和代码，并给代码块加上语言名，例如 <code>```mermaid</code>、<code>```js</code>。</li>
-            <li>独立公式单独放一段，用 <code>$$</code> 闭合；行内公式使用 <code>$...$</code>，避免和货币符号混用。</li>
-            <li>导出前先打开“预览”，确认大表格、长代码行和图表已经排好。</li>
-            <li>特别长的文档分成几篇，避免手机浏览器在生成 PDF 时占满内存。</li>
-            <li>导出后保存一份 Markdown 原文；浏览器本地存储可能在清理数据后丢失。</li>
-          </ul>
+          <h2>发出去之前，检查这四处</h2>
+          <ul class="checklist"><li>决定旁边有没有写清依据和还没验证的假设？</li><li>表格最右一列、公式和图表是否完整？</li><li>分享的文件中是否带有用户名水印或不该公开的内容？</li><li>打开下载的 PDF，核对分页，再单独保存 Markdown 原文。</li></ul>
         </section>
-
         <section id="faq">
           <h2>常见问题</h2>
           <div class="faq">
-            <div class="faq-item">
-              <h3>Markdown 转 PDF 是免费的吗？需要注册吗？</h3>
-              <p>核心的编辑、预览和 PDF 导出都免费，无需注册或登录。账号功能只用于登录、注册等可选功能，不是导出 PDF 的前提。</p>
-            </div>
-            <div class="faq-item">
-              <h3>文档会被上传到服务器吗？</h3>
-              <p>不会。编辑、预览和 PDF 生成在浏览器本地完成，文档内容不会上传。文档自动保存在当前浏览器，清理浏览器数据后可能丢失，请另行备份重要内容。</p>
-            </div>
-            <div class="faq-item">
-              <h3>为什么导出的 PDF 里文字不能被选中？</h3>
-              <p>默认导出的是可选中的文字版 PDF。如果浏览器不支持 WASM，或文字版管线失败，应用会回退为图片版 PDF；图片版的文字无法选中。</p>
-            </div>
-            <div class="faq-item">
-              <h3>公式、图表或代码块没有正确显示怎么办？</h3>
-              <p>先在预览里检查语法：行内公式写成 <code>$...$</code>，独立公式用 <code>$$</code> 包围，Mermaid 图表使用 <code>```mermaid</code> 围栏代码块，普通代码也使用带语言名的围栏代码块。</p>
-            </div>
-            <div class="faq-item">
-              <h3>支持中文和 KaTeX 字体吗？</h3>
-              <p>支持。文字版 PDF 会嵌入中文字体和 KaTeX 字体；遇到常用字符集以外的汉字时，会按需加载更完整的字体。</p>
-            </div>
-            <div class="faq-item">
-              <h3>手机上可以导出 PDF 吗？</h3>
-              <p>现代手机浏览器可以打开编辑器和导出 PDF。很长的文档或包含大量图片、图表的文档，使用桌面浏览器会更稳定。</p>
-            </div>
-          </div>
-          <p class="small">还有问题？请查看 <a href="/help">帮助页面</a> 或到 <a href="https://github.com/daoyuly/markdowntopdf/issues" rel="noopener">GitHub 反馈</a>。</p>
-        </section>
-
-        <section>
-          <h2>准备开始？</h2>
-          <p>不需要安装，也不需要注册。打开编辑器，粘贴你的 Markdown，预览后就可以下载 PDF。</p>
-          <div class="cta-row">
-            <a class="button" href="/">免费把 Markdown 转成 PDF</a>
+            <div class="faq-item"><h3>Markdown 转 PDF 需要注册吗？</h3><p>不需要。你可以免费编辑、预览和导出。登录不会同步本地草稿。</p></div>
+            <div class="faq-item"><h3>转换文件会把正文发到服务器吗？</h3><p>编辑器在浏览器中生成 PDF，无需上传正文。外链图片可能请求图片网站。可选的 web-lmstudio 协同会把全文快照传给同源标签页，启用模型后发送消息还会把相关上下文发给你配置的服务。</p></div>
+            <div class="faq-item"><h3>怎样让 PDF 里的文字可以复制？</h3><p>优先选「下载 PDF」。普通文档默认使用文字排版，失败时会尝试图片版。幻灯片 PDF 也是图片版。打开成品，搜索正文中的一个词就能检查。</p></div>
+            <div class="faq-item"><h3>Mermaid 为什么只显示代码？</h3><p>检查开头一行是否为三个反引号紧跟 mermaid。图表内容从下一行开始，结尾单独一行写三个反引号。移除包在外面的多余代码块，再检查预览。</p></div>
+            <div class="faq-item"><h3>离线能导出中文、公式和图片吗？</h3><p>已缓存的功能可以离线用。生僻字字体、外链图片和首次打开的工作表可能需要联网。重要文档请提前在目标设备上完整导出一次。</p></div>
+            <div class="faq-item"><h3>如何保留能继续修改的原稿？</h3><p>打开「本地文档」并选择「导出全部 Markdown」。将 ZIP 和 PDF 一起保存。换设备时解压 ZIP，再把需要的 .md 文件逐篇上传。独立工作表和绘图源文件需要另行备份。</p></div>
           </div>
         </section>
+        <div class="cta-row"><a class="button" href="/">开始书写</a><a class="button secondary" href="/help#views">试试同一份笔记的四种视角</a></div>
       </article>
     </div>
   </main>
-
   <footer class="site-footer">
     <div class="wrap">
-      <span>© 2026 Markdown to PDF</span>
+      <span>写下想法，看见思路。</span>
       <nav aria-label="页脚导航">
         <a href="/">编辑器</a>
+        <a href="/about">官网</a>
         <a href="/help">帮助</a>
         <a href="/terms">服务协议</a>
         <a href="/privacy">隐私政策</a>

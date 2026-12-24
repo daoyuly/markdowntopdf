@@ -158,6 +158,23 @@ try {
     assert(s.editorHeight >= 220, 'editor keeps usable height at ' + width + 'px')
   }
 
+  console.log('\n[4a] Fullscreen writing hides mobile chrome and keeps an exit')
+  await setMobile(390)
+  await evaluate(`document.querySelector('.manuscript-fullscreen').click()`)
+  await waitFor(() => evaluate(`Boolean(document.querySelector('[data-fullscreen-writing]'))`), 'fullscreen writing')
+  for (const [width, height] of [[390, 844], [844, 390], [390, 360], [390, 844]]) {
+    await setMobile(width, height)
+    await waitFor(() => evaluate(`(() => {
+      const hidden = ['.shanye-header', '.app-height > footer', '.manuscript-meta', '.manuscript-count']
+        .every(selector => document.querySelector(selector).getClientRects().length === 0)
+      const exit = document.querySelector('.manuscript-fullscreen').getBoundingClientRect()
+      return hidden && exit.width >= 44 && exit.height >= 44 && exit.bottom <= innerHeight && exit.right <= innerWidth
+    })()`), 'fullscreen layout at ' + width + 'x' + height)
+  }
+  await evaluate(`document.querySelector('.manuscript-fullscreen').click()`)
+  await waitFor(() => evaluate(`['.shanye-header', '.app-height > footer', '.manuscript-meta', '.manuscript-count']
+    .every(selector => document.querySelector(selector).getClientRects().length > 0)`), 'restore normal mobile layout')
+
   console.log('\n[4b] every locale fits at 390px; RTL drawer opens from the inline start')
   await setMobile(390)
   for (const code of [...localeCodes].sort()) {

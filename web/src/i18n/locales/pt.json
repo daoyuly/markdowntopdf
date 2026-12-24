@@ -15,7 +15,7 @@
     "alreadyRegistered": "Já tem uma conta?",
     "dontHaveAccount": "Não tem uma conta?",
     "needHelp": "Precisa de ajuda?",
-    "contactSupport": "Falar com o suporte",
+    "contactSupport": "Ajuda",
     "loginFailed": "Falha ao entrar. Tente novamente.",
     "registrationFailed": "Falha ao cadastrar. Tente novamente.",
     "invalidCredentials": "E-mail ou senha inválidos",
@@ -32,9 +32,9 @@
     "enterName": "Digite seu nome",
     "confirmYourPassword": "Confirme sua senha",
     "signInTitle": "Entre na sua conta",
-    "signInSubtitle": "Converta seu Markdown em PDF com facilidade",
+    "signInSubtitle": "Atualmente não há sincronização na nuvem: os documentos locais não são compartilhados entre dispositivos ou navegadores. O login é usado para recursos da conta e não carrega seus rascunhos locais.",
     "registerTitle": "Crie sua conta",
-    "registerSubtitle": "Comece a converter seu Markdown em PDF"
+    "registerSubtitle": "Atualmente não há sincronização na nuvem: os documentos locais não são compartilhados entre dispositivos ou navegadores. O login é usado para recursos da conta e não carrega seus rascunhos locais."
   },
   "editor": {
     "row": "Linha",
@@ -91,7 +91,7 @@
     "pasteImageFailed": "Não foi possível ler a imagem colada."
   },
   "documents": {
-    "subtitle": "Editor de Markdown local",
+    "subtitle": "Anote suas ideias. Veja seu pensamento tomar forma.",
     "newDocument": "Novo documento Markdown",
     "localDocuments": "Documentos locais",
     "untitled": "Documento sem título",
@@ -134,8 +134,8 @@
     "diagramError": "Não foi possível renderizar este diagrama Mermaid."
   },
   "meta": {
-    "title": "Conversor de Markdown para PDF – Ferramenta online gratuita",
-    "description": "Conversor de Markdown para PDF gratuito. Transforme seus arquivos Markdown em PDFs limpos diretamente no navegador, sem precisar se cadastrar."
+    "title": "Markdown to PDF | Anote suas ideias. Veja seu pensamento tomar forma.",
+    "description": "Anote suas ideias. Veja seu pensamento tomar forma. Editor → Mapa mental → Slides → Pré-visualização. Os arquivos PDF são gerados em seu navegador; o conteúdo do documento não é carregado no servidor para conversão."
   },
   "stats": {
     "title": "Estatísticas do site",
@@ -163,10 +163,10 @@
     "intro": "Tudo o que você precisa saber sobre uso básico, armazenamento local de dados, segurança e privacidade.",
     "quickStart": {
       "title": "Início rápido",
-      "step1": "Digite ou cole Markdown no editor. A barra de ferramentas insere títulos, negrito, listas, links, fórmulas e muito mais.",
+      "step1": "Novo documento Markdown · Enviar um arquivo Markdown como novo documento (.md, .markdown, .txt)",
       "step2": "Clique em Visualizar para ver o resultado renderizado, incluindo destaque de código, matemática KaTeX, diagramas Mermaid, tabelas e listas de tarefas.",
-      "step3": "Clique em Baixar PDF, escolha as configurações de exportação, como tamanho do papel e fontes, e baixe o PDF.",
-      "step4": "Use a barra lateral para criar, renomear, alternar e excluir documentos. Você também pode fazer upload de arquivos .md locais."
+      "step3": "Baixar PDF — Os arquivos PDF são gerados em seu navegador; o conteúdo do documento não é carregado no servidor para conversão.",
+      "step4": "Documentos locais → Exportar todo o Markdown — Baixe todos os documentos como arquivos Markdown em um arquivo ZIP."
     },
     "localData": {
       "title": "Seus dados permanecem neste navegador",
@@ -177,7 +177,7 @@
     "security": {
       "title": "Segurança e privacidade",
       "sanitize": "O HTML embutido na visualização é higienizado com uma lista de permissões; scripts, atributos de evento e javascript: links são removidos.",
-      "privacy": "As estatísticas do site são agregados anônimos. Nenhum conteúdo do Markdown é coletado, os IDs dos visitantes não estão vinculados às contas e o Do Not Track é respeitado. Consulte as estatísticas do site para obter detalhes.",
+      "privacy": "Estatísticas anônimas coletadas por este site. Nenhum dado pessoal é armazenado.",
       "account": "Não permaneça conectado em um dispositivo compartilhado e não coloque senhas em documentos ou marcas d'água. Os PDFs exportados incluem o texto da marca d'água que você configurou, portanto, revise-os antes de compartilhar.",
       "pdf": "Os arquivos PDF são gerados em seu navegador; o conteúdo do documento não é carregado no servidor para conversão."
     },
@@ -186,12 +186,22 @@
       "q1": "Quando acontece o salvamento automático?",
       "a1": "Cerca de 400 ms depois de parar de digitar. O conteúdo também é salvo quando você alterna documentos ou oculta ou fecha a página.",
       "q2": "Por que os PDFs exportados possuem espaços em branco ou cabeçalhos cortados?",
-      "a2": "Ajuste a paginação e as fontes nas configurações de exportação e visualize longos blocos de código, tabelas e diagramas Mermaid antes de exportar.",
+      "a2": "Confira tabelas, imagens e linhas de código largas na prévia. Divida o conteúdo e exporte de novo.",
       "q3": "Por que há uma marca d'água após o login?",
       "a3": "Os usuários conectados recebem uma marca d'água padrão com seu nome de usuário. Você pode alterar o texto, a opacidade ou desativá-lo nas configurações de marca d’água. Se não for modificada, a marca d'água automática será removida no logout.",
       "q4": "O que as estatísticas do site coletam?",
-      "a4": "Agregue apenas visualizações de páginas, visitantes únicos, exportações PDF e novos documentos. Nenhum conteúdo do documento é gravado. Visite a página de estatísticas do site para ver o painel ao vivo."
-    }
+      "a4": "Estatísticas anônimas coletadas por este site. Nenhum dado pessoal é armazenado."
+    },
+    "viewTip": "Anote as duas rotas em Markdown, compare no mapa mental e use os slides para discutir a escolha.",
+    "mapGuide": "Gerado a partir dos títulos e listas do documento. Clique em um nó para selecioná-lo, clique duas vezes para editá-lo; arraste para mover, role para ampliar, clique no círculo para recolher um ramo.",
+    "slideGuide": "Transforme este documento em slides e inicia a apresentação",
+    "pdfGuide": "Os arquivos PDF são gerados em seu navegador; o conteúdo do documento não é carregado no servidor para conversão.",
+    "tools": "Formatação e planilhas",
+    "drawGuide": "O desenho será inserido como uma imagem PNG no local do cursor.",
+    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "studioGuide": "A aba web-lmstudio recebe o documento inteiro mesmo com uma seleção. Ao ativar um modelo, as mensagens e o contexto são enviados ao serviço configurado.",
+    "syntaxGuide": "Markdown · KaTeX · Mermaid",
+    "guideLink": "Guia de Markdown para PDF"
   },
   "terms": {
     "link": "Termos de Serviço",
@@ -202,7 +212,7 @@
     "sections": {
       "service": {
         "title": "O serviço",
-        "body": "Este site fornece ferramentas online para editar Markdown, visualizá-lo e exportá-lo como PDF. O serviço é fornecido “como está” e “conforme disponível” e pode ser interrompido, conter erros ou alterações."
+        "body": "Editor → Mapa mental → Slides → Pré-visualização → PDF. Este site fornece ferramentas online para editar Markdown, visualizá-lo e exportá-lo como PDF. O serviço é fornecido “como está” e “conforme disponível” e pode ser interrompido, conter erros ou alterações."
       },
       "account": {
         "title": "Contas",
@@ -222,7 +232,7 @@
       },
       "privacy": {
         "title": "Privacidade e estatísticas",
-        "body": "Para melhorar o serviço, registamos eventos agregados anónimos (visualizações de páginas, visitantes únicos, exportações PDF e novos documentos). Os eventos de estatísticas contêm apenas um ID de visitante local aleatório, caminho e tipo de evento; eles não incluem endereços IP, informações de conta ou conteúdo de documentos. Consulte a página de Ajuda e as estatísticas do site para obter detalhes."
+        "body": "Estatísticas anônimas coletadas por este site. Nenhum dado pessoal é armazenado. A aba web-lmstudio recebe o documento inteiro mesmo com uma seleção. Ao ativar um modelo, as mensagens e o contexto são enviados ao serviço configurado."
       },
       "disclaimer": {
         "title": "Isenção de responsabilidade",
@@ -262,7 +272,7 @@
       },
       "use": {
         "title": "Como usamos os dados",
-        "body": "Não enviamos seus documentos nem outros dados de usuário. Atualmente, o servidor processa apenas cadastro, login e autenticação de conta, além dos eventos de uso anônimos descritos nesta política. A edição de documentos, a pré-visualização, a geração de PDF e todas as outras operações de dados são realizadas localmente no seu navegador. Usamos os dados da conta apenas para autenticação e gerenciamento da conta, e estatísticas anônimas para entender o uso. Não usamos esses dados para publicidade, criação de perfis ou decisões automatizadas."
+        "body": "Os arquivos PDF são gerados em seu navegador; o conteúdo do documento não é carregado no servidor para conversão. A aba web-lmstudio recebe o documento inteiro mesmo com uma seleção. Ao ativar um modelo, as mensagens e o contexto são enviados ao serviço configurado."
       },
       "sharing": {
         "title": "Compartilhamento e divulgação",
@@ -305,7 +315,7 @@
     "noScene": "No saved drawing scene was found. The canvas starts empty; saving will replace this image."
   },
   "footer": {
-    "slogan": "Funciona localmente. Sem IA. Este é o seu espaço de reflexão.",
+    "slogan": "Anote suas ideias. Veja seu pensamento tomar forma.",
     "feedback": "问题反馈-盗愚斎"
   },
   "offline": {
@@ -378,7 +388,7 @@
   },
   "webLmStudio": {
     "link": "Collaborate in web-lmstudio",
-    "linkTitle": "Open the selected text (or the whole document) in web-lmstudio and bring the result back to the editor",
+    "linkTitle": "A aba web-lmstudio recebe o documento inteiro mesmo com uma seleção. Ao ativar um modelo, as mensagens e o contexto são enviados ao serviço configurado.",
     "empty": "The current document is empty — there is no text to collaborate on.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
     "appliedReplace": "Replaced the text with the web-lmstudio reply.",
@@ -438,5 +448,20 @@
     "canvasLoading": "Loading sheet editor…",
     "canvasLoadFailed": "Could not load the sheet editor.",
     "loadUnavailable": "The sheet editor could not be loaded. If you are offline, open this sheet once while online so the editor can be cached."
+  },
+  "brand": {
+    "link": "Sobre",
+    "principle": "Ver como as ideias se conectam ajuda a decidir com mais clareza.",
+    "statement": "Mesmo quando a IA tem respostas a qualquer hora, precisamos de um lugar para anotar nossas ideias, explorar outras perspectivas e formar nossa própria opinião.",
+    "start": "Começar a escrever",
+    "views": "Uma nota, quatro visões",
+    "tryExample": "Criar documento com este exemplo",
+    "question": "Por onde vamos até o lago?",
+    "hill": "Pelo morro",
+    "steps": "20 minutos, com escadas",
+    "river": "Pela margem do rio",
+    "flat": "30 minutos, tudo plano",
+    "story": "Íamos pegar o atalho. Alguém perguntou “Como vamos descer as escadas com o carrinho de bebê?”. De repente, os dez minutos a mais valiam a pena.",
+    "explain": "Anote as duas rotas em Markdown, compare no mapa mental e use os slides para discutir a escolha."
   }
 }

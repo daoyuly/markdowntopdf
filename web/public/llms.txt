@@ -1,65 +1,27 @@
 # Markdown to PDF
 
-> Markdown to PDF is a free, browser-based Markdown editor that previews GitHub-flavored Markdown and exports a PDF directly in the browser. It supports KaTeX math, Mermaid diagrams, a built-in Excalidraw drawing board, syntax highlighting, tables, task lists, footnotes and sanitized inline HTML.
+> 写下想法，看见思路。Markdown to PDF 是免费的在线 Markdown 编辑器。用一份笔记列出选择和依据，在思维导图里看清关系，在演示中讨论，最后在浏览器里导出 PDF。
 
-- Website: https://markdowntopdf.cn/
-- Source code: https://github.com/daoyuly/markdowntopdf
-- Interface languages: 28
-- Cost: Free; no sign-up required for editing or PDF export
-- Last updated: 2026-12-22
+Write down your ideas. See your thinking take shape. Markdown to PDF is a browser-based editor at markdowntopdf.cn. One Markdown source drives writing, an editable mind map, slides and a reading preview. Core editing and export are free and require no account. The interface supports 28 languages.
 
-## Key facts
+## Start here
 
-- All editing, previewing and PDF generation happen in the user's browser. The server only handles registration, sign-in and account authentication, plus anonymous usage events; documents, watermark settings and other editing data are not uploaded.
-- Documents are auto-saved locally in the browser. Users can create, switch, rename and delete multiple documents, or upload local `.md` files.
-- Export all Markdown: the sidebar can download every local document as `.md` files in one ZIP (plus `manifest.json` metadata). Export is generated in the browser and never uploads content.
-- Supported syntax includes GitHub Flavored Markdown (tables, task lists, footnotes), syntax-highlighted code blocks, KaTeX math, Mermaid diagrams, heading anchors and sanitized inline HTML.
-- The "Draw" button in the editor opens a built-in Excalidraw board. Drawings are inserted as PNG images and are available to preview and PDF export; each document remembers its latest drawing scene. Each newly inserted drawing also gets its own scene; click an inserted drawing in preview to reopen it and update the existing PNG in place (without creating another image). Older images without a per-image scene fall back to the document's latest scene with a notice.
-- Optional account login. Signed-in users get a username watermark enabled by default; it can be edited or disabled, and unmodified automatic watermarks are removed on logout.
-- Anonymous site statistics record aggregate page views, unique visitors, PDF exports and new documents. Visitor IDs are random; statistics do not include document content, account information or IP addresses. Do Not Track is respected. The public `/stats` dashboard is temporarily hidden; aggregate collection continues.
-- Interface languages include English, Simplified and Traditional Chinese, Japanese, Spanish, French, Portuguese, German, Italian, Dutch, Polish, Russian, Ukrainian, Korean, Arabic, Hindi, Indonesian, Malay, Turkish, Vietnamese, Thai, Swedish, Czech, Hebrew, Tibetan, Uyghur, Mongolian and Kazakh.
-- The production site also uses Baidu Analytics to measure traffic. Its script loads only on the production hosts when Do Not Track is not enabled; SPA route changes are reported manually. See the privacy policy for the third-party disclosure.
-- Offline support: after the first online load a service worker precaches the app (editor, preview, drawing, PDF export and fonts). Reloads and client-side routes then work without a network; an offline banner is shown. A web app manifest allows installation.
-- Mind map view: the "Mind map" tab renders the current document's heading/list structure as an interactive Markmap (zoom, fold, fit, download SVG). Nodes can be selected, edited, deleted, or given children; changes are written back to the Markdown source. Mermaid `mindmap` code blocks also render in preview and PDF.
+- [编辑器 / Editor](https://markdowntopdf.cn/) — Open, write or paste Markdown. Download a document PDF or export slide pages.
+- [产品介绍 / About](https://markdowntopdf.cn/about) — Compare two routes to a lake. One new constraint changes the decision. Switch views or create a new note from the example.
+- [帮助中心 / Help](https://markdowntopdf.cn/help) — Try four views, edit a map, split slides, back up notes and troubleshoot exports.
+- [Markdown 转 PDF 指南](https://markdowntopdf.cn/guides/markdown-to-pdf/) — 用设计评审笔记演示如何比较方案、保留判断依据并导出 PDF。
+- [English export guide](https://markdowntopdf.cn/en/guides/markdown-to-pdf/) — A design review example, supported Markdown syntax and PDF checks.
 
-## Main pages
+## Important distinctions
 
-- [Home](https://markdowntopdf.cn/): Markdown editor, live preview and PDF export.
-- [Help](https://markdowntopdf.cn/help): quick start, data storage, security and privacy notes, FAQ.
-- [Markdown to PDF guide](https://markdowntopdf.cn/guides/markdown-to-pdf/): how to keep math, tables, Mermaid diagrams and code blocks in the PDF; troubleshooting FAQ. English: https://markdowntopdf.cn/en/guides/markdown-to-pdf/
-- [Terms of Service](https://markdowntopdf.cn/terms)
-- [Privacy Policy](https://markdowntopdf.cn/privacy)
-- [Detailed guide](https://markdowntopdf.cn/llms-full.txt)
+- 修改导图节点会更新原文。Editing a map branch changes the underlying heading or list item.
+- 文档 PDF 优先保留文字，幻灯片 PDF 按图片保存。Regular export tries searchable text first and may fall back to images. Slide PDF pages are images.
+- 本地保存不等于云同步。Signing in does not sync drafts. Export all Markdown before clearing browser data or changing devices.
+- 本地转换无需模型。The editor builds the PDF locally. Linked images, account requests, analytics and optional web-lmstudio sessions have separate data flows.
 
-## How to convert Markdown to PDF
+## Details and policies
 
-1. Open https://markdowntopdf.cn/.
-2. Type, paste or upload a Markdown file into the editor.
-3. Switch to Preview to check the rendered document (optional).
-4. Click "Download PDF", adjust export settings if needed, and download the PDF.
-
-## FAQ
-
-### Is Markdown to PDF free?
-Yes. Editing, previewing and PDF export are free and do not require an account.
-
-### Are documents uploaded to a server?
-No. Documents are processed and exported in the browser and saved locally in browser storage. Signing in does not upload local drafts.
-
-### Which Markdown features are supported?
-GitHub Flavored Markdown tables, task lists and footnotes; syntax-highlighted code blocks; KaTeX inline and display math (including math/latex/katex fences); Mermaid diagrams; heading anchors; and sanitized inline HTML. A built-in Excalidraw drawing board can insert hand-drawn diagrams as PNG images; in preview, click an inserted drawing to reopen its scene and replace that same image in place.
-
-### Does it support mind maps?
-Yes. The Mind map tab builds an interactive mind map from the document's headings and lists. It supports zooming, folding branches and downloading SVG. Double-click a node (or select it and use the toolbar) to edit its text, add a child, or delete it and its subtree; headings and list items are written back to the Markdown source with their original marker/indentation. Mermaid mindmap code blocks are supported in preview and PDF too.
-
-### Can I export all my documents?
-Yes. The sidebar has an "Export all Markdown" button that downloads a ZIP containing one `.md` file per document and a `manifest.json` with titles and timestamps. The latest editor content is included even if autosave has not fired yet.
-
-### Can I use it offline?
-Yes. After one successful online visit the service worker caches the application and its assets; reloads, Markdown preview, drawing, PDF export and client-side routes continue to work without a network. The full-coverage CJK fonts for rare characters are not precached.
-
-### Is the exported PDF selectable text?
-The default export uses a text-based PDF pipeline in the browser so text can be selected, copied and searched. If that pipeline is unavailable, the app falls back to an image-based PDF.
-
-### What data does site statistics collect?
-The first-party statistics recorded by the site contain aggregate page views, unique visitors, PDF exports and new documents. Their events contain a random visitor ID, page path, event type and time; they do not include IP addresses, account information or document content. Do Not Track stops event collection. On the production site, Baidu Analytics is also loaded without Do Not Track and may process IP address, page URL, referrer, browser/device information and cookie identifiers under Baidu's own privacy policy. Document content is not sent to Baidu.
+- [详细说明 / Detailed reference](https://markdowntopdf.cn/llms-full.txt) — Workflows, limits and examples in Chinese and English.
+- [隐私政策 / Privacy](https://markdowntopdf.cn/privacy) — Browser storage, accounts, model context, external images and analytics.
+- [服务协议 / Terms](https://markdowntopdf.cn/terms) — Content rights, acceptable use and backups.
+- [Source code](https://github.com/daoyuly/markdowntopdf) — Project repository.
