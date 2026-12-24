@@ -248,7 +248,7 @@
       },
       "contact": {
         "title": "Kontakt",
-        "body": "Máte otázky týkající se těchto podmínek? Otevřete problém v úložišti projektu:"
+        "body": "Dotazy a žádosti nám pošlete e-mailem."
       }
     }
   },
@@ -292,7 +292,7 @@
       },
       "contact": {
         "title": "Kontakt",
-        "body": "V případě dotazů nebo požadavků na ochranu soukromí otevřete problém v úložišti projektu:"
+        "body": "Dotazy a žádosti nám pošlete e-mailem."
       },
       "thirdParty": {
         "title": "Analytické nástroje třetích stran",

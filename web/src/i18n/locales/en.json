@@ -248,7 +248,7 @@
       },
       "contact": {
         "title": "Feedback and contact",
-        "body": "Describe your steps, what you expected and what happened. GitHub Issues are public. Use made-up examples in place of personal material and never include credentials."
+        "body": "To report a problem, email the steps you took, what you expected and what happened. Use fictional examples and leave out passwords and keys."
       }
     }
   },
@@ -292,7 +292,7 @@
       },
       "contact": {
         "title": "Privacy and account requests",
-        "body": "Post only the type of request and ask for a private contact channel. GitHub Issues are public. Do not post email addresses, passwords, keys, identity documents or notes."
+        "body": "Email us with privacy questions or requests to delete account data. Describe your request without including passwords, keys, identity documents or the contents of your notes."
       },
       "thirdParty": {
         "title": "Baidu Analytics and linked images",

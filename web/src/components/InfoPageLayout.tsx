@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import GuideLayout from './GuideLayout'
+import { ContactEmail } from './SiteFooterLinks'
 import { SEO_LAST_MODIFIED } from '../seo/pageSeo'
 
 interface InfoPageLayoutProps {
@@ -30,10 +31,7 @@ const InfoPageLayout = ({ page, sections }: InfoPageLayoutProps) => {
             <section key={key} id={key}>
               <h2><span>{String(i + 1).padStart(2, '0')}</span>{title(key)}</h2>
               <p className="whitespace-pre-line">{t(`${page}.sections.${key}.body`)}</p>
-              {key === 'contact' && (
-                <a className="guide-text-link" href="https://github.com/daoyuly/markdowntopdf/issues"
-                  target="_blank" rel="noopener noreferrer">GitHub Issues ↗</a>
-              )}
+              {key === 'contact' && <ContactEmail className="guide-text-link" />}
               {key === 'privacy' && <Link to="/privacy" className="guide-text-link">{t('privacy.link')}</Link>}
               {key === 'localData' && <Link to="/help#backup" className="guide-text-link">{t('help.localData.title')}</Link>}
             </section>

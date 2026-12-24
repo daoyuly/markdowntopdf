@@ -248,7 +248,7 @@
       },
       "contact": {
         "title": "Kontak",
-        "body": "Ada pertanyaan tentang istilah-istilah ini? Buka masalah di repositori proyek:"
+        "body": "Kirim pertanyaan atau permintaan Anda melalui email."
       }
     }
   },
@@ -292,7 +292,7 @@
       },
       "contact": {
         "title": "Kontak",
-        "body": "Untuk pertanyaan atau permintaan privasi, buka masalah di repositori proyek:"
+        "body": "Kirim pertanyaan atau permintaan Anda melalui email."
       },
       "thirdParty": {
         "title": "Analitik pihak ketiga",

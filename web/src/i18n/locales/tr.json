@@ -248,7 +248,7 @@
       },
       "contact": {
         "title": "Temas etmek",
-        "body": "Bu terimlerle ilgili sorularınız mı var? Proje deposunda bir sayı açın:"
+        "body": "Sorularınız veya talepleriniz için bize e-posta gönderin."
       }
     }
   },
@@ -292,7 +292,7 @@
       },
       "contact": {
         "title": "Temas etmek",
-        "body": "Gizlilik soruları veya talepleri için proje deposunda bir konu açın:"
+        "body": "Sorularınız veya talepleriniz için bize e-posta gönderin."
       },
       "thirdParty": {
         "title": "Üçüncü taraf analizleri",

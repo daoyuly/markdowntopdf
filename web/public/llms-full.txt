@@ -60,3 +60,9 @@ Cached tools can work offline. External images, rarely used CJK font files and t
 ### What data leaves the browser?
 
 PDF conversion runs locally. Account requests, usage analytics and external image requests are separate. With Do Not Track set to 1 the app skips its usage events and Baidu Analytics. The DeepSeek link can send a selection or the whole note in the URL. Longer text is copied instead. Opening web-lmstudio passes a full text snapshot to a same-site tab even when a passage is selected. Sending messages to an enabled model service transmits conversation data and relevant context to the configured endpoint. Check the [privacy policy](https://markdowntopdf.cn/privacy) and [terms](https://markdowntopdf.cn/terms) before sharing sensitive material.
+
+## 联系方式 / Contact
+
+如需反馈问题或提出隐私请求，请发邮件至 [410747380@qq.com](mailto:410747380@qq.com)。请勿附上密码、密钥或私人文档。
+
+For feedback or privacy requests, email [410747380@qq.com](mailto:410747380@qq.com). Leave out passwords, API keys and private documents.

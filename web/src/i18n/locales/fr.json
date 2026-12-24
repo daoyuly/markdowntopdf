@@ -248,7 +248,7 @@
       },
       "contact": {
         "title": "Contact",
-        "body": "Des questions sur ces termes ? Ouvrez un ticket dans le référentiel du projet :"
+        "body": "Envoyez-nous vos questions ou vos demandes par e-mail."
       }
     }
   },
@@ -292,7 +292,7 @@
       },
       "contact": {
         "title": "Contact",
-        "body": "Pour les questions ou demandes de confidentialité, ouvrez un ticket dans le référentiel du projet :"
+        "body": "Envoyez-nous vos questions ou vos demandes par e-mail."
       },
       "thirdParty": {
         "title": "Analyses tierces",

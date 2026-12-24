@@ -248,7 +248,7 @@
       },
       "contact": {
         "title": "Kontakt",
-        "body": "Masz pytania dotyczące tych warunków? Otwórz problem w repozytorium projektu:"
+        "body": "Pytania i prośby prosimy przesyłać e-mailem."
       }
     }
   },
@@ -292,7 +292,7 @@
       },
       "contact": {
         "title": "Kontakt",
-        "body": "W przypadku pytań lub próśb dotyczących prywatności otwórz problem w repozytorium projektu:"
+        "body": "Pytania i prośby prosimy przesyłać e-mailem."
       },
       "thirdParty": {
         "title": "Analityka stron trzecich",

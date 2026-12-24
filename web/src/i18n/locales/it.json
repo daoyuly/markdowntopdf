@@ -248,7 +248,7 @@
       },
       "contact": {
         "title": "Contatto",
-        "body": "Domande su questi termini? Apri un problema nel repository del progetto:"
+        "body": "Inviaci le tue domande o richieste via email."
       }
     }
   },
@@ -292,7 +292,7 @@
       },
       "contact": {
         "title": "Contatto",
-        "body": "Per domande o richieste sulla privacy, apri un problema nel repository del progetto:"
+        "body": "Inviaci le tue domande o richieste via email."
       },
       "thirdParty": {
         "title": "Analisi di terze parti",

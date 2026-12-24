@@ -248,7 +248,7 @@
       },
       "contact": {
         "title": "Liên hệ",
-        "body": "Câu hỏi về các điều khoản này? Mở một vấn đề trong kho dự án:"
+        "body": "Vui lòng gửi câu hỏi hoặc yêu cầu qua email."
       }
     }
   },
@@ -292,7 +292,7 @@
       },
       "contact": {
         "title": "Liên hệ",
-        "body": "Đối với các câu hỏi hoặc yêu cầu về quyền riêng tư, hãy mở một vấn đề trong kho dự án:"
+        "body": "Vui lòng gửi câu hỏi hoặc yêu cầu qua email."
       },
       "thirdParty": {
         "title": "Phân tích của bên thứ ba",

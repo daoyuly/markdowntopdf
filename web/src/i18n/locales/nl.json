@@ -248,7 +248,7 @@
       },
       "contact": {
         "title": "Contact",
-        "body": "Vragen over deze voorwaarden? Open een issue in de projectrepository:"
+        "body": "Stuur ons een e-mail met uw vraag of verzoek."
       }
     }
   },
@@ -292,7 +292,7 @@
       },
       "contact": {
         "title": "Contact",
-        "body": "Voor privacyvragen of -verzoeken kunt u een issue openen in de projectrepository:"
+        "body": "Stuur ons een e-mail met uw vraag of verzoek."
       },
       "thirdParty": {
         "title": "Analytics van derden",

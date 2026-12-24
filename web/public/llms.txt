@@ -25,3 +25,4 @@ Write down your ideas. See your thinking take shape. Markdown to PDF is a browse
 - [隐私政策 / Privacy](https://markdowntopdf.cn/privacy) — Browser storage, accounts, model context, external images and analytics.
 - [服务协议 / Terms](https://markdowntopdf.cn/terms) — Content rights, acceptable use and backups.
 - [Source code](https://github.com/daoyuly/markdowntopdf) — Project repository.
+- [联系邮箱 / Contact](mailto:410747380@qq.com) — 410747380@qq.com for feedback and privacy requests.
