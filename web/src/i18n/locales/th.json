@@ -135,7 +135,7 @@
   },
   "meta": {
     "title": "Markdown to PDF | จดไอเดีย มองเห็นเส้นทางความคิด",
-    "description": "จดไอเดีย มองเห็นเส้นทางความคิด ตัวแก้ไข → แผนที่ความคิด → สไลด์ → ดูตัวอย่าง. ไฟล์ PDF ถูกสร้างขึ้นในเบราว์เซอร์ของคุณ เนื้อหาเอกสารไม่ได้ถูกอัปโหลดไปยังเซิร์ฟเวอร์เพื่อทำการแปลง"
+    "description": "จดไอเดีย มองเห็นเส้นทางความคิด ตัวแก้ไข → แผนที่ความคิด → สไลด์ → ดูตัวอย่าง → ดาวน์โหลดPDF"
   },
   "stats": {
     "title": "สถิติเว็บไซต์",
@@ -198,7 +198,7 @@
     "pdfGuide": "ไฟล์ PDF ถูกสร้างขึ้นในเบราว์เซอร์ของคุณ เนื้อหาเอกสารไม่ได้ถูกอัปโหลดไปยังเซิร์ฟเวอร์เพื่อทำการแปลง",
     "tools": "จัดรูปแบบและชีต",
     "drawGuide": "ภาพวาดจะถูกแทรกเป็นภาพแบบ PNG ที่ตำแหน่งเคอร์เซอร์",
-    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "tableGuide": "ตาราง Markdown เก็บค่าและการจัดแนว สูตรจะเก็บเฉพาะผลลัพธ์",
     "studioGuide": "แท็บ web-lmstudio ได้รับทั้งเอกสารแม้จะเลือกเพียงบางส่วน เมื่อเปิดใช้โมเดล ข้อความและบริบทจะถูกส่งไปยังบริการที่ตั้งค่าไว้",
     "syntaxGuide": "Markdown · KaTeX · Mermaid",
     "guideLink": "คู่มือแปลง Markdown เป็น PDF"
@@ -232,7 +232,7 @@
       },
       "privacy": {
         "title": "ความเป็นส่วนตัวและสถิติ",
-        "body": "สถิติแบบไม่ระบุตัวตนที่เว็บไซต์นี้เก็บรวบรวม ไม่มีการเก็บข้อมูลส่วนบุคคล แท็บ web-lmstudio ได้รับทั้งเอกสารแม้จะเลือกเพียงบางส่วน เมื่อเปิดใช้โมเดล ข้อความและบริบทจะถูกส่งไปยังบริการที่ตั้งค่าไว้"
+        "body": "สถิติแบบไม่ระบุตัวตนที่เว็บไซต์นี้เก็บรวบรวม ไม่มีการเก็บข้อมูลส่วนบุคคล แท็บ web-lmstudio ได้รับทั้งเอกสารแม้จะเลือกเพียงบางส่วน เมื่อเปิดใช้โมเดล ข้อความและบริบทจะถูกส่งไปยังบริการที่ตั้งค่าไว้ ลิงก์ส่งข้อความที่เลือกไปยัง DeepSeek หากไม่เลือกจะใช้ทั้งเอกสาร ข้อความยาวจะถูกคัดลอกแทน"
       },
       "disclaimer": {
         "title": "ข้อสงวนสิทธิ์",
@@ -272,7 +272,7 @@
       },
       "use": {
         "title": "วิธีที่เราใช้ข้อมูล",
-        "body": "ไฟล์ PDF ถูกสร้างขึ้นในเบราว์เซอร์ของคุณ เนื้อหาเอกสารไม่ได้ถูกอัปโหลดไปยังเซิร์ฟเวอร์เพื่อทำการแปลง แท็บ web-lmstudio ได้รับทั้งเอกสารแม้จะเลือกเพียงบางส่วน เมื่อเปิดใช้โมเดล ข้อความและบริบทจะถูกส่งไปยังบริการที่ตั้งค่าไว้"
+        "body": "ไฟล์ PDF ถูกสร้างขึ้นในเบราว์เซอร์ของคุณ เนื้อหาเอกสารไม่ได้ถูกอัปโหลดไปยังเซิร์ฟเวอร์เพื่อทำการแปลง แท็บ web-lmstudio ได้รับทั้งเอกสารแม้จะเลือกเพียงบางส่วน เมื่อเปิดใช้โมเดล ข้อความและบริบทจะถูกส่งไปยังบริการที่ตั้งค่าไว้\n\nลิงก์ส่งข้อความที่เลือกไปยัง DeepSeek หากไม่เลือกจะใช้ทั้งเอกสาร ข้อความยาวจะถูกคัดลอกแทน"
       },
       "sharing": {
         "title": "การแบ่งปันและการเปิดเผย",
@@ -323,7 +323,7 @@
   },
   "deepseek": {
     "link": "ดำเนินการต่อใน DeepSeek",
-    "linkTitle": "เปิด DeepSeek ในแท็บใหม่พร้อมข้อความนี้",
+    "linkTitle": "ลิงก์ส่งข้อความที่เลือกไปยัง DeepSeek หากไม่เลือกจะใช้ทั้งเอกสาร ข้อความยาวจะถูกคัดลอกแทน",
     "empty": "เอกสารนี้ว่างเปล่า",
     "copied": "เนื้อหายาว — คัดลอกไปยังคลิปบอร์ดแล้ว หลังเปิด DeepSeek ให้กด Ctrl/Cmd+V เพื่อวาง",
     "manualTitle": "คัดลอกข้อความด้วยตนเอง",
@@ -387,7 +387,7 @@
     "blackoutHint": "Black screen · press B, W or Esc to resume"
   },
   "webLmStudio": {
-    "link": "Collaborate in web-lmstudio",
+    "link": "web-lmstudio",
     "linkTitle": "แท็บ web-lmstudio ได้รับทั้งเอกสารแม้จะเลือกเพียงบางส่วน เมื่อเปิดใช้โมเดล ข้อความและบริบทจะถูกส่งไปยังบริการที่ตั้งค่าไว้",
     "empty": "The current document is empty — there is no text to collaborate on.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
@@ -400,7 +400,7 @@
   "sheets": {
     "title": "Sheets",
     "subtitle": "Local spreadsheets shared with your Markdown documents",
-    "manage": "Manage sheets",
+    "manage": "จัดการชีต",
     "backToEditor": "Back to editor",
     "backToList": "All sheets",
     "newSheet": "New sheet",
@@ -439,8 +439,8 @@
     "insertDescription": "Choose a local sheet to embed at the cursor. The Markdown keeps an ID reference and a fallback table.",
     "insertEmpty": "You have no sheets yet. Create one first.",
     "inserted": "Sheet reference inserted.",
-    "gfmEditTitle": "Edit Markdown table",
-    "gfmEditHint": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "gfmEditTitle": "Markdown · ตาราง",
+    "gfmEditHint": "ตาราง Markdown เก็บค่าและการจัดแนว สูตรจะเก็บเฉพาะผลลัพธ์",
     "gfmSave": "Save to Markdown",
     "gfmEmpty": "Enter at least one value before saving.",
     "gfmUnsupportedConfirm": "This table contains formulas or other content that GFM cannot store. Only values and column alignment will be written back. Continue?",

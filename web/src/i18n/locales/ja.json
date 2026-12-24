@@ -135,7 +135,7 @@
   },
   "meta": {
     "title": "Markdown to PDF | 思いつきを書き留め、考えの流れを見る。",
-    "description": "思いつきを書き留め、考えの流れを見る。 エディター → マインドマップ → スライド → プレビュー. PDF ファイルはブラウザで生成されます。ドキュメントのコンテンツは変換のためにサーバーにアップロードされません。"
+    "description": "思いつきを書き留め、考えの流れを見る。 エディター → マインドマップ → スライド → プレビュー → PDF をダウンロード"
   },
   "stats": {
     "title": "サイトの統計",
@@ -198,7 +198,7 @@
     "pdfGuide": "PDF ファイルはブラウザで生成されます。ドキュメントのコンテンツは変換のためにサーバーにアップロードされません。",
     "tools": "書式とシート",
     "drawGuide": "図は、カーソルの位置にPNG画像として挿入されます。",
-    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "tableGuide": "Markdown の表には値と配置が残り、数式は結果のみ保存されます。",
     "studioGuide": "一部だけ選択しても、web-lmstudio のタブには全文が渡ります。モデルを有効にして送信すると、メッセージと関連する文脈が設定先のサービスに送られます。",
     "syntaxGuide": "Markdown · KaTeX · Mermaid",
     "guideLink": "Markdown から PDF への変換ガイド"
@@ -232,7 +232,7 @@
       },
       "privacy": {
         "title": "プライバシーと統計",
-        "body": "このサイトが収集する匿名の統計です。個人データは保存されません。 一部だけ選択しても、web-lmstudio のタブには全文が渡ります。モデルを有効にして送信すると、メッセージと関連する文脈が設定先のサービスに送られます。"
+        "body": "このサイトが収集する匿名の統計です。個人データは保存されません。 一部だけ選択しても、web-lmstudio のタブには全文が渡ります。モデルを有効にして送信すると、メッセージと関連する文脈が設定先のサービスに送られます。 リンクから選択範囲（未選択時は全文）を DeepSeek に送ります。長文はコピーします。"
       },
       "disclaimer": {
         "title": "免責事項",
@@ -272,7 +272,7 @@
       },
       "use": {
         "title": "データの使用方法",
-        "body": "PDF ファイルはブラウザで生成されます。ドキュメントのコンテンツは変換のためにサーバーにアップロードされません。 一部だけ選択しても、web-lmstudio のタブには全文が渡ります。モデルを有効にして送信すると、メッセージと関連する文脈が設定先のサービスに送られます。"
+        "body": "PDF ファイルはブラウザで生成されます。ドキュメントのコンテンツは変換のためにサーバーにアップロードされません。 一部だけ選択しても、web-lmstudio のタブには全文が渡ります。モデルを有効にして送信すると、メッセージと関連する文脈が設定先のサービスに送られます。\n\nリンクから選択範囲（未選択時は全文）を DeepSeek に送ります。長文はコピーします。"
       },
       "sharing": {
         "title": "共有と開示",
@@ -323,7 +323,7 @@
   },
   "deepseek": {
     "link": "DeepSeek で続ける",
-    "linkTitle": "このテキストを新しいタブで DeepSeek に渡す",
+    "linkTitle": "リンクから選択範囲（未選択時は全文）を DeepSeek に送ります。長文はコピーします。",
     "empty": "このドキュメントは空です。",
     "copied": "内容が長いためクリップボードにコピーしました。DeepSeek が開いたら Ctrl/Cmd+V で貼り付けてください。",
     "manualTitle": "テキストを手動でコピー",
@@ -387,7 +387,7 @@
     "blackoutHint": "Black screen · press B, W or Esc to resume"
   },
   "webLmStudio": {
-    "link": "web-lmstudio で共同編集",
+    "link": "web-lmstudio",
     "linkTitle": "一部だけ選択しても、web-lmstudio のタブには全文が渡ります。モデルを有効にして送信すると、メッセージと関連する文脈が設定先のサービスに送られます。",
     "empty": "現在の文書は空です。共同編集できるテキストがありません。",
     "blocked": "新しいタブを開けませんでした。このサイトのポップアップを許可して、もう一度お試しください。",
@@ -400,7 +400,7 @@
   "sheets": {
     "title": "Sheets",
     "subtitle": "Local spreadsheets shared with your Markdown documents",
-    "manage": "Manage sheets",
+    "manage": "シートを管理",
     "backToEditor": "Back to editor",
     "backToList": "All sheets",
     "newSheet": "New sheet",
@@ -439,8 +439,8 @@
     "insertDescription": "Choose a local sheet to embed at the cursor. The Markdown keeps an ID reference and a fallback table.",
     "insertEmpty": "You have no sheets yet. Create one first.",
     "inserted": "Sheet reference inserted.",
-    "gfmEditTitle": "Edit Markdown table",
-    "gfmEditHint": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "gfmEditTitle": "Markdown · 表",
+    "gfmEditHint": "Markdown の表には値と配置が残り、数式は結果のみ保存されます。",
     "gfmSave": "Save to Markdown",
     "gfmEmpty": "Enter at least one value before saving.",
     "gfmUnsupportedConfirm": "This table contains formulas or other content that GFM cannot store. Only values and column alignment will be written back. Continue?",

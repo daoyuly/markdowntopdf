@@ -62,6 +62,9 @@ const HelpPage = () => {
             <Link to="/sheets" className="guide-text-link">{t('sheets.manage')} <ArrowRight size={16} aria-hidden /></Link>
             <h3><Sparkles size={18} />{t('webLmStudio.link')}</h3>
             <p>{t('help.studioGuide')}</p>
+            <h3>{t('deepseek.link')}</h3>
+            <p>{t('deepseek.linkTitle')}</p>
+            <Link to="/privacy#use" className="guide-text-link">{t('privacy.sections.use.title')} <ArrowRight size={16} aria-hidden /></Link>
             <h3>Markdown</h3>
             <p>{t('help.syntaxGuide')}</p>
             <pre className="help-syntax" dir="ltr">{['# ' + t('brand.question'), '## ' + t('brand.hill'), '- **' + t('brand.steps') + '**', '', '$a^2 + b^2 = c^2$', '', '```mermaid', 'flowchart LR', '  A[Markdown] --> B[PDF]', '```'].join('\n')}</pre>

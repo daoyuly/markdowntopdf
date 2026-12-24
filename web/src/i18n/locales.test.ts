@@ -86,7 +86,7 @@ for (const code of EXPECTED_LOCALES) {
   assert.ok(messages['brand.explain'].includes('Markdown'), code)
   assert.ok(messages['meta.title'].includes('Markdown'), code)
   assert.ok(messages['meta.description'].includes('PDF'), code)
-  assert.ok(messages['meta.description'].includes('Markdown') || messages['meta.title'].includes('Markdown to PDF'), code)
+  assert.ok(messages['privacy.sections.use.body'].includes('DeepSeek'), code)
 }
 
 const zh = JSON.parse(readFileSync(join(localeDir, 'zh.json'), 'utf8'))

@@ -232,7 +232,7 @@
       },
       "privacy": {
         "title": "Analytics and optional services",
-        "body": "We use analytics to understand feature use. Before loading linked images or using web-lmstudio, check that you may share the relevant data. Verify the model endpoint and check any response against your sources. See the privacy policy for details."
+        "body": "We use analytics to understand feature use. Before loading linked images or using DeepSeek or web-lmstudio, check that you may share the relevant data. Verify the model endpoint and check any response against your sources. See the privacy policy for details."
       },
       "disclaimer": {
         "title": "Check before sharing",
@@ -272,7 +272,7 @@
       },
       "use": {
         "title": "When is a model involved?",
-        "body": "Writing, preview, mind maps, slides and PDF generation run in the browser without a model. When you open web-lmstudio, the same-site tab can receive the document title, full text and selection, even if you select just one passage. With a model service enabled, sending a message sends conversation data and relevant context to the address you configured. This can be another device. Your browser may store chats, service settings and any API key you enter."
+        "body": "Writing, preview, mind maps, slides and PDF generation run in the browser without a model. When you open web-lmstudio, the same-site tab can receive the document title, full text and selection, even if you select just one passage. With a model service enabled, sending a message sends conversation data and relevant context to the address you configured. This can be another device. Your browser may store chats, service settings and any API key you enter.\n\nThe sidebar link puts selected text in a DeepSeek URL, or uses the full note if there is no nonblank selection. Opening that URL sends the text to DeepSeek and can leave it in browser history. For long URLs, the editor opens a blank chat and tries to copy the text for you to paste."
       },
       "sharing": {
         "title": "Who receives data?",
@@ -323,7 +323,7 @@
   },
   "deepseek": {
     "link": "Continue in DeepSeek",
-    "linkTitle": "Open DeepSeek in a new tab with this text",
+    "linkTitle": "The link sends selected text to DeepSeek, or the entire note if nothing is selected. Long text is copied instead.",
     "empty": "This document is empty.",
     "copied": "Content is long — copied to the clipboard. After DeepSeek opens, press Ctrl/Cmd+V to paste it.",
     "manualTitle": "Copy the text manually",

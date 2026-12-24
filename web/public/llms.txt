@@ -17,7 +17,7 @@ Write down your ideas. See your thinking take shape. Markdown to PDF is a browse
 - 修改导图节点会更新原文。Editing a map branch changes the underlying heading or list item.
 - 文档 PDF 优先保留文字，幻灯片 PDF 按图片保存。Regular export tries searchable text first and may fall back to images. Slide PDF pages are images.
 - 本地保存不等于云同步。Signing in does not sync drafts. Export all Markdown before clearing browser data or changing devices.
-- 本地转换无需模型。The editor builds the PDF locally. Linked images, account requests, analytics and optional web-lmstudio sessions have separate data flows.
+- 本地转换无需模型。The editor builds the PDF locally. Linked images, account requests, analytics and optional DeepSeek and web-lmstudio sessions have separate data flows.
 
 ## Details and policies
 

@@ -135,7 +135,7 @@
   },
   "meta": {
     "title": "Markdown to PDF | Запишіть ідеї. Простежте хід думок.",
-    "description": "Запишіть ідеї. Простежте хід думок. Редактор → Діаграма зв’язків → Слайди → Попередній перегляд. Файли PDF генеруються у вашому браузері; вміст документа не завантажується на сервер для перетворення."
+    "description": "Запишіть ідеї. Простежте хід думок. Редактор → Діаграма зв’язків → Слайди → Попередній перегляд → Завантажити PDF"
   },
   "stats": {
     "title": "Статистика сайту",
@@ -198,7 +198,7 @@
     "pdfGuide": "Файли PDF генеруються у вашому браузері; вміст документа не завантажується на сервер для перетворення.",
     "tools": "Форматування й аркуші",
     "drawGuide": "Малюнок буде вставлено як зображення у форматі PNG у місці розташування курсора.",
-    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "tableGuide": "Таблиці Markdown зберігають значення й вирівнювання. Від формул залишаються результати.",
     "studioGuide": "Вкладка web-lmstudio отримує весь документ навіть за наявності виділення. Коли модель активна, повідомлення й контекст надсилаються до вибраного сервісу.",
     "syntaxGuide": "Markdown · KaTeX · Mermaid",
     "guideLink": "Посібник з експорту Markdown у PDF"
@@ -232,7 +232,7 @@
       },
       "privacy": {
         "title": "Конфіденційність і статистика",
-        "body": "Анонімна статистика цього сайту. Персональні дані не зберігаються. Вкладка web-lmstudio отримує весь документ навіть за наявності виділення. Коли модель активна, повідомлення й контекст надсилаються до вибраного сервісу."
+        "body": "Анонімна статистика цього сайту. Персональні дані не зберігаються. Вкладка web-lmstudio отримує весь документ навіть за наявності виділення. Коли модель активна, повідомлення й контекст надсилаються до вибраного сервісу. Посилання передає в DeepSeek виділений текст або весь документ без виділення. Довгий текст копіюється."
       },
       "disclaimer": {
         "title": "Відмова від відповідальності",
@@ -272,7 +272,7 @@
       },
       "use": {
         "title": "Як ми використовуємо дані",
-        "body": "Файли PDF генеруються у вашому браузері; вміст документа не завантажується на сервер для перетворення. Вкладка web-lmstudio отримує весь документ навіть за наявності виділення. Коли модель активна, повідомлення й контекст надсилаються до вибраного сервісу."
+        "body": "Файли PDF генеруються у вашому браузері; вміст документа не завантажується на сервер для перетворення. Вкладка web-lmstudio отримує весь документ навіть за наявності виділення. Коли модель активна, повідомлення й контекст надсилаються до вибраного сервісу.\n\nПосилання передає в DeepSeek виділений текст або весь документ без виділення. Довгий текст копіюється."
       },
       "sharing": {
         "title": "Обмін і розкриття",
@@ -323,7 +323,7 @@
   },
   "deepseek": {
     "link": "Продовжити в DeepSeek",
-    "linkTitle": "Відкрити DeepSeek у новій вкладці з цим текстом",
+    "linkTitle": "Посилання передає в DeepSeek виділений текст або весь документ без виділення. Довгий текст копіюється.",
     "empty": "Документ порожній.",
     "copied": "Текст довгий — його скопійовано в буфер обміну. Після відкриття DeepSeek натисніть Ctrl/Cmd+V, щоб вставити.",
     "manualTitle": "Скопіюйте текст вручну",
@@ -387,7 +387,7 @@
     "blackoutHint": "Black screen · press B, W or Esc to resume"
   },
   "webLmStudio": {
-    "link": "Collaborate in web-lmstudio",
+    "link": "web-lmstudio",
     "linkTitle": "Вкладка web-lmstudio отримує весь документ навіть за наявності виділення. Коли модель активна, повідомлення й контекст надсилаються до вибраного сервісу.",
     "empty": "The current document is empty — there is no text to collaborate on.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
@@ -400,7 +400,7 @@
   "sheets": {
     "title": "Sheets",
     "subtitle": "Local spreadsheets shared with your Markdown documents",
-    "manage": "Manage sheets",
+    "manage": "Керування аркушами",
     "backToEditor": "Back to editor",
     "backToList": "All sheets",
     "newSheet": "New sheet",
@@ -439,8 +439,8 @@
     "insertDescription": "Choose a local sheet to embed at the cursor. The Markdown keeps an ID reference and a fallback table.",
     "insertEmpty": "You have no sheets yet. Create one first.",
     "inserted": "Sheet reference inserted.",
-    "gfmEditTitle": "Edit Markdown table",
-    "gfmEditHint": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "gfmEditTitle": "Markdown · Таблиця",
+    "gfmEditHint": "Таблиці Markdown зберігають значення й вирівнювання. Від формул залишаються результати.",
     "gfmSave": "Save to Markdown",
     "gfmEmpty": "Enter at least one value before saving.",
     "gfmUnsupportedConfirm": "This table contains formulas or other content that GFM cannot store. Only values and column alignment will be written back. Continue?",

@@ -135,7 +135,7 @@
   },
   "meta": {
     "title": "Markdown to PDF | Fikirlerini yaz, düşünce akışını gör.",
-    "description": "Fikirlerini yaz, düşünce akışını gör. Editör → Zihin haritası → Slaytlar → Önizleme. PDF dosyaları tarayıcınızda oluşturulur; belge içeriği dönüştürme için sunucuya yüklenmedi."
+    "description": "Fikirlerini yaz, düşünce akışını gör. Editör → Zihin haritası → Slaytlar → Önizleme → PDF indir"
   },
   "stats": {
     "title": "Site istatistikleri",
@@ -198,7 +198,7 @@
     "pdfGuide": "PDF dosyaları tarayıcınızda oluşturulur; belge içeriği dönüştürme için sunucuya yüklenmedi.",
     "tools": "Biçimlendirme ve sayfalar",
     "drawGuide": "Çizim, imlecin bulunduğu yere PNG görüntüsü olarak eklenecektir.",
-    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "tableGuide": "Markdown tablosu değerleri ve hizalamayı korur. Formüllerin yalnızca sonucu kaydedilir.",
     "studioGuide": "Sadece bir bölüm seçsen de web-lmstudio sekmesi belgenin tamamını alır. Model açıkken mesajlar ve bağlam ayarladığın hizmete gönderilir.",
     "syntaxGuide": "Markdown · KaTeX · Mermaid",
     "guideLink": "Markdown’dan PDF’ye kılavuz"
@@ -232,7 +232,7 @@
       },
       "privacy": {
         "title": "Gizlilik ve istatistikler",
-        "body": "Bu site tarafından toplanan anonim istatistikler. Hiçbir kişisel veri saklanmaz. Sadece bir bölüm seçsen de web-lmstudio sekmesi belgenin tamamını alır. Model açıkken mesajlar ve bağlam ayarladığın hizmete gönderilir."
+        "body": "Bu site tarafından toplanan anonim istatistikler. Hiçbir kişisel veri saklanmaz. Sadece bir bölüm seçsen de web-lmstudio sekmesi belgenin tamamını alır. Model açıkken mesajlar ve bağlam ayarladığın hizmete gönderilir. Bağlantı seçili metni, seçim yoksa tüm notu DeepSeek’e gönderir. Uzun metin kopyalanır."
       },
       "disclaimer": {
         "title": "Sorumluluk reddi beyanı",
@@ -272,7 +272,7 @@
       },
       "use": {
         "title": "Verileri nasıl kullanıyoruz?",
-        "body": "PDF dosyaları tarayıcınızda oluşturulur; belge içeriği dönüştürme için sunucuya yüklenmedi. Sadece bir bölüm seçsen de web-lmstudio sekmesi belgenin tamamını alır. Model açıkken mesajlar ve bağlam ayarladığın hizmete gönderilir."
+        "body": "PDF dosyaları tarayıcınızda oluşturulur; belge içeriği dönüştürme için sunucuya yüklenmedi. Sadece bir bölüm seçsen de web-lmstudio sekmesi belgenin tamamını alır. Model açıkken mesajlar ve bağlam ayarladığın hizmete gönderilir.\n\nBağlantı seçili metni, seçim yoksa tüm notu DeepSeek’e gönderir. Uzun metin kopyalanır."
       },
       "sharing": {
         "title": "Paylaşma ve açıklama",
@@ -323,7 +323,7 @@
   },
   "deepseek": {
     "link": "DeepSeek'te devam et",
-    "linkTitle": "Bu metinle yeni sekmede DeepSeek'i aç",
+    "linkTitle": "Bağlantı seçili metni, seçim yoksa tüm notu DeepSeek’e gönderir. Uzun metin kopyalanır.",
     "empty": "Bu belge boş.",
     "copied": "İçerik uzun — panoya kopyalandı. DeepSeek açıldıktan sonra yapıştırmak için Ctrl/Cmd+V tuşlarına basın.",
     "manualTitle": "Metni el ile kopyala",
@@ -387,7 +387,7 @@
     "blackoutHint": "Black screen · press B, W or Esc to resume"
   },
   "webLmStudio": {
-    "link": "Collaborate in web-lmstudio",
+    "link": "web-lmstudio",
     "linkTitle": "Sadece bir bölüm seçsen de web-lmstudio sekmesi belgenin tamamını alır. Model açıkken mesajlar ve bağlam ayarladığın hizmete gönderilir.",
     "empty": "The current document is empty — there is no text to collaborate on.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
@@ -400,7 +400,7 @@
   "sheets": {
     "title": "Sheets",
     "subtitle": "Local spreadsheets shared with your Markdown documents",
-    "manage": "Manage sheets",
+    "manage": "Sayfaları yönet",
     "backToEditor": "Back to editor",
     "backToList": "All sheets",
     "newSheet": "New sheet",
@@ -439,8 +439,8 @@
     "insertDescription": "Choose a local sheet to embed at the cursor. The Markdown keeps an ID reference and a fallback table.",
     "insertEmpty": "You have no sheets yet. Create one first.",
     "inserted": "Sheet reference inserted.",
-    "gfmEditTitle": "Edit Markdown table",
-    "gfmEditHint": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "gfmEditTitle": "Markdown · Tablo",
+    "gfmEditHint": "Markdown tablosu değerleri ve hizalamayı korur. Formüllerin yalnızca sonucu kaydedilir.",
     "gfmSave": "Save to Markdown",
     "gfmEmpty": "Enter at least one value before saving.",
     "gfmUnsupportedConfirm": "This table contains formulas or other content that GFM cannot store. Only values and column alignment will be written back. Continue?",

@@ -135,7 +135,7 @@
   },
   "meta": {
     "title": "Markdown to PDF | Zapište si nápady. Sledujte tok myšlenek.",
-    "description": "Zapište si nápady. Sledujte tok myšlenek. Editor → Myšlenková mapa → Snímky → Náhled. Soubory PDF se generují ve vašem prohlížeči; obsah dokumentu není nahrán na server ke konverzi."
+    "description": "Zapište si nápady. Sledujte tok myšlenek. Editor → Myšlenková mapa → Snímky → Náhled → Stáhnout PDF"
   },
   "stats": {
     "title": "Statistiky stránek",
@@ -198,7 +198,7 @@
     "pdfGuide": "Soubory PDF se generují ve vašem prohlížeči; obsah dokumentu není nahrán na server ke konverzi.",
     "tools": "Formátování a listy",
     "drawGuide": "Kresba bude vložena jako obrázek ve formátu PNG na místo kurzoru.",
-    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "tableGuide": "Tabulky Markdown zachovají hodnoty a zarovnání. Ze vzorců zůstanou jen výsledky.",
     "studioGuide": "Karta web-lmstudio přijme celý dokument i při výběru části. Při zapnutém modelu se zprávy a kontext odesílají nastavené službě.",
     "syntaxGuide": "Markdown · KaTeX · Mermaid",
     "guideLink": "Průvodce převodem Markdown do PDF"
@@ -232,7 +232,7 @@
       },
       "privacy": {
         "title": "Soukromí a statistiky",
-        "body": "Anonymní statistiky shromažďované tímto webem. Neukládáme žádné osobní údaje. Karta web-lmstudio přijme celý dokument i při výběru části. Při zapnutém modelu se zprávy a kontext odesílají nastavené službě."
+        "body": "Anonymní statistiky shromažďované tímto webem. Neukládáme žádné osobní údaje. Karta web-lmstudio přijme celý dokument i při výběru části. Při zapnutém modelu se zprávy a kontext odesílají nastavené službě. Odkaz pošle do DeepSeek vybraný text, bez výběru celou poznámku. Dlouhý text se zkopíruje."
       },
       "disclaimer": {
         "title": "Zřeknutí se odpovědnosti",
@@ -272,7 +272,7 @@
       },
       "use": {
         "title": "Jak data používáme",
-        "body": "Soubory PDF se generují ve vašem prohlížeči; obsah dokumentu není nahrán na server ke konverzi. Karta web-lmstudio přijme celý dokument i při výběru části. Při zapnutém modelu se zprávy a kontext odesílají nastavené službě."
+        "body": "Soubory PDF se generují ve vašem prohlížeči; obsah dokumentu není nahrán na server ke konverzi. Karta web-lmstudio přijme celý dokument i při výběru části. Při zapnutém modelu se zprávy a kontext odesílají nastavené službě.\n\nOdkaz pošle do DeepSeek vybraný text, bez výběru celou poznámku. Dlouhý text se zkopíruje."
       },
       "sharing": {
         "title": "Sdílení a zveřejňování",
@@ -323,7 +323,7 @@
   },
   "deepseek": {
     "link": "Pokračovat v DeepSeek",
-    "linkTitle": "Otevřít DeepSeek na nové kartě s tímto textem",
+    "linkTitle": "Odkaz pošle do DeepSeek vybraný text, bez výběru celou poznámku. Dlouhý text se zkopíruje.",
     "empty": "Tento dokument je prázdný.",
     "copied": "Obsah je dlouhý – byl zkopírován do schránky. Po otevření DeepSeek stiskněte Ctrl/Cmd+V pro vložení.",
     "manualTitle": "Zkopírujte text ručně",
@@ -387,7 +387,7 @@
     "blackoutHint": "Black screen · press B, W or Esc to resume"
   },
   "webLmStudio": {
-    "link": "Collaborate in web-lmstudio",
+    "link": "web-lmstudio",
     "linkTitle": "Karta web-lmstudio přijme celý dokument i při výběru části. Při zapnutém modelu se zprávy a kontext odesílají nastavené službě.",
     "empty": "The current document is empty — there is no text to collaborate on.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
@@ -400,7 +400,7 @@
   "sheets": {
     "title": "Sheets",
     "subtitle": "Local spreadsheets shared with your Markdown documents",
-    "manage": "Manage sheets",
+    "manage": "Spravovat listy",
     "backToEditor": "Back to editor",
     "backToList": "All sheets",
     "newSheet": "New sheet",
@@ -439,8 +439,8 @@
     "insertDescription": "Choose a local sheet to embed at the cursor. The Markdown keeps an ID reference and a fallback table.",
     "insertEmpty": "You have no sheets yet. Create one first.",
     "inserted": "Sheet reference inserted.",
-    "gfmEditTitle": "Edit Markdown table",
-    "gfmEditHint": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "gfmEditTitle": "Markdown · Tabulka",
+    "gfmEditHint": "Tabulky Markdown zachovají hodnoty a zarovnání. Ze vzorců zůstanou jen výsledky.",
     "gfmSave": "Save to Markdown",
     "gfmEmpty": "Enter at least one value before saving.",
     "gfmUnsupportedConfirm": "This table contains formulas or other content that GFM cannot store. Only values and column alignment will be written back. Continue?",

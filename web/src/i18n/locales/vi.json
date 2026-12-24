@@ -135,7 +135,7 @@
   },
   "meta": {
     "title": "Markdown to PDF | Viết ra ý tưởng, nhìn rõ mạch suy nghĩ.",
-    "description": "Viết ra ý tưởng, nhìn rõ mạch suy nghĩ. Trình soạn thảo → Sơ đồ tư duy → Trang trình chiếu → Xem trước. Các tệp PDF được tạo trong trình duyệt của bạn; nội dung tài liệu không được tải lên máy chủ để chuyển đổi."
+    "description": "Viết ra ý tưởng, nhìn rõ mạch suy nghĩ. Trình soạn thảo → Sơ đồ tư duy → Trang trình chiếu → Xem trước → Tải xuống PDF"
   },
   "stats": {
     "title": "Thống kê trang web",
@@ -198,7 +198,7 @@
     "pdfGuide": "Các tệp PDF được tạo trong trình duyệt của bạn; nội dung tài liệu không được tải lên máy chủ để chuyển đổi.",
     "tools": "Định dạng và trang tính",
     "drawGuide": "Bản vẽ sẽ được chèn dưới dạng hình ảnh PNG tại vị trí con trỏ.",
-    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "tableGuide": "Bảng Markdown giữ giá trị và căn lề. Công thức chỉ còn kết quả.",
     "studioGuide": "Thẻ web-lmstudio nhận toàn bộ tài liệu ngay cả khi bạn chỉ chọn một đoạn. Khi bật mô hình, tin nhắn và ngữ cảnh được gửi tới dịch vụ bạn đã cấu hình.",
     "syntaxGuide": "Markdown · KaTeX · Mermaid",
     "guideLink": "Hướng dẫn chuyển Markdown sang PDF"
@@ -232,7 +232,7 @@
       },
       "privacy": {
         "title": "Quyền riêng tư và số liệu thống kê",
-        "body": "Thống kê ẩn danh do trang web này thu thập. Không lưu trữ dữ liệu cá nhân. Thẻ web-lmstudio nhận toàn bộ tài liệu ngay cả khi bạn chỉ chọn một đoạn. Khi bật mô hình, tin nhắn và ngữ cảnh được gửi tới dịch vụ bạn đã cấu hình."
+        "body": "Thống kê ẩn danh do trang web này thu thập. Không lưu trữ dữ liệu cá nhân. Thẻ web-lmstudio nhận toàn bộ tài liệu ngay cả khi bạn chỉ chọn một đoạn. Khi bật mô hình, tin nhắn và ngữ cảnh được gửi tới dịch vụ bạn đã cấu hình. Liên kết gửi phần đã chọn tới DeepSeek hoặc toàn bộ ghi chú nếu không chọn. Văn bản dài sẽ được sao chép."
       },
       "disclaimer": {
         "title": "Tuyên bố miễn trừ trách nhiệm",
@@ -272,7 +272,7 @@
       },
       "use": {
         "title": "Cách chúng tôi sử dụng dữ liệu",
-        "body": "Các tệp PDF được tạo trong trình duyệt của bạn; nội dung tài liệu không được tải lên máy chủ để chuyển đổi. Thẻ web-lmstudio nhận toàn bộ tài liệu ngay cả khi bạn chỉ chọn một đoạn. Khi bật mô hình, tin nhắn và ngữ cảnh được gửi tới dịch vụ bạn đã cấu hình."
+        "body": "Các tệp PDF được tạo trong trình duyệt của bạn; nội dung tài liệu không được tải lên máy chủ để chuyển đổi. Thẻ web-lmstudio nhận toàn bộ tài liệu ngay cả khi bạn chỉ chọn một đoạn. Khi bật mô hình, tin nhắn và ngữ cảnh được gửi tới dịch vụ bạn đã cấu hình.\n\nLiên kết gửi phần đã chọn tới DeepSeek hoặc toàn bộ ghi chú nếu không chọn. Văn bản dài sẽ được sao chép."
       },
       "sharing": {
         "title": "Chia sẻ và tiết lộ",
@@ -323,7 +323,7 @@
   },
   "deepseek": {
     "link": "Tiếp tục trong DeepSeek",
-    "linkTitle": "Mở DeepSeek trong tab mới với văn bản này",
+    "linkTitle": "Liên kết gửi phần đã chọn tới DeepSeek hoặc toàn bộ ghi chú nếu không chọn. Văn bản dài sẽ được sao chép.",
     "empty": "Tài liệu này trống.",
     "copied": "Nội dung dài — đã được sao chép vào bộ nhớ tạm. Sau khi DeepSeek mở, nhấn Ctrl/Cmd+V để dán.",
     "manualTitle": "Sao chép văn bản thủ công",
@@ -387,7 +387,7 @@
     "blackoutHint": "Black screen · press B, W or Esc to resume"
   },
   "webLmStudio": {
-    "link": "Collaborate in web-lmstudio",
+    "link": "web-lmstudio",
     "linkTitle": "Thẻ web-lmstudio nhận toàn bộ tài liệu ngay cả khi bạn chỉ chọn một đoạn. Khi bật mô hình, tin nhắn và ngữ cảnh được gửi tới dịch vụ bạn đã cấu hình.",
     "empty": "The current document is empty — there is no text to collaborate on.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
@@ -400,7 +400,7 @@
   "sheets": {
     "title": "Sheets",
     "subtitle": "Local spreadsheets shared with your Markdown documents",
-    "manage": "Manage sheets",
+    "manage": "Quản lý trang tính",
     "backToEditor": "Back to editor",
     "backToList": "All sheets",
     "newSheet": "New sheet",
@@ -439,8 +439,8 @@
     "insertDescription": "Choose a local sheet to embed at the cursor. The Markdown keeps an ID reference and a fallback table.",
     "insertEmpty": "You have no sheets yet. Create one first.",
     "inserted": "Sheet reference inserted.",
-    "gfmEditTitle": "Edit Markdown table",
-    "gfmEditHint": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "gfmEditTitle": "Markdown · Bảng",
+    "gfmEditHint": "Bảng Markdown giữ giá trị và căn lề. Công thức chỉ còn kết quả.",
     "gfmSave": "Save to Markdown",
     "gfmEmpty": "Enter at least one value before saving.",
     "gfmUnsupportedConfirm": "This table contains formulas or other content that GFM cannot store. Only values and column alignment will be written back. Continue?",

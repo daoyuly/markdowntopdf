@@ -29,7 +29,7 @@ const InfoPageLayout = ({ page, sections }: InfoPageLayoutProps) => {
           {sections.map((key, i) => (
             <section key={key} id={key}>
               <h2><span>{String(i + 1).padStart(2, '0')}</span>{title(key)}</h2>
-              <p>{t(`${page}.sections.${key}.body`)}</p>
+              <p className="whitespace-pre-line">{t(`${page}.sections.${key}.body`)}</p>
               {key === 'contact' && (
                 <a className="guide-text-link" href="https://github.com/daoyuly/markdowntopdf/issues"
                   target="_blank" rel="noopener noreferrer">GitHub Issues ↗</a>

@@ -305,11 +305,12 @@ const Sidebar = ({ onLoginClick, isOpen, onClose }: SidebarProps) => {
           type="button"
           onClick={() => void handleDeepSeekLink()}
           className="w-full flex items-center justify-center gap-2 px-3 py-2 mb-2 rounded-md border border-[#dedfd5] text-sm text-[#315749] hover:bg-[#d9e4d8] hover:text-[#233831] transition-colors"
-          title={t('deepseek.linkTitle')}
+          aria-describedby="deepseek-disclosure"
         >
           <ExternalLink size={14} aria-hidden="true" />
           {t('deepseek.link')}
         </button>
+        <p id="deepseek-disclosure" className="mb-2 text-xs leading-5 text-[#46534c]">{t('deepseek.linkTitle')}</p>
         {deepseekNotice && (
           <p role="status" className="mb-2 text-[11px] leading-snug text-[#46534c]">
             {deepseekNotice}

@@ -135,7 +135,7 @@
   },
   "meta": {
     "title": "Markdown to PDF | Notez vos idées. Voyez votre pensée prendre forme.",
-    "description": "Notez vos idées. Voyez votre pensée prendre forme. Éditeur → Carte heuristique → Diapositives → Aperçu. Les fichiers PDF sont générés dans votre navigateur ; le contenu du document n'est pas téléchargé sur le serveur pour conversion."
+    "description": "Notez vos idées. Voyez votre pensée prendre forme. Éditeur → Carte heuristique → Diapositives → Aperçu → Télécharger le PDF"
   },
   "stats": {
     "title": "Statistiques du site",
@@ -198,7 +198,7 @@
     "pdfGuide": "Les fichiers PDF sont générés dans votre navigateur ; le contenu du document n'est pas téléchargé sur le serveur pour conversion.",
     "tools": "Mise en forme et feuilles",
     "drawGuide": "Le dessin sera inséré sous forme d'image PNG à l'emplacement du curseur.",
-    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "tableGuide": "Le tableau Markdown garde les valeurs et l’alignement. Les formules deviennent des résultats.",
     "studioGuide": "Même avec une sélection, l’onglet web-lmstudio reçoit le document entier. Si vous activez un modèle, les messages et leur contexte sont envoyés au service configuré.",
     "syntaxGuide": "Markdown · KaTeX · Mermaid",
     "guideLink": "Guide Markdown vers PDF"
@@ -232,7 +232,7 @@
       },
       "privacy": {
         "title": "Confidentialité et statistiques",
-        "body": "Statistiques anonymes collectées par ce site. Aucune donnée personnelle n’est conservée. Même avec une sélection, l’onglet web-lmstudio reçoit le document entier. Si vous activez un modèle, les messages et leur contexte sont envoyés au service configuré."
+        "body": "Statistiques anonymes collectées par ce site. Aucune donnée personnelle n’est conservée. Même avec une sélection, l’onglet web-lmstudio reçoit le document entier. Si vous activez un modèle, les messages et leur contexte sont envoyés au service configuré. Le lien envoie la sélection à DeepSeek, ou toute la note sans sélection. Les textes longs sont copiés."
       },
       "disclaimer": {
         "title": "Clause de non-responsabilité",
@@ -272,7 +272,7 @@
       },
       "use": {
         "title": "Comment nous utilisons les données",
-        "body": "Les fichiers PDF sont générés dans votre navigateur ; le contenu du document n'est pas téléchargé sur le serveur pour conversion. Même avec une sélection, l’onglet web-lmstudio reçoit le document entier. Si vous activez un modèle, les messages et leur contexte sont envoyés au service configuré."
+        "body": "Les fichiers PDF sont générés dans votre navigateur ; le contenu du document n'est pas téléchargé sur le serveur pour conversion. Même avec une sélection, l’onglet web-lmstudio reçoit le document entier. Si vous activez un modèle, les messages et leur contexte sont envoyés au service configuré.\n\nLe lien envoie la sélection à DeepSeek, ou toute la note sans sélection. Les textes longs sont copiés."
       },
       "sharing": {
         "title": "Partage et divulgation",
@@ -323,7 +323,7 @@
   },
   "deepseek": {
     "link": "Continuer dans DeepSeek",
-    "linkTitle": "Ouvrir DeepSeek dans un nouvel onglet avec ce texte",
+    "linkTitle": "Le lien envoie la sélection à DeepSeek, ou toute la note sans sélection. Les textes longs sont copiés.",
     "empty": "Ce document est vide.",
     "copied": "Le contenu est long — il a été copié dans le presse-papiers. Une fois DeepSeek ouvert, appuyez sur Ctrl/Cmd+V pour le coller.",
     "manualTitle": "Copier le texte manuellement",
@@ -387,7 +387,7 @@
     "blackoutHint": "Black screen · press B, W or Esc to resume"
   },
   "webLmStudio": {
-    "link": "Collaborate in web-lmstudio",
+    "link": "web-lmstudio",
     "linkTitle": "Même avec une sélection, l’onglet web-lmstudio reçoit le document entier. Si vous activez un modèle, les messages et leur contexte sont envoyés au service configuré.",
     "empty": "The current document is empty — there is no text to collaborate on.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
@@ -400,7 +400,7 @@
   "sheets": {
     "title": "Sheets",
     "subtitle": "Local spreadsheets shared with your Markdown documents",
-    "manage": "Manage sheets",
+    "manage": "Gérer les feuilles",
     "backToEditor": "Back to editor",
     "backToList": "All sheets",
     "newSheet": "New sheet",
@@ -439,8 +439,8 @@
     "insertDescription": "Choose a local sheet to embed at the cursor. The Markdown keeps an ID reference and a fallback table.",
     "insertEmpty": "You have no sheets yet. Create one first.",
     "inserted": "Sheet reference inserted.",
-    "gfmEditTitle": "Edit Markdown table",
-    "gfmEditHint": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "gfmEditTitle": "Markdown · Tableau",
+    "gfmEditHint": "Le tableau Markdown garde les valeurs et l’alignement. Les formules deviennent des résultats.",
     "gfmSave": "Save to Markdown",
     "gfmEmpty": "Enter at least one value before saving.",
     "gfmUnsupportedConfirm": "This table contains formulas or other content that GFM cannot store. Only values and column alignment will be written back. Continue?",

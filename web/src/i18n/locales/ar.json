@@ -135,7 +135,7 @@
   },
   "meta": {
     "title": "Markdown to PDF | دوّن أفكارك، وشاهد كيف تتشكّل.",
-    "description": "دوّن أفكارك، وشاهد كيف تتشكّل. محرر → الخريطة الذهنية → الشرائح → معاينة. يتم إنشاء ملفات PDF في متصفحك؛ لا يتم تحميل محتوى المستند إلى الخادم للتحويل."
+    "description": "دوّن أفكارك، وشاهد كيف تتشكّل. محرر → الخريطة الذهنية → الشرائح → معاينة → تنزيل PDF"
   },
   "stats": {
     "title": "إحصائيات الموقع",
@@ -198,7 +198,7 @@
     "pdfGuide": "يتم إنشاء ملفات PDF في متصفحك؛ لا يتم تحميل محتوى المستند إلى الخادم للتحويل.",
     "tools": "التنسيق والأوراق",
     "drawGuide": "سيتم إدراج الرسم كصورة بتنسيق PNG عند مؤشر الماوس.",
-    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "tableGuide": "تحتفظ جداول Markdown بالقيم والمحاذاة وبنتائج الصيغ فقط.",
     "studioGuide": "تستقبل علامة تبويب web-lmstudio المستند كاملًا حتى عند تحديد جزء منه. عند تفعيل نموذج، تُرسل الرسائل وسياقها إلى الخدمة التي أعددتها.",
     "syntaxGuide": "Markdown · KaTeX · Mermaid",
     "guideLink": "دليل تحويل Markdown إلى PDF"
@@ -232,7 +232,7 @@
       },
       "privacy": {
         "title": "الخصوصية والإحصائيات",
-        "body": "إحصائيات مجهولة يجمعها هذا الموقع. لا يتم تخزين أي بيانات شخصية. تستقبل علامة تبويب web-lmstudio المستند كاملًا حتى عند تحديد جزء منه. عند تفعيل نموذج، تُرسل الرسائل وسياقها إلى الخدمة التي أعددتها."
+        "body": "إحصائيات مجهولة يجمعها هذا الموقع. لا يتم تخزين أي بيانات شخصية. تستقبل علامة تبويب web-lmstudio المستند كاملًا حتى عند تحديد جزء منه. عند تفعيل نموذج، تُرسل الرسائل وسياقها إلى الخدمة التي أعددتها. يرسل الرابط التحديد إلى DeepSeek أو النص كله عند عدم التحديد. يُنسخ النص الطويل بدلًا من ذلك."
       },
       "disclaimer": {
         "title": "تنصل",
@@ -272,7 +272,7 @@
       },
       "use": {
         "title": "كيف نستخدم البيانات",
-        "body": "يتم إنشاء ملفات PDF في متصفحك؛ لا يتم تحميل محتوى المستند إلى الخادم للتحويل. تستقبل علامة تبويب web-lmstudio المستند كاملًا حتى عند تحديد جزء منه. عند تفعيل نموذج، تُرسل الرسائل وسياقها إلى الخدمة التي أعددتها."
+        "body": "يتم إنشاء ملفات PDF في متصفحك؛ لا يتم تحميل محتوى المستند إلى الخادم للتحويل. تستقبل علامة تبويب web-lmstudio المستند كاملًا حتى عند تحديد جزء منه. عند تفعيل نموذج، تُرسل الرسائل وسياقها إلى الخدمة التي أعددتها.\n\nيرسل الرابط التحديد إلى DeepSeek أو النص كله عند عدم التحديد. يُنسخ النص الطويل بدلًا من ذلك."
       },
       "sharing": {
         "title": "المشاركة والإفصاح",
@@ -323,7 +323,7 @@
   },
   "deepseek": {
     "link": "المتابعة في DeepSeek",
-    "linkTitle": "فتح DeepSeek في علامة تبويب جديدة بهذا النص",
+    "linkTitle": "يرسل الرابط التحديد إلى DeepSeek أو النص كله عند عدم التحديد. يُنسخ النص الطويل بدلًا من ذلك.",
     "empty": "هذا المستند فارغ.",
     "copied": "المحتوى طويل — تم نسخه إلى الحافظة. بعد فتح DeepSeek، اضغط Ctrl/Cmd+V للصق.",
     "manualTitle": "انسخ النص يدويًا",
@@ -387,7 +387,7 @@
     "blackoutHint": "Black screen · press B, W or Esc to resume"
   },
   "webLmStudio": {
-    "link": "Collaborate in web-lmstudio",
+    "link": "web-lmstudio",
     "linkTitle": "تستقبل علامة تبويب web-lmstudio المستند كاملًا حتى عند تحديد جزء منه. عند تفعيل نموذج، تُرسل الرسائل وسياقها إلى الخدمة التي أعددتها.",
     "empty": "The current document is empty — there is no text to collaborate on.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
@@ -400,7 +400,7 @@
   "sheets": {
     "title": "Sheets",
     "subtitle": "Local spreadsheets shared with your Markdown documents",
-    "manage": "Manage sheets",
+    "manage": "إدارة أوراق العمل",
     "backToEditor": "Back to editor",
     "backToList": "All sheets",
     "newSheet": "New sheet",
@@ -439,8 +439,8 @@
     "insertDescription": "Choose a local sheet to embed at the cursor. The Markdown keeps an ID reference and a fallback table.",
     "insertEmpty": "You have no sheets yet. Create one first.",
     "inserted": "Sheet reference inserted.",
-    "gfmEditTitle": "Edit Markdown table",
-    "gfmEditHint": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "gfmEditTitle": "Markdown · جدول",
+    "gfmEditHint": "تحتفظ جداول Markdown بالقيم والمحاذاة وبنتائج الصيغ فقط.",
     "gfmSave": "Save to Markdown",
     "gfmEmpty": "Enter at least one value before saving.",
     "gfmUnsupportedConfirm": "This table contains formulas or other content that GFM cannot store. Only values and column alignment will be written back. Continue?",

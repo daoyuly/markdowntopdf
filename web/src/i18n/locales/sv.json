@@ -135,7 +135,7 @@
   },
   "meta": {
     "title": "Markdown to PDF | Skriv ner idéerna. Se tankarna ta form.",
-    "description": "Skriv ner idéerna. Se tankarna ta form. Redigerare → Tankekarta → Bilder → Förhandsvisning. PDF-filer genereras i din webbläsare; dokumentinnehåll laddas inte upp till servern för konvertering."
+    "description": "Skriv ner idéerna. Se tankarna ta form. Redigerare → Tankekarta → Bilder → Förhandsvisning → Ladda ner PDF"
   },
   "stats": {
     "title": "Webbplatsstatistik",
@@ -198,7 +198,7 @@
     "pdfGuide": "PDF-filer genereras i din webbläsare; dokumentinnehåll laddas inte upp till servern för konvertering.",
     "tools": "Formatering och kalkylblad",
     "drawGuide": "Teckningen kommer att infogas som en PNG-bild vid markören.",
-    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "tableGuide": "Markdown-tabeller behåller värden och justering. Av formler sparas bara resultatet.",
     "studioGuide": "Fliken web-lmstudio får hela dokumentet även om du bara markerar en del. När en modell är aktiv skickas meddelanden och sammanhang till den valda tjänsten.",
     "syntaxGuide": "Markdown · KaTeX · Mermaid",
     "guideLink": "Guide från Markdown till PDF"
@@ -232,7 +232,7 @@
       },
       "privacy": {
         "title": "Sekretess och statistik",
-        "body": "Anonym statistik som samlas in av den här webbplatsen. Inga personuppgifter sparas. Fliken web-lmstudio får hela dokumentet även om du bara markerar en del. När en modell är aktiv skickas meddelanden och sammanhang till den valda tjänsten."
+        "body": "Anonym statistik som samlas in av den här webbplatsen. Inga personuppgifter sparas. Fliken web-lmstudio får hela dokumentet även om du bara markerar en del. När en modell är aktiv skickas meddelanden och sammanhang till den valda tjänsten. Länken skickar markeringen till DeepSeek eller hela texten om inget är markerat. Lång text kopieras."
       },
       "disclaimer": {
         "title": "Ansvarsfriskrivning",
@@ -272,7 +272,7 @@
       },
       "use": {
         "title": "Hur vi använder data",
-        "body": "PDF-filer genereras i din webbläsare; dokumentinnehåll laddas inte upp till servern för konvertering. Fliken web-lmstudio får hela dokumentet även om du bara markerar en del. När en modell är aktiv skickas meddelanden och sammanhang till den valda tjänsten."
+        "body": "PDF-filer genereras i din webbläsare; dokumentinnehåll laddas inte upp till servern för konvertering. Fliken web-lmstudio får hela dokumentet även om du bara markerar en del. När en modell är aktiv skickas meddelanden och sammanhang till den valda tjänsten.\n\nLänken skickar markeringen till DeepSeek eller hela texten om inget är markerat. Lång text kopieras."
       },
       "sharing": {
         "title": "Delning och avslöjande",
@@ -323,7 +323,7 @@
   },
   "deepseek": {
     "link": "Fortsätt i DeepSeek",
-    "linkTitle": "Öppna DeepSeek i en ny flik med den här texten",
+    "linkTitle": "Länken skickar markeringen till DeepSeek eller hela texten om inget är markerat. Lång text kopieras.",
     "empty": "Det här dokumentet är tomt.",
     "copied": "Innehållet är långt – det har kopierats till urklipp. När DeepSeek öppnats trycker du Ctrl/Cmd+V för att klistra in.",
     "manualTitle": "Kopiera texten manuellt",
@@ -387,7 +387,7 @@
     "blackoutHint": "Black screen · press B, W or Esc to resume"
   },
   "webLmStudio": {
-    "link": "Collaborate in web-lmstudio",
+    "link": "web-lmstudio",
     "linkTitle": "Fliken web-lmstudio får hela dokumentet även om du bara markerar en del. När en modell är aktiv skickas meddelanden och sammanhang till den valda tjänsten.",
     "empty": "The current document is empty — there is no text to collaborate on.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
@@ -400,7 +400,7 @@
   "sheets": {
     "title": "Sheets",
     "subtitle": "Local spreadsheets shared with your Markdown documents",
-    "manage": "Manage sheets",
+    "manage": "Hantera kalkylblad",
     "backToEditor": "Back to editor",
     "backToList": "All sheets",
     "newSheet": "New sheet",
@@ -439,8 +439,8 @@
     "insertDescription": "Choose a local sheet to embed at the cursor. The Markdown keeps an ID reference and a fallback table.",
     "insertEmpty": "You have no sheets yet. Create one first.",
     "inserted": "Sheet reference inserted.",
-    "gfmEditTitle": "Edit Markdown table",
-    "gfmEditHint": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "gfmEditTitle": "Markdown · Tabell",
+    "gfmEditHint": "Markdown-tabeller behåller värden och justering. Av formler sparas bara resultatet.",
     "gfmSave": "Save to Markdown",
     "gfmEmpty": "Enter at least one value before saving.",
     "gfmUnsupportedConfirm": "This table contains formulas or other content that GFM cannot store. Only values and column alignment will be written back. Continue?",

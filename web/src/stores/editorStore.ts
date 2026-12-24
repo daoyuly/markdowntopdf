@@ -118,7 +118,7 @@ flowchart LR
 
 // Exact content of the previous built-in sample. Existing workspaces that
 // still contain it unmodified are upgraded to the new syntax sample.
-const LEGACY_DEFAULT_CONTENT = "# Markdown to PDF\n\n写下想法，看见思路。试着把下面的标题换成自己的问题，再切到「思维导图」，看看哪些想法连在了一起。\n\n## 支持的语法\n\n### 文本样式\n\n这是 **粗体**、*斜体*、~~删除线~~ 和 `行内代码`。\n\n> 引用块适合放提示或摘要。\n\n### 列表\n\n- 无序项 A\n- 无序项 B\n  - 嵌套项 B1\n\n1. 有序项一\n2. 有序项二\n\n- [x] 已完成任务\n- [ ] 待办任务\n\n### 代码块\n\n```ts\nfunction greet(name: string) {\n  return `Hello, ${name}!`\n}\n```\n\n### 表格\n\n| 功能 | 说明 | 状态 |\n|------|------|------|\n| 编辑器 | CodeMirror Markdown | 可用 |\n| 预览 | GitHub Flavored Markdown | 可用 |\n| PDF 导出 | 浏览器端生成 | 可用 |\n\n### 链接与分割线\n\n访问 [项目文档](https://github.com) 了解更多。\n\n---\n\n导出前可先点「预览」，确认排版与 PDF 一致后再下载。\n"
+const LEGACY_DEFAULT_CONTENT = "# Markdown to PDF\n\n欢迎使用本地 Markdown 编辑器。文档会自动保存在当前浏览器；你可以在左侧新建、切换多个文档，编辑后切换到「预览」查看效果，然后一键导出 PDF。\n\n## 支持的语法\n\n### 文本样式\n\n这是 **粗体**、*斜体*、~~删除线~~ 和 `行内代码`。\n\n> 引用块适合放提示或摘要。\n\n### 列表\n\n- 无序项 A\n- 无序项 B\n  - 嵌套项 B1\n\n1. 有序项一\n2. 有序项二\n\n- [x] 已完成任务\n- [ ] 待办任务\n\n### 代码块\n\n```ts\nfunction greet(name: string) {\n  return `Hello, ${name}!`\n}\n```\n\n### 表格\n\n| 功能 | 说明 | 状态 |\n|------|------|------|\n| 编辑器 | CodeMirror Markdown | 可用 |\n| 预览 | GitHub Flavored Markdown | 可用 |\n| PDF 导出 | 浏览器端生成 | 可用 |\n\n### 链接与分割线\n\n访问 [项目文档](https://github.com) 了解更多。\n\n---\n\n导出前可先点「预览」，确认排版与 PDF 一致后再下载。\n"
 
 const initialDocument = createLocalDocument({
   title: 'Markdown to PDF',

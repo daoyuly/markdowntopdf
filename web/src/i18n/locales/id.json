@@ -135,7 +135,7 @@
   },
   "meta": {
     "title": "Markdown to PDF | Catat ide, lihat alur pikiran Anda.",
-    "description": "Catat ide, lihat alur pikiran Anda. Editor → Peta pikiran → Slide → Pratinjau. File PDF dibuat di browser Anda; konten dokumen tidak diunggah ke server untuk konversi."
+    "description": "Catat ide, lihat alur pikiran Anda. Editor → Peta pikiran → Slide → Pratinjau → Unduh PDF"
   },
   "stats": {
     "title": "Statistik situs",
@@ -198,7 +198,7 @@
     "pdfGuide": "File PDF dibuat di browser Anda; konten dokumen tidak diunggah ke server untuk konversi.",
     "tools": "Format dan lembar kerja",
     "drawGuide": "Gambar akan disisipkan sebagai gambar PNG di kursor.",
-    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "tableGuide": "Tabel Markdown menyimpan nilai dan perataan. Rumus menjadi hasil.",
     "studioGuide": "Tab web-lmstudio menerima seluruh dokumen meski hanya sebagian yang dipilih. Saat model aktif, pesan dan konteks dikirim ke layanan yang dikonfigurasi.",
     "syntaxGuide": "Markdown · KaTeX · Mermaid",
     "guideLink": "Panduan Markdown ke PDF"
@@ -232,7 +232,7 @@
       },
       "privacy": {
         "title": "Privasi dan statistik",
-        "body": "Statistik anonim yang dikumpulkan situs ini. Tidak ada data pribadi yang disimpan. Tab web-lmstudio menerima seluruh dokumen meski hanya sebagian yang dipilih. Saat model aktif, pesan dan konteks dikirim ke layanan yang dikonfigurasi."
+        "body": "Statistik anonim yang dikumpulkan situs ini. Tidak ada data pribadi yang disimpan. Tab web-lmstudio menerima seluruh dokumen meski hanya sebagian yang dipilih. Saat model aktif, pesan dan konteks dikirim ke layanan yang dikonfigurasi. Tautan mengirim pilihan ke DeepSeek atau seluruh catatan jika tidak ada pilihan. Teks panjang disalin."
       },
       "disclaimer": {
         "title": "Penafian",
@@ -272,7 +272,7 @@
       },
       "use": {
         "title": "Bagaimana kami menggunakan data",
-        "body": "File PDF dibuat di browser Anda; konten dokumen tidak diunggah ke server untuk konversi. Tab web-lmstudio menerima seluruh dokumen meski hanya sebagian yang dipilih. Saat model aktif, pesan dan konteks dikirim ke layanan yang dikonfigurasi."
+        "body": "File PDF dibuat di browser Anda; konten dokumen tidak diunggah ke server untuk konversi. Tab web-lmstudio menerima seluruh dokumen meski hanya sebagian yang dipilih. Saat model aktif, pesan dan konteks dikirim ke layanan yang dikonfigurasi.\n\nTautan mengirim pilihan ke DeepSeek atau seluruh catatan jika tidak ada pilihan. Teks panjang disalin."
       },
       "sharing": {
         "title": "Berbagi dan pengungkapan",
@@ -323,7 +323,7 @@
   },
   "deepseek": {
     "link": "Lanjutkan di DeepSeek",
-    "linkTitle": "Buka DeepSeek di tab baru dengan teks ini",
+    "linkTitle": "Tautan mengirim pilihan ke DeepSeek atau seluruh catatan jika tidak ada pilihan. Teks panjang disalin.",
     "empty": "Dokumen ini kosong.",
     "copied": "Kontennya panjang — sudah disalin ke papan klip. Setelah DeepSeek terbuka, tekan Ctrl/Cmd+V untuk menempelkannya.",
     "manualTitle": "Salin teks secara manual",
@@ -387,7 +387,7 @@
     "blackoutHint": "Black screen · press B, W or Esc to resume"
   },
   "webLmStudio": {
-    "link": "Collaborate in web-lmstudio",
+    "link": "web-lmstudio",
     "linkTitle": "Tab web-lmstudio menerima seluruh dokumen meski hanya sebagian yang dipilih. Saat model aktif, pesan dan konteks dikirim ke layanan yang dikonfigurasi.",
     "empty": "The current document is empty — there is no text to collaborate on.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
@@ -400,7 +400,7 @@
   "sheets": {
     "title": "Sheets",
     "subtitle": "Local spreadsheets shared with your Markdown documents",
-    "manage": "Manage sheets",
+    "manage": "Kelola lembar kerja",
     "backToEditor": "Back to editor",
     "backToList": "All sheets",
     "newSheet": "New sheet",
@@ -439,8 +439,8 @@
     "insertDescription": "Choose a local sheet to embed at the cursor. The Markdown keeps an ID reference and a fallback table.",
     "insertEmpty": "You have no sheets yet. Create one first.",
     "inserted": "Sheet reference inserted.",
-    "gfmEditTitle": "Edit Markdown table",
-    "gfmEditHint": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "gfmEditTitle": "Markdown · Tabel",
+    "gfmEditHint": "Tabel Markdown menyimpan nilai dan perataan. Rumus menjadi hasil.",
     "gfmSave": "Save to Markdown",
     "gfmEmpty": "Enter at least one value before saving.",
     "gfmUnsupportedConfirm": "This table contains formulas or other content that GFM cannot store. Only values and column alignment will be written back. Continue?",

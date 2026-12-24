@@ -35,7 +35,7 @@ Markdown to PDF is a free browser-based Markdown editor. A single note can be wr
 
 ## 正文是否会发给服务器或 AI？
 
-生成普通文档和幻灯片 PDF 都在浏览器中完成，不需要上传正文进行转换。外链图片可能请求图片网站。主动打开 web-lmstudio 后，同源标签页可收到全文快照和选区。启用模型服务并发送消息时，对话及相关上下文会发到配置的服务地址。查看[协同与模型说明](https://markdowntopdf.cn/privacy#use)。
+生成普通文档和幻灯片 PDF 都在浏览器中完成，不需要上传正文进行转换。外链图片可能请求图片网站。点击侧栏的 DeepSeek 链接时，选中文字或全文可能随网址发送给 DeepSeek，过长时改为复制。主动打开 web-lmstudio 后，同源标签页可收到全文快照和选区。启用模型服务并发送消息时，对话及相关上下文会发到配置的服务地址。查看[协同与模型说明](https://markdowntopdf.cn/privacy#use)。
 
 注册和登录涉及账号信息。本站使用随机访客标识记录页面路径、事件和时间。统计事件不含正文，服务器访问日志与事件表是不同的记录。生产应用页面还使用百度统计。检测到 Do Not Track 为 1 时，应用不发送本站统计事件，也不加载百度统计。见[隐私政策](https://markdowntopdf.cn/privacy)与[服务协议](https://markdowntopdf.cn/terms)。
 
@@ -59,4 +59,4 @@ Cached tools can work offline. External images, rarely used CJK font files and t
 
 ### What data leaves the browser?
 
-PDF conversion runs locally. Account requests, usage analytics and external image requests are separate. With Do Not Track set to 1 the app skips its usage events and Baidu Analytics. Opening web-lmstudio passes a full text snapshot to a same-site tab even when a passage is selected. Sending messages to an enabled model service transmits conversation data and relevant context to the configured endpoint. Check the [privacy policy](https://markdowntopdf.cn/privacy) and [terms](https://markdowntopdf.cn/terms) before sharing sensitive material.
+PDF conversion runs locally. Account requests, usage analytics and external image requests are separate. With Do Not Track set to 1 the app skips its usage events and Baidu Analytics. The DeepSeek link can send a selection or the whole note in the URL. Longer text is copied instead. Opening web-lmstudio passes a full text snapshot to a same-site tab even when a passage is selected. Sending messages to an enabled model service transmits conversation data and relevant context to the configured endpoint. Check the [privacy policy](https://markdowntopdf.cn/privacy) and [terms](https://markdowntopdf.cn/terms) before sharing sensitive material.

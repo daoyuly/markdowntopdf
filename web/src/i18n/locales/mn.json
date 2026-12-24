@@ -135,7 +135,7 @@
   },
   "meta": {
     "title": "Markdown to PDF | Санаагаа бичиж, бодлынхоо өрнөлийг хараарай.",
-    "description": "Санаагаа бичиж, бодлынхоо өрнөлийг хараарай. Редактор → Сэтгэцийн зураг → Слайд → Урьдчилан үзэх. PDF файлуудыг таны хөтөч дээр үүсгэсэн; документын агуулгыг хөрвүүлэхийн тулд серверт байршуулаагүй."
+    "description": "Санаагаа бичиж, бодлынхоо өрнөлийг хараарай. Редактор → Сэтгэцийн зураг → Слайд → Урьдчилан үзэх → Татаж авах PDF"
   },
   "stats": {
     "title": "Сайтын статистик",
@@ -198,7 +198,7 @@
     "pdfGuide": "PDF файлуудыг таны хөтөч дээр үүсгэсэн; документын агуулгыг хөрвүүлэхийн тулд серверт байршуулаагүй.",
     "tools": "Формат ба ажлын хуудас",
     "drawGuide": "Зургийг курсорын байрлалд PNG зураг хэлбэрээр оруулна.",
-    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "tableGuide": "Markdown хүснэгт утга, зэрэгцүүлэлтийг хадгална. Томьёоны зөвхөн үр дүн үлдэнэ.",
     "studioGuide": "Хэсэг сонгосон ч web-lmstudio таб бүтэн баримтыг авна. Загвар идэвхтэй үед зурвас болон холбогдох мэдээллийг тохируулсан үйлчилгээ рүү илгээнэ.",
     "syntaxGuide": "Markdown · KaTeX · Mermaid",
     "guideLink": "Markdown-аас PDF рүү хөрвүүлэх заавар"
@@ -232,7 +232,7 @@
       },
       "privacy": {
         "title": "Нууцлал ба статистик",
-        "body": "Энэ сайтын цуглуулсан нэргүй статистик. Хувийн мэдээлэл хадгалагдахгүй. Хэсэг сонгосон ч web-lmstudio таб бүтэн баримтыг авна. Загвар идэвхтэй үед зурвас болон холбогдох мэдээллийг тохируулсан үйлчилгээ рүү илгээнэ."
+        "body": "Энэ сайтын цуглуулсан нэргүй статистик. Хувийн мэдээлэл хадгалагдахгүй. Хэсэг сонгосон ч web-lmstudio таб бүтэн баримтыг авна. Загвар идэвхтэй үед зурвас болон холбогдох мэдээллийг тохируулсан үйлчилгээ рүү илгээнэ. Холбоос сонгосон хэсгийг, сонгоогүй бол бүх бичвэрийг DeepSeek рүү илгээнэ. Урт бичвэрийг хуулна."
       },
       "disclaimer": {
         "title": "Татгалзах",
@@ -272,7 +272,7 @@
       },
       "use": {
         "title": "Бид өгөгдлийг хэрхэн ашигладаг",
-        "body": "PDF файлуудыг таны хөтөч дээр үүсгэсэн; документын агуулгыг хөрвүүлэхийн тулд серверт байршуулаагүй. Хэсэг сонгосон ч web-lmstudio таб бүтэн баримтыг авна. Загвар идэвхтэй үед зурвас болон холбогдох мэдээллийг тохируулсан үйлчилгээ рүү илгээнэ."
+        "body": "PDF файлуудыг таны хөтөч дээр үүсгэсэн; документын агуулгыг хөрвүүлэхийн тулд серверт байршуулаагүй. Хэсэг сонгосон ч web-lmstudio таб бүтэн баримтыг авна. Загвар идэвхтэй үед зурвас болон холбогдох мэдээллийг тохируулсан үйлчилгээ рүү илгээнэ.\n\nХолбоос сонгосон хэсгийг, сонгоогүй бол бүх бичвэрийг DeepSeek рүү илгээнэ. Урт бичвэрийг хуулна."
       },
       "sharing": {
         "title": "Хуваалцах, ил тод болгох",
@@ -323,7 +323,7 @@
   },
   "deepseek": {
     "link": "DeepSeek-д үргэлжлүүлэх",
-    "linkTitle": "Энэ текстийг шинэ табд DeepSeek-ээр нээх",
+    "linkTitle": "Холбоос сонгосон хэсгийг, сонгоогүй бол бүх бичвэрийг DeepSeek рүү илгээнэ. Урт бичвэрийг хуулна.",
     "empty": "Энэ баримт хоосон байна.",
     "copied": "Агуулга урт — санах ойд хуулагдсан. DeepSeek нээгдсэний дараа Ctrl/Cmd+V дарж буулгана уу.",
     "manualTitle": "Текстийг гараар хуулах",
@@ -387,7 +387,7 @@
     "blackoutHint": "Black screen · press B, W or Esc to resume"
   },
   "webLmStudio": {
-    "link": "Collaborate in web-lmstudio",
+    "link": "web-lmstudio",
     "linkTitle": "Хэсэг сонгосон ч web-lmstudio таб бүтэн баримтыг авна. Загвар идэвхтэй үед зурвас болон холбогдох мэдээллийг тохируулсан үйлчилгээ рүү илгээнэ.",
     "empty": "The current document is empty — there is no text to collaborate on.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
@@ -400,7 +400,7 @@
   "sheets": {
     "title": "Sheets",
     "subtitle": "Local spreadsheets shared with your Markdown documents",
-    "manage": "Manage sheets",
+    "manage": "Ажлын хуудас удирдах",
     "backToEditor": "Back to editor",
     "backToList": "All sheets",
     "newSheet": "New sheet",
@@ -439,8 +439,8 @@
     "insertDescription": "Choose a local sheet to embed at the cursor. The Markdown keeps an ID reference and a fallback table.",
     "insertEmpty": "You have no sheets yet. Create one first.",
     "inserted": "Sheet reference inserted.",
-    "gfmEditTitle": "Edit Markdown table",
-    "gfmEditHint": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "gfmEditTitle": "Markdown · Хүснэгт",
+    "gfmEditHint": "Markdown хүснэгт утга, зэрэгцүүлэлтийг хадгална. Томьёоны зөвхөн үр дүн үлдэнэ.",
     "gfmSave": "Save to Markdown",
     "gfmEmpty": "Enter at least one value before saving.",
     "gfmUnsupportedConfirm": "This table contains formulas or other content that GFM cannot store. Only values and column alignment will be written back. Continue?",

@@ -135,7 +135,7 @@
   },
   "meta": {
     "title": "Markdown to PDF | כותבים רעיונות ורואים את מהלך המחשבה.",
-    "description": "כותבים רעיונות ורואים את מהלך המחשבה. עורך → מפת חשיבה → שקופיות → תצוגה מקדימה. קבצי PDF נוצרים בדפדפן שלך; תוכן המסמך אינו מועלה לשרת לצורך המרה."
+    "description": "כותבים רעיונות ורואים את מהלך המחשבה. עורך → מפת חשיבה → שקופיות → תצוגה מקדימה → הורד את PDF"
   },
   "stats": {
     "title": "סטטיסטיקות האתר",
@@ -198,7 +198,7 @@
     "pdfGuide": "קבצי PDF נוצרים בדפדפן שלך; תוכן המסמך אינו מועלה לשרת לצורך המרה.",
     "tools": "עיצוב וגיליונות",
     "drawGuide": "הציור יוחדר כתמונת PNG במיקום הסמן.",
-    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "tableGuide": "טבלאות Markdown שומרות ערכים ויישור. מנוסחאות נשמרות רק התוצאות.",
     "studioGuide": "לשונית web-lmstudio מקבלת את המסמך המלא גם אם נבחר רק קטע. כשמודל פעיל, ההודעות וההקשר נשלחים לשירות שהוגדר.",
     "syntaxGuide": "Markdown · KaTeX · Mermaid",
     "guideLink": "מדריך להמרת Markdown ל־PDF"
@@ -232,7 +232,7 @@
       },
       "privacy": {
         "title": "פרטיות וסטטיסטיקה",
-        "body": "סטטיסטיקה אנונימית של האתר. לא נשמר מידע אישי. לשונית web-lmstudio מקבלת את המסמך המלא גם אם נבחר רק קטע. כשמודל פעיל, ההודעות וההקשר נשלחים לשירות שהוגדר."
+        "body": "סטטיסטיקה אנונימית של האתר. לא נשמר מידע אישי. לשונית web-lmstudio מקבלת את המסמך המלא גם אם נבחר רק קטע. כשמודל פעיל, ההודעות וההקשר נשלחים לשירות שהוגדר. הקישור שולח ל־DeepSeek את הקטע שנבחר או את כל הטקסט אם אין בחירה. טקסט ארוך מועתק."
       },
       "disclaimer": {
         "title": "כתב ויתור",
@@ -272,7 +272,7 @@
       },
       "use": {
         "title": "כיצד אנו משתמשים בנתונים",
-        "body": "קבצי PDF נוצרים בדפדפן שלך; תוכן המסמך אינו מועלה לשרת לצורך המרה. לשונית web-lmstudio מקבלת את המסמך המלא גם אם נבחר רק קטע. כשמודל פעיל, ההודעות וההקשר נשלחים לשירות שהוגדר."
+        "body": "קבצי PDF נוצרים בדפדפן שלך; תוכן המסמך אינו מועלה לשרת לצורך המרה. לשונית web-lmstudio מקבלת את המסמך המלא גם אם נבחר רק קטע. כשמודל פעיל, ההודעות וההקשר נשלחים לשירות שהוגדר.\n\nהקישור שולח ל־DeepSeek את הקטע שנבחר או את כל הטקסט אם אין בחירה. טקסט ארוך מועתק."
       },
       "sharing": {
         "title": "שיתוף וחשיפה",
@@ -323,7 +323,7 @@
   },
   "deepseek": {
     "link": "המשך ב-DeepSeek",
-    "linkTitle": "פתח את DeepSeek בכרטיסייה חדשה עם הטקסט הזה",
+    "linkTitle": "הקישור שולח ל־DeepSeek את הקטע שנבחר או את כל הטקסט אם אין בחירה. טקסט ארוך מועתק.",
     "empty": "המסמך ריק.",
     "copied": "התוכן ארוך — הועתק ללוח. לאחר ש-DeepSeek ייפתח, לחץ Ctrl/Cmd+V להדבקה.",
     "manualTitle": "העתק את הטקסט ידנית",
@@ -387,7 +387,7 @@
     "blackoutHint": "Black screen · press B, W or Esc to resume"
   },
   "webLmStudio": {
-    "link": "Collaborate in web-lmstudio",
+    "link": "web-lmstudio",
     "linkTitle": "לשונית web-lmstudio מקבלת את המסמך המלא גם אם נבחר רק קטע. כשמודל פעיל, ההודעות וההקשר נשלחים לשירות שהוגדר.",
     "empty": "The current document is empty — there is no text to collaborate on.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
@@ -400,7 +400,7 @@
   "sheets": {
     "title": "Sheets",
     "subtitle": "Local spreadsheets shared with your Markdown documents",
-    "manage": "Manage sheets",
+    "manage": "ניהול גיליונות",
     "backToEditor": "Back to editor",
     "backToList": "All sheets",
     "newSheet": "New sheet",
@@ -439,8 +439,8 @@
     "insertDescription": "Choose a local sheet to embed at the cursor. The Markdown keeps an ID reference and a fallback table.",
     "insertEmpty": "You have no sheets yet. Create one first.",
     "inserted": "Sheet reference inserted.",
-    "gfmEditTitle": "Edit Markdown table",
-    "gfmEditHint": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "gfmEditTitle": "Markdown · טבלה",
+    "gfmEditHint": "טבלאות Markdown שומרות ערכים ויישור. מנוסחאות נשמרות רק התוצאות.",
     "gfmSave": "Save to Markdown",
     "gfmEmpty": "Enter at least one value before saving.",
     "gfmUnsupportedConfirm": "This table contains formulas or other content that GFM cannot store. Only values and column alignment will be written back. Continue?",

@@ -135,7 +135,7 @@
   },
   "meta": {
     "title": "Markdown to PDF | བསམ་ཚུལ་བྲིས་ནས་བསམ་ཕྱོགས་ལ་ལྟོས།",
-    "description": "བསམ་ཚུལ་བྲིས་ནས་བསམ་ཕྱོགས་ལ་ལྟོས། རྩོམ་སྒྲིག་པ། → བསམ་བློའི་འཆར་གཞི། → Slides → སྔོན་ལྟ།. ཁྱེད་ཀྱི་དྲ་ལྗོངས་ནང་ལ་PDFཡིག་ཆ་བཟོས་ཡོད། ཡིག་ཆའི་ནང་དོན་དེ་སྒྱུར་བཅོས་ཆེད་དུ་སར་བར་ལ་ཡར་བསྐུར་མེད།"
+    "description": "བསམ་ཚུལ་བྲིས་ནས་བསམ་ཕྱོགས་ལ་ལྟོས། རྩོམ་སྒྲིག་པ། → བསམ་བློའི་འཆར་གཞི། → བརྙན་ཤོག → སྔོན་ལྟ། → PDF ཕབ་ལེན།"
   },
   "stats": {
     "title": "ས་ཁོངས་ཀྱི་གྲངས་གཞི།",
@@ -194,11 +194,11 @@
     },
     "viewTip": "ལམ་གཉིས་ཀ་ཟིན་བྲིས་ Markdown གཅིག་ཏུ་བྲིས་ནས་བསྡུར་ཞིང་མཉམ་དུ་གྲོས་བསྡུར་བྱོས།",
     "mapGuide": "ཡིག་ཆའི་མགོ་འཕང་དང་ཐོ་གཞུང་ལས་བཟོས་པའོ། རྩ་བ་ཞིག་ལ་གནོན་ནས་འདེམས་པ། གཉིས་བསྐྱར་གནོན་ནས་བཟོ་བཅོས་བྱེད་པ། འཐེན་ནས་འཁོར་བསྐྱོད་བྱེད་པ། འཁྱར་བསྐྱོད་བྱས་ནས་རྒྱ་བསྐྱེད་བྱེད་པ། སྒྲ་རྟགས་ལ་གནོན་ནས་ཡན་ལག་ཞིག་འགམ་པ།",
-    "slideGuide": "Turn this document into slides and start presenting",
+    "slideGuide": "ལམ་གཉིས་ཀ་ཟིན་བྲིས་ Markdown གཅིག་ཏུ་བྲིས་ནས་བསྡུར་ཞིང་མཉམ་དུ་གྲོས་བསྡུར་བྱོས།",
     "pdfGuide": "ཁྱེད་ཀྱི་དྲ་ལྗོངས་ནང་ལ་PDFཡིག་ཆ་བཟོས་ཡོད། ཡིག་ཆའི་ནང་དོན་དེ་སྒྱུར་བཅོས་ཆེད་དུ་སར་བར་ལ་ཡར་བསྐུར་མེད།",
     "tools": "རྣམ་གཞག་དང་ལས་ཤོག",
     "drawGuide": "འབྲི་ལེན་འདི་འབྲི་སྣ་ཡི་སྟེང་དུ་PNGཔར་རིས་སུ་བཙུགས་རྒྱུ་ཡིན།",
-    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "tableGuide": "Markdown རེའུ་མིག་ནང་གྲངས་ཐང་དང་སྙོམ་སྒྲིག རྩིས་ཕྲེང་གི་འབྲས་བུ་ཁོ་ན་ཉར།",
     "studioGuide": "ཆ་ཤས་ཙམ་བདམས་ཀྱང་ web-lmstudio ལ་ཡིག་ཆ་ཧྲིལ་པོ་འབྱོར། དཔེ་དབྱིབས་སྤྲད་ན་འཕྲིན་དང་སྐབས་དོན་རྣམས་བདམས་པའི་ཞབས་ཞུར་གཏོང་།",
     "syntaxGuide": "Markdown · KaTeX · Mermaid",
     "guideLink": "Markdown ནས་ PDF ལ་བསྒྱུར་སྟངས།"
@@ -232,7 +232,7 @@
       },
       "privacy": {
         "title": "གསང་བ་དང་གྲངས་གཞི།",
-        "body": "དྲ་ཚིགས་འདིས་བསྡུ་རུབ་བྱས་པའི་མིང་མེད་གྲངས་གཞི། མི་སྒེར་གྱི་གནས་ཚུལ་གང་ཡང་ཉར་ཚགས་བྱས་མེད། ཆ་ཤས་ཙམ་བདམས་ཀྱང་ web-lmstudio ལ་ཡིག་ཆ་ཧྲིལ་པོ་འབྱོར། དཔེ་དབྱིབས་སྤྲད་ན་འཕྲིན་དང་སྐབས་དོན་རྣམས་བདམས་པའི་ཞབས་ཞུར་གཏོང་།"
+        "body": "དྲ་ཚིགས་འདིས་བསྡུ་རུབ་བྱས་པའི་མིང་མེད་གྲངས་གཞི། མི་སྒེར་གྱི་གནས་ཚུལ་གང་ཡང་ཉར་ཚགས་བྱས་མེད། ཆ་ཤས་ཙམ་བདམས་ཀྱང་ web-lmstudio ལ་ཡིག་ཆ་ཧྲིལ་པོ་འབྱོར། དཔེ་དབྱིབས་སྤྲད་ན་འཕྲིན་དང་སྐབས་དོན་རྣམས་བདམས་པའི་ཞབས་ཞུར་གཏོང་། སྦྲེལ་ཐག་གིས་བདམས་པའི་ཡི་གེ་ DeepSeek ལ་གཏོང་། མ་བདམས་ན་ཡིག་ཆ་ཧྲིལ་པོ་གཏོང་། ཡི་གེ་རིང་པོ་བཤུས་འཇུག་བྱེད།"
       },
       "disclaimer": {
         "title": "འགན་འཁྲི་མེད་པ་བཟོ་བ།",
@@ -272,7 +272,7 @@
       },
       "use": {
         "title": "ང་ཚོས་གཞི་གྲངས་བེད་སྤྱོད་བྱེད་སྟངས།",
-        "body": "ཁྱེད་ཀྱི་དྲ་ལྗོངས་ནང་ལ་PDFཡིག་ཆ་བཟོས་ཡོད། ཡིག་ཆའི་ནང་དོན་དེ་སྒྱུར་བཅོས་ཆེད་དུ་སར་བར་ལ་ཡར་བསྐུར་མེད། ཆ་ཤས་ཙམ་བདམས་ཀྱང་ web-lmstudio ལ་ཡིག་ཆ་ཧྲིལ་པོ་འབྱོར། དཔེ་དབྱིབས་སྤྲད་ན་འཕྲིན་དང་སྐབས་དོན་རྣམས་བདམས་པའི་ཞབས་ཞུར་གཏོང་།"
+        "body": "ཁྱེད་ཀྱི་དྲ་ལྗོངས་ནང་ལ་PDFཡིག་ཆ་བཟོས་ཡོད། ཡིག་ཆའི་ནང་དོན་དེ་སྒྱུར་བཅོས་ཆེད་དུ་སར་བར་ལ་ཡར་བསྐུར་མེད། ཆ་ཤས་ཙམ་བདམས་ཀྱང་ web-lmstudio ལ་ཡིག་ཆ་ཧྲིལ་པོ་འབྱོར། དཔེ་དབྱིབས་སྤྲད་ན་འཕྲིན་དང་སྐབས་དོན་རྣམས་བདམས་པའི་ཞབས་ཞུར་གཏོང་།\n\nསྦྲེལ་ཐག་གིས་བདམས་པའི་ཡི་གེ་ DeepSeek ལ་གཏོང་། མ་བདམས་ན་ཡིག་ཆ་ཧྲིལ་པོ་གཏོང་། ཡི་གེ་རིང་པོ་བཤུས་འཇུག་བྱེད།"
       },
       "sharing": {
         "title": "མཉམ་སྤྱོད་དང་གསལ་བསྒྲགས།",
@@ -323,7 +323,7 @@
   },
   "deepseek": {
     "link": "Continue in DeepSeek",
-    "linkTitle": "Open DeepSeek in a new tab with this text",
+    "linkTitle": "སྦྲེལ་ཐག་གིས་བདམས་པའི་ཡི་གེ་ DeepSeek ལ་གཏོང་། མ་བདམས་ན་ཡིག་ཆ་ཧྲིལ་པོ་གཏོང་། ཡི་གེ་རིང་པོ་བཤུས་འཇུག་བྱེད།",
     "empty": "This document is empty.",
     "copied": "Content is long — copied to the clipboard. After DeepSeek opens, press Ctrl/Cmd+V to paste it.",
     "manualTitle": "Copy the text manually",
@@ -348,8 +348,8 @@
     "saveFailed": "བསྒྱུར་བཅོས་བྱས་པ་དེ་ཡང་བསྐྱར་དུ་ཡིག་ཆ་དེའི་ནང་བྲིས་མ་ཐུབ། གྱེར་ཁ་དེ་བསྐྱར་དུ་ཞིབ་དཔྱད་བྱས་ཏེ་བསྐྱར་དུ་འབད་ཚོད་བྱོས།"
   },
   "slides": {
-    "title": "Slides",
-    "hint": "Turn this document into slides and start presenting",
+    "title": "བརྙན་ཤོག",
+    "hint": "ལམ་གཉིས་ཀ་ཟིན་བྲིས་ Markdown གཅིག་ཏུ་བྲིས་ནས་བསྡུར་ཞིང་མཉམ་དུ་གྲོས་བསྡུར་བྱོས།",
     "empty": "Nothing to present yet. Add some content or headings first.",
     "previous": "Previous slide",
     "next": "Next slide",
@@ -387,7 +387,7 @@
     "blackoutHint": "Black screen · press B, W or Esc to resume"
   },
   "webLmStudio": {
-    "link": "Collaborate in web-lmstudio",
+    "link": "web-lmstudio",
     "linkTitle": "ཆ་ཤས་ཙམ་བདམས་ཀྱང་ web-lmstudio ལ་ཡིག་ཆ་ཧྲིལ་པོ་འབྱོར། དཔེ་དབྱིབས་སྤྲད་ན་འཕྲིན་དང་སྐབས་དོན་རྣམས་བདམས་པའི་ཞབས་ཞུར་གཏོང་།",
     "empty": "The current document is empty — there is no text to collaborate on.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
@@ -400,7 +400,7 @@
   "sheets": {
     "title": "Sheets",
     "subtitle": "Local spreadsheets shared with your Markdown documents",
-    "manage": "Manage sheets",
+    "manage": "ལས་ཤོག་དོ་དམ།",
     "backToEditor": "Back to editor",
     "backToList": "All sheets",
     "newSheet": "New sheet",
@@ -439,8 +439,8 @@
     "insertDescription": "Choose a local sheet to embed at the cursor. The Markdown keeps an ID reference and a fallback table.",
     "insertEmpty": "You have no sheets yet. Create one first.",
     "inserted": "Sheet reference inserted.",
-    "gfmEditTitle": "Edit Markdown table",
-    "gfmEditHint": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "gfmEditTitle": "Markdown · རེའུ་མིག",
+    "gfmEditHint": "Markdown རེའུ་མིག་ནང་གྲངས་ཐང་དང་སྙོམ་སྒྲིག རྩིས་ཕྲེང་གི་འབྲས་བུ་ཁོ་ན་ཉར།",
     "gfmSave": "Save to Markdown",
     "gfmEmpty": "Enter at least one value before saving.",
     "gfmUnsupportedConfirm": "This table contains formulas or other content that GFM cannot store. Only values and column alignment will be written back. Continue?",

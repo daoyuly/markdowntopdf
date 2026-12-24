@@ -135,7 +135,7 @@
   },
   "meta": {
     "title": "Markdown to PDF | Catat idea, lihat aliran fikiran anda.",
-    "description": "Catat idea, lihat aliran fikiran anda. Editor → Peta minda → Slaid → Pratonton. Fail PDF dijana dalam penyemak imbas anda; kandungan dokumen tidak dimuat naik ke pelayan untuk penukaran."
+    "description": "Catat idea, lihat aliran fikiran anda. Editor → Peta minda → Slaid → Pratonton → Muat turun PDF"
   },
   "stats": {
     "title": "Statistik tapak",
@@ -198,7 +198,7 @@
     "pdfGuide": "Fail PDF dijana dalam penyemak imbas anda; kandungan dokumen tidak dimuat naik ke pelayan untuk penukaran.",
     "tools": "Format dan helaian",
     "drawGuide": "Lukisan akan dimasukkan sebagai imej PNG pada kursor.",
-    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "tableGuide": "Jadual Markdown mengekalkan nilai dan penjajaran. Hanya hasil formula disimpan.",
     "studioGuide": "Tab web-lmstudio menerima seluruh dokumen walaupun hanya sebahagian dipilih. Apabila model aktif, mesej dan konteks dihantar ke perkhidmatan yang ditetapkan.",
     "syntaxGuide": "Markdown · KaTeX · Mermaid",
     "guideLink": "Panduan Markdown ke PDF"
@@ -232,7 +232,7 @@
       },
       "privacy": {
         "title": "Privasi dan statistik",
-        "body": "Statistik tanpa nama yang dikumpul oleh tapak ini. Tiada data peribadi disimpan. Tab web-lmstudio menerima seluruh dokumen walaupun hanya sebahagian dipilih. Apabila model aktif, mesej dan konteks dihantar ke perkhidmatan yang ditetapkan."
+        "body": "Statistik tanpa nama yang dikumpul oleh tapak ini. Tiada data peribadi disimpan. Tab web-lmstudio menerima seluruh dokumen walaupun hanya sebahagian dipilih. Apabila model aktif, mesej dan konteks dihantar ke perkhidmatan yang ditetapkan. Pautan menghantar pilihan ke DeepSeek atau seluruh nota jika tiada pilihan. Teks panjang disalin."
       },
       "disclaimer": {
         "title": "Penafian",
@@ -272,7 +272,7 @@
       },
       "use": {
         "title": "Cara kami menggunakan data",
-        "body": "Fail PDF dijana dalam penyemak imbas anda; kandungan dokumen tidak dimuat naik ke pelayan untuk penukaran. Tab web-lmstudio menerima seluruh dokumen walaupun hanya sebahagian dipilih. Apabila model aktif, mesej dan konteks dihantar ke perkhidmatan yang ditetapkan."
+        "body": "Fail PDF dijana dalam penyemak imbas anda; kandungan dokumen tidak dimuat naik ke pelayan untuk penukaran. Tab web-lmstudio menerima seluruh dokumen walaupun hanya sebahagian dipilih. Apabila model aktif, mesej dan konteks dihantar ke perkhidmatan yang ditetapkan.\n\nPautan menghantar pilihan ke DeepSeek atau seluruh nota jika tiada pilihan. Teks panjang disalin."
       },
       "sharing": {
         "title": "Perkongsian dan pendedahan",
@@ -323,7 +323,7 @@
   },
   "deepseek": {
     "link": "Teruskan dalam DeepSeek",
-    "linkTitle": "Buka DeepSeek dalam tab baharu dengan teks ini",
+    "linkTitle": "Pautan menghantar pilihan ke DeepSeek atau seluruh nota jika tiada pilihan. Teks panjang disalin.",
     "empty": "Dokumen ini kosong.",
     "copied": "Kandungan panjang — telah disalin ke papan klip. Selepas DeepSeek dibuka, tekan Ctrl/Cmd+V untuk menampal.",
     "manualTitle": "Salin teks secara manual",
@@ -387,7 +387,7 @@
     "blackoutHint": "Black screen · press B, W or Esc to resume"
   },
   "webLmStudio": {
-    "link": "Collaborate in web-lmstudio",
+    "link": "web-lmstudio",
     "linkTitle": "Tab web-lmstudio menerima seluruh dokumen walaupun hanya sebahagian dipilih. Apabila model aktif, mesej dan konteks dihantar ke perkhidmatan yang ditetapkan.",
     "empty": "The current document is empty — there is no text to collaborate on.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
@@ -400,7 +400,7 @@
   "sheets": {
     "title": "Sheets",
     "subtitle": "Local spreadsheets shared with your Markdown documents",
-    "manage": "Manage sheets",
+    "manage": "Urus helaian",
     "backToEditor": "Back to editor",
     "backToList": "All sheets",
     "newSheet": "New sheet",
@@ -439,8 +439,8 @@
     "insertDescription": "Choose a local sheet to embed at the cursor. The Markdown keeps an ID reference and a fallback table.",
     "insertEmpty": "You have no sheets yet. Create one first.",
     "inserted": "Sheet reference inserted.",
-    "gfmEditTitle": "Edit Markdown table",
-    "gfmEditHint": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "gfmEditTitle": "Markdown · Jadual",
+    "gfmEditHint": "Jadual Markdown mengekalkan nilai dan penjajaran. Hanya hasil formula disimpan.",
     "gfmSave": "Save to Markdown",
     "gfmEmpty": "Enter at least one value before saving.",
     "gfmUnsupportedConfirm": "This table contains formulas or other content that GFM cannot store. Only values and column alignment will be written back. Continue?",

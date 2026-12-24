@@ -135,7 +135,7 @@
   },
   "meta": {
     "title": "Markdown to PDF | Ойыңызды жазыңыз, ой желісін көріңіз.",
-    "description": "Ойыңызды жазыңыз, ой желісін көріңіз. Редактор → Ментальды карта → Слайдтар → Алдын ала қарау. PDF файлдары браузерде жасалады; құжат мазмұны түрлендіру үшін серверге жүктеп салынбаған."
+    "description": "Ойыңызды жазыңыз, ой желісін көріңіз. Редактор → Ментальды карта → Слайдтар → Алдын ала қарау → Жүктеп алу PDF"
   },
   "stats": {
     "title": "Сайт статистикасы",
@@ -198,7 +198,7 @@
     "pdfGuide": "PDF файлдары браузерде жасалады; құжат мазмұны түрлендіру үшін серверге жүктеп салынбаған.",
     "tools": "Пішімдеу және парақтар",
     "drawGuide": "Сурет меңзер орнына PNG кескіні ретінде қойылады.",
-    "tableGuide": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "tableGuide": "Markdown кестесінде мәндер мен туралау сақталады. Формуланың тек нәтижесі қалады.",
     "studioGuide": "Бір бөлігін ғана таңдасаңыз да, web-lmstudio қойындысы бүкіл құжатты алады. Модель қосылғанда хабарлар мен мәнмәтін бапталған қызметке жіберіледі.",
     "syntaxGuide": "Markdown · KaTeX · Mermaid",
     "guideLink": "Markdown құжатын PDF форматына түрлендіру нұсқаулығы"
@@ -232,7 +232,7 @@
       },
       "privacy": {
         "title": "Құпиялылық және статистика",
-        "body": "Бұл сайт жинаған анонимді статистика. Ешқандай жеке деректер сақталмайды. Бір бөлігін ғана таңдасаңыз да, web-lmstudio қойындысы бүкіл құжатты алады. Модель қосылғанда хабарлар мен мәнмәтін бапталған қызметке жіберіледі."
+        "body": "Бұл сайт жинаған анонимді статистика. Ешқандай жеке деректер сақталмайды. Бір бөлігін ғана таңдасаңыз да, web-lmstudio қойындысы бүкіл құжатты алады. Модель қосылғанда хабарлар мен мәнмәтін бапталған қызметке жіберіледі. Сілтеме таңдалған мәтінді, таңдау болмаса бүкіл жазбаны DeepSeek қызметіне жібереді. Ұзын мәтін көшіріледі."
       },
       "disclaimer": {
         "title": "Жауапкершіліктен бас тарту",
@@ -272,7 +272,7 @@
       },
       "use": {
         "title": "Деректерді қалай қолданамыз",
-        "body": "PDF файлдары браузерде жасалады; құжат мазмұны түрлендіру үшін серверге жүктеп салынбаған. Бір бөлігін ғана таңдасаңыз да, web-lmstudio қойындысы бүкіл құжатты алады. Модель қосылғанда хабарлар мен мәнмәтін бапталған қызметке жіберіледі."
+        "body": "PDF файлдары браузерде жасалады; құжат мазмұны түрлендіру үшін серверге жүктеп салынбаған. Бір бөлігін ғана таңдасаңыз да, web-lmstudio қойындысы бүкіл құжатты алады. Модель қосылғанда хабарлар мен мәнмәтін бапталған қызметке жіберіледі.\n\nСілтеме таңдалған мәтінді, таңдау болмаса бүкіл жазбаны DeepSeek қызметіне жібереді. Ұзын мәтін көшіріледі."
       },
       "sharing": {
         "title": "Бөлісу және ашу",
@@ -323,7 +323,7 @@
   },
   "deepseek": {
     "link": "DeepSeek-те жалғастыру",
-    "linkTitle": "Бұл мәтінмен DeepSeek-ті жаңа қойындыда ашу",
+    "linkTitle": "Сілтеме таңдалған мәтінді, таңдау болмаса бүкіл жазбаны DeepSeek қызметіне жібереді. Ұзын мәтін көшіріледі.",
     "empty": "Бұл құжат бос.",
     "copied": "Мазмұн ұзын — алмасу буферіне көшірілді. DeepSeek ашылғаннан кейін қою үшін Ctrl/Cmd+V басыңыз.",
     "manualTitle": "Мәтінді қолмен көшіру",
@@ -387,7 +387,7 @@
     "blackoutHint": "Black screen · press B, W or Esc to resume"
   },
   "webLmStudio": {
-    "link": "Collaborate in web-lmstudio",
+    "link": "web-lmstudio",
     "linkTitle": "Бір бөлігін ғана таңдасаңыз да, web-lmstudio қойындысы бүкіл құжатты алады. Модель қосылғанда хабарлар мен мәнмәтін бапталған қызметке жіберіледі.",
     "empty": "The current document is empty — there is no text to collaborate on.",
     "blocked": "Could not open a new tab. Allow pop-ups for this site and try again.",
@@ -400,7 +400,7 @@
   "sheets": {
     "title": "Sheets",
     "subtitle": "Local spreadsheets shared with your Markdown documents",
-    "manage": "Manage sheets",
+    "manage": "Парақтарды басқару",
     "backToEditor": "Back to editor",
     "backToList": "All sheets",
     "newSheet": "New sheet",
@@ -439,8 +439,8 @@
     "insertDescription": "Choose a local sheet to embed at the cursor. The Markdown keeps an ID reference and a fallback table.",
     "insertEmpty": "You have no sheets yet. Create one first.",
     "inserted": "Sheet reference inserted.",
-    "gfmEditTitle": "Edit Markdown table",
-    "gfmEditHint": "Only values and column alignment are written back to this Markdown table. Formulas write their displayed value; colors, merges and other formatting are not saved.",
+    "gfmEditTitle": "Markdown · Кесте",
+    "gfmEditHint": "Markdown кестесінде мәндер мен туралау сақталады. Формуланың тек нәтижесі қалады.",
     "gfmSave": "Save to Markdown",
     "gfmEmpty": "Enter at least one value before saving.",
     "gfmUnsupportedConfirm": "This table contains formulas or other content that GFM cannot store. Only values and column alignment will be written back. Continue?",
