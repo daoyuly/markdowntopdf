@@ -37,6 +37,11 @@
     "registerSubtitle": "Bắt đầu chuyển đổi Markdown của bạn thành PDF"
   },
   "editor": {
+    "row": "Hàng",
+    "column": "Cột",
+    "table": "Bảng",
+    "format": "Định dạng và trang tính",
+    "characters": "{{count}} ký tự",
     "editor": "Trình soạn thảo",
     "preview": "Xem trước",
     "fullscreen": "Toàn màn hình",

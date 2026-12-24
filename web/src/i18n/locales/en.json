@@ -37,6 +37,11 @@
     "registerSubtitle": "Start converting your Markdown to PDF"
   },
   "editor": {
+    "row": "Row",
+    "column": "Column",
+    "table": "Table",
+    "format": "Formatting and sheets",
+    "characters": "{{count}} characters",
     "editor": "Editor",
     "preview": "Preview",
     "fullscreen": "Fullscreen",

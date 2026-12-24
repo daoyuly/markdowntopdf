@@ -45,8 +45,7 @@ try {
     await waitFor(() => evaluate(`window.__mdpResponsiveReload === undefined && Boolean(document.querySelector('.cm-content'))`), 'editor after reload')
   }
   const measureAfterTyping = () => evaluate(`(async () => {
-    const input = document.querySelector('input[aria-label]')
-    const header = input.closest('div.bg-white')
+    const header = document.querySelector('.shanye-header')
     const editor = document.querySelector('.editor-container')
     const heights = new Set()
     const timer = setInterval(() => heights.add(Math.round(header.getBoundingClientRect().height)), 25)
@@ -118,7 +117,7 @@ try {
     await waitFor(() => evaluate(`window.__mdpResponsiveNav === undefined && Boolean(document.querySelector('.cm-content'))`), 'editor after navigation')
   }
   const measureMobile = () => evaluate(`(() => {
-    const header = document.querySelector('input[aria-label]').closest('div.bg-white')
+    const header = document.querySelector('.shanye-header')
     const toggle = document.querySelector('#sidebar-toggle')
     const aside = document.querySelector('aside')
     const scrollRows = [...document.querySelectorAll('.editor-scroll-x')]
@@ -155,9 +154,6 @@ try {
     assert(s.toggleLabel && s.toggleControls === 'documents-sidebar' && s.expanded === 'false', 'mobile menu toggle is described and collapsed at ' + width + 'px')
     assert(s.viewBarButtonsWrapped === 0 && s.viewBarHeight <= 44, 'view-mode labels stay on one line at ' + width + 'px')
     assert(s.coarsePointer && s.smallTouchTargets === 0, 'touch controls are at least 44px tall at ' + width + 'px')
-    // A seventh action (the web-lmstudio collaboration link) was added to the
-    // view bar. On phone widths the bar is intentionally swipeable; from 680px
-    // up, all view-mode actions must still fit without scrolling (measured).
     if (width >= 680) assert(s.viewBarOverflow === 0, 'the view-mode actions fit without scrolling at ' + width + 'px')
     assert(s.editorHeight >= 220, 'editor keeps usable height at ' + width + 'px')
   }
@@ -257,7 +253,7 @@ try {
     newButton.click()
     result.closedByNewDocument = await waitShown(false)
     await sleep(150)
-    result.newDocumentTitle = document.querySelector('input[aria-label]').value
+    result.newDocumentTitle = document.querySelector('.manuscript-meta input').value
     result.editorFocusedAfterNewDocument = Boolean(document.activeElement.closest && document.activeElement.closest('.cm-editor'))
 
     toggle.click(); await waitShown(true)
@@ -266,8 +262,10 @@ try {
     docButton.click()
     result.closedBySelectingDocument = await waitShown(false)
     await sleep(150)
-    result.selectedDocumentTitle = document.querySelector('input[aria-label]').value
+    result.selectedDocumentTitle = document.querySelector('.manuscript-meta input').value
 
+    document.querySelector('.shanye-more > button').click()
+    await sleep(100)
     document.querySelector('button[aria-haspopup="listbox"]').click()
     await sleep(150)
     const listbox = document.querySelector('[role="listbox"]')
@@ -311,7 +309,7 @@ try {
     assert(info.width <= info.viewport + 1, route + ' has no horizontal overflow at 390px')
   }
 
-  console.log('\n[7] sidebar returns to the static desktop layout at 1024px')
+  console.log('\n[7] document drawer remains accessible on desktop at 1024px')
   await send('Emulation.setTouchEmulationEnabled', { enabled: false })
   await resize(1024)
   await navigateEditor()
@@ -326,8 +324,8 @@ try {
       overflow: document.documentElement.scrollWidth <= innerWidth + 1,
     }
   })()`)
-  assert(desktopState.asideVisibility === 'visible' && desktopState.asideWidth === 256, 'sidebar is static 256px at 1024px')
-  assert(desktopState.toggleDisplay === 'none', 'mobile menu button hides at 1024px')
+  assert(desktopState.asideVisibility === 'hidden' && desktopState.asideWidth > 0, 'desktop drawer starts collapsed at 1024px')
+  assert(desktopState.toggleDisplay !== 'none', 'drawer toggle stays visible at 1024px')
   assert(desktopState.overflow, 'no horizontal overflow after returning to desktop layout')
 
   console.log('\nproblems captured:', problems.length)

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Download, Maximize2, Pencil, Plus, Trash2 } from 'lucide-react'
+import './ShanyeMap.css'
+import { CornerUpLeft, Download, Maximize2, Pencil, Plus, Trash2 } from 'lucide-react'
 import { builtInPlugins, Transformer } from 'markmap-lib'
 import { Markmap } from 'markmap-view'
 import type { INode, IPureNode } from 'markmap-common'
@@ -18,6 +19,7 @@ interface MindMapViewProps {
   content: string
   documentName: string
   onChange: (content: string) => void
+  onLocate?: (offset: number) => void
 }
 
 type MindMapNode = IPureNode
@@ -113,7 +115,7 @@ const getNodeFromTarget = (target: EventTarget | null): INode | null => {
   return group?.__data__ ?? null
 }
 
-const MindMapView = ({ content, documentName, onChange }: MindMapViewProps) => {
+const MindMapView = ({ content, documentName, onChange, onLocate }: MindMapViewProps) => {
   const { t } = useTranslation()
   const svgRef = useRef<SVGSVGElement>(null)
   const mapRef = useRef<Markmap | null>(null)
@@ -155,7 +157,8 @@ const MindMapView = ({ content, documentName, onChange }: MindMapViewProps) => {
           maxWidth: 320,
           initialExpandLevel: 2,
           spacingHorizontal: 64,
-          spacingVertical: 6,
+          spacingVertical: 18,
+          color: () => '#809d90',
           paddingX: 10,
         },
         data
@@ -185,6 +188,11 @@ const MindMapView = ({ content, documentName, onChange }: MindMapViewProps) => {
     [selectedNode, content, headingSectionEnds]
   )
 
+  // Tables and other non-editable blocks still carry source-line metadata.
+  const sourceLines = selectedNode?.payload?.lines
+  const sourceLine = selectedSource?.startLine ??
+    (typeof sourceLines === 'string' && /^\d+,\d+$/.test(sourceLines) ? parseInt(sourceLines, 10) : null)
+
   const selectedIsRoot = Boolean(
     selectedNode && mapRef.current?.state.data?.state.id === selectedNode.state.id
   )
@@ -197,7 +205,7 @@ const MindMapView = ({ content, documentName, onChange }: MindMapViewProps) => {
     const map = mapRef.current
     if (!map) return
     try {
-      void map.setHighlight(node).catch(() => {})
+      void map.setHighlight(node).catch(() => undefined)
     } catch {
       // The map can be torn down while a delayed highlight is queued.
     }
@@ -210,8 +218,7 @@ const MindMapView = ({ content, documentName, onChange }: MindMapViewProps) => {
 
   const handleSvgClick = (event: React.MouseEvent<SVGSVGElement>) => {
     const node = getNodeFromTarget(event.target)
-    const source = node ? getMindMapNodeSource(content, node.payload, headingSectionEnds) : null
-    if (!node || !source) {
+    if (!node?.payload?.lines) {
       clearSelection()
       return
     }
@@ -319,10 +326,25 @@ const MindMapView = ({ content, documentName, onChange }: MindMapViewProps) => {
     'inline-flex items-center gap-1.5 whitespace-nowrap rounded border border-gray-300 px-2.5 py-1 text-xs text-gray-700 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50'
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-white" data-testid="mindmap-view">
+    <div className="shanye-map flex h-full min-h-0 flex-col" data-testid="mindmap-view">
       <div className="flex flex-wrap items-center gap-2 border-b border-gray-200 px-4 py-2">
-        <p className="min-w-0 flex-1 text-xs leading-5 text-gray-500">{t('mindmap.hint')}</p>
+        <p className="hidden min-w-0 flex-1 text-xs leading-5 text-gray-500 md:block">{t('mindmap.hint')}</p>
         <div className="ml-auto flex flex-wrap items-center gap-1.5">
+          {onLocate && sourceLine !== null && (
+            <button
+              type="button"
+              data-testid="mindmap-locate"
+              className={actionClass}
+              onClick={() => {
+                const lines = content.split('\n', sourceLine)
+                const offset = lines.reduce((pos, line) => pos + line.length + 1, 0)
+                onLocate(offset + (selectedSource?.prefix.length ?? 0))
+              }}
+            >
+              <CornerUpLeft size={13} aria-hidden="true" />
+              {t('editor.editor')}
+            </button>
+          )}
           <button
             type="button"
             onClick={openSelectedEdit}

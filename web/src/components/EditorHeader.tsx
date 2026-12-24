@@ -1,9 +1,11 @@
-import { useRef, useState } from 'react'
+import { MountainMark } from './EditorLayout'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { AlertCircle, Check, Download, LogIn, Menu, Upload, Loader2, Stamp } from 'lucide-react'
+import { AlertCircle, Check, Download, LogIn, BookOpen, MoreHorizontal, Upload, Loader2, Stamp } from 'lucide-react'
 import { useAuthStore } from '../stores/authStore'
 import { useEditorStore } from '../stores/editorStore'
 import { useWatermarkStore } from '../stores/watermarkStore'
+import './ShanyeHeader.css'
 import { formatClockTime } from '../utils/localDocuments'
 import { trackStatEvent } from '../services/analytics'
 import { Link } from 'react-router-dom'
@@ -16,11 +18,12 @@ const isMarkdownFile = (file: File) =>
   /\.(md|markdown|txt)$/i.test(file.name)
 
 interface EditorHeaderProps {
+  views?: React.ReactNode
   sidebarOpen: boolean
   onOpenSidebar: () => void
 }
 
-const EditorHeader = ({ sidebarOpen, onOpenSidebar }: EditorHeaderProps) => {
+const EditorHeader = ({ sidebarOpen, onOpenSidebar, views }: EditorHeaderProps) => {
   const { t } = useTranslation()
   const { isLoggedIn } = useAuthStore()
   const {
@@ -29,7 +32,6 @@ const EditorHeader = ({ sidebarOpen, onOpenSidebar }: EditorHeaderProps) => {
     saveStatus,
     savedAt,
     saveError,
-    setDocumentName,
     addDocument,
   } = useEditorStore()
   const watermarkEnabled = useWatermarkStore((s) => s.enabled)
@@ -37,6 +39,29 @@ const EditorHeader = ({ sidebarOpen, onOpenSidebar }: EditorHeaderProps) => {
   const [error, setError] = useState<string | null>(null)
   const [showWatermarkModal, setShowWatermarkModal] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const [moreOpen, setMoreOpen] = useState(false)
+  const moreRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!moreOpen) return
+    const dismiss = (event: Event) => {
+      if (!moreRef.current?.contains(event.target as Node)) setMoreOpen(false)
+    }
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setMoreOpen(false)
+      moreRef.current?.querySelector('button')?.focus()
+    }
+    document.addEventListener('pointerdown', dismiss)
+    document.addEventListener('focusin', dismiss)
+    document.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.removeEventListener('pointerdown', dismiss)
+      document.removeEventListener('focusin', dismiss)
+      document.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [moreOpen])
+
   const saveErrorText =
     saveError === 'quota'
       ? t('editor.autosave.quotaError')
@@ -93,9 +118,29 @@ const EditorHeader = ({ sidebarOpen, onOpenSidebar }: EditorHeaderProps) => {
   }
 
   return (
-    <div className="bg-white border-b border-gray-200 p-3 xl:p-4 flex flex-col gap-2">
-      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-        <div className="flex min-w-0 flex-1 basis-[16rem] items-start gap-1">
+    <header className="shanye-header">
+      <div className="shanye-top">
+        <div className="shanye-brand" dir="ltr">
+          <MountainMark />
+          <span>Markdown <i>to</i> PDF</span>
+        </div>
+        <div className="shanye-tabs editor-view-bar editor-scroll-x">{views}</div>
+        <div className="shanye-actions">
+          <span
+            className="shanye-save"
+            aria-live="polite"
+            title={saveErrorText ?? t('editor.autosave.tooltip')}
+          >
+            {saveStatus === 'saving' ? (
+              <><Loader2 size={13} className="animate-spin" />{t('editor.autosave.saving')}</>
+            ) : saveStatus === 'error' ? (
+              <><AlertCircle size={13} />{t('editor.autosave.failed')}</>
+            ) : (
+              <><Check size={13} />{savedAt
+                ? t('editor.autosave.savedAt', { time: formatClockTime(savedAt) })
+                : t('editor.autosave.saved')}</>
+            )}
+          </span>
           <button
             type="button"
             id="sidebar-toggle"
@@ -104,100 +149,61 @@ const EditorHeader = ({ sidebarOpen, onOpenSidebar }: EditorHeaderProps) => {
             aria-controls="documents-sidebar"
             aria-expanded={sidebarOpen}
             title={t('documents.localDocuments')}
-            className="-ms-2 -mt-1 shrink-0 rounded-md p-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 lg:hidden"
           >
-            <Menu size={20} />
+            <BookOpen size={18} />
+            <span>{t('documents.localDocuments')}</span>
           </button>
-          <div className="min-w-0 flex-1">
-            <input
-              type="text"
-              value={documentName}
-              onChange={(e) => setDocumentName(e.target.value)}
-              className="text-lg font-semibold text-gray-800 bg-transparent border-b border-transparent focus:border-gray-300 focus:outline-none w-full max-w-md"
-              aria-label={t('editor.documentName')}
-              placeholder={t('documents.untitled')}
-            />
-            <div className="text-sm text-gray-600 flex items-center gap-2 flex-wrap">
-              <span className="hidden xl:inline">Markdown to PDF</span>
-              <span
-                aria-live="polite"
-                title={saveErrorText ?? t('editor.autosave.tooltip')}
-                className={`inline-flex items-center gap-1 whitespace-nowrap text-xs ${
-                  saveStatus === 'error'
-                    ? 'text-red-600'
-                    : saveStatus === 'saving'
-                      ? 'text-gray-500'
-                      : 'text-green-700'
-                }`}
-              >
-                {saveStatus === 'saving' ? (
-                  <>
-                    <Loader2 size={12} className="animate-spin" />
-                    {t('editor.autosave.saving')}
-                  </>
-                ) : saveStatus === 'error' ? (
-                  <>
-                    <AlertCircle size={12} />
-                    {t('editor.autosave.failed')}
-                  </>
-                ) : (
-                  <>
-                    <Check size={12} />
-                    {savedAt
-                      ? t('editor.autosave.savedAt', { time: formatClockTime(savedAt) })
-                      : t('editor.autosave.saved')}
-                  </>
+          <div className="shanye-more" ref={moreRef}>
+            <button
+              type="button"
+              onClick={() => setMoreOpen(!moreOpen)}
+              aria-expanded={moreOpen}
+              aria-label={`${t('editor.upload')} / ${t('editor.watermark')} / ${t('common.language')}`}
+            >
+              <MoreHorizontal size={20} />
+              {watermarkEnabled && <span className="shanye-dot" />}
+            </button>
+            {moreOpen && (
+              <div className="shanye-popover">
+                <button
+                  type="button"
+                  title={t('editor.uploadFileTitle')}
+                  onClick={() => {
+                    setMoreOpen(false)
+                    fileInputRef.current?.click()
+                  }}
+                >
+                  <Upload size={16} />{t('editor.upload')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMoreOpen(false)
+                    setShowWatermarkModal(true)
+                  }}
+                  title={t('watermark.settings')}
+                >
+                  <Stamp size={16} />{t('editor.watermark')}
+                  {watermarkEnabled && <Check size={14} />}
+                </button>
+                {!isLoggedIn && (
+                  <Link to="/login"><LogIn size={16} />{t('auth.login')}</Link>
                 )}
-              </span>
-            </div>
-          </div>
-        </div>
-        <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
-          <LanguageSwitcher />
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            className="btn-secondary"
-            title={t('editor.uploadFileTitle')}
-            aria-label={t('editor.upload')}
-          >
-            <Upload size={16} />
-            <span className="hidden xl:inline">{t('editor.upload')}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowWatermarkModal(true)}
-            className={`btn-secondary relative ${
-              watermarkEnabled ? 'ring-1 ring-blue-400 text-blue-700' : ''
-            }`}
-            title={t('watermark.settings')}
-            aria-label={t('editor.watermark')}
-          >
-            <Stamp size={16} />
-            <span className="hidden xl:inline">{t('editor.watermark')}</span>
-            {watermarkEnabled && (
-              <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-blue-500" />
+                <LanguageSwitcher />
+              </div>
             )}
-          </button>
+          </div>
           <button
             type="button"
             onClick={handleDownload}
-            className="btn-primary disabled:opacity-60 disabled:cursor-not-allowed"
+            className="shanye-download"
             disabled={isExporting}
             title={isExporting ? t('editor.exporting') : t('editor.downloadPdf')}
             aria-label={isExporting ? t('editor.exporting') : t('editor.downloadPdf')}
           >
             {isExporting ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
-            <span className="hidden xl:inline">
-              {isExporting ? t('editor.exporting') : t('editor.downloadPdf')}
-            </span>
+            <span>{isExporting ? t('editor.exporting') : t('editor.downloadPdf')}</span>
           </button>
-          {!isLoggedIn && (
-            <Link to="/login" className="btn-secondary" aria-label={t('auth.login')} title={t('auth.login')}>
-              <LogIn size={16} />
-              <span className="hidden xl:inline">{t('auth.login')}</span>
-            </Link>
-          )}
         </div>
       </div>
       {error && <p className="text-sm text-red-600">{error}</p>}
@@ -221,7 +227,7 @@ const EditorHeader = ({ sidebarOpen, onOpenSidebar }: EditorHeaderProps) => {
       {showWatermarkModal && (
         <WatermarkSettingsModal onClose={() => setShowWatermarkModal(false)} />
       )}
-    </div>
+    </header>
   )
 }
 

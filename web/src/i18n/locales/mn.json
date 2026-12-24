@@ -37,6 +37,11 @@
     "registerSubtitle": "Өөрийн Markdown-г PDF болгон хөрвүүлж эхлээрэй"
   },
   "editor": {
+    "row": "Мөр",
+    "column": "Багана",
+    "table": "Хүснэгт",
+    "format": "Формат ба ажлын хуудас",
+    "characters": "{{count}} тэмдэгт",
     "editor": "Редактор",
     "preview": "Урьдчилан үзэх",
     "fullscreen": "Бүтэн дэлгэц",

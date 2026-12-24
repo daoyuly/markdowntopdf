@@ -153,7 +153,7 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
     if (!keyboardLockedRef.current) return
     keyboardLockedRef.current = false
     try {
-      ;(navigator as KeyboardLockNavigator).keyboard?.unlock?.()
+      (navigator as KeyboardLockNavigator).keyboard?.unlock?.()
     } catch {
       // Keyboard Lock is a progressive enhancement; losing the lock is safe.
     }
@@ -168,7 +168,7 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
     setThemeMenuOpen(false)
     fullscreenRequestedRef.current = false
     if (document.fullscreenElement) {
-      void document.exitFullscreen().catch(() => {})
+      void document.exitFullscreen().catch(() => undefined)
     }
   }, [releaseKeyboardLock])
 
@@ -405,7 +405,7 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
     () => () => {
       releaseKeyboardLock()
       if (document.fullscreenElement === rootRef.current) {
-        void document.exitFullscreen().catch(() => {})
+        void document.exitFullscreen().catch(() => undefined)
       }
     },
     [releaseKeyboardLock]
@@ -425,12 +425,14 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented) return
       const target = event.target as HTMLElement | null
+      if (!isPresenting && target && !root?.contains(target) && target !== document.body) return
       const interactive = Boolean(
         target?.closest('button, a, input, textarea, select, [contenteditable="true"]')
       )
       const active = document.activeElement
 
       if (event.key === 'Tab') {
+        if (!isPresenting && !preflightOpen && !overviewOpen) return
         if (isPresenting && !chromeVisible) {
           event.preventDefault()
           setChromeVisible(true)
@@ -738,11 +740,11 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
   return (
     <div
       ref={rootRef}
-      className={`slides-view fixed inset-0 z-[80] flex flex-col bg-gray-950 text-white outline-none ${
+      className={`slides-view flex flex-col outline-none ${isPresenting ? 'fixed inset-0 z-[80] bg-gray-950 text-white' : 'relative h-full shanye-deck'} ${
         isPresenting && !chromeVisible ? 'cursor-none' : ''
       }`}
-      role="dialog"
-      aria-modal="true"
+      role={isPresenting ? 'dialog' : 'region'}
+      aria-modal={isPresenting || undefined}
       aria-label={t('slides.title')}
       tabIndex={-1}
       data-testid="slides-view"

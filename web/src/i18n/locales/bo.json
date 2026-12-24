@@ -37,6 +37,11 @@
     "registerSubtitle": "ཁྱེད་རང་གི་Markdownདེ་PDFལ་སྒྱུར་འགོ་ཚུགས།"
   },
   "editor": {
+    "row": "གྲལ",
+    "column": "ཀ་ཐིག",
+    "table": "རེའུ་མིག",
+    "format": "རྣམ་གཞག་དང་ལས་ཤོག",
+    "characters": "ཡིག་འབྲུ་ {{count}}",
     "editor": "རྩོམ་སྒྲིག་པ།",
     "preview": "སྔོན་ལྟ།",
     "fullscreen": "གསལ་གཞི་ཆ་ཚང་།",

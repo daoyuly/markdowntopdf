@@ -37,6 +37,11 @@
     "registerSubtitle": "התחל להמיר את ה-Markdown שלך ל-PDF"
   },
   "editor": {
+    "row": "שורה",
+    "column": "עמודה",
+    "table": "טבלה",
+    "format": "עיצוב וגיליונות",
+    "characters": "{{count}} תווים",
     "editor": "עורך",
     "preview": "תצוגה מקדימה",
     "fullscreen": "מסך מלא",

@@ -518,7 +518,10 @@ try {
   assert(fs.statSync(pdfFile).size > 10_000, 'the PDF is not empty')
   console.log('  slide PDF:', fileName, '|', fs.statSync(pdfFile).size, 'bytes |', pdfInfo.split('\n').find((line) => line.startsWith('Pages:')))
 
-  console.log('\n[8] Keyboard focus cycles inside the slide dialog')
+  console.log('\n[8] Embedded slides allow navigation, presenting keeps keyboard focus inside')
+  assert(await evaluate(`document.querySelector('[data-testid="slides-view"]').getAttribute('role') === 'region'`), 'embedded slides are not modal')
+  await clickSlideButton(zh.slides.present)
+  await waitFor(async () => (await readState()).presenting, 'presentation mode starts for keyboard check')
   await evaluate(`document.querySelector('[data-testid="slides-view"]').focus()`)
   let allInside = true
   for (let index = 0; index < 20; index += 1) {
@@ -529,6 +532,8 @@ try {
     }
   }
   assert(allInside, 'Tab never escapes to the page behind the presentation')
+  await press('Escape')
+  await waitFor(async () => !(await readState()).presenting, 'return to embedded slides')
   await exitSlides()
 
   console.log('\n[9] Off-screen preflight loads images and handles consecutive Mermaid slides')

@@ -1,0 +1,54 @@
+.shanye-map {
+  background: #f8f8f1;
+  color: #315749;
+}
+
+.shanye-map > :first-child {
+  background: #faf9f4;
+  border-color: #dedfd5;
+}
+
+.shanye-map > :first-child button {
+  color: inherit;
+  border-radius: 6px;
+  border-color: #ced6cd;
+  padding-block: 8px;
+}
+
+.shanye-map > :first-child button:enabled:hover {
+  background: #e0ebe2;
+}
+
+.shanye-map svg.markmap {
+  background: radial-gradient(#d8dcd3 1px, transparent 1px) 0 0 / 19px 19px;
+  --markmap-font: 18px/1.65 "Songti SC", STSong, serif;
+  --markmap-text-color: #273b34;
+  --markmap-highlight-bg: #edc79f;
+}
+
+.shanye-map .markmap-node:is([data-depth='1'], [data-depth='2']) foreignObject > div > div {
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  background: #e0ebe2;
+}
+
+.shanye-map .markmap-node[data-depth='1'] foreignObject > div > div {
+  color: #faf9f4;
+  background: #315749;
+  font-size: 1.25em;
+}
+
+.shanye-map .markmap-node[data-depth='2']:nth-of-type(3n) foreignObject > div > div {
+  background: #f1e3d5;
+  color: #874e34;
+}
+
+.shanye-map .markmap-node[data-depth='2']:nth-of-type(3n+1) foreignObject > div > div {
+  background: #e2e8ee;
+  color: #405869;
+}
+
+.shanye-map .markmap-foreign :is(td, th) {
+  padding: 3px 6px;
+}

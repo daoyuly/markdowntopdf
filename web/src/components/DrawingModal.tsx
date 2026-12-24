@@ -174,66 +174,68 @@ export default function DrawingModal({ documentId, drawingId, editing = false, o
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex flex-col bg-white"
+      className="fixed inset-0 z-[100] flex bg-[#142e2855] md:p-[5vh]"
       role="dialog"
       aria-modal="true"
       aria-label={editing ? t('drawing.editFromDocument') : t('drawing.title')}
       data-testid="drawing-modal"
       data-drawing-id={drawingId}
     >
-      <header className="flex flex-wrap items-center gap-2 border-b border-gray-200 px-4 py-2 shadow-sm">
-        <h2 className="text-base font-semibold text-gray-900">
-          {editing ? t('drawing.editFromDocument') : t('drawing.title')}
-        </h2>
-        <p className="min-w-0 flex-1 text-xs text-gray-500">
-          {editing ? t('drawing.editingHint') : t('drawing.hint')}
-        </p>
-        <button
-          type="button"
-          onClick={onClose}
-          className="rounded px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-100"
-        >
-          {t('common.close')}
-        </button>
-        <button
-          type="button"
-          onClick={handleInsert}
-          disabled={busy}
-          className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-500 disabled:cursor-wait disabled:opacity-60"
-        >
-          {editing
-            ? busy
-              ? `${t('drawing.update')}…`
-              : t('drawing.update')
-            : busy
-              ? `${t('drawing.insert')}…`
-              : t('drawing.insert')}
-        </button>
-      </header>
-      {error && (
-        <div role="alert" className="border-b border-red-200 bg-red-50 px-4 py-2 text-sm text-red-700">
-          {error}
+      <div className="mx-auto flex min-h-0 w-full max-w-6xl flex-col overflow-hidden bg-[#faf9f4] shadow-xl md:rounded-xl">
+        <header className="flex flex-wrap items-center gap-2 border-b border-[#dedfd5] px-4 py-3">
+          <h2 className="font-serif text-xl font-semibold text-[#233831]">
+            {editing ? t('drawing.editFromDocument') : t('drawing.title')}
+          </h2>
+          <p className="hidden min-w-0 flex-1 text-xs text-gray-500 sm:block">
+            {editing ? t('drawing.editingHint') : t('drawing.hint')}
+          </p>
+          <button
+            type="button"
+            onClick={onClose}
+            className="ms-auto rounded px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-100"
+          >
+            {t('common.close')}
+          </button>
+          <button
+            type="button"
+            onClick={handleInsert}
+            disabled={busy}
+            className="rounded bg-[#315749] px-3 py-1.5 text-sm font-medium text-white hover:bg-[#254438] disabled:cursor-wait disabled:opacity-60"
+          >
+            {editing
+              ? busy
+                ? `${t('drawing.update')}…`
+                : t('drawing.update')
+              : busy
+                ? `${t('drawing.insert')}…`
+                : t('drawing.insert')}
+          </button>
+        </header>
+        {error && (
+          <div role="alert" className="border-b border-red-200 bg-red-50 px-4 py-2 text-sm text-red-700">
+            {error}
+          </div>
+        )}
+        {editing && initialScene.origin !== 'image' && (
+          <div
+            role="status"
+            data-testid="drawing-scene-fallback"
+            className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-800"
+          >
+            {initialScene.origin === 'document' ? t('drawing.legacyScene') : t('drawing.noScene')}
+          </div>
+        )}
+        <div className="relative min-h-0 flex-1">
+          <Excalidraw
+            langCode={EXCALIDRAW_LANGUAGES[i18n.language] ?? 'en'}
+            initialData={initialScene.scene ?? undefined}
+            excalidrawAPI={(api) => {
+              apiRef.current = api
+            }}
+            onChange={handleChange}
+            autoFocus
+          />
         </div>
-      )}
-      {editing && initialScene.origin !== 'image' && (
-        <div
-          role="status"
-          data-testid="drawing-scene-fallback"
-          className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-800"
-        >
-          {initialScene.origin === 'document' ? t('drawing.legacyScene') : t('drawing.noScene')}
-        </div>
-      )}
-      <div className="relative min-h-0 flex-1">
-        <Excalidraw
-          langCode={EXCALIDRAW_LANGUAGES[i18n.language] ?? 'en'}
-          initialData={initialScene.scene ?? undefined}
-          excalidrawAPI={(api) => {
-            apiRef.current = api
-          }}
-          onChange={handleChange}
-          autoFocus
-        />
       </div>
     </div>
   )

@@ -37,6 +37,11 @@
     "registerSubtitle": "Börja konvertera din Markdown till PDF"
   },
   "editor": {
+    "row": "Rad",
+    "column": "Kolumn",
+    "table": "Tabell",
+    "format": "Formatering och kalkylblad",
+    "characters": "{{count}} tecken",
     "editor": "Redigerare",
     "preview": "Förhandsvisning",
     "fullscreen": "Helskärm",

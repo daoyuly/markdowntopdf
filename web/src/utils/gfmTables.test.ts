@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {
   buildGfmTable,
+  createTableSession,
   escapeGfmCell,
   findGfmTables,
   normalizeGfmTableLeadIns,
@@ -149,5 +150,20 @@ const fencedGlued = ['```md', gluedLead, '```', '', gluedLead].join('\n')
 const normalizedFenced = normalizeGfmTableLeadIns(fencedGlued)
 assert.ok(normalizedFenced.startsWith('```md\n' + gluedLead + '\n```'), 'fenced code is untouched')
 assert.equal(findGfmTables(fencedGlued).length, 1, 'only the table outside the fence is recovered')
+
+// Toolbar sessions target the table under the caret or insert a fresh block.
+const edit = createTableSession(markdown, markdown.indexOf('Mid'))
+assert.equal(edit.source, markdown.slice(tables[0].start, tables[0].end))
+assert.deepEqual(edit.rows, tables[0].rows)
+const insert = createTableSession('前后', 1)
+assert.equal(insert.start, insert.end)
+assert.equal(insert.source, '')
+assert.equal(replaceGfmTable('文档已改变', insert, [['A']], ['none']), null)
+const inserted = replaceGfmTable('前后', insert, [['A'], ['B']], ['none'])
+assert.equal(inserted, '前\n\n| A |\n| --- |\n| B |\n\n后')
+assert.deepEqual(findGfmTables(inserted)[0].rows, [['A'], ['B']])
+const narrower = replaceGfmTable(markdown, edit, edit.rows.map(row => row.slice(0, 2)), edit.alignments.slice(0, 2))
+assert.ok(narrower)
+assert.deepEqual(findGfmTables(narrower)[0].rows, edit.rows.map(row => row.slice(0, 2).map(escapeGfmCell)))
 
 console.log('gfmTables tests passed')

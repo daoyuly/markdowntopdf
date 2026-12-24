@@ -37,6 +37,11 @@
     "registerSubtitle": "Почніть перетворювати свій Markdown на PDF"
   },
   "editor": {
+    "row": "Рядок",
+    "column": "Стовпець",
+    "table": "Таблиця",
+    "format": "Форматування й аркуші",
+    "characters": "Символів: {{count}}",
     "editor": "Редактор",
     "preview": "Попередній перегляд",
     "fullscreen": "Повний екран",

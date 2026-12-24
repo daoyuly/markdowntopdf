@@ -37,6 +37,11 @@
     "registerSubtitle": "ابدأ تحويل Markdown إلى PDF"
   },
   "editor": {
+    "row": "صف",
+    "column": "عمود",
+    "table": "جدول",
+    "format": "التنسيق والأوراق",
+    "characters": "عدد الأحرف {{count}}",
     "editor": "محرر",
     "preview": "معاينة",
     "fullscreen": "ملء الشاشة",

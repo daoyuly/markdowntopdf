@@ -138,8 +138,8 @@ try {
         offsetX: h1Rect
           ? Math.abs((h1Rect.left + h1Rect.right) / 2 - (canvasRect.left + canvasRect.right) / 2)
           : 999,
-        offsetY: h1Rect
-          ? Math.abs((h1Rect.top + h1Rect.bottom) / 2 - (canvasRect.top + canvasRect.bottom) / 2)
+        bottomRatio: h1Rect
+          ? (h1Rect.bottom - canvasRect.top) / canvasRect.height
           : 999,
         text: root.innerText,
       }
@@ -166,7 +166,7 @@ try {
     '',
     '第二节正文。',
   ].join('\n')
-  console.log('\n[1] An H1 is rendered as a standalone centred cover page')
+  console.log('\n[1] An H1 is rendered as a standalone landscape cover page')
   await setDoc(slideContent)
   await clickViewButton(zh.slides.title)
   await waitFor(() => evaluate(`Boolean(document.querySelector('[data-testid="slides-view"]'))`), 'slides view opens')
@@ -179,10 +179,10 @@ try {
     'the cover contains exactly one H1 and no other heading'
   )
   assert(slide.paragraphCount === 0, 'no body paragraph is rendered on the cover')
-  assert(slide.textAlign === 'center', 'the cover heading is horizontally centred')
+  assert(['start', 'left'].includes(slide.textAlign), 'the cover heading aligns to the start of the page')
   assert(slide.fontSize > 48, 'the cover heading uses a larger font than the previous 3rem H1')
   assert(slide.offsetX <= 4, 'the heading is centred in the slide canvas')
-  assert(slide.offsetY <= 8, 'the heading is vertically centred in the slide canvas')
+  assert(slide.bottomRatio > 0 && slide.bottomRatio < .5, 'the title fits above the mountain ridgeline')
   assert(slide.text.includes('第 1 / 3 页'), 'the H1 cover is its own generated page')
 
   console.log('\n[2] The prose after the H1 is preserved on following slides')

@@ -37,6 +37,11 @@
     "registerSubtitle": "Markdown نى PDF غا ئۆزگەرتىشنى باشلاڭ"
   },
   "editor": {
+    "row": "قۇر",
+    "column": "ستون",
+    "table": "جەدۋەل",
+    "format": "فورمات ۋە خىزمەت جەدۋىلى",
+    "characters": "{{count}} ھەرپ",
     "editor": "تەھرىر",
     "preview": "ئالدىن كۆرۈش",
     "fullscreen": "تولۇق ئېكران",

@@ -37,6 +37,11 @@
     "registerSubtitle": "開始將 Markdown 轉換為 PDF"
   },
   "editor": {
+    "row": "列",
+    "column": "欄",
+    "table": "表格",
+    "format": "格式與工作表",
+    "characters": "{{count}} 字",
     "editor": "編輯器",
     "preview": "預覽",
     "fullscreen": "全螢幕",

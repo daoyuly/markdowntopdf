@@ -37,6 +37,11 @@
     "registerSubtitle": "Začněte převádět své Markdown na PDF"
   },
   "editor": {
+    "row": "Řádek",
+    "column": "Sloupec",
+    "table": "Tabulka",
+    "format": "Formátování a listy",
+    "characters": "Počet znaků {{count}}",
     "editor": "Editor",
     "preview": "Náhled",
     "fullscreen": "Celá obrazovka",

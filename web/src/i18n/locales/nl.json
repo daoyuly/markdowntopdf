@@ -37,6 +37,11 @@
     "registerSubtitle": "Begin met het omzetten van uw Markdown naar PDF"
   },
   "editor": {
+    "row": "Rij",
+    "column": "Kolom",
+    "table": "Tabel",
+    "format": "Opmaak en werkbladen",
+    "characters": "{{count}} tekens",
     "editor": "Editor",
     "preview": "Voorvertoning",
     "fullscreen": "Volledig scherm",

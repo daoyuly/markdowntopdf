@@ -37,6 +37,11 @@
     "registerSubtitle": "Mulai konversi Markdown Anda menjadi PDF"
   },
   "editor": {
+    "row": "Baris",
+    "column": "Kolom",
+    "table": "Tabel",
+    "format": "Format dan lembar kerja",
+    "characters": "{{count}} karakter",
     "editor": "Editor",
     "preview": "Pratinjau",
     "fullscreen": "Layar penuh",

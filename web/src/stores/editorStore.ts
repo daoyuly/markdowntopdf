@@ -122,7 +122,25 @@ const LEGACY_DEFAULT_CONTENT = "# Markdown to PDF\n\n欢迎使用本地 Markdown
 
 const initialDocument = createLocalDocument({
   title: 'Markdown to PDF',
-  content: defaultContent,
+  content: `# 在城里，找一条安静的路
+
+## 从家门口出发
+
+我想在城里找一条散步的路。下班后走上半小时，能听见风吹树叶，也能在天黑前回家。
+
+## 两条路，两个傍晚
+
+- 河岸线：水面开阔，一路能看见落日。
+- 松林线：坡道尽头有一张背对公路的长椅。
+
+| 路线 | 步行时间 | 过街次数 |
+| --- | --- | --- |
+| 河岸 | 35 分钟 | 4 次 |
+| 松林 | 28 分钟 | 1 次 |
+
+## 再走一次
+
+明天我想走松林线，把手机留在家里。那张长椅上，能听见几种鸟叫？`,
 })
 
 type EditorSnapshot = Pick<

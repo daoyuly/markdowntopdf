@@ -401,26 +401,6 @@
 }
 
 
-/* The view-mode bar gained a sixth action (Slides). On phone widths all six
-   labels must still fit without horizontal scrolling, so use a tighter
-   compact treatment only for this bar (the formatting toolbar is unchanged). */
-@media (max-width: 639px) {
-  .editor-view-bar {
-    gap: 0.25rem;
-  }
-
-  .editor-view-bar button {
-    padding-left: 0.25rem;
-    padding-right: 0.25rem;
-    font-size: 0.75rem;
-    min-width: 2.75rem;
-  }
-
-  .editor-view-bar button > svg {
-    margin-right: 0.125rem;
-  }
-}
-
 /* Slide colour themes. MarkdownDocument sets Tailwind text utilities on its
    elements, so the theme rules intentionally use a more specific selector
    instead of relying on inheritance. Code blocks keep a light surface and

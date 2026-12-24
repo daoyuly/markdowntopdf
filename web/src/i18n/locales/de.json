@@ -37,6 +37,11 @@
     "registerSubtitle": "Beginnen Sie mit der Konvertierung Ihres Markdown in PDF"
   },
   "editor": {
+    "row": "Zeile",
+    "column": "Spalte",
+    "table": "Tabelle",
+    "format": "Formatierung und Arbeitsblätter",
+    "characters": "{{count}} Zeichen",
     "editor": "Editor",
     "preview": "Vorschau",
     "fullscreen": "Vollbild",

@@ -1,3 +1,4 @@
+import './ShanyeSlides.css'
 import type { CSSProperties, Ref } from 'react'
 import MarkdownDocument from './MarkdownDocument'
 import {

@@ -37,6 +37,11 @@
     "registerSubtitle": "Mula menukar Markdown anda kepada PDF"
   },
   "editor": {
+    "row": "Baris",
+    "column": "Lajur",
+    "table": "Jadual",
+    "format": "Format dan helaian",
+    "characters": "{{count}} aksara",
     "editor": "Editor",
     "preview": "Pratonton",
     "fullscreen": "Skrin penuh",

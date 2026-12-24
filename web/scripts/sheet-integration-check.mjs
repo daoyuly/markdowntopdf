@@ -265,7 +265,7 @@ async function main() {
 
   console.log('\n[4] GFM table: edit values, keep alignment, save and undo')
   await page.evaluate(
-    `Array.from(document.querySelectorAll('.editor-view-bar button')).find((button) => button.textContent.includes('编辑器')).click()`
+    `Array.from(document.querySelectorAll('.editor-view-bar button')).find((button) => button.textContent.includes('书写')).click()`
   )
   await waitFor(() => page.evaluate(`Boolean(document.querySelector('.cm-content'))`), 'editor view before GFM test')
   const gfmMarkdown = '# GFM test\n\n| Name | Score |\n| :--- | ---: |\n| Alice | 1 |\n| Bob | 2 |\n'

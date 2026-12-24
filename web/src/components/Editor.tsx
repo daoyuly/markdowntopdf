@@ -34,6 +34,8 @@ import {
   toggleOrderedList,
   toggleQuote,
 } from '../utils/markdownLineTools'
+import './ShanyeEditor.css'
+import { tags } from '@lezer/highlight'
 import FileUploader from './FileUploader'
 import EditorHeader from './EditorHeader'
 import { EditorView } from '@codemirror/view'
@@ -41,7 +43,7 @@ import { EditorSelection, EditorState } from '@codemirror/state'
 import { markdown } from '@codemirror/lang-markdown'
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands'
 import { searchKeymap, highlightSelectionMatches } from '@codemirror/search'
-import { foldGutter, indentOnInput, bracketMatching, foldKeymap } from '@codemirror/language'
+import { HighlightStyle, syntaxHighlighting, foldGutter, indentOnInput, bracketMatching, foldKeymap } from '@codemirror/language'
 import { lineNumbers, highlightActiveLineGutter, highlightSpecialChars, drawSelection, dropCursor, rectangularSelection, crosshairCursor, highlightActiveLine, keymap as cmKeymap } from '@codemirror/view'
 import { autocompletion, completionKeymap, closeBrackets, closeBracketsKeymap } from '@codemirror/autocomplete'
 import { lintKeymap } from '@codemirror/lint'
@@ -64,12 +66,24 @@ import {
   SeparatorHorizontal,
   Sparkles,
   Table2,
-  Type
+  Type,
+  BookOpen,
+  PenLine,
+  Maximize2,
+  Minimize2,
+  Grid
 } from 'lucide-react'
 import SheetPickerModal from './SheetPickerModal'
 import LazyLoadBoundary from './LazyLoadBoundary'
 import { useSheetStore } from '../stores/sheetStore'
 import type { GfmTable, GfmTableAlignment } from '../utils/gfmTables'
+
+const manuscriptStyle = HighlightStyle.define([
+  { tag: tags.heading1, class: 'manuscript-title' },
+  { tag: [tags.heading2, tags.heading3], class: 'manuscript-heading' },
+  { tag: tags.processingInstruction, class: 'manuscript-marker' },
+  { tag: tags.monospace, class: 'manuscript-code' },
+])
 
 const loadMarkdownPreview = () => import('./MarkdownPreview')
 const loadDrawingModal = () => import('./DrawingModal')
@@ -86,7 +100,7 @@ const GfmTableEditorModal = lazy(loadGfmTableEditorModal)
 /** Start fetching a lazy view as soon as a pointer/keyboard user shows intent.
  * Errors are handled by the actual lazy view when the user opens it. */
 const prefetchView = (load: () => Promise<unknown>) => {
-  void load().catch(() => {})
+  void load().catch(() => undefined)
 }
 
 // Same as CodeMirror's selectLine command, but without the trailing line
@@ -145,6 +159,12 @@ interface EditorProps {
 const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
   const { t } = useTranslation()
   const { content, documentName, setContent, addDocument, activeDocumentId } = useEditorStore()
+  const createdAt = useEditorStore(state =>
+    state.documents.find(d => d.id === state.activeDocumentId)?.createdAt
+  )
+  const created = createdAt === undefined ? null : new Date(createdAt)
+  const [formatOpen, setFormatOpen] = useState(false)
+  const locateRef = useRef<number | null>(null)
   const fontScale = useFontScaleStore((state) => state.scale)
   const [viewMode, setViewMode] = useState<'editor' | 'preview' | 'mindmap' | 'slides'>('editor')
   const isPreview = viewMode === 'preview'
@@ -158,6 +178,14 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
   const sheetNoticeTimerRef = useRef<number | null>(null)
   const [sheetPickerOpen, setSheetPickerOpen] = useState(false)
   const [gfmEditTable, setGfmEditTable] = useState<GfmEditSession | null>(null)
+
+  // An imported or newly selected document opens ready to write, even from slides.
+  useEffect(() => {
+    setViewMode('editor')
+    setGfmEditTable(null)
+    setDrawingSession(null)
+  }, [activeDocumentId])
+
   const pastedImageHandlerRef = useRef<((view: EditorView, files: File[]) => void) | null>(null)
   const pastedHtmlHandlerRef = useRef<((view: EditorView, html: string, plainText: string) => void) | null>(null)
   const editorRef = useRef<HTMLDivElement>(null)
@@ -425,6 +453,7 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
         },
       },
     }),
+    syntaxHighlighting(manuscriptStyle),
     highlightActiveLineGutter(),
     highlightSpecialChars(),
     history(),
@@ -513,44 +542,6 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
         return false
       }
     }),
-    
-    // 主题样式
-    EditorView.theme({
-      "&": {
-        fontSize: "calc(14px * var(--mdp-editor-font-scale, 1))",
-        fontFamily: "'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace",
-        height: "100%",
-      },
-      ".cm-content": {
-        padding: "16px",
-        height: "100%",
-      },
-      ".cm-focused": {
-        outline: "none",
-      },
-      ".cm-editor": {
-        height: "100%",
-      },
-      ".cm-scroller": {
-        fontFamily: "inherit",
-        height: "100%",
-      },
-      ".cm-line": {
-        lineHeight: "1.6",
-      },
-      ".cm-selectionBackground": {
-        backgroundColor: "#b3d4fc !important",
-      },
-      ".cm-cursor": {
-        borderLeft: "2px solid #007acc",
-      },
-      ".cm-focused .cm-cursor": {
-        borderLeft: "2px solid #007acc",
-      },
-      ".cm-focused .cm-selectionBackground": {
-        backgroundColor: "#b3d4fc",
-      },
-    }),
     ]
   }, [setContent])
 
@@ -621,6 +612,8 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
         scrollIntoView: true,
       })
     }
+    const target = locateRef.current
+    locateRef.current = null
     const scrollTop = editorScrollCacheRef.current.get(docId)
 
     // 确保编辑器正确渲染，并恢复该文档上次的滚动位置与焦点。
@@ -628,7 +621,10 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
       if (editorViewRef.current !== view) return
       view.requestMeasure()
       view.focus()
-      if (scrollTop !== undefined) {
+      if (target !== null) {
+        const anchor = Math.max(0, Math.min(view.state.doc.length, target))
+        view.dispatch({ selection: { anchor }, effects: EditorView.scrollIntoView(anchor, { y: 'center' }) })
+      } else if (scrollTop !== undefined) {
         // Focusing may scroll the cursor back into view, so restore the
         // saved scroll position afterwards (and once more after layout).
         view.scrollDOM.scrollTop = scrollTop
@@ -688,7 +684,7 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
   // 如果紧接着再点另一个行内按钮，而选区还是上一次刚插入的占位文字，
   // 就直接把上一次的语法整段换成新语法（后点的按钮生效），避免套娃。
   const wrapSelection = useCallback(
-    (before: string, after: string, placeholder: string = '') => {
+    (before: string, after: string, placeholder = '') => {
       const view = editorViewRef.current
       if (!view) return
       const state = view.state
@@ -832,7 +828,7 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
   }
 
   // 工具栏组件
-  const Toolbar = () => (
+  const renderToolbar = () => (
     <div
       className="editor-scroll-x editor-toolbar bg-gray-50 border-b border-gray-200 p-2 flex items-center gap-1 overflow-x-auto lg:flex-wrap"
       onMouseDown={(event) => {
@@ -1020,22 +1016,64 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
   )
 
 
-  const renderEditorContent = () => {
-    return (
-      <div className="h-full flex flex-col">
-        {/* 工具栏 */}
-        <Toolbar />
-        
-        {/* 编辑器 */}
-        <div className="flex-1 relative min-h-0">
-          <div 
-            ref={editorRef}
-            className="w-full h-full editor-codemirror"
-          />
-        </div>
-      </div>
-    )
+  const openTable = async () => {
+    const view = editorViewRef.current
+    if (!view) return
+    const offset = view.state.selection.main.head
+    const source = view.state.doc
+    try {
+      const { createTableSession } = await import('../utils/gfmTables')
+      if (view !== editorViewRef.current || source !== view.state.doc) return
+      setGfmEditTable(createTableSession(source.toString(), offset))
+    } catch {
+      showSheetNotice(t('sheets.loadUnavailable'))
+    }
   }
+
+  const renderEditorContent = () => (
+    <div className={`manuscript ${formatOpen ? 'with-tools' : ''}`}>
+      <div className="manuscript-meta">
+        <input
+          value={documentName}
+          onChange={e => useEditorStore.getState().setDocumentName(e.target.value)}
+          onKeyDown={e => { if (e.key === 'Enter') editorViewRef.current?.focus() }}
+          aria-label={t('editor.documentName')}
+          placeholder={t('editor.documentName')}
+        />
+        {created && Number.isFinite(created.getTime()) && <time dateTime={created.toISOString()}>
+          / {created.toLocaleDateString('sv-SE').replace(/-/g, ' . ')}
+        </time>}
+      </div>
+      <div className="flex-1 relative min-h-0">
+        <div ref={editorRef} className="w-full h-full editor-codemirror" />
+        {!content.trim() && <FileUploader />}
+      </div>
+      <div hidden={!formatOpen} id="format-tools">{renderToolbar()}</div>
+      <div className="manuscript-actions">
+        <span className="manuscript-count">{t('editor.characters', { count: content.replace(/\s/g, '').length })}</span>
+        <button onMouseDown={event => event.preventDefault()} onClick={() => setFormatOpen(!formatOpen)} aria-expanded={formatOpen}
+          aria-controls="format-tools" aria-label={t('editor.format')} title={t('editor.format')}>
+          <Type size={17} />
+        </button>
+        <button onClick={handleOpenWebLmStudio} title={t('webLmStudio.linkTitle')} aria-label={t('webLmStudio.link')}>
+          <Sparkles size={17} />
+        </button>
+        <button onClick={() => setIsFullscreen(!isFullscreen)} aria-pressed={isFullscreen}
+          title={isFullscreen ? t('editor.exitFullscreen') : t('editor.fullscreen')}
+          aria-label={isFullscreen ? t('editor.exitFullscreen') : t('editor.fullscreen')}>
+          {isFullscreen ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
+        </button>
+        <div className="flex-1" />
+        <button title={t('drawing.open')} onClick={() => setDrawingSession({ mode: 'new', label: createDrawingLabel() })}
+          onPointerEnter={() => prefetchView(loadDrawingModal)} onFocus={() => prefetchView(loadDrawingModal)}>
+          <PencilRuler size={17} />{t('drawing.open')}
+        </button>
+        <button data-testid="open-markdown-table" onClick={() => void openTable()} title={t('sheets.gfmEditTitle')}>
+          <Grid size={17} />{t('editor.table')}
+        </button>
+      </div>
+    </div>
+  )
 
   const insertDrawing = useCallback(
     ({ dataUrl, alt }: { dataUrl: string; alt: string }) => {
@@ -1053,7 +1091,7 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
         return true
       }
 
-      const safeAlt = alt.replace(/([\\\[\]])/g, '\\$1')
+      const safeAlt = alt.replace(/([\\[\]])/g, '\\$1')
       const marker = `![${safeAlt}][${label}]`
       const view = editorViewRef.current
 
@@ -1129,6 +1167,11 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
         return
       }
       const { replaceGfmTable } = await import('../utils/gfmTables')
+      const latest = useEditorStore.getState()
+      if (latest.activeDocumentId !== activeDocumentId || latest.content !== current) {
+        showSheetNotice(t('sheets.tableChanged'))
+        return
+      }
       const next = replaceGfmTable(current, session, rows, alignments)
       if (next === null) {
         showSheetNotice(t('sheets.tableChanged'))
@@ -1157,7 +1200,7 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
         setViewMode('editor')
       }
     },
-    [gfmEditTable, showSheetNotice, t, viewMode]
+    [activeDocumentId, gfmEditTable, showSheetNotice, t, viewMode]
   )
 
   const handleInsertSheet = useCallback(
@@ -1281,107 +1324,31 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
     <div className={`flex-1 flex flex-col h-full ${isFullscreen ? 'fixed inset-0 z-50 bg-white' : ''}`}>
       <h1 className="sr-only">{t('meta.title')}</h1>
 
-      {/* Header */}
-      <EditorHeader sidebarOpen={sidebarOpen} onOpenSidebar={onOpenSidebar} />
-
-      {/* Editor/Preview Toggle */}
-      <div className="bg-white border-b border-gray-200 p-2 flex-shrink-0">
-        <div className="editor-scroll-x editor-view-bar flex items-center gap-2 overflow-x-auto lg:flex-wrap">
-          <button
-            onClick={() => setViewMode('editor')}
-            aria-pressed={viewMode === 'editor'}
-            className={`shrink-0 whitespace-nowrap px-2 py-1.5 rounded text-sm font-medium transition-colors lg:px-3 lg:py-1 ${
-              viewMode === 'editor'
-                ? 'bg-blue-500 text-white shadow-sm'
-                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-            }`}
-          >
-            <Type size={14} className="inline mr-1" />
-            {t('editor.editor')}
+      <EditorHeader sidebarOpen={sidebarOpen} onOpenSidebar={onOpenSidebar}
+        views={<>
+          <button onClick={() => setViewMode('editor')} aria-pressed={viewMode === 'editor'}>
+            <PenLine size={17} />{t('editor.editor')}
           </button>
-          <button
-            onClick={() => setViewMode('preview')}
-            onPointerEnter={() => prefetchView(loadMarkdownPreview)}
-            onFocus={() => prefetchView(loadMarkdownPreview)}
-            aria-pressed={viewMode === 'preview'}
-            className={`shrink-0 whitespace-nowrap px-2 py-1.5 rounded text-sm font-medium transition-colors lg:px-3 lg:py-1 ${
-              viewMode === 'preview'
-                ? 'bg-blue-500 text-white shadow-sm'
-                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-            }`}
-          >
-            <Type size={14} className="inline mr-1" />
-            {t('editor.preview')}
+          <button onClick={() => setViewMode('mindmap')} aria-pressed={viewMode === 'mindmap'}
+            onPointerEnter={() => prefetchView(loadMindMapView)} onFocus={() => prefetchView(loadMindMapView)}
+            title={t('mindmap.hint')}>
+            <Network size={17} />{t('mindmap.title')}
           </button>
-          <button
-            onClick={() => setViewMode('slides')}
-            onPointerEnter={() => prefetchView(loadSlidesView)}
-            onFocus={() => prefetchView(loadSlidesView)}
-            aria-pressed={viewMode === 'slides'}
-            className={`shrink-0 whitespace-nowrap px-2 py-1.5 rounded text-sm font-medium transition-colors lg:px-3 lg:py-1 ${
-              viewMode === 'slides'
-                ? 'bg-blue-500 text-white shadow-sm'
-                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-            }`}
-            title={t('slides.hint')}
-          >
-            <Presentation size={14} className="inline mr-1" />
-            {t('slides.title')}
+          <button onClick={() => setViewMode('slides')} aria-pressed={viewMode === 'slides'}
+            onPointerEnter={() => prefetchView(loadSlidesView)} onFocus={() => prefetchView(loadSlidesView)}
+            title={t('slides.hint')}>
+            <Presentation size={17} />{t('slides.title')}
           </button>
-          <button
-            onClick={() => setViewMode('mindmap')}
-            onPointerEnter={() => prefetchView(loadMindMapView)}
-            onFocus={() => prefetchView(loadMindMapView)}
-            aria-pressed={viewMode === 'mindmap'}
-            className={`shrink-0 whitespace-nowrap px-2 py-1.5 rounded text-sm font-medium transition-colors lg:px-3 lg:py-1 ${
-              viewMode === 'mindmap'
-                ? 'bg-blue-500 text-white shadow-sm'
-                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-            }`}
-            title={t('mindmap.hint')}
-          >
-            <Network size={14} className="inline mr-1" />
-            {t('mindmap.title')}
+          <button onClick={() => setViewMode('preview')} aria-pressed={isPreview}
+            onPointerEnter={() => prefetchView(loadMarkdownPreview)} onFocus={() => prefetchView(loadMarkdownPreview)}>
+            <BookOpen size={17} />{t('editor.preview')}
           </button>
-
-          <button
-            onClick={() => setDrawingSession({ mode: 'new', label: createDrawingLabel() })}
-            onPointerEnter={() => prefetchView(loadDrawingModal)}
-            onFocus={() => prefetchView(loadDrawingModal)}
-            className="shrink-0 whitespace-nowrap px-2 py-1.5 rounded text-sm bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors lg:px-3 lg:py-1"
-            title={t('drawing.open')}
-          >
-            <PencilRuler size={14} className="inline mr-1" />
-            {t('drawing.open')}
-          </button>
-
-          <button
-            type="button"
-            onClick={handleOpenWebLmStudio}
-            className="shrink-0 whitespace-nowrap px-2 py-1.5 rounded text-sm font-medium border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 transition-colors lg:px-3 lg:py-1"
-            title={t('webLmStudio.linkTitle')}
-            aria-label={t('webLmStudio.link')}
-          >
-            <Sparkles size={14} className="inline mr-1" aria-hidden="true" />
-            {t('webLmStudio.link')}
-          </button>
-
-          <div className="flex-1" />
-          
-          <button
-            onClick={() => setIsFullscreen(!isFullscreen)}
-            aria-pressed={isFullscreen}
-            className="shrink-0 whitespace-nowrap px-2 py-1.5 rounded text-sm bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors lg:px-3 lg:py-1"
-            title={isFullscreen ? t('editor.exitFullscreen') : t('editor.fullscreen')}
-          >
-            {isFullscreen ? t('editor.exitFullscreen') : t('editor.fullscreen')}
-          </button>
-        </div>
-      </div>
+        </>}
+      />
 
       {/* Main Content */}
       <div
-        className="flex-1 bg-white editor-container overflow-hidden min-h-0 relative"
+        className="flex-1 shanye-workspace editor-container overflow-hidden min-h-0 relative"
         onDragOver={(e) => {
           e.preventDefault()
           e.stopPropagation()
@@ -1419,7 +1386,8 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
                 </div>
               }
             >
-              <MindMapView content={content} documentName={documentName} onChange={setContent} />
+              <MindMapView content={content} documentName={documentName} onChange={setContent}
+                onLocate={offset => { locateRef.current = offset; setViewMode('editor') }} />
             </Suspense>
           </div>
         ) : isPreview ? (
@@ -1446,7 +1414,6 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
         ) : (
           renderEditorContent()
         )}
-        {viewMode === 'editor' && content.trim().length === 0 && <FileUploader />}
       </div>
 
       {pasteNotice && (

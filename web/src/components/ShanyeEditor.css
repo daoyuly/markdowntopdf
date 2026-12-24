@@ -1,0 +1,130 @@
+.shanye-workspace {
+  --paper: #faf9f4;
+  --pine: #315749;
+  --song: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+  background: var(--paper);
+}
+.manuscript {
+  width: min(92%, 888px);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: #263b33;
+}
+.manuscript-meta {
+  display: flex;
+  align-items: center;
+  margin: clamp(12px, 4.6vh, 52px) 34px 12px;
+  gap: 12px;
+  font: 13px/2 Georgia, serif;
+  color: #955638;
+  letter-spacing: .12em;
+}
+.manuscript-meta::before {
+  content: '';
+  width: 26px;
+  border-top: 1px solid;
+}
+.manuscript-meta input {
+  background: transparent;
+  min-width: 0;
+  max-width: 55%;
+  field-sizing: content;
+  text-overflow: ellipsis;
+  letter-spacing: .04em;
+}
+@supports (field-sizing: content) {
+  .manuscript-meta input { width: auto; min-width: 4ch }
+}
+.manuscript-meta time { white-space: nowrap; font-size: 12px }
+.manuscript .cm-editor {
+  font: calc(18px * var(--mdp-editor-font-scale, 1))/1.85 var(--song);
+}
+.manuscript .cm-editor .cm-content {
+  padding: 4px 34px 20vh;
+  caret-color: #a05a42;
+}
+.manuscript .cm-editor .cm-line { line-height: 1.85 }
+.manuscript .cm-editor .cm-gutters {
+  background: transparent;
+  border: 0;
+  color: #758076;
+}
+.manuscript:not(.with-tools) .cm-editor .cm-gutters { display: none }
+.manuscript.with-tools .cm-editor .cm-content { padding-inline-start: 10px }
+.manuscript.with-tools .cm-editor .cm-gutters { position: sticky }
+.manuscript .cm-editor .cm-activeLine,
+.manuscript .cm-editor .cm-activeLineGutter { background: transparent }
+.manuscript .cm-editor .cm-cursor { border-color: #ad6044 }
+.manuscript .cm-editor.cm-focused .cm-selectionBackground,
+.manuscript .cm-editor .cm-selectionBackground { background: #e6dfcc }
+.manuscript-title { font-size: 1.95em; line-height: 1.35; font-weight: bold }
+.manuscript-heading { color: var(--pine); font-weight: bold; font-size: 1.12em }
+.manuscript-marker { color: #9b745e; font-size: .85em }
+.manuscript-code { font: .88em/1.6 ui-monospace, monospace }
+.manuscript .editor-toolbar {
+  background: #f0f1ea;
+  border: 0;
+  border-radius: 10px;
+}
+.manuscript-actions {
+  margin: 0 34px;
+  border-top: 1px solid #dedfd5;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+  color: var(--pine);
+  overflow-x: auto;
+}
+.manuscript-actions button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  font-size: 14px;
+  border-radius: 7px;
+}
+.manuscript-actions button:hover,
+.manuscript-actions [aria-expanded=true],
+.manuscript-actions [aria-pressed=true] { background: #e4ebe3 }
+.manuscript-count { color: #687267; font-size: 13px; margin-inline-end: 12px; white-space: nowrap }
+.shanye-workspace .editor-content { background: #eaece6 }
+.shanye-workspace .editor-content > div > div {
+  background: white;
+  max-width: 795px;
+  padding: clamp(20px, 5vw, 76px);
+  box-shadow: 0 4px 16px #30463412;
+}
+.shanye-workspace .editor-content .markdown-document { font: 18px/1.85 var(--song) }
+.shanye-workspace .editor-content th { color: white; background: var(--pine) }
+.app-height > footer { background: #faf9f4; border-color: #e3e4da }
+@media (max-width: 700px) {
+  .manuscript { width: 100% }
+  .manuscript-meta { margin: 14px 21px 8px; gap: 7px }
+  .manuscript .cm-editor { font-size: calc(17px * var(--mdp-editor-font-scale, 1)) }
+  .manuscript-title { font-size: 1.45em }
+  .manuscript .cm-editor .cm-content { padding-inline: 21px }
+  .manuscript-actions { margin: 0 12px; padding: 2px 0; gap: 0 }
+  .manuscript-actions button { min-height: 44px; padding: 8px; gap: 5px }
+  .manuscript-count { margin-inline-end: 4px; font-size: 12px }
+  .shanye-workspace .editor-content > div { padding: 10px }
+  .shanye-workspace .editor-content .markdown-document { font-size: 16px }
+}
+@media (max-height: 560px) {
+  .manuscript-meta:not(:focus-within), .app-height > footer { display: none }
+}
+.manuscript .editor-codemirror:has(+ div)::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 68%;
+  background: url('../assets/shanye.webp') center bottom / cover no-repeat;
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  opacity: .32;
+  pointer-events: none;
+}
+.manuscript .editor-codemirror + div p { color: #687267 }
+.manuscript .editor-codemirror + div button { color: var(--pine) }

@@ -37,6 +37,11 @@
     "registerSubtitle": "เริ่มแปลง Markdown ของคุณเป็น PDF"
   },
   "editor": {
+    "row": "แถว",
+    "column": "คอลัมน์",
+    "table": "ตาราง",
+    "format": "จัดรูปแบบและชีต",
+    "characters": "{{count}} อักขระ",
     "editor": "ตัวแก้ไข",
     "preview": "ดูตัวอย่าง",
     "fullscreen": "เต็มจอ",

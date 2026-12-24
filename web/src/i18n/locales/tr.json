@@ -37,6 +37,11 @@
     "registerSubtitle": "Markdown'nizi PDF'ye dönüştürmeye başlayın"
   },
   "editor": {
+    "row": "Satır",
+    "column": "Sütun",
+    "table": "Tablo",
+    "format": "Biçimlendirme ve sayfalar",
+    "characters": "{{count}} karakter",
     "editor": "Editör",
     "preview": "Önizleme",
     "fullscreen": "Tam ekran",

@@ -7,6 +7,10 @@ import type { Root } from 'mdast'
 export type GfmTableAlignment = 'left' | 'center' | 'right' | 'none'
 
 export interface GfmTable {
+  /** Toolbar sessions start in the compact editor. */
+  compact?: boolean
+  /** Zero-width insertion has no original cell text to compare on save. */
+  insertionSnapshot?: string
   /** Offsets of the whole table in the Markdown source (end excludes trailing newline). */
   start: number
   end: number
@@ -321,6 +325,25 @@ export const findGfmTables = (markdown: string): GfmTable[] => {
   return tables
 }
 
+/** Select the table under the caret, otherwise insert a new block at the caret. */
+export const createTableSession = (
+  content: string,
+  offset: number
+): GfmTable & { source: string } => {
+  const start = Math.max(0, Math.min(offset, content.length))
+  const found = findGfmTables(content).find((table) => table.start <= start && start <= table.end)
+  if (found) return { ...found, compact: true, source: content.slice(found.start, found.end) }
+  return {
+    start,
+    end: start,
+    compact: true,
+    insertionSnapshot: content,
+    source: '',
+    rows: Array.from({ length: 4 }, () => ['', '', '']),
+    alignments: ['none', 'none', 'none'],
+  }
+}
+
 /**
  * Apply edited values and column alignments back to exactly one GFM table.
  * Unchanged header/delimiter/body lines stay byte-for-byte identical; cells in
@@ -333,19 +356,29 @@ export const replaceGfmTable = (
   nextRows: string[][],
   nextAlignments: GfmTableAlignment[]
 ): string | null => {
+  if (table.insertionSnapshot !== undefined) {
+    if (markdown !== table.insertionSnapshot || table.start !== table.end) return null
+    const before = markdown.slice(0, table.start)
+    const after = markdown.slice(table.start)
+    const nl = markdown.includes('\r\n') ? '\r\n' : '\n'
+    const prefix = !before || before.endsWith(nl + nl) ? '' : before.endsWith(nl) ? nl : nl + nl
+    const suffix = after.startsWith(nl + nl) ? '' : after.startsWith(nl) ? nl : nl + nl
+    const block = buildGfmTable(nextRows, nextAlignments).replace(/\n/g, nl)
+    return before + prefix + block + suffix + after
+  }
   if (table.start < 0 || table.end > markdown.length || table.start >= table.end) return null
   const source = markdown.slice(table.start, table.end)
   const width = Math.max(nextAlignments.length, ...nextRows.map((row) => row.length), 1)
   const rows = normalizeRows(nextRows, width)
   const alignments = normalizeAlignments(nextAlignments, width)
 
-  if (rowsEqual(rows, normalizeRows(table.rows, width)) && alignmentsEqual(alignments, normalizeAlignments(table.alignments, width))) {
+  if (width === table.alignments.length && rowsEqual(rows, normalizeRows(table.rows, width)) && alignmentsEqual(alignments, normalizeAlignments(table.alignments, width))) {
     return markdown
   }
 
   let nextTable: string
   const sourceLines = source.split(/\r?\n/)
-  if (table.rows.length === rows.length && sourceLines.length === rows.length + 1) {
+  if (width === table.alignments.length && table.rows.length === rows.length && sourceLines.length === rows.length + 1) {
     const lines: string[] = []
     lines.push(rowsEqual([rows[0]], [table.rows[0]]) ? sourceLines[0] : serializeGfmRow(rows[0]))
     lines.push(

@@ -37,6 +37,11 @@
     "registerSubtitle": "Markdown から PDF への変換を始めましょう"
   },
   "editor": {
+    "row": "行",
+    "column": "列",
+    "table": "表",
+    "format": "書式とシート",
+    "characters": "{{count}} 文字",
     "editor": "エディター",
     "preview": "プレビュー",
     "fullscreen": "全画面表示",

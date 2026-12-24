@@ -11,7 +11,7 @@ import { buildDocumentsExport } from '../utils/exportDocuments'
 import { trackStatEvent } from '../services/analytics'
 import { buildDeepSeekUrl, DEEPSEEK_CHAT_URL, DEEPSEEK_MAX_URL_LENGTH, resolveDeepSeekText } from '../utils/deepseekLink'
 import { getActiveEditorSelection } from '../utils/editorSelection'
-import logo from '../assets/logo.webp'
+import { MountainMark } from './EditorLayout'
 
 interface SidebarProps {
   onLoginClick: () => void
@@ -171,7 +171,7 @@ const Sidebar = ({ onLoginClick, isOpen, onClose }: SidebarProps) => {
     <>
     {isOpen && (
       <div
-        className="fixed inset-0 z-[60] bg-black/50 lg:hidden"
+        className="fixed inset-0 z-[60] bg-black/50"
         aria-hidden="true"
         onClick={onClose}
       />
@@ -182,17 +182,17 @@ const Sidebar = ({ onLoginClick, isOpen, onClose }: SidebarProps) => {
       aria-label={t('documents.localDocuments')}
       role={isOpen ? 'dialog' : undefined}
       aria-modal={isOpen ? true : undefined}
-      className={`fixed inset-y-0 start-0 z-[60] flex w-72 max-w-[85vw] flex-shrink-0 flex-col bg-gray-800 text-white shadow-xl transition-transform duration-200 motion-reduce:transition-none lg:static lg:z-auto lg:w-64 lg:max-w-none lg:visible lg:translate-x-0 lg:shadow-none ${
+      className={`fixed inset-y-0 start-0 z-[60] flex w-72 max-w-[85vw] flex-shrink-0 flex-col bg-[#faf9f4] text-[#233831] overflow-y-auto shadow-xl transition-transform duration-200 motion-reduce:transition-none ${
         isOpen ? 'visible translate-x-0' : 'invisible -translate-x-full rtl:translate-x-full'
       }`}
     >
-      <div className="p-4 flex items-center gap-2 border-b border-gray-700">
+      <div className="p-4 flex items-center gap-2 border-b border-[#dedfd5]">
         <div className="w-8 h-8 rounded flex items-center justify-center bg-white flex-shrink-0">
-          <img src={logo} alt="logo" className="w-8 h-8" />
+          <MountainMark />
         </div>
         <div className="min-w-0">
           <p className="text-sm font-semibold truncate">Markdown to PDF</p>
-          <p className="text-xs text-gray-400">{t('documents.subtitle')}</p>
+          <p className="text-xs text-[#616d65]">{t('documents.subtitle')}</p>
         </div>
         <button
           ref={closeButtonRef}
@@ -200,7 +200,7 @@ const Sidebar = ({ onLoginClick, isOpen, onClose }: SidebarProps) => {
           onClick={onClose}
           aria-label={t('common.close')}
           title={t('common.close')}
-          className="ml-auto flex-shrink-0 rounded-md p-2 text-gray-300 hover:bg-gray-700 hover:text-white lg:hidden"
+          className="ml-auto flex-shrink-0 rounded-md p-2 text-[#46534c] hover:bg-[#e5ece3]"
         >
           <X size={18} />
         </button>
@@ -214,7 +214,7 @@ const Sidebar = ({ onLoginClick, isOpen, onClose }: SidebarProps) => {
             trackStatEvent('new_document')
             onClose()
           }}
-          className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-md bg-blue-600 hover:bg-blue-500 text-sm font-medium transition-colors"
+          className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-md bg-[#315749] text-white hover:bg-[#254637] text-sm font-medium transition-colors"
           title={t('documents.newDocument')}
         >
           <FilePlus2 size={16} />
@@ -225,7 +225,7 @@ const Sidebar = ({ onLoginClick, isOpen, onClose }: SidebarProps) => {
           onClick={() => void handleExportAll()}
           disabled={exportingAll || documents.length === 0}
           title={t('documents.exportAllTitle')}
-          className="mt-2 w-full flex items-center justify-center gap-2 px-3 py-2 rounded-md border border-gray-600 text-sm text-gray-200 hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          className="mt-2 w-full flex items-center justify-center gap-2 px-3 py-2 rounded-md border border-[#dedfd5] text-sm text-[#315749] hover:bg-[#e5ece3] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           {exportingAll ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
           {exportingAll ? t('documents.exportingAll') : t('documents.exportAll')}
@@ -233,7 +233,7 @@ const Sidebar = ({ onLoginClick, isOpen, onClose }: SidebarProps) => {
         <Link
           to="/sheets"
           onClick={onClose}
-          className="mt-2 w-full flex items-center justify-center gap-2 px-3 py-2 rounded-md border border-gray-600 text-sm text-gray-200 hover:bg-gray-700 transition-colors"
+          className="mt-2 w-full flex items-center justify-center gap-2 px-3 py-2 rounded-md border border-[#dedfd5] text-sm text-[#315749] hover:bg-[#e5ece3] transition-colors"
           title={t('sheets.subtitle')}
         >
           <FileSpreadsheet size={16} />
@@ -242,19 +242,19 @@ const Sidebar = ({ onLoginClick, isOpen, onClose }: SidebarProps) => {
         {exportNotice && (
           <p
             role={exportNotice.error ? 'alert' : 'status'}
-            className={`mt-2 text-[11px] leading-snug ${exportNotice.error ? 'text-red-300' : 'text-gray-300'}`}
+            className={`mt-2 text-[11px] leading-snug ${exportNotice.error ? 'text-red-700' : 'text-[#46534c]'}`}
           >
             {exportNotice.text}
           </p>
         )}
       </div>
 
-      <div className="px-4 pb-1 flex items-center justify-between text-xs text-gray-400">
+      <div className="px-4 pb-1 flex items-center justify-between text-xs text-[#616d65]">
         <span>{t('documents.localDocuments')}</span>
         <span>{documents.length}</span>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-2 pb-2 space-y-1">
+      <div className="flex-1 min-h-24 overflow-y-auto px-2 pb-2 space-y-1">
         {sortedDocuments.map((document) => {
           const title = getTitle(document)
           const isActive = document.id === activeDocumentId
@@ -262,7 +262,7 @@ const Sidebar = ({ onLoginClick, isOpen, onClose }: SidebarProps) => {
             <div
               key={document.id}
               className={`group flex items-start gap-1 rounded-md px-2 py-1.5 transition-colors ${
-                isActive ? 'bg-gray-700' : 'hover:bg-gray-700/60'
+                isActive ? 'bg-[#e5ece3]' : 'hover:bg-[#e5ece3]/60'
               }`}
             >
               <button
@@ -278,11 +278,11 @@ const Sidebar = ({ onLoginClick, isOpen, onClose }: SidebarProps) => {
                 <span className="flex items-center gap-2">
                   <FileText
                     size={14}
-                    className={isActive ? 'text-blue-300 flex-shrink-0' : 'text-gray-400 flex-shrink-0'}
+                    className={isActive ? 'text-[#315749] flex-shrink-0' : 'text-[#616d65] flex-shrink-0'}
                   />
                   <span className="truncate text-sm">{title}</span>
                 </span>
-                <span className="mt-0.5 block pl-5 text-[11px] text-gray-400">
+                <span className="mt-0.5 block pl-5 text-[11px] text-[#616d65]">
                   {formatDocumentTime(document.updatedAt, Date.now(), locale)}
                 </span>
               </button>
@@ -291,7 +291,7 @@ const Sidebar = ({ onLoginClick, isOpen, onClose }: SidebarProps) => {
                 onClick={() => handleDelete(document)}
                 aria-label={t('documents.deleteAria', { title })}
                 title={t('documents.deleteTitle')}
-                className="p-1.5 rounded text-gray-400 hover:text-red-300 hover:bg-gray-600 transition-opacity focus:opacity-100 lg:p-1 lg:opacity-0 lg:group-hover:opacity-100"
+                className="p-1.5 rounded text-[#616d65] hover:text-red-700 hover:bg-[#d9e4d8] hover:text-[#233831] transition-opacity focus:opacity-100 lg:p-1 lg:opacity-0 lg:group-hover:opacity-100"
               >
                 <Trash2 size={14} />
               </button>
@@ -300,18 +300,18 @@ const Sidebar = ({ onLoginClick, isOpen, onClose }: SidebarProps) => {
         })}
       </div>
 
-      <div className="border-t border-gray-700 p-3">
+      <div className="border-t border-[#dedfd5] p-3">
         <button
           type="button"
           onClick={() => void handleDeepSeekLink()}
-          className="w-full flex items-center justify-center gap-2 px-3 py-2 mb-2 rounded-md border border-gray-600 text-sm text-gray-200 hover:bg-gray-600 transition-colors"
+          className="w-full flex items-center justify-center gap-2 px-3 py-2 mb-2 rounded-md border border-[#dedfd5] text-sm text-[#315749] hover:bg-[#d9e4d8] hover:text-[#233831] transition-colors"
           title={t('deepseek.linkTitle')}
         >
           <ExternalLink size={14} aria-hidden="true" />
           {t('deepseek.link')}
         </button>
         {deepseekNotice && (
-          <p role="status" className="mb-2 text-[11px] leading-snug text-gray-300">
+          <p role="status" className="mb-2 text-[11px] leading-snug text-[#46534c]">
             {deepseekNotice}
           </p>
         )}
@@ -323,20 +323,20 @@ const Sidebar = ({ onLoginClick, isOpen, onClose }: SidebarProps) => {
               onClose()
               onLoginClick()
             }}
-            className="w-full flex items-center justify-center gap-2 bg-gray-700 text-white px-4 py-2 rounded-md hover:bg-gray-600 transition-colors duration-200 text-sm"
+            className="w-full flex items-center justify-center gap-2 bg-[#315749] text-white px-4 py-2 rounded-md hover:bg-[#d9e4d8] hover:text-[#233831] transition-colors duration-200 text-sm"
           >
             <LogIn size={14} />
             {t('documents.loginRegister')}
           </button>
         ) : (
           <div className="space-y-2">
-            <div className="text-sm text-gray-300 truncate">
+            <div className="text-sm text-[#46534c] truncate">
               {t('documents.welcome', { name: user?.name ?? '' })}
             </div>
             <button
               type="button"
               onClick={logout}
-              className="w-full flex items-center justify-center gap-2 bg-gray-700 text-white px-4 py-2 rounded-md hover:bg-gray-600 transition-colors duration-200 text-sm"
+              className="w-full flex items-center justify-center gap-2 bg-[#315749] text-white px-4 py-2 rounded-md hover:bg-[#d9e4d8] hover:text-[#233831] transition-colors duration-200 text-sm"
             >
               <LogOut size={14} />
               {t('auth.logout')}

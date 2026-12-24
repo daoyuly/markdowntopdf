@@ -37,6 +37,11 @@
     "registerSubtitle": "Markdown параметрін PDF түріне түрлендіруді бастаңыз"
   },
   "editor": {
+    "row": "Жол",
+    "column": "Баған",
+    "table": "Кесте",
+    "format": "Пішімдеу және парақтар",
+    "characters": "{{count}} таңба",
     "editor": "Редактор",
     "preview": "Алдын ала қарау",
     "fullscreen": "Толық экран",

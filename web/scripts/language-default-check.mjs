@@ -70,6 +70,8 @@ try {
   assert((await storedLanguage()) === null, 'system-following reload still does not persist an auto-detected language')
 
   console.log('\n[2] an explicit language choice is persisted')
+  await evaluate(`document.querySelector('.shanye-more > button').click()`)
+  await waitFor(() => evaluate(`Boolean(document.querySelector('.language-switcher-button'))`), 'open settings')
   await evaluate(`document.querySelector('button[aria-haspopup="listbox"]').click()`)
   await waitFor(() => evaluate(`document.querySelectorAll('[role="option"]').length > 0`), 'language menu opens')
   assert(await evaluate(`Array.from(document.querySelectorAll('[role="option"]')).some((b) => b.textContent.trim().includes('Español'))`), 'language menu exposes Spanish')

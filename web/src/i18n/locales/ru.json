@@ -37,6 +37,11 @@
     "registerSubtitle": "Начните конвертировать свой Markdown в PDF"
   },
   "editor": {
+    "row": "Строка",
+    "column": "Столбец",
+    "table": "Таблица",
+    "format": "Форматирование и листы",
+    "characters": "Символов: {{count}}",
     "editor": "Редактор",
     "preview": "Предварительный просмотр",
     "fullscreen": "Полноэкранный",

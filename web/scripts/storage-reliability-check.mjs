@@ -139,7 +139,7 @@ try {
   await send('Page.reload')
   await waitFor(() => evaluate(`window.__reliabilityReload === undefined && Boolean(document.querySelector('.cm-content'))`), 'reload after corrupt data')
   const recoveredSample = await getDoc()
-  assert(recoveredSample.includes('## 支持的语法'), 'invalid stored JSON falls back to a fresh sample document')
+  assert(recoveredSample.includes('## 从家门口出发'), 'invalid stored JSON falls back to a fresh sample document')
   assert(recoveredSample.length < 10000, 'recovered document is the sample, not the corrupted megabyte document')
   assert(problems.length === 0, 'corruption handling produces no console errors')
 

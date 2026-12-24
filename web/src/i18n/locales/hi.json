@@ -37,6 +37,11 @@
     "registerSubtitle": "अपने Markdown को PDF में परिवर्तित करना प्रारंभ करें"
   },
   "editor": {
+    "row": "पंक्ति",
+    "column": "स्तंभ",
+    "table": "तालिका",
+    "format": "फ़ॉर्मैट और शीट",
+    "characters": "{{count}} वर्ण",
     "editor": "एडिटर",
     "preview": "पूर्वावलोकन",
     "fullscreen": "पूर्ण स्क्रीन",
