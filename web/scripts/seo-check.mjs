@@ -93,6 +93,12 @@ try {
   assert(home.ogUrl === home.canonical, 'og:url matches canonical')
   assert(home.description.length >= 50 && home.description.length <= 160, 'home meta description fits a useful snippet length')
   assert(home.ogLocale === 'zh_CN' && home.lang === 'zh-CN', 'static homepage locale/language is zh-CN')
+  const staticHome = homeHtml.replace(/<noscript>[\s\S]*?<\/noscript>/gi, '')
+  assert(home.h1Count === 1 && staticHome.includes('<main'), 'home has one heading and a main landmark before JavaScript')
+  assert(staticHome.includes('href="https://beian.miit.gov.cn/"') && textOnly(staticHome).includes('京ICP备16032693号-8'), 'home includes the filing link and number')
+  for (const href of ['/about', '/help', '/guides/markdown-to-pdf/', '/privacy', '/terms', 'mailto:410747380@qq.com']) {
+    assert(staticHome.includes(`href="${href}"`), `home links to ${href} without JavaScript`)
+  }
   const homeGraph = flattenGraph(jsonLdBlocks(homeHtml))
   for (const type of ['WebSite', 'WebPage', 'WebApplication', 'Organization']) assert(homeGraph.some((node) => node['@type'] === type), `home JSON-LD contains ${type}`)
   assert(Boolean(homeGraph.find((node) => node['@type'] === 'WebApplication').screenshot), 'WebApplication has a screenshot')

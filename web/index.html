@@ -150,24 +150,24 @@
 }
     </script>
     <style>
-      #boot-screen { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 14px; background: #f9fafb; color: #4b5563; font-family: system-ui, -apple-system, sans-serif; }
-      #boot-screen .boot-logo { width: 46px; height: 55px; object-fit: contain; }
-      #boot-screen .boot-spinner { width: 22px; height: 22px; border: 2px solid #bfdbfe; border-top-color: #315749; border-radius: 50%; animation: mdp-boot-spin .8s linear infinite; }
-      #boot-screen .boot-copy { font-size: 14px; letter-spacing: .02em; }
+      #boot-screen { max-width: 740px; margin: auto; padding: clamp(24px, 7vh, 72px) 22px; color: #203d34; font: 16px/1.8 system-ui, sans-serif; overflow-wrap: anywhere; }
+      #boot-screen h1, #boot-screen h2 { font: bold clamp(24px, 4vw, 34px)/1.4 Georgia, "Songti SC", serif; }
+      #boot-screen h2 { margin-top: 1em; font-size: 21px; }
+      #boot-screen p, #boot-screen ol, #boot-screen nav { margin: .8em 0; }
+      #boot-screen ol { padding-inline-start: 1.5em; list-style: decimal; }
+      #boot-screen a { color: #315749; text-decoration: underline; text-underline-offset: .2em; }
+      #boot-screen footer { border-top: 1px solid #dcded3; padding-top: 14px; font-size: 14px; }
+      #boot-screen .boot-copy { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; font-size: 14px; }
+      #boot-screen .boot-copy::before { content: ""; width: 18px; height: 18px; border: 2px solid #dcded3; border-top-color: #315749; border-radius: 50%; animation: mdp-boot-spin .8s linear infinite; }
       @keyframes mdp-boot-spin { to { transform: rotate(360deg); } }
-      @media (prefers-reduced-motion: reduce) { #boot-screen .boot-spinner { animation: none; } }
+      @media (prefers-reduced-motion: reduce) { #boot-screen .boot-copy::before { animation: none; } }
     </style>
-    <noscript><style>#boot-screen { display: none !important; }</style></noscript>
+    <noscript><style>#boot-screen .boot-copy { display: none; }</style></noscript>
   </head>
   <body>
-    <div id="boot-screen" role="status" aria-live="polite">
-      <img class="boot-logo" src="/src/assets/logo.webp" alt="" />
-      <div class="boot-spinner" aria-hidden="true"></div>
-      <div class="boot-copy">正在打开 Markdown to PDF…</div>
-    </div>
-    <div id="root"></div>
-    <noscript>
-      <main style="max-width: 720px; margin: 48px auto; padding: 0 20px; line-height: 1.8; color: #203d34">
+    <div id="root">
+      <main id="boot-screen">
+        <span class="boot-copy" role="status">正在打开 Markdown to PDF…</span>
         <h1>Markdown 转 PDF 在线编辑器</h1>
         <p>写下想法，看见思路。</p>
         <p>用标题写下不同方案，用列表补上依据。同一份 Markdown 可以展开成思维导图，也能按标题分成幻灯片，让别人看到你是怎么得出结论的。</p>
@@ -178,9 +178,13 @@
           <li>选择「下载 PDF」保存文档，或在「演示」中按幻灯片逐页导出。</li>
         </ol>
         <p>编辑和导出免费，无需注册。PDF 在浏览器中生成。登录不会同步草稿，换设备前请导出 Markdown 备份。</p>
-        <p><a href="/about">关于 Markdown to PDF</a> · <a href="/help">帮助中心</a> · <a href="/guides/markdown-to-pdf/">Markdown 转 PDF 指南</a> · <a href="/en/guides/markdown-to-pdf/" lang="en">English guide</a> · <a href="/privacy">隐私政策</a> · <a href="/terms">服务协议</a></p>
+        <nav aria-label="网站导航"><a href="/about">关于 Markdown to PDF</a> · <a href="/help">帮助中心</a> · <a href="/guides/markdown-to-pdf/">Markdown 转 PDF 指南</a> · <a href="/en/guides/markdown-to-pdf/" lang="en">English guide</a> · <a href="/privacy">隐私政策</a> · <a href="/terms">服务协议</a></nav>
+        <footer>
+          Markdown to PDF · markdowntopdf.cn · <a href="mailto:410747380@qq.com">410747380@qq.com</a> ·
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备16032693号-8</a>
+        </footer>
       </main>
-    </noscript>
+    </div>
     <!-- Baidu Analytics: production hosts only; respect Do Not Track. -->
     <script>
       var _hmt = window._hmt || [];

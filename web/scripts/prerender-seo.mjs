@@ -73,11 +73,7 @@ console.error = (...args) => {
 for (const route of PRERENDER_ROUTES) {
   const seo = getRouteSeo(route)
   const page = renderRoute(route)
-  // The fallback instructions belong to the editor. Content routes already
-  // have their own full HTML, including their own main landmark.
-  let html = baseHtml.replace(/<noscript>\s*<main[\s\S]*?<\/main>\s*<\/noscript>/, '')
-
-  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(seo.title)}</title>`)
+  let html = baseHtml.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(seo.title)}</title>`)
   html = replaceMeta(html, 'name', 'description', seo.description)
   html = replaceMeta(html, 'property', 'og:title', seo.title)
   html = replaceMeta(html, 'property', 'og:description', seo.description)
@@ -92,11 +88,10 @@ for (const route of PRERENDER_ROUTES) {
     `    <script type="application/ld+json" id="mdp-page-jsonld">${schema}</script>\n  </head>`
   )
 
-  const root = '<div id="root"></div>'
-  if (!html.includes(root)) throw new Error('missing #root placeholder')
-  html = html.replace(root, `<div id="root">${page}</div>`)
-
-  html = html.replace('</head>', '    <style>#boot-screen{display:none!important}</style>\n  </head>')
+  // Replace the entire static editor introduction, including its navigation.
+  const root = /<div id="root">\s*<main id="boot-screen">[\s\S]*?<\/main>\s*<\/div>/
+  if (!root.test(html)) throw new Error('missing static editor introduction')
+  html = html.replace(root, () => `<div id="root">${page}</div>`)
 
   const outDir = path.join(dist, route.slice(1))
   await mkdir(outDir, { recursive: true })
