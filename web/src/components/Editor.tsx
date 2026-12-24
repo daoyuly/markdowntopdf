@@ -518,7 +518,7 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
           pastedImageHandlerRef.current?.(view, imageFiles)
           return true
         }
-        if (shouldConvertClipboardHtml(html)) {
+        if (shouldConvertClipboardHtml(html, plainText)) {
           // Copying from a web page, Google Docs, Word, or a spreadsheet
           // carries rich HTML. Convert it to Markdown instead of dropping the
           // formatting with a plain-text paste.

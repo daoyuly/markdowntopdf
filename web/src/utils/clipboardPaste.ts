@@ -16,7 +16,10 @@ const STRUCTURED_HTML =
 const FORMATTING_STYLE =
   /\b(?:style\s*=\s*(?:"[^"]*|'[^']*')|mso-list\s*:)/i
 
-export const shouldConvertClipboardHtml = (html: string): boolean => {
+export const shouldConvertClipboardHtml = (html: string, plainText = ''): boolean => {
   if (!html.trim()) return false
+  // Editors often copy the Markdown source alongside an HTML representation.
+  // Turndown would escape its fences or nest them inside another code block.
+  if (/^ {0,3}(?:`{3,}|~{3,})[ \t]*mermaid[ \t]*$/im.test(plainText)) return false
   return STRUCTURED_HTML.test(html) || FORMATTING_STYLE.test(html)
 }

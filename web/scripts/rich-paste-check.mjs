@@ -165,12 +165,30 @@ try {
   assert(/!\[pixel\]\[mdp-paste-[^\]]+\]/.test(doc), 'image-only clipboard is embedded as a reference, not a remote Markdown link')
   assert(/\[mdp-paste-[^\]]+\]: data:image\/png;base64,/.test(doc), 'the pasted image has a data-URL definition')
 
-  console.log('\n[9] converted underline and line breaks render in Preview')
-  await setDoc('<u>under</u><br>next')
+  console.log('\n[9] Mermaid source survives rich paste and renders alongside inline HTML')
+  const chart = [
+    '```mermaid',
+    'flowchart TB',
+    '    User["用户"]',
+    '',
+    '    Personal["Personal Intelligence<br/>个人助理与长期关系 · Muse"]',
+    '    User --> Personal',
+    '```',
+  ].join('\n')
+  await setDoc('')
+  const chartHtml = '<pre><code>' + chart.replaceAll('<', '&lt;') + '</code></pre>'
+  await pasteAndWait(chartHtml, chart, (text) => text === chart, 'Mermaid source pasted verbatim')
+  const wrapped = ['````', chart, '````'].join('\n')
+  const escaped = chart.replace(/[`[\]]/g, '\\$&')
+  await setDoc([await getDoc(), wrapped, escaped, '<u>under</u><br>next'].join('\n\n'))
   await evaluate(`Array.from(document.querySelectorAll('button')).find((b) => b.textContent.trim() === ${JSON.stringify(zh.editor.preview)}).click()`)
   await waitFor(() => evaluate(`Boolean(document.querySelector('.markdown-document--preview'))`), 'preview rendered')
   assert(await evaluate(`document.querySelector('.markdown-document--preview u')?.textContent === 'under'`), 'underline HTML is allowed and rendered')
   assert(await evaluate(`Boolean(document.querySelector('.markdown-document--preview br'))`), 'line breaks are rendered')
+  await waitFor(() => evaluate(`document.querySelectorAll('.markdown-document--preview [data-mermaid-state="loaded"] svg').length === 3`), 'all Mermaid diagrams rendered')
+  assert(await evaluate(`Array.from(document.querySelectorAll('.markdown-document--preview .mermaid-diagram svg')).every(svg =>
+    svg.getBoundingClientRect().height > 0 && svg.querySelectorAll('g.node').length === 2 &&
+    svg.textContent.includes('个人助理与长期关系 · Muse'))`), 'all three diagrams have two visible nodes and the Chinese label')
 
   console.log('\nproblems captured:', problems.length)
   problems.forEach((p) => console.log(p))

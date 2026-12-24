@@ -13,6 +13,7 @@ import type { Components } from 'react-markdown'
 import type { PluggableList } from 'unified'
 import { useTranslation } from 'react-i18next'
 import MermaidDiagram from './MermaidDiagram'
+import { remarkMermaid } from '../utils/remarkMermaid'
 import SheetEmbed from './SheetEmbed'
 import { isDrawingLabel } from '../utils/drawingReferences'
 import {
@@ -165,6 +166,7 @@ const transformImageUri = (uri: string | null | undefined): string => {
 const remarkPlugins: PluggableList = [
   remarkGfm,
   remarkMath,
+  remarkMermaid,
   remarkMathFenceAliases,
   remarkDrawingReferenceLabels,
   remarkSheetBlocks,

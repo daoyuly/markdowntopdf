@@ -85,6 +85,7 @@ assert.match(html, /katex-display[\s\S]*\\sum/, 'math fence parsed as display ma
 assert.match(html, /class="[^"]*hljs[^"]*"/, 'code block highlighted')
 assert.match(html, /class="[^"]*hljs-keyword[^"]*"/, 'highlight.js token classes emitted')
 assert.match(html, /data-mermaid-state="loading"/, 'mermaid code block is replaced by the diagram component')
+
 assert.match(html, /<sup[^>]*>nd<\/sup>/, 'inline sup HTML rendered')
 assert.match(html, /<kbd[^>]*>Ctrl<\/kbd>/, 'inline kbd HTML rendered')
 assert.doesNotMatch(html, /hidden comment/, 'HTML comments are omitted')
@@ -97,6 +98,39 @@ assert.match(html, /src="data:image\/png;base64,/, 'drawing PNG data URL is allo
 assert.match(html, /src="data:image\/jpeg;base64,AAAA"/, 'pasted JPEG data URLs are allowed')
 assert.doesNotMatch(html, /data:image\/svg\+xml/, 'SVG data image URLs are blocked')
 
+const chart = [
+  'flowchart TB',
+  '    User["用户"]',
+  '',
+  '    Personal["Personal Intelligence<br/>个人助理与长期关系 · Muse"]',
+  '    User --> Personal',
+].join('\n')
+const fencedChart = ['```mermaid', chart, '```'].join('\n')
+const escapedChart = fencedChart.replace(/[`[\]]/g, '\\$&')
+const pastedCharts = [
+  ['````', fencedChart, '````'].join('\n'),
+  escapedChart,
+  escapedChart.replace(/\n/g, '<br>\n'),
+  ['```', 'mermaid', chart, '```'].join('\n'),
+  ['```Mermaid', chart, '```'].join('\n'),
+].join('\n\n')
+const sourceWithTable = pastedCharts + '\n\n| Name |\n| --- |\n| Muse |'
+const renderPreview = (content: string) =>
+  renderToStaticMarkup(createElement(MarkdownDocument, { content, onEditTable: () => undefined }))
+const preview = renderPreview(sourceWithTable)
+assert.equal(preview.match(/class="mermaid-block /g)?.length, 5)
+assert.equal(preview.match(/data-mermaid-state="loading"/g)?.length, 5)
+assert.ok(preview.includes(`data-edit-gfm-table="${sourceWithTable.indexOf('| Name |')}"`))
+for (const example of [
+  ['````markdown', fencedChart, '````'].join('\n'),
+  ['````', 'Example:', fencedChart, '````'].join('\n'),
+  ['```text', escapedChart, '```'].join('\n'),
+  '```\nmermaid\n```',
+  '`mermaid`',
+]) {
+  assert.doesNotMatch(renderPreview(example), /data-mermaid-state=/)
+}
+
 const drawingContent = [
   '![画图][mdp-drawing-test]',
   '',
@@ -108,7 +142,7 @@ const drawingHtml = renderToStaticMarkup(
     { i18n: i18next },
     createElement(MarkdownDocument, {
       content: drawingContent,
-      onEditDrawing: () => {},
+      onEditDrawing: () => undefined,
     })
   )
 )
@@ -122,7 +156,7 @@ const pdfHtml = renderToStaticMarkup(
     createElement(MarkdownDocument, {
       content: drawingContent,
       mode: 'pdf',
-      onEditDrawing: () => {},
+      onEditDrawing: () => undefined,
     })
   )
 )
@@ -139,7 +173,7 @@ const gluedLeadHtml = renderToStaticMarkup(
     { i18n: i18next },
     createElement(MarkdownDocument, {
       content: gluedLeadContent,
-      onEditTable: () => {},
+      onEditTable: () => undefined,
     })
   )
 )
