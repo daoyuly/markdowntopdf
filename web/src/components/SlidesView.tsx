@@ -37,6 +37,7 @@ import {
 import { trackStatEvent } from '../services/analytics'
 
 interface SlidesViewProps {
+  workspaceRef: React.RefObject<HTMLDivElement | null>
   content: string
   documentName: string
   onExit: () => void
@@ -109,7 +110,7 @@ const slideExcerpt = (slide: Slide, fallback: string): string => {
   return text.slice(0, 56) || fallback
 }
 
-const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
+const SlidesView = ({ content, documentName, workspaceRef, onExit }: SlidesViewProps) => {
   const { t } = useTranslation()
   const deck: SlideDeck = useMemo(() => extractSlides(content), [content])
   const total = deck.slides.length
@@ -138,7 +139,6 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
   const scrollRef = useRef<HTMLDivElement>(null)
   const themeMenuRef = useRef<HTMLDivElement>(null)
   const chromeTimerRef = useRef<number | null>(null)
-  const fullscreenRequestedRef = useRef(false)
   const keyboardLockedRef = useRef(false)
   const wasFullscreenRef = useRef(false)
   const isPresentingRef = useRef(isPresenting)
@@ -166,11 +166,10 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
     setBlackout(null)
     setOverviewOpen(false)
     setThemeMenuOpen(false)
-    fullscreenRequestedRef.current = false
-    if (document.fullscreenElement) {
+    if (workspaceRef.current && document.fullscreenElement === workspaceRef.current) {
       void document.exitFullscreen().catch(() => undefined)
     }
-  }, [releaseKeyboardLock])
+  }, [releaseKeyboardLock, workspaceRef])
 
   useEffect(() => {
     preflightRunRef.current += 1
@@ -374,42 +373,25 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
   }, [isPresenting])
 
   useEffect(() => {
-    wasFullscreenRef.current = Boolean(document.fullscreenElement)
     const handleFullscreen = () => {
-      const next = Boolean(document.fullscreenElement)
+      const next = document.fullscreenElement === workspaceRef.current
       setIsFullscreen(next)
-      // Browsers often consume the first Escape themselves to leave
-      // fullscreen. If our presentation had requested that fullscreen, make
-      // the same gesture end the presentation too instead of leaving an
-      // invisible-chrome show in a window.
-      if (
-        wasFullscreenRef.current &&
-        !next &&
-        isPresentingRef.current &&
-        fullscreenRequestedRef.current
-      ) {
-        fullscreenRequestedRef.current = false
+      // Browsers can consume Escape themselves when leaving fullscreen.
+      if (wasFullscreenRef.current && !next && isPresentingRef.current) {
         leavePresentation()
       }
       wasFullscreenRef.current = next
     }
+    handleFullscreen()
     document.addEventListener('fullscreenchange', handleFullscreen)
     return () => document.removeEventListener('fullscreenchange', handleFullscreen)
-  }, [leavePresentation])
+  }, [leavePresentation, workspaceRef])
 
   useEffect(() => {
     isPresentingRef.current = isPresenting
   }, [isPresenting])
 
-  useEffect(
-    () => () => {
-      releaseKeyboardLock()
-      if (document.fullscreenElement === rootRef.current) {
-        void document.exitFullscreen().catch(() => undefined)
-      }
-    },
-    [releaseKeyboardLock]
-  )
+  useEffect(() => releaseKeyboardLock, [releaseKeyboardLock])
 
   useEffect(() => {
     if (!themeMenuOpen) return undefined
@@ -432,7 +414,6 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
       const active = document.activeElement
 
       if (event.key === 'Tab') {
-        if (!isPresenting && !preflightOpen && !overviewOpen) return
         if (isPresenting && !chromeVisible) {
           event.preventDefault()
           setChromeVisible(true)
@@ -499,7 +480,6 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
           leavePresentation()
           return
         }
-        if (document.fullscreenElement) return
         event.preventDefault()
         onExit()
         return
@@ -603,8 +583,8 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
 
   const toggleFullscreen = async () => {
     try {
-      if (document.fullscreenElement) await document.exitFullscreen()
-      else await rootRef.current?.requestFullscreen?.()
+      if (document.fullscreenElement === workspaceRef.current) await document.exitFullscreen()
+      else await workspaceRef.current?.requestFullscreen?.({ navigationUI: 'hide' })
     } catch {
       // Fullscreen can be denied by the browser; the fixed overlay still works.
     }
@@ -620,27 +600,18 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
     setEnterHintVisible(true)
     setIsPresenting(true)
     rootRef.current?.focus()
-    try {
-      if (!document.fullscreenElement && rootRef.current?.requestFullscreen) {
-        fullscreenRequestedRef.current = true
-        await rootRef.current.requestFullscreen()
-      } else if (document.fullscreenElement) {
-        fullscreenRequestedRef.current = document.fullscreenElement === rootRef.current
-      }
-      if (document.fullscreenElement === rootRef.current) {
-        const keyboard = (navigator as KeyboardLockNavigator).keyboard
-        if (keyboard?.lock) {
-          try {
-            await keyboard.lock(['Escape'])
-            if (isPresentingRef.current) keyboardLockedRef.current = true
-            else keyboard.unlock?.()
-          } catch {
-            // Fullscreen still works on browsers without Keyboard Lock.
-          }
+    if (!document.fullscreenElement) await toggleFullscreen()
+    if (document.fullscreenElement === workspaceRef.current) {
+      const keyboard = (navigator as KeyboardLockNavigator).keyboard
+      if (keyboard?.lock) {
+        try {
+          await keyboard.lock(['Escape'])
+          if (isPresentingRef.current) keyboardLockedRef.current = true
+          else keyboard.unlock?.()
+        } catch {
+          // Fullscreen still works on browsers without Keyboard Lock.
         }
       }
-    } catch {
-      fullscreenRequestedRef.current = false
     }
   }
 
@@ -743,14 +714,17 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
       className={`slides-view flex flex-col outline-none ${isPresenting ? 'fixed inset-0 z-[80] bg-gray-950 text-white' : 'relative h-full shanye-deck'} ${
         isPresenting && !chromeVisible ? 'cursor-none' : ''
       }`}
-      role={isPresenting ? 'dialog' : 'region'}
-      aria-modal={isPresenting || undefined}
+      role="dialog"
+      aria-modal="true"
       aria-label={t('slides.title')}
       tabIndex={-1}
       data-testid="slides-view"
       data-presenting={isPresenting ? 'true' : 'false'}
       data-chrome-visible={showChrome ? 'true' : 'false'}
       onPointerMove={revealChrome}
+      onPointerDown={(event) => {
+        if (event.pointerType === 'touch') revealChrome()
+      }}
     >
       <p className="sr-only" aria-live="polite">
         {liveLabel}
@@ -887,7 +861,7 @@ const SlidesView = ({ content, documentName, onExit }: SlidesViewProps) => {
                 })}
               </div>
             )}
-            {!isPresenting && (
+            {!isPresenting && document.fullscreenEnabled && (
               <button
                 type="button"
                 onClick={() => void toggleFullscreen()}

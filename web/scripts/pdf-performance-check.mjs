@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -191,7 +191,9 @@ try {
   await waitFor(() => evaluate(`Boolean(document.querySelector('.cm-content'))`), 'editor ready')
   await waitFor(async () => (await getDoc()).length > 0, 'default document loaded')
 
-  console.log('\n[1] Built-in sample uses the compact CJK font and only used KaTeX faces')
+  console.log('\n[1] Sample with code and math uses the compact CJK font and only used KaTeX faces')
+  // The built-in sample no longer includes code or math by default.
+  await setDoc((await getDoc()) + '\n\n`code` and $x^2$')
   const defaultExport = await exportPdf('default export')
   assert(hasFont(defaultExport.fonts, 'SourceHanSansSC-Regular-Common.ttf'), 'built-in sample uses the Common Source Han font')
   assert(hasFont(defaultExport.fonts, 'NotoSansSC-Bold-Common.ttf'), 'built-in sample uses the Common bold font')
@@ -224,6 +226,32 @@ try {
   const rareExport = await exportPdf('rare export')
   assert(hasFont(rareExport.fonts, 'SourceHanSansSC-Regular.ttf'), 'rare characters request the full regular CJK font')
   assert(hasFont(rareExport.fonts, 'NotoSansSC-Bold.ttf'), 'rare characters request the full bold CJK font')
+
+  console.log('\n[5] Headings stay with the first rows of tables across page breaks')
+  for (const [rowCount, paragraphs] of [[3, 0], [26, 0], [60, 0], [9, 25]]) {
+    const ids = Array.from({ length: rowCount }, (_, i) => 'ID' + (101 + i))
+    const table = ids.map(id => `| ${id} | 测试内容 |`).join('\n')
+    await setDoc('测试段落。\n\n'.repeat(paragraphs) + '# 项目明细\n\n| 编号 | 说明 |\n| --- | --- |\n' + table + '\n\n## 结束')
+    const { file } = await exportPdf(`${rowCount} rows after ${paragraphs} paragraphs`)
+    const text = execFileSync('pdftotext', ['-layout', file, '-'], { encoding: 'utf8' })
+    const pages = text.replace(/\f$/, '').split('\f')
+    const headingPage = pages.findIndex(page => page.includes('项目明细'))
+    assert(paragraphs ? headingPage >= 0 : headingPage === 0, 'heading appears at the expected position')
+    assert(/项目明细[\s\S]*编号[\s\S]*ID101/.test(pages[headingPage]), 'heading, header and first data row share a page')
+    assert(pages.every(page => /测试段落|ID\d+|结束/.test(page)), 'no blank or footer-only pages')
+    assert(text.match(/ID\d+/g)?.join() === ids.join(), 'every row appears exactly once and in order')
+    if (rowCount === 3) assert(pages.length === 1, 'a short table fits under the heading')
+    if (rowCount === 26) {
+      // Clipped text survives extraction. Render the continuation's first column
+      // below the repeated header and check for dark ink, ignoring light borders.
+      const crop = execFileSync('pdftoppm', [
+        '-f', '2', '-l', '2', '-singlefile', '-gray', '-r', '72',
+        '-x', '38', '-y', '60', '-W', '130', '-H', '60', file,
+      ])
+      const pixels = crop.subarray(-130 * 60)
+      assert(pixels.filter(value => value < 125).length > 20, 'continuation rows are visibly rendered on page 2')
+    }
+  }
 
   console.log('\nproblems captured:', problems.length)
   problems.forEach((problem) => console.log(problem))

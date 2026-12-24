@@ -112,9 +112,14 @@ try {
     await waitFor(async () => (await getDoc()) === text, 'document content set')
   }
   const clickViewButton = async (label) => {
-    await evaluate(
-      `Array.from(document.querySelectorAll('.editor-view-bar button')).find((button) => button.textContent.includes(${JSON.stringify(label)})).click()`
-    )
+    const { x, y } = await evaluate(`(() => {
+      const button = Array.from(document.querySelectorAll('.editor-view-bar button')).find((button) => button.textContent.includes(${JSON.stringify(label)}))
+      const rect = button.getBoundingClientRect()
+      return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+    })()`)
+    for (const type of ['mousePressed', 'mouseReleased']) {
+      await send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 })
+    }
   }
   const clickSlideButton = async (label) =>
     evaluate(
@@ -228,11 +233,48 @@ try {
   await waitFor(() => evaluate(`Boolean(document.querySelector('.cm-content'))`), 'editor mounted')
   await waitFor(async () => (await getDoc()).length > 0, 'initial document loaded')
 
+  const fillsViewport = () => evaluate(`(() => {
+    const root = document.querySelector('[data-testid="slides-view"]')
+    const rect = root.getBoundingClientRect()
+    return rect.left === 0 && rect.top === 0 &&
+      rect.width === innerWidth && rect.height === innerHeight &&
+      root.contains(document.elementFromPoint(1, 1)) &&
+      root.contains(document.elementFromPoint(innerWidth - 1, innerHeight - 1))
+  })()`)
+
+  console.log('\n[0] Slides occupy the entire screen on desktop and mobile')
+  await send('Page.bringToFront')
+  await enterSlides()
+  await waitFor(() => evaluate(`document.fullscreenElement?.contains(document.querySelector('[data-testid="slides-view"]'))`), 'the desktop slide tab requests native fullscreen')
+  assert(await fillsViewport(), 'desktop slides fill the viewport')
+  await exitSlides()
+  assert(await evaluate(`!document.fullscreenElement`), 'exiting slides restores the window')
+
+  await evaluate(`HTMLElement.prototype.requestFullscreen = undefined`)
+  const mobileViewport = (width, height) =>
+    send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: true })
+  await mobileViewport(390, 844)
+  await enterSlides()
+  assert(await fillsViewport(), 'portrait slides cover the editor without the Fullscreen API')
+  await mobileViewport(844, 390)
+  await waitFor(fillsViewport, 'landscape slides cover the editor after rotation')
+  await clickSlideButton(zh.slides.present)
+  await waitFor(async () => (await readState()).presenting, 'mobile presentation starts')
+  assert(await fillsViewport(), 'mobile presentation fills the landscape viewport')
+  await evaluate(`document.querySelector('[data-testid="slides-view"]').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'touch' }))`)
+  await waitFor(async () => (await readState()).hasTopbar, 'touch reveals the exit button')
+  await exitSlides()
+  await send('Emulation.clearDeviceMetricsOverride')
+  await evaluate(`delete HTMLElement.prototype.requestFullscreen`)
+
   console.log('\n[1] The fixed 1440×810 logical canvas is scaled, not recomposed')
   const denseBody = '这是一个没有图标也没有排版的普通中文段落，用来检验演示画布在真实投影尺寸下的可读内容量。'.repeat(2)
   const denseDoc = ['## 密度测试', '', Array.from({ length: 5 }, () => denseBody).join('\n\n')].join('\n')
   await setDoc(denseDoc)
   await enterSlides()
+  // Test window resizing outside native fullscreen, which can lock screen dimensions.
+  await evaluate(`document.fullscreenElement && document.exitFullscreen()`)
+  await waitFor(() => evaluate(`!document.fullscreenElement`), 'windowed slide preview')
   let state = await readState()
   assert(state.logicalWidth === 1440 && state.logicalHeight === 810, 'the slide canvas keeps a 1440×810 logical size')
   assert(Math.abs(state.renderedWidth / state.renderedHeight - 16 / 9) < 0.01, 'the rendered canvas is still 16:9')
@@ -518,8 +560,8 @@ try {
   assert(fs.statSync(pdfFile).size > 10_000, 'the PDF is not empty')
   console.log('  slide PDF:', fileName, '|', fs.statSync(pdfFile).size, 'bytes |', pdfInfo.split('\n').find((line) => line.startsWith('Pages:')))
 
-  console.log('\n[8] Embedded slides allow navigation, presenting keeps keyboard focus inside')
-  assert(await evaluate(`document.querySelector('[data-testid="slides-view"]').getAttribute('role') === 'region'`), 'embedded slides are not modal')
+  console.log('\n[8] Fullscreen slides keep keyboard focus inside')
+  assert(await evaluate(`Boolean(document.querySelector('[data-testid="slides-view"][role="dialog"][aria-modal="true"]'))`), 'fullscreen slides are modal')
   await clickSlideButton(zh.slides.present)
   await waitFor(async () => (await readState()).presenting, 'presentation mode starts for keyboard check')
   await evaluate(`document.querySelector('[data-testid="slides-view"]').focus()`)
@@ -533,7 +575,7 @@ try {
   }
   assert(allInside, 'Tab never escapes to the page behind the presentation')
   await press('Escape')
-  await waitFor(async () => !(await readState()).presenting, 'return to embedded slides')
+  await waitFor(async () => !(await readState()).presenting, 'return to slide preview')
   await exitSlides()
 
   console.log('\n[9] Off-screen preflight loads images and handles consecutive Mermaid slides')

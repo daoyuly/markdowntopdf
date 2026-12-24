@@ -53,6 +53,7 @@ try {
   }
 
   await send('Page.enable'); await send('Runtime.enable')
+  await send('Page.bringToFront')
   await send('Page.addScriptToEvaluateOnNewDocument', { source: "try { if (!localStorage.getItem('i18nextLng')) localStorage.setItem('i18nextLng', 'zh'); Object.defineProperty(Navigator.prototype, 'doNotTrack', { configurable: true, get: () => '1' }) } catch (e) {}" })
   await send('Page.navigate', { url: appUrl + '/' })
   await waitFor(() => evaluate(`Boolean(document.querySelector('.cm-content'))`), 'editor ready')
@@ -70,7 +71,9 @@ try {
     '',
     '### 另一个三级分支',
     '',
-    '另一个正文',
+    '| 路线 | 时间 |',
+    '| --- | --- |',
+    '| 徒步 | 15 |',
   ].join('\n')
 
   console.log('\n[1] The second level is folded by default')
@@ -113,16 +116,59 @@ try {
   await waitFor(() => evaluate(`Array.from(document.querySelectorAll('[data-testid="mindmap-view"] .markmap-node')).some((node) => node.textContent.trim() === '另一个三级分支')`), 'other second-level branch expands')
   expandedNodes = await nodeTexts()
   assert(expandedNodes.includes('五级条目'), 'the fourth-level branch expands normally too')
-  assert(expandedNodes.length === 7, 'expanding reveals all seven mindmap nodes')
+  assert(expandedNodes.length === 7, 'the table stays hidden under its folded parent')
 
-  console.log('\n[3] Re-entering the view restores the default second-level fold')
+  console.log('\n[3] Re-entering the map preserves expanded and folded branches')
   await clickTab(zh.editor.editor)
   await waitFor(() => evaluate(`Boolean(document.querySelector('.cm-content'))`), 'editor after mindmap')
   await clickTab(zh.mindmap.title)
   await waitFor(() => evaluate(`Boolean(document.querySelector('[data-testid="mindmap-view"] .markmap-node'))`), 'mindmap rebuilt')
   const rebuiltNodes = await nodeTexts()
-  assert(rebuiltNodes.length === 3, 'recreated mindmap returns to the same default fold')
-  assert(!rebuiltNodes.includes('三级分支'), 'deeper nodes are hidden again after re-entering the mindmap')
+  assert(rebuiltNodes.length === expandedNodes.length && expandedNodes.every(label => rebuiltNodes.includes(label)), 'the same nested nodes remain visible after switching views')
+
+  console.log('\n[4] Edit a table via its map node and return to the expanded branch')
+  await clickFoldCircle('三级分支')
+  await clickFoldCircle('另一个三级分支')
+  const tableHeading = () => evaluate(`document.querySelector('.markmap-node table th')?.textContent`)
+  const locateTable = async (source) => {
+    await waitFor(() => evaluate(`Boolean(document.querySelector('[data-testid="mindmap-locate"]'))`), 'table locate action')
+    await evaluate(`document.querySelector('[data-testid="mindmap-locate"]').click()`)
+    await waitFor(() => evaluate(`document.querySelector('.cm-content')?.cmView.view.state.selection.main.head === ${source.indexOf('|')}`), 'caret moves to the table')
+  }
+  assert(await tableHeading() === '路线', 'expanding the second branch shows the table')
+  await evaluate(`document.querySelector('.markmap-node table th').click()`)
+  await locateTable(markdown)
+  await evaluate(`document.querySelector('[data-testid="open-markdown-table"]').click()`)
+  await waitFor(() => evaluate(`Boolean(document.querySelector('dialog[data-testid="gfm-table-editor"][open] input'))`), 'table editor opens')
+  assert(await evaluate(`document.querySelector('dialog input').value === '路线'`), 'the located table opens for editing')
+  await evaluate(`document.querySelector('dialog input').select()`)
+  await send('Input.insertText', { text: '步行路线' })
+  await clickTab(zh.sheets.gfmSave)
+  await waitFor(async () => (await getDoc()).includes('| 步行路线 |'), 'updated table saved')
+  const saved = await getDoc()
+  await clickTab(zh.mindmap.title)
+  await waitFor(() => evaluate(`Boolean(document.querySelector('.markmap-node'))`), 'mindmap rebuilt after table edit')
+  assert(await tableHeading() === '步行路线', 'the edited table is visible without expanding its ancestors again')
+  const afterEdit = await nodeTexts()
+  assert(afterEdit.includes('三级分支') && !afterEdit.includes('四级条目'), 'the manually collapsed branch remains collapsed')
+  assert(await evaluate(`Boolean(document.querySelector('[data-testid="mindmap-locate"]'))`), 'the edited table remains selected')
+  await locateTable(saved)
+  assert(await getDoc() === saved, 'the edited table can still be located without changing the source')
+  await clickTab(zh.mindmap.title)
+  await waitFor(async () => (await tableHeading()) === '步行路线', 'edited table after returning again')
+  await clickFoldCircle('三级分支')
+  assert((await nodeTexts()).includes('五级条目'), 'reopening a branch restores its nested expansion')
+
+  console.log('\n[5] Inserting a sibling table does not redirect the previous selection')
+  await evaluate(`document.querySelector('.markmap-node table th').click()`)
+  await locateTable(saved)
+  const beforeTable = '| 新路线 | 时间 |\n| --- | --- |\n| 骑行 | 8 |\n\n'
+  const offset = saved.indexOf('|')
+  await setDoc(saved.slice(0, offset) + beforeTable + saved.slice(offset))
+  await clickTab(zh.mindmap.title)
+  await waitFor(() => evaluate(`document.querySelectorAll('.markmap-node table').length === 2`), 'the branch stays open with both tables visible')
+  assert(await tableHeading() === '新路线' && (await nodeTexts()).includes('五级条目'), 'both expanded branches survive the insertion')
+  assert(await evaluate(`!document.querySelector('[data-testid="mindmap-locate"]')`), 'changing the table count clears the ambiguous selection')
 
   console.log('\nproblems captured:', problems.length)
   problems.forEach((p) => console.log(p))

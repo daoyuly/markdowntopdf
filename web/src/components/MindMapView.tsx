@@ -16,6 +16,8 @@ import {
 } from '../utils/mindmapEditing'
 
 interface MindMapViewProps {
+  documentId: string
+  snapshots: Map<string, MindMapSnapshot>
   content: string
   documentName: string
   onChange: (content: string) => void
@@ -78,6 +80,59 @@ const buildMindMapData = (content: string, documentName: string): MindMapNode | 
 const normalizedNodeLabel = (content: string) =>
   content.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim()
 
+// Keep only branch labels and interaction state, never the rendered map or table HTML.
+export interface MindMapSnapshot {
+  label: string
+  folded: boolean
+  branches: MindMapSnapshot[]
+  selectedTable?: { index: number; count: number }
+}
+
+const captureSnapshot = (node: INode, selected?: INode): MindMapSnapshot => {
+  const tables = node.children.filter(child => child.payload?.tag === 'table')
+  const index = tables.findIndex(child => child === selected)
+  return {
+    label: normalizedNodeLabel(node.content),
+    folded: Boolean(node.payload?.fold),
+    branches: node.children.filter(child => child.children.length).map(child => captureSnapshot(child, selected)),
+    selectedTable: index < 0 ? undefined : { index, count: tables.length },
+  }
+}
+
+const restoreSnapshot = (root: MindMapNode, snapshot?: MindMapSnapshot) => {
+  let selectedPath: number[] | undefined
+  const visit = (node: MindMapNode, previous: MindMapSnapshot | undefined, path: number[] | undefined) => {
+    // Markmap's initialExpandLevel would overwrite manually expanded descendants.
+    const folded = previous?.folded ?? (node !== root || Boolean(node.payload?.fold))
+    node.payload = { ...node.payload, fold: folded ? 1 : 0 }
+    const branches = node.children.filter(child => child.children.length)
+    const saved = previous?.branches ?? []
+    const labels = branches.map(child => normalizedNodeLabel(child.content))
+    // Match by name within each parent, consuming duplicate labels in order.
+    // A renamed branch can retain its slot if no sibling took its old name.
+    const byLabel = new Map<string, MindMapSnapshot[]>()
+    for (const branch of saved) {
+      const matches = byLabel.get(branch.label) ?? []
+      matches.push(branch)
+      byLabel.set(branch.label, matches)
+    }
+    branches.forEach((child, index) => {
+      let match = byLabel.get(labels[index])?.shift()
+      if (!match && saved.length === branches.length && !labels.includes(saved[index].label)) {
+        match = saved[index]
+      }
+      visit(child, match, path && !folded ? [...path, node.children.indexOf(child)] : undefined)
+    })
+    if (path && !folded && previous?.selectedTable) {
+      const tables = node.children.filter(child => child.payload?.tag === 'table')
+      const { index, count } = previous.selectedTable
+      if (tables.length === count) selectedPath = [...path, node.children.indexOf(tables[index])]
+    }
+  }
+  visit(root, snapshot, [])
+  return selectedPath
+}
+
 const nodeLabelCounts = (root: MindMapNode | null): Map<string, number> => {
   const counts = new Map<string, number>()
   if (!root) return counts
@@ -115,7 +170,7 @@ const getNodeFromTarget = (target: EventTarget | null): INode | null => {
   return group?.__data__ ?? null
 }
 
-const MindMapView = ({ content, documentName, onChange, onLocate }: MindMapViewProps) => {
+const MindMapView = ({ content, documentName, documentId, snapshots, onChange, onLocate }: MindMapViewProps) => {
   const { t } = useTranslation()
   const svgRef = useRef<SVGSVGElement>(null)
   const mapRef = useRef<Markmap | null>(null)
@@ -144,10 +199,12 @@ const MindMapView = ({ content, documentName, onChange, onLocate }: MindMapViewP
   useEffect(() => {
     setSelectedNode(null)
     const svg = svgRef.current
+    if (data === null) snapshots.delete(documentId)
     if (!svg || !data) return undefined
     setError(false)
     setDialog(null)
     try {
+      const selectedPath = restoreSnapshot(data, snapshots.get(documentId))
       const map = Markmap.create(
         svg,
         {
@@ -155,7 +212,7 @@ const MindMapView = ({ content, documentName, onChange, onLocate }: MindMapViewP
           duration: 220,
           fitRatio: 0.9,
           maxWidth: 320,
-          initialExpandLevel: 2,
+          initialExpandLevel: -1,
           spacingHorizontal: 64,
           spacingVertical: 18,
           color: () => '#809d90',
@@ -164,7 +221,15 @@ const MindMapView = ({ content, documentName, onChange, onLocate }: MindMapViewP
         data
       )
       mapRef.current = map
+      if (selectedPath && map.state.data) {
+        const table = selectedPath.reduce((node, index) => node.children[index], map.state.data)
+        if (table) {
+          setSelectedNode(table)
+          void map.setHighlight(table).catch(() => undefined)
+        }
+      }
       return () => {
+        if (map.state.data) snapshots.set(documentId, captureSnapshot(map.state.data, map.state.highlight))
         mapRef.current = null
         map.destroy()
       }
@@ -172,7 +237,7 @@ const MindMapView = ({ content, documentName, onChange, onLocate }: MindMapViewP
       setError(true)
       return undefined
     }
-  }, [data])
+  }, [data, documentId, snapshots])
 
   useEffect(() => {
     if (!dialog) return undefined

@@ -38,6 +38,7 @@ import './ShanyeEditor.css'
 import { tags } from '@lezer/highlight'
 import FileUploader from './FileUploader'
 import EditorHeader from './EditorHeader'
+import type { MindMapSnapshot } from './MindMapView'
 import { EditorView } from '@codemirror/view'
 import { EditorSelection, EditorState } from '@codemirror/state'
 import { markdown } from '@codemirror/lang-markdown'
@@ -168,6 +169,32 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
   const fontScale = useFontScaleStore((state) => state.scale)
   const [viewMode, setViewMode] = useState<'editor' | 'preview' | 'mindmap' | 'slides'>('editor')
   const isPreview = viewMode === 'preview'
+  const [mindMapSnapshots] = useState(() => new Map<string, MindMapSnapshot>())
+  const workspaceRef = useRef<HTMLDivElement>(null)
+  const openSlides = async () => {
+    setViewMode('slides')
+    // Keep the user gesture even when the slides module is still loading.
+    if (document.fullscreenElement) return
+    try {
+      await workspaceRef.current?.requestFullscreen?.({ navigationUI: 'hide' })
+    } catch {
+      // The fixed workspace still fills the viewport when fullscreen is denied.
+    }
+  }
+
+  useEffect(() => {
+    if (viewMode === 'slides') return
+    const exitSlidesFullscreen = () => {
+      if (workspaceRef.current && document.fullscreenElement === workspaceRef.current) {
+        void document.exitFullscreen().catch(() => undefined)
+      }
+    }
+    exitSlidesFullscreen()
+    // A pending request can finish after the user has already left slides.
+    document.addEventListener('fullscreenchange', exitSlidesFullscreen)
+    return () => document.removeEventListener('fullscreenchange', exitSlidesFullscreen)
+  }, [viewMode])
+
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [drawingSession, setDrawingSession] = useState<DrawingSession | null>(null)
   const [pasteNotice, setPasteNotice] = useState<string | null>(null)
@@ -1336,7 +1363,7 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
             title={t('mindmap.hint')}>
             <Network size={17} />{t('mindmap.title')}
           </button>
-          <button onClick={() => setViewMode('slides')} aria-pressed={viewMode === 'slides'}
+          <button onClick={openSlides} aria-pressed={viewMode === 'slides'}
             onPointerEnter={() => prefetchView(loadSlidesView)} onFocus={() => prefetchView(loadSlidesView)}
             title={t('slides.hint')}>
             <Presentation size={17} />{t('slides.title')}
@@ -1350,7 +1377,10 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
 
       {/* Main Content */}
       <div
-        className="flex-1 shanye-workspace editor-container overflow-hidden min-h-0 relative"
+        ref={workspaceRef}
+        className={`shanye-workspace overflow-hidden min-h-0 ${
+          viewMode === 'slides' ? 'fixed inset-0 z-[80]' : 'relative flex-1 editor-container'
+        }`}
         onDragOver={(e) => {
           e.preventDefault()
           e.stopPropagation()
@@ -1370,6 +1400,7 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
             }
           >
             <SlidesView
+              workspaceRef={workspaceRef}
               content={content}
               documentName={documentName}
               onExit={() => setViewMode('editor')}
@@ -1389,6 +1420,7 @@ const Editor = ({ sidebarOpen, onOpenSidebar }: EditorProps) => {
               }
             >
               <MindMapView content={content} documentName={documentName} onChange={setContent}
+                documentId={activeDocumentId} snapshots={mindMapSnapshots}
                 onLocate={offset => { locateRef.current = offset; setViewMode('editor') }} />
             </Suspense>
           </div>

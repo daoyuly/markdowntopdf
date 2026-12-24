@@ -1,4 +1,12 @@
-/* Keep the editor navigation available until presentation mode starts. */
+/* Keep controls reachable around display cutouts in landscape fullscreen. */
+.slides-view [data-testid='slides-topbar'] {
+  padding-top: max(.5rem, env(safe-area-inset-top));
+  padding-inline: max(.75rem, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+.slides-view [data-testid='slides-footer'] {
+  padding-bottom: max(.75rem, env(safe-area-inset-bottom));
+}
+
 .shanye-deck {
   background: #efefe7;
   color: #315749;

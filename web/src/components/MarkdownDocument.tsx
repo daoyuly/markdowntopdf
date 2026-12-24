@@ -446,7 +446,7 @@ const createComponents = (
               </button>
             </div>
           )}
-          <div className="overflow-x-auto">
+          <div className={isPdf ? undefined : 'overflow-x-auto'}>
             <table className="w-full border-collapse text-sm">{children}</table>
           </div>
         </div>

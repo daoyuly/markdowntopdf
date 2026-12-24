@@ -284,12 +284,13 @@
     "Microsoft YaHei", "Noto Sans SC", "Segoe UI", Arial, sans-serif;
 }
 
-[data-pdf-text-export-root] .markdown-document :is(h1, h2, h3, h4, h5, h6) {
+/* Allow tables to span pages, keeping the heading, header and first row together. */
+[data-pdf-text-export-root] .markdown-document :is(h1, h2, h3, h4, h5, h6, thead) {
   break-after: avoid-page;
   page-break-after: avoid;
 }
 
-[data-pdf-text-export-root] .markdown-document :is(pre, table, blockquote, img),
+[data-pdf-text-export-root] .markdown-document :is(pre, blockquote, img),
 [data-pdf-text-export-root] .markdown-document :is(.katex-display, .mermaid-diagram) {
   break-inside: avoid-page;
   page-break-inside: avoid;

@@ -266,7 +266,7 @@ MIT License
 - 页面适配：`web/scripts/responsive-layout-check.mjs`（320–1440px、28 语言下 header 高度/溢出/可访问性回归，含手机抽屉、焦点、触控尺寸与 RTL），说明见 `docs/responsive-layout.md`。
 - 思维导图：`web/scripts/mindmap-check.mjs`（大纲生成、懒加载、SVG 下载、HTML 安全、空状态与切回编辑），说明见 `docs/mindmap.md`。
 - 思维导图编辑：`web/scripts/mindmap-edit-check.mjs`（选中、双击编辑、添加/删除节点、标题/列表结构回写、取消/Escape 与只读节点），说明见 `docs/mindmap.md`。
-- 思维导图默认折叠：`web/scripts/mindmap-fold-check.mjs`（16 断言：二级默认折叠、根与二级可见性、点击圆点逐级展开三级/四级/五级、重新进入恢复默认折叠、0 console error），说明见 `docs/mindmap.md`。
+- 思维导图折叠状态见 `web/scripts/mindmap-fold-check.mjs`，覆盖默认折叠、逐层展开、手动收起及切到书写修改表格后返回导图。详见 `docs/mindmap.md`。
 - 导出全部：`web/scripts/export-all-check.mjs`（ZIP 内容、文件名去重/清理、manifest、未自动保存的当前编辑），说明见 `docs/export-all.md`。
 - 幻灯片内容抽取：`web/src/utils/slidesExtraction.test.ts`（分隔线/标题层级、围栏代码、引用定义、长节拆页、块分组），说明见 `docs/slides.md`。
 - 演示有序列表起始序号：`web/scripts/slides-list-check.mjs`（9 断言：两页演示的 `5.`/`10.` 起始、十进制样式、翻页、预览一致），说明见 `docs/slides.md`。
