@@ -3,7 +3,7 @@ import type { ExportOptions, FontConfig } from 'dompdf.js'
 import MarkdownDocument from '../components/MarkdownDocument'
 import { useWatermarkStore } from '../stores/watermarkStore'
 import { waitForExportContent, waitForNextPaint } from './pdfReadiness'
-import { isolateCodeLines } from './pdfDomFixes'
+import { groupMermaidDiagrams, isolateCodeLines } from './pdfDomFixes'
 import {
   addPdfOutline,
   collectPdfInternalLinks,
@@ -262,6 +262,7 @@ export const generateTextPDF = async (
     void earlyFontsPromise.catch(() => {})
     await waitForExportContent(host)
     isolateCodeLines(host)
+    groupMermaidDiagrams(host)
     // Mermaid can add text after its module has loaded, so re-check once the
     // content is fully settled. If the requirement changed, use a new config;
     // the per-file fetch cache shares anything that was already started.

@@ -253,6 +253,25 @@ try {
     }
   }
 
+  console.log('\n[6] Mermaid diagrams stay intact with their headings near a page break')
+  for (const [count, intro] of [[10, ''], [15, ''], [11, '工作流程。']]) {
+    const labels = Array.from({ length: count }, (_, i) => `Node${101 + i}`)
+    const chart = labels.map((label, i) => `N${i}[${label}]`).join(' --> ')
+    await setDoc([
+      '测试段落。\n\n'.repeat(20).trim(), '## 自主工作推进系统', intro,
+      '```mermaid\nflowchart TD\n' + chart + '\n```', '## 下一节', '完成。',
+    ].filter(Boolean).join('\n\n'))
+    const { file } = await exportPdf(`${count} Mermaid nodes`)
+    const text = execFileSync('pdftotext', ['-layout', file, '-'], { encoding: 'utf8' })
+    const pages = text.replace(/\f$/, '').split('\f')
+    const headingPage = pages.find(page => page.includes('自主工作推进系统'))
+    assert(headingPage?.includes(intro) && headingPage.match(/Node\d+/g)?.join() === labels.join(),
+      'heading, optional introduction and complete diagram share one page')
+    assert(pages.every(page => /测试段落|Node101|完成。/.test(page)), 'no blank or footer-only pages')
+    assert(text.match(/Node\d+/g)?.join() === labels.join() && text.includes('完成。'),
+      'each node appears once in order and the following section is preserved')
+  }
+
   console.log('\nproblems captured:', problems.length)
   problems.forEach((problem) => console.log(problem))
   assert(problems.length === 0, 'no console errors or runtime exceptions')

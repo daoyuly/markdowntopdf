@@ -7,6 +7,26 @@
   padding-bottom: max(.75rem, env(safe-area-inset-bottom));
 }
 
+/* Rotate only while the phone's actual viewport is still portrait. */
+@media (pointer: coarse) and (max-width: 640px) and (orientation: portrait) {
+  .slides-view[data-presenting] {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100vh;
+    width: 100dvh;
+    height: 100vw;
+    transform-origin: top left;
+    transform: rotate(90deg) translateY(-100%);
+  }
+  .slides-view [data-testid='slides-topbar'] {
+    padding-top: max(.5rem, env(safe-area-inset-right));
+    padding-inline: max(.75rem, env(safe-area-inset-top), env(safe-area-inset-bottom));
+  }
+  .slides-view [data-testid='slides-footer'] {
+    padding-bottom: max(.75rem, env(safe-area-inset-left));
+  }
+}
+
 .shanye-deck {
   background: #efefe7;
   color: #315749;

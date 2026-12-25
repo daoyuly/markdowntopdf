@@ -1,3 +1,29 @@
+/**
+ * Give dompdf.js a single unbreakable box. Moving a heading and a tall SVG
+ * independently can advance the diagram twice and leave an empty page.
+ */
+export const groupMermaidDiagrams = (container: HTMLElement) => {
+  for (const block of container.querySelectorAll<HTMLElement>('.mermaid-block')) {
+    const svg = block.querySelector<SVGSVGElement>('[data-mermaid-state="loaded"] > svg')
+    if (!svg) continue
+    const previous = block.previousElementSibling
+    const intro = previous?.matches('p') && previous.getBoundingClientRect().height <= parseFloat(getComputedStyle(previous).lineHeight) + 1
+      ? previous : null
+    const heading = intro ? intro.previousElementSibling : previous
+    if (heading?.matches('h1,h2,h3,h4,h5,h6') &&
+        svg.getBoundingClientRect().top - heading.getBoundingClientRect().top <= 130) {
+      const group = document.createElement('div')
+      group.className = 'pdf-mermaid-group'
+      heading.before(group)
+      group.append(heading)
+      if (intro) group.append(intro)
+      group.append(block)
+    } else {
+      block.classList.add('pdf-mermaid-group')
+    }
+  }
+}
+
 interface CodeRun {
   text: string
   color: string

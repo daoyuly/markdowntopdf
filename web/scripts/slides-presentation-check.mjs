@@ -241,6 +241,11 @@ try {
       root.contains(document.elementFromPoint(1, 1)) &&
       root.contains(document.elementFromPoint(innerWidth - 1, innerHeight - 1))
   })()`)
+  // The visual bounds fill the screen even when the inner slide layout is rotated.
+  const slideLayout = (width, height) => evaluate(`(() => {
+    const root = document.querySelector('[data-testid="slides-view"]')
+    return root.clientWidth === ${width} && root.clientHeight === ${height}
+  })()`)
 
   console.log('\n[0] Slides occupy the entire screen on desktop and mobile')
   await send('Page.bringToFront')
@@ -251,21 +256,49 @@ try {
   assert(await evaluate(`!document.fullscreenElement`), 'exiting slides restores the window')
 
   await evaluate(`HTMLElement.prototype.requestFullscreen = undefined`)
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: false })
+  await enterSlides()
+  assert(await slideLayout(390, 844), 'a narrow desktop window is not rotated')
+  await exitSlides()
+
+  await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 })
   const mobileViewport = (width, height) =>
     send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: true })
   await mobileViewport(390, 844)
   await enterSlides()
   assert(await fillsViewport(), 'portrait slides cover the editor without the Fullscreen API')
-  await mobileViewport(844, 390)
-  await waitFor(fillsViewport, 'landscape slides cover the editor after rotation')
+  assert(await slideLayout(844, 390), 'a portrait phone opens slides in landscape')
   await clickSlideButton(zh.slides.present)
   await waitFor(async () => (await readState()).presenting, 'mobile presentation starts')
-  assert(await fillsViewport(), 'mobile presentation fills the landscape viewport')
+  assert(await slideLayout(844, 390) && await fillsViewport(), 'presentation remains landscape on a portrait phone')
+  await mobileViewport(844, 390)
+  await waitFor(fillsViewport, 'landscape slides cover the editor after rotation')
+  const landscape = await readState()
+  assert(await slideLayout(844, 390) && landscape.renderedWidth > landscape.renderedHeight,
+    'the canvas is upright in natural landscape')
+  await mobileViewport(390, 844)
+  await waitFor(fillsViewport, 'returning to portrait keeps the presentation full screen')
+  assert(await slideLayout(844, 390), 'returning to portrait restores the landscape layout')
   await evaluate(`document.querySelector('[data-testid="slides-view"]').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'touch' }))`)
   await waitFor(async () => (await readState()).hasTopbar, 'touch reveals the exit button')
   await exitSlides()
-  await send('Emulation.clearDeviceMetricsOverride')
+  assert(await evaluate(`document.querySelector('.editor-view-bar').getBoundingClientRect().width <= innerWidth && innerWidth < innerHeight`),
+    'exiting the presentation restores the portrait editor')
   await evaluate(`delete HTMLElement.prototype.requestFullscreen`)
+  // Headless Chrome cannot physically rotate a device. Record the native API lifecycle.
+  await evaluate(`(() => {
+    window.orientationCalls = []
+    screen.orientation.lock = async mode => { window.orientationCalls.push(mode) }
+    screen.orientation.unlock = () => { window.orientationCalls.push('unlock') }
+  })()`)
+  await enterSlides()
+  await waitFor(() => evaluate(`Boolean(document.fullscreenElement) && window.orientationCalls.includes('landscape')`),
+    'native mobile fullscreen requests landscape')
+  await exitSlides()
+  assert(await evaluate(`window.orientationCalls.at(-1) === 'unlock'`), 'exiting releases the mobile orientation lock')
+  await evaluate(`delete screen.orientation.lock; delete screen.orientation.unlock; delete window.orientationCalls`)
+  await send('Emulation.setTouchEmulationEnabled', { enabled: false })
+  await send('Emulation.clearDeviceMetricsOverride')
 
   console.log('\n[1] The fixed 1440×810 logical canvas is scaled, not recomposed')
   const denseBody = '这是一个没有图标也没有排版的普通中文段落，用来检验演示画布在真实投影尺寸下的可读内容量。'.repeat(2)

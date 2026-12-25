@@ -291,9 +291,18 @@
 }
 
 [data-pdf-text-export-root] .markdown-document :is(pre, blockquote, img),
-[data-pdf-text-export-root] .markdown-document :is(.katex-display, .mermaid-diagram) {
+[data-pdf-text-export-root] .markdown-document :is(.katex-display, .pdf-mermaid-group) {
   break-inside: avoid-page;
   page-break-inside: avoid;
+}
+
+[data-pdf-text-export-root] .mermaid-diagram[data-mermaid-state="loaded"] {
+  overflow: visible;
+}
+
+/* A4 has ~1000px of usable height. Reserve room for the heading and introduction. */
+[data-pdf-text-export-root] .mermaid-diagram > svg {
+  max-height: 850px;
 }
 
 [data-pdf-text-export-root] .markdown-document thead {

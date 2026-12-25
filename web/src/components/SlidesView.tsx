@@ -388,6 +388,28 @@ const SlidesView = ({ content, documentName, workspaceRef, onExit }: SlidesViewP
   }, [leavePresentation, workspaceRef])
 
   useEffect(() => {
+    if (!isFullscreen || !screen.orientation?.lock) return
+    const phone = matchMedia('(pointer: coarse) and (max-width: 640px), (pointer: coarse) and (max-height: 640px)')
+    if (!phone.matches) return
+    const orientation = screen.orientation
+    try {
+      void orientation.lock('landscape').catch(() => {
+        // The portrait CSS fallback also covers browsers that reject the lock.
+      })
+    } catch {
+      return
+    }
+    return () => {
+      // Unlock also cancels a pending request if the user exits immediately.
+      try {
+        orientation.unlock()
+      } catch {
+        // The browser may already have released the lock on fullscreen exit.
+      }
+    }
+  }, [isFullscreen])
+
+  useEffect(() => {
     isPresentingRef.current = isPresenting
   }, [isPresenting])
 
