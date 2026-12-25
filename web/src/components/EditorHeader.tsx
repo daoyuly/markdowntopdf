@@ -1,11 +1,12 @@
 import { MountainMark } from './EditorLayout'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { AlertCircle, Check, Download, LogIn, BookOpen, MoreHorizontal, Upload, Loader2, Stamp } from 'lucide-react'
+import { AlertCircle, Check, Download, LogIn, BookOpen, MoreHorizontal, Upload, Loader2, Stamp, Share2 } from 'lucide-react'
 import { useAuthStore } from '../stores/authStore'
 import { useEditorStore } from '../stores/editorStore'
 import { useWatermarkStore } from '../stores/watermarkStore'
 import './ShanyeHeader.css'
+import ShareDialog from './ShareDialog'
 import { formatClockTime } from '../utils/localDocuments'
 import { trackStatEvent } from '../services/analytics'
 import { Link } from 'react-router-dom'
@@ -37,6 +38,7 @@ const EditorHeader = ({ sidebarOpen, onOpenSidebar, views }: EditorHeaderProps) 
   const watermarkEnabled = useWatermarkStore((s) => s.enabled)
   const [isExporting, setIsExporting] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [shareId, setShareId] = useState<string | null>(null)
   const [showWatermarkModal, setShowWatermarkModal] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [moreOpen, setMoreOpen] = useState(false)
@@ -195,6 +197,18 @@ const EditorHeader = ({ sidebarOpen, onOpenSidebar, views }: EditorHeaderProps) 
           </div>
           <button
             type="button"
+            data-testid="share-open"
+            className="shanye-share"
+            aria-label={t('share.action')}
+            title={t('share.title')}
+            aria-haspopup="dialog"
+            onClick={() => setShareId(useEditorStore.getState().activeDocumentId)}
+          >
+            <Share2 size={17} />
+            <span>{t('share.action')}</span>
+          </button>
+          <button
+            type="button"
             onClick={handleDownload}
             className="shanye-download"
             disabled={isExporting}
@@ -224,6 +238,7 @@ const EditorHeader = ({ sidebarOpen, onOpenSidebar, views }: EditorHeaderProps) 
           e.target.value = ''
         }}
       />
+      {shareId && <ShareDialog documentId={shareId} onClose={() => setShareId(null)} />}
       {showWatermarkModal && (
         <WatermarkSettingsModal onClose={() => setShowWatermarkModal(false)} />
       )}

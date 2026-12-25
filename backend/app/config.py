@@ -26,6 +26,10 @@ class Settings(BaseSettings):
     max_file_size: int = 10 * 1024 * 1024  # 10MB
     allowed_file_types: list[str] = Field(default_factory=lambda: [".md", ".txt"])
 
+    # 加密分享快照（留空时从数据库目录推断）
+    share_dir: str = ""
+    share_storage_limit: int = 2 * 1024 * 1024 * 1024
+
     # 会员配置
     free_user_document_limit: int = 5
     free_user_conversion_limit: int = 10

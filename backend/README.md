@@ -27,6 +27,7 @@ backend/
 │       ├── __init__.py
 │       ├── auth.py        # 认证相关API
 │       ├── users.py       # 用户管理API
+│       ├── shares.py      # 加密快照分享 API
 │       └── documents.py   # 文档管理API
 ├── db/                     # 数据库相关
 │   ├── __init__.py
@@ -49,6 +50,22 @@ backend/
 ├── env.example           # 环境变量示例
 └── README.md             # 项目说明
 ```
+
+## 分享文档副本
+
+此接口允许匿名访问。浏览器负责压缩、加密和解密，服务端只处理二进制快照。创建链接后再修改正文，已经分享的版本保持不变。
+
+| 请求 | 说明 |
+|---|---|
+| `POST /api/shares?days=7` | 以 `application/octet-stream` 提交密文，最长 5 MiB 加 28 字节 IV 与认证标签。有效期为 1、7 或 30 天。成功时返回 201 和 `{id, deleteToken, expiresAt}`，时间为 Unix 毫秒。 |
+| `GET /api/shares/{id}` | 返回相同密文，链接不存在、已过期或已撤销时返回 404。 |
+| `DELETE /api/shares/{id}` | 发送 `Authorization: Bearer <deleteToken>`，成功时返回 204。撤销不会影响已导入的本地副本。 |
+
+`SHARE_DIR` 必须位于发布目录和静态资源目录之外，服务进程需要有写权限。绝对路径 SQLite 默认使用数据库旁的 `shares/`，现有生产部署对应 `/var/lib/markdowntopdf/shares`。其他情况下默认使用 `~/.local/share/markdowntopdf/shares`。该目录包含独立的 `metadata.sqlite` 和每份快照的密文文件，过期立即拒绝访问，服务启动后及每小时清理。原有应用数据库备份不包含这些文件。
+
+`SHARE_STORAGE_LIMIT` 默认 2 GiB，另设 50,000 份上限，配额不足返回 507。每个进程对每个 IP 每分钟最多接受 10 次上传请求，超出时返回 429。部署多实例时应在网关统一限流。
+
+在 `backend/` 下运行 `uv run --frozen --extra test python -m pytest tests/test_shares.py`，测试使用临时目录，独立于用户和文档数据库。
 
 ## 🗄️ 数据库设计
 

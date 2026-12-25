@@ -131,6 +131,27 @@ try {
   await waitFor(async () => (await getDoc()).length === big.length, 'large document after reload', 30000)
   assert((await getDoc()).endsWith('-TAIL'), 'large document content survives reload')
   assert((await getDoc()).startsWith('HEAD-'), 'large document prefix survives reload')
+  // Simulate enough quota for an in-place update but not a second draft.
+  const savedOnExit = await evaluate(`(() => {
+    const original = Storage.prototype.setItem
+    let refused = false
+    Storage.prototype.setItem = function (key, value) {
+      if (key.startsWith('mdp_workspace_v1:pending:')) {
+        refused = true
+        throw new DOMException('quota', 'QuotaExceededError')
+      }
+      return original.call(this, key, value)
+    }
+    try {
+      const v = document.querySelector('.cm-content').cmView.view
+      v.dispatch({ changes: { from: v.state.doc.length, insert: '!' } })
+      window.dispatchEvent(new PageTransitionEvent('pagehide'))
+      const w = JSON.parse(localStorage.getItem('mdp_workspace_v1'))
+      return (refused || !navigator.locks) && w.documents.some(d => d.content.endsWith('-TAIL!'))
+    } finally { Storage.prototype.setItem = original }
+  })()`)
+  assert(savedOnExit, 'pagehide preserves the last edit when a second large draft exceeds quota')
+
 
   console.log('\n[6] corrupted workspace falls back without crashing')
   await send('Page.addScriptToEvaluateOnNewDocument', { source: "try { if (localStorage.getItem('__reliabilityCorruptNext') === '1') { localStorage.setItem('mdp_workspace_v1', '{broken-json'); localStorage.removeItem('__reliabilityCorruptNext'); } } catch (e) {}" })

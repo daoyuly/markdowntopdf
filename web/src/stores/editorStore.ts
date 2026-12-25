@@ -3,6 +3,8 @@ import {
   DEFAULT_DOCUMENT_TITLE,
   WORKSPACE_STORAGE_KEY,
   createLocalDocument,
+  createDocumentId,
+  normalizeWorkspace,
   nextUntitledTitle,
   parseWorkspace,
   serializeWorkspace,
@@ -166,40 +168,48 @@ const createFreshSnapshot = (): EditorSnapshot => ({
   saveError: null,
 })
 
-const loadInitialSnapshot = (): EditorSnapshot => {
-  let raw: string | null = null
-  try {
-    raw = typeof localStorage === 'undefined' ? null : localStorage.getItem(WORKSPACE_STORAGE_KEY)
-  } catch {
-    raw = null
+// A closing page cannot await a Web Lock. Save just that tab's pending
+// changes under a unique key, then fold them into the next locked write.
+const PENDING = WORKSPACE_STORAGE_KEY + ':pending:'
+const initialPatches: string[] = []
+const readDisk = (consumed?: string[]) => {
+  let workspace = parseWorkspace(localStorage.getItem(WORKSPACE_STORAGE_KEY))
+  const keys = Object.keys(localStorage).filter(key => key.startsWith(PENDING)).sort()
+  for (const key of keys) {
+    const raw = localStorage.getItem(key)
+    if (!raw) continue
+    let patch
+    try { patch = JSON.parse(raw) } catch { continue }
+    if (!Array.isArray(patch?.documents) || !Array.isArray(patch.deleted)) continue
+    const changes = normalizeWorkspace(patch)?.documents ?? []
+    const byId = new Map(workspace?.documents.map(doc => [doc.id, doc]))
+    for (const id of patch.deleted ?? []) byId.delete(id)
+    for (const doc of changes) byId.set(doc.id, doc)
+    workspace = normalizeWorkspace({ documents: [...byId.values()], activeDocumentId: patch.activeDocumentId })
+    consumed?.push(key)
   }
+  return workspace
+}
 
-  const parsedWorkspace = parseWorkspace(raw)
+const loadInitialSnapshot = (): EditorSnapshot => {
+  let parsedWorkspace: ReturnType<typeof readDisk>
+  try { parsedWorkspace = readDisk(initialPatches) } catch { return createFreshSnapshot() }
   if (!parsedWorkspace) return createFreshSnapshot()
 
   // Update the old default sample for users who never changed it. Other
   // documents (and edited samples) are left exactly as they are.
-  const upgradedDocuments = parsedWorkspace.documents.map((doc) =>
+  const originalDocuments = parsedWorkspace.documents
+  const upgradedDocuments = originalDocuments.map((doc) =>
     doc.content === LEGACY_DEFAULT_CONTENT
       ? { ...doc, content: defaultContent, updatedAt: Date.now() }
       : doc
   )
   const sampleWasUpgraded = upgradedDocuments.some(
-    (doc, index) => doc !== parsedWorkspace.documents[index]
+    (doc, index) => doc !== originalDocuments[index]
   )
   const workspace = sampleWasUpgraded
     ? { ...parsedWorkspace, documents: upgradedDocuments }
     : parsedWorkspace
-
-  if (sampleWasUpgraded) {
-    try {
-      if (typeof localStorage !== 'undefined') {
-        localStorage.setItem(WORKSPACE_STORAGE_KEY, serializeWorkspace(workspace))
-      }
-    } catch {
-      // The in-memory state below still gets the updated sample.
-    }
-  }
 
   const active =
     workspace.documents.find((doc) => doc.id === workspace.activeDocumentId) ??
@@ -210,7 +220,7 @@ const loadInitialSnapshot = (): EditorSnapshot => {
     activeDocumentId: active.id,
     content: active.content,
     documentName: active.title,
-    saveStatus: 'saved',
+    saveStatus: sampleWasUpgraded ? 'saving' : 'saved',
     savedAt: active.updatedAt,
     saveError: null,
   }
@@ -284,6 +294,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
       activeDocumentId: document.id,
       content: document.content,
       documentName: document.title,
+      saveStatus: 'saving',
     })
     // Remember the selected document across reloads too.
     scheduleWorkspaceSave()
@@ -331,18 +342,71 @@ const storageErrorCode = (error: unknown): SaveError => {
   return 'unavailable'
 }
 
-const writeWorkspaceNow = (): void => {
-  const { documents, activeDocumentId } = useEditorStore.getState()
+// Compare with this tab's last snapshot so an old tab cannot discard a
+// document imported, edited or deleted elsewhere. Local pending edits win.
+let baseline = new Map(useEditorStore.getState().documents.map(doc => [doc.id, doc]))
+if (useEditorStore.getState().saveStatus === 'saving') baseline.clear()
+
+const withWorkspaceLock = <T>(write: () => T) =>
+  typeof navigator !== 'undefined' && navigator.locks
+    ? navigator.locks.request(WORKSPACE_STORAGE_KEY, write)
+    : write()
+
+const mergedDocuments = (consumed: string[]): LocalDocument[] => {
+  const { documents } = useEditorStore.getState()
+  const disk = readDisk(consumed)
+  if (!disk) return documents
+  const localChanged = documents.filter(doc => baseline.get(doc.id) !== doc)
+  const ids = new Set(documents.map(doc => doc.id))
+  const changed = new Set(localChanged.map(doc => doc.id))
+  const remote = disk.documents.filter(doc =>
+    !changed.has(doc.id) && (ids.has(doc.id) || !baseline.has(doc.id)))
+  return [...localChanged, ...remote]
+}
+
+const persistWorkspace = (documents: LocalDocument[], activeDocumentId: string, consumed: string[]) => {
+  const active = documents.find(doc => doc.id === activeDocumentId) ?? documents[0]
+  localStorage.setItem(WORKSPACE_STORAGE_KEY, serializeWorkspace({ documents, activeDocumentId: active.id }))
+  for (const key of consumed) localStorage.removeItem(key)
+  baseline = new Map(documents.map(doc => [doc.id, doc]))
+  useEditorStore.setState({
+    documents, activeDocumentId: active.id, content: active.content, documentName: active.title,
+    saveStatus: 'saved', savedAt: Date.now(), saveError: null,
+  })
+}
+
+const saveLatestWorkspace = () => {
+  const state = useEditorStore.getState()
   try {
-    localStorage.setItem(
-      WORKSPACE_STORAGE_KEY,
-      serializeWorkspace({ documents, activeDocumentId })
-    )
-    useEditorStore.setState({ saveStatus: 'saved', savedAt: Date.now(), saveError: null })
+    const consumed: string[] = []
+    const documents = mergedDocuments(consumed)
+    if (state.saveStatus === 'saved' && state.savedAt !== null && !consumed.length) return
+    persistWorkspace(documents.length ? documents : [createLocalDocument()], state.activeDocumentId, consumed)
   } catch (error) {
     useEditorStore.setState({ saveStatus: 'error', saveError: storageErrorCode(error) })
   }
 }
+
+const writeWorkspaceNow = () => withWorkspaceLock(saveLatestWorkspace)
+
+/** Only publish the new document to the UI after the entire workspace fits. */
+export const saveSharedDocument = (copy: LocalDocument) => withWorkspaceLock(() => {
+  const consumed: string[] = []
+  const docs = mergedDocuments(consumed)
+  const names = new Set(docs.map(doc => doc.title))
+  let title = copy.title
+  for (let i = 2; names.has(title); i++) title = `${copy.title} (${i})`
+  persistWorkspace([{ ...copy, title }, ...docs], copy.id, consumed)
+})
+
+export const reopenSharedDocument = (fingerprint: string) => withWorkspaceLock(() => {
+  const consumed: string[] = []
+  const docs = mergedDocuments(consumed)
+  const prior = docs.find(doc => doc.shareFingerprint === fingerprint)
+  if (!prior) return false
+  persistWorkspace(docs, prior.id, consumed)
+  return true
+})
 
 /** Cancel the debounce and write the workspace immediately. */
 export const flushWorkspaceSave = (): void => {
@@ -362,8 +426,43 @@ const scheduleWorkspaceSave = (): void => {
 }
 
 if (typeof window !== 'undefined') {
-  window.addEventListener('pagehide', flushWorkspaceSave)
-  window.addEventListener('beforeunload', flushWorkspaceSave)
+  window.addEventListener('storage', event => {
+    if (event.key?.startsWith(PENDING) && event.newValue) {
+      void writeWorkspaceNow()
+      return
+    }
+    if (event.key !== WORKSPACE_STORAGE_KEY || !event.newValue) return
+    const { activeDocumentId, saveStatus } = useEditorStore.getState()
+    if (saveStatus !== 'saved') return // merge on the pending write instead
+    const disk = parseWorkspace(localStorage.getItem(WORKSPACE_STORAGE_KEY))
+    if (!disk) return
+    const active = disk.documents.find(doc => doc.id === activeDocumentId) ?? disk.documents[0]
+    baseline = new Map(disk.documents.map(doc => [doc.id, doc]))
+    useEditorStore.setState({
+      documents: disk.documents, activeDocumentId: active.id, content: active.content,
+      documentName: active.title, savedAt: active.updatedAt,
+    })
+  })
+  if (useEditorStore.getState().saveStatus === 'saving' || initialPatches.length) {
+    void writeWorkspaceNow()
+  }
+  window.addEventListener('pagehide', () => {
+    const { activeDocumentId, documents, saveStatus } = useEditorStore.getState()
+    if (saveStatus === 'saved') return
+    if (!navigator.locks) return flushWorkspaceSave()
+    const ids = new Set(documents.map(doc => doc.id))
+    try {
+      localStorage.setItem(PENDING + Date.now() + ':' + createDocumentId(), JSON.stringify({
+        activeDocumentId,
+        documents: documents.filter(doc => baseline.get(doc.id) !== doc),
+        deleted: [...baseline.keys()].filter(id => !ids.has(id)),
+      }))
+    } catch {
+      // A large edit may fit in place but exceed quota as a second copy.
+      // Re-read and merge synchronously before the browser destroys this tab.
+      saveLatestWorkspace()
+    }
+  })
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') flushWorkspaceSave()
   })

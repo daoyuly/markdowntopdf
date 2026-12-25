@@ -17,6 +17,7 @@ import { initializeSheetStore } from './stores/sheetStore'
 import LazyLoadBoundary from './components/LazyLoadBoundary'
 import { useTranslation } from 'react-i18next'
 
+const ShareReceiver = lazy(() => import('./pages/ShareReceiver'))
 const Editor = lazy(() => import('./components/Editor'))
 const LoginPage = lazy(() => import('./pages/LoginPage'))
 const RegisterPage = lazy(() => import('./pages/RegisterPage'))
@@ -74,12 +75,14 @@ function App() {
   const [showRegisterModal, setShowRegisterModal] = useState(false)
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
+  // Keep the import notice alive after replacing the link with the editor URL.
+  const [openedShare] = useState(() => location.pathname.startsWith('/s/'))
   const lastTrackedLocation = useRef<string | null>(null)
   useEffect(() => {
     const currentLocation = `${location.pathname}${location.search}`
     if (lastTrackedLocation.current === currentLocation) return
     lastTrackedLocation.current = currentLocation
-    if (location.pathname !== '/stats') {
+    if (location.pathname !== '/stats' && !location.pathname.startsWith('/s/')) {
       trackStatEvent('page_view', location.pathname)
       trackBaiduPageview(currentLocation)
     }
@@ -125,7 +128,9 @@ function App() {
   return (
     <>
       <Suspense fallback={<PageLoading />}>
+        {(openedShare || location.pathname.startsWith('/s/')) && <ShareReceiver />}
         <Routes>
+      <Route path="/s/*" element={null} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/wasm-demo" element={<WasmDemo />} />

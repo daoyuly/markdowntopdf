@@ -189,6 +189,7 @@
     <script>
       var _hmt = window._hmt || [];
       (function () {
+        if (window.location.pathname.startsWith('/s/')) return;
         var host = window.location.hostname;
         if (host !== 'markdowntopdf.cn' && host !== 'www.markdowntopdf.cn') return;
         if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;

@@ -2,6 +2,8 @@ export interface LocalDocument {
   id: string
   title: string
   content: string
+  /** Hash of the original share URL, never the decryption key. */
+  shareFingerprint?: string
   createdAt: number
   updatedAt: number
 }
@@ -74,6 +76,8 @@ export const normalizeWorkspace = (value: unknown): LocalWorkspace | null => {
     seen.add(doc.id)
     documents.push({
       id: doc.id,
+      ...(typeof doc.shareFingerprint === 'string' && /^[a-f0-9]{64}$/.test(doc.shareFingerprint)
+        ? { shareFingerprint: doc.shareFingerprint } : {}),
       title: typeof doc.title === 'string' ? doc.title : DEFAULT_DOCUMENT_TITLE,
       content: doc.content,
       createdAt: asTimestamp(doc.createdAt, now),

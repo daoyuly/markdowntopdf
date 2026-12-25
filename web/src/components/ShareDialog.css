@@ -1,0 +1,69 @@
+@media (max-width: 1450px) {
+  .shanye-share span { display: none; }
+}
+
+.share-dialog {
+  width: min(440px, calc(100vw - 28px));
+  max-height: 88vh;
+  max-height: 88dvh;
+  padding: 0;
+  margin: auto;
+  background: #faf9f4;
+  color: #233831;
+  border-radius: 16px;
+  box-shadow: 0 12px 70px #0a221836;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.share-dialog::backdrop { background: #142b2366; }
+.share-content, .share-dialog section, .share-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.share-content { padding: 18px clamp(16px, 5vw, 26px) 20px; }
+.share-heading, .share-buttons, .share-duration, .share-info, .share-check, .share-link p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.share-heading, .share-duration { justify-content: space-between; }
+.share-heading h2 { font-size: 19px; font-weight: 600; }
+.share-dialog h3 { font-weight: 600; font-size: 16px; }
+.share-dialog p { color: #50635a; }
+.share-dialog section {
+  border-top: 1px solid #dedfd5;
+  padding-top: 14px;
+  gap: 6px;
+}
+.share-info, .share-check { align-items: flex-start; }
+.share-info { background: #e9efe7; border-radius: 8px; padding: 12px; }
+.share-info svg, .share-check input { margin-top: 3px; }
+.share-dialog svg { flex-shrink: 0; }
+.share-dialog input[type=checkbox] { width: 16px; height: 16px; accent-color: #315749; flex-shrink: 0; }
+.share-buttons { flex-wrap: wrap; }
+.share-dialog button, .share-dialog select, .share-link input {
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid #cbd5ca;
+  border-radius: 8px;
+  background: white;
+  color: #315749;
+  max-width: 100%;
+}
+.share-link input { width: 100%; font-size: 16px; }
+.share-dialog button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: center;
+}
+.share-dialog .share-secondary, .share-heading button { border: none; background: transparent; }
+.share-dialog button:hover { background: #e5ece3; }
+.share-dialog .share-primary { color: white; background: #315749; border-color: #315749; }
+.share-dialog .share-primary:hover { background: #254637; }
+.share-dialog .share-danger, .share-dialog [role=alert] { color: #97472b; }
+.share-dialog button:disabled { opacity: .55; cursor: not-allowed; }

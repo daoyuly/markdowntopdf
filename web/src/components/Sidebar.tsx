@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Download, ExternalLink, FilePlus2, FileSpreadsheet, FileText, Loader2, LogIn, LogOut, Trash2, X } from 'lucide-react'
+import { Download, ExternalLink, FilePlus2, FileSpreadsheet, FileText, Loader2, LogIn, LogOut, Share2, Trash2, X } from 'lucide-react'
 import { useAuthStore } from '../stores/authStore'
 import { useEditorStore } from '../stores/editorStore'
 import { initializeSheetStore, useSheetStore } from '../stores/sheetStore'
@@ -12,6 +12,7 @@ import { trackStatEvent } from '../services/analytics'
 import { buildDeepSeekUrl, DEEPSEEK_CHAT_URL, DEEPSEEK_MAX_URL_LENGTH, resolveDeepSeekText } from '../utils/deepseekLink'
 import { getActiveEditorSelection } from '../utils/editorSelection'
 import { MountainMark } from './EditorLayout'
+import ShareDialog from './ShareDialog'
 
 interface SidebarProps {
   onLoginClick: () => void
@@ -31,6 +32,7 @@ const Sidebar = ({ onLoginClick, isOpen, onClose }: SidebarProps) => {
   const deleteDocument = useEditorStore((state) => state.deleteDocument)
   const [deepseekNotice, setDeepseekNotice] = useState<string | null>(null)
   const [manualCopyText, setManualCopyText] = useState<string | null>(null)
+  const [showShares, setShowShares] = useState(false)
   const [exportingAll, setExportingAll] = useState(false)
   const [exportNotice, setExportNotice] = useState<{ text: string; error: boolean } | null>(null)
   const noticeTimerRef = useRef<number | null>(null)
@@ -239,6 +241,19 @@ const Sidebar = ({ onLoginClick, isOpen, onClose }: SidebarProps) => {
           <FileSpreadsheet size={16} />
           {t('sheets.title')}
         </Link>
+        <button
+          type="button"
+          data-testid="share-manage"
+          aria-haspopup="dialog"
+          onClick={() => {
+            onClose()
+            setShowShares(true)
+          }}
+          className="mt-2 w-full flex items-center justify-center gap-2 px-3 py-2 rounded-md border border-[#dedfd5] text-sm text-[#315749] hover:bg-[#e5ece3]"
+        >
+          <Share2 size={16} />
+          {t('share.manage')}
+        </button>
         {exportNotice && (
           <p
             role={exportNotice.error ? 'alert' : 'status'}
@@ -347,6 +362,7 @@ const Sidebar = ({ onLoginClick, isOpen, onClose }: SidebarProps) => {
       </div>
 
     </aside>
+    {showShares && <ShareDialog onClose={() => setShowShares(false)} />}
     {manualCopyText !== null && (
       <div
         className="modal-overlay z-[70]"

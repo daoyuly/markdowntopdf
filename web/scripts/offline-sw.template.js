@@ -62,7 +62,7 @@ async function navigationResponse(request) {
   const cache = await caches.open(CACHE_NAME)
   try {
     const response = await fetch(request)
-    if (response && response.ok) {
+    if (response && response.ok && !new URL(request.url).pathname.startsWith('/s/')) {
       await cache.put(request, response.clone())
     }
     return response

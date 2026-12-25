@@ -8,7 +8,7 @@ import uvicorn
 import os
 
 from app.config import settings
-from app.api import auth, users, documents, stats
+from app.api import auth, users, documents, stats, shares
 from db.database import create_tables
 
 @asynccontextmanager
@@ -16,7 +16,8 @@ async def lifespan(app: FastAPI):
     """应用生命周期管理"""
     # 启动时创建数据库表
     create_tables()
-    yield
+    async with shares.share_lifespan(app):
+        yield
     # 关闭时的清理工作
     pass
 
@@ -56,6 +57,7 @@ app.include_router(auth.router, prefix="/api")
 app.include_router(users.router, prefix="/api")
 app.include_router(documents.router, prefix="/api")
 app.include_router(stats.router, prefix="/api")
+app.include_router(shares.router, prefix="/api")
 
 # 根路径 - 提供HTML页面
 @app.get("/", response_class=HTMLResponse)
